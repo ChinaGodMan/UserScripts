@@ -13,7 +13,7 @@
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/twitter-media-downloader/README_vi.md">Tiếng Việt</a> |
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/twitter-media-downloader/README_zh-TW.md">繁體中文</a>
     <br>
-    <em><sub>👆️访问 GitHub 上的自述文件以获得更好的体验。</sub></em>
+    <em><sub>👆️입장 GitHub 더 나은 경험을 위한 앱의 Readme 파일。</sub></em>
     </h6>
 </div>
 
@@ -55,7 +55,7 @@
 <!--SHIELDS-END-->
 <!--HISTORY-->
 <center><div align="center">
-    <h1>트위터 미디어 다운로드 (2025.12.02 고정)</h1>
+    <h1>트위터 미디어 다운로드 (2026.11.30 고정)</h1>
     <p>「 한 번의 클릭으로 비디오/사진을 다운로드하고 배치 다운로드 할 때 다운로드 할 수있는 zip 파일로 자동 포장을 지원하십시오. 새로운 API 인터페이스를 지원합니다 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
@@ -64,6 +64,9 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">기록 업데이트</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 미디어 다운로드 변경 로그</strong></h1>
+<h2><strong>📅 2025.11.30.1</strong></h2>
+<p><strong>수리하다</strong>: 🔨 왜냐하면 X 웹페이지 스타일 업데이트，동기 업데이트 스크립트 <a href="https://github.com/Peter-JXL">Peter-JXL</a>고정<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
+<hr />
 <h3><strong>📅 2025.04.28.1719</strong></h3>
 <p><strong>새로운</strong>: 다운로드 기록을 다음으로 내보내기 <code>MarkDown</code>,코드 GreasyFork 사용자<a href="https://greasyfork.org/users/1462808">SteveSun</a>에 게시됨<a href="https://greasyfork.org/scripts/495368/discussions/296680#comment-589869">#296680</a><br>
 <strong>스크린샷</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>

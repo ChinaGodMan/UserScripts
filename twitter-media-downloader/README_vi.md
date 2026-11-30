@@ -13,7 +13,7 @@
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/twitter-media-downloader/README_vi.md">Tiếng Việt</a> |
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/twitter-media-downloader/README_zh-TW.md">繁體中文</a>
     <br>
-    <em><sub>👆️访问 GitHub 上的自述文件以获得更好的体验。</sub></em>
+    <em><sub>👆️truy cập GitHub Tập tin Readme trên ứng dụng để có trải nghiệm tốt hơn。</sub></em>
     </h6>
 </div>
 
@@ -55,7 +55,7 @@
 <!--SHIELDS-END-->
 <!--HISTORY-->
 <center><div align="center">
-    <h1>Tải xuống phương tiện truyền thông Twitter (2025.04,28 đã sửa)</h1>
+    <h1>Tải xuống phương tiện truyền thông Twitter (2026.11.30 đã sửa)</h1>
     <p>「 Tải xuống video/hình ảnh chỉ bằng một cú nhấp chuột và hỗ trợ bao bì tự động dưới dạng tệp zip để tải xuống khi tải xuống hàng loạt. Hỗ trợ giao diện API mới 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
@@ -64,12 +64,15 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Cập nhật bản ghi</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter tải xuống phương tiện Nhật ký thay đổi</strong></h1>
+<h2><strong>📅 2025.11.30.1</strong></h2>
+<p><strong>Sửa chữa</strong>: 🔨 bởi vì X Cập nhật kiểu trang web，Kịch bản cập nhật đồng bộ <a href="https://github.com/Peter-JXL">Peter-JXL</a>cố định trong<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
+<hr />
 <h3><strong>📅 2025.04.28.1719</strong></h3>
 <p><strong>Mới</strong>: Xuất lịch sử tải xuống dưới dạng <code>MarkDown</code>,mã từ GreasyFork người dùng<a href="https://greasyfork.org/users/1462808">SteveSun</a>Đăng trong<a href="https://greasyfork.org/scripts/495368/discussions/296680#comment-589869">#296680</a><br>
 <strong>ảnh chụp màn hình</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
 <hr />
 <h3><strong>📅 2025.04.28.1503</strong></h3>
-<p><strong>Sửa chữa</strong>: 2025.04.28,đã sửa<code>Api</code>Vấn đề không thể tải media bình thường sau khi vô hiệu hóa<br>
+<p><strong>Sửa chữa</strong>: 2025.04.28,đã sửa<code>Api</code>Vấn đề không thể tải media bình thường sau khi hết hiệu lực<br>
 <strong>Sửa chữa</strong>: Mã sửa lỗi đến từ GreasyFork người dùng<a href="https://greasyfork.org/users/1462596">goemon2017</a>được xuất bản<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
 <hr />
 <h3><strong>📅 2025.03.13.0544</strong></h3>
@@ -88,7 +91,7 @@
 <p><strong>Mới</strong>: • Khi tải xuống hàng loạt,được đóng gói thành một zip tài liệu</p>
 <hr />
 <h3><strong>📅 2025.12.01.01</strong></h3>
-<p><strong>Mới</strong>: • Khi một tweet được phát hiện có chứa một tweet trích dẫn và tweet trích dẫn chứa phương tiện truyền thông，Một hộp thoại bật lên cho phép người dùng chọn tải xuống tweet gốc hoặc phương tiện trích dẫn tweet đó. <a href="https://github.com/ChinaGodMan/UserScripts/pull/235">#235</a>  </p>
+<p><strong>Mới</strong>: • Khi một tweet được phát hiện có chứa một tweet trích dẫn và tweet trích dẫn chứa phương tiện，Một hộp thoại bật lên cho phép người dùng chọn tải xuống tweet gốc hoặc phương tiện trích dẫn tweet đó. <a href="https://github.com/ChinaGodMan/UserScripts/pull/235">#235</a>  </p>
 <hr /></details>
     <img src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/stats/529453.png">
 </div></center>
