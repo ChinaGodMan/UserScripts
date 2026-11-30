@@ -1,5 +1,12 @@
 # **🛠️Twitter 媒体下载 更新日志**
 
+
+## **📅 2025.11.30.1**
+
+**修复**: 🔨 因 X 更新网页样式，同步更新脚本 [Peter-JXL](https://github.com/Peter-JXL)修复于[#376](https://github.com/ChinaGodMan/UserScripts/pull/376)<br>
+
+---
+
 ### **📅 2025.04.28.1719**
 
 **新增**: 导出下载历史为 `MarkDown`,代码来自 GreasyFork 用户[SteveSun](https://greasyfork.org/users/1462808)发布于[#296680](https://greasyfork.org/scripts/495368/discussions/296680#comment-589869)<br>
