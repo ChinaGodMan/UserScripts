@@ -1,117 +1,117 @@
 // ==UserScript==
 // @name               Twitter/X Media Downloader
-// @name:af            Twitter Media Download (2025.12.02 vas)
-// @name:am            ትዊተር ሚዲያ አውርድ (2025.12.02 ተጠግኗል)
-// @name:ar            تنزيل Media Twitter (2025.12.02 ثابت)
-// @name:az            Twitter Media Yükləmə (2025.12.02 Sabit)
-// @name:be            Загрузка Twitter Media (2025.12.02 Выпраўлена)
-// @name:bem           Ukukongama kwa pa muulu (2025.12.02 ukwashintililwapo)
-// @name:bg            Изтегляне на медии в Twitter (2025.12.02 Фиксиран)
-// @name:bn            টুইটার মিডিয়া ডাউনলোড (2025.12.02 স্থির)
-// @name:bo            Twitter Media Download (2025.12.02 གཏན་འཁེལ་བྱུང་བ།)
-// @name:bs            Preuzimanje Twitter Media (2025.12.02 fiksnim)
-// @name:ca            Descàrrega de Twitter Media (2025.12.02 S’ha corregit)
-// @name:ceb           Download sa Twitter Media (2025.12.02 naayos)
-// @name:ckb           داگرتنی میدیای تویتەر (2025.12.02 چاککراوە)
-// @name:cs            Stahování médií Twitter (2025.12.02 Opraveno)
-// @name:cy            Lawrlwytho Cyfryngau Twitter (2025.12.02 sefydlog)
-// @name:da            Twitter Media Download (2025.12.02 Fixed)
-// @name:de            Download von Twitter Media (2025.12.02 behoben)
-// @name:dv            ޓްވިޓަރ މީޑިއާ ޑައުންލޯޑް (2025.12.02 ފިކްސްޑް)
-// @name:dz            Twitter Medownload (2025.12.02 བདེ་སྒྲིག་)
-// @name:el            Download Media Twitter (2025.12.02 Διορθώθηκε)
-// @name:en            Twitter Media Downloader (2025.12.02 Fixed)
-// @name:en-GB         Twitter Media Downloader (2025.12.02 Fixed)
-// @name:eo            Elŝuti Twitter Media (2025.12.02 Fiksita)
-// @name:es            Descarga de medios de Twitter (2025.12.02 solucionado)
-// @name:et            Twitteri meedia allalaadimine (2025.12.02 fikseeritud)
-// @name:eu            Twitter Media download (2025.12.02 Konpondu)
-// @name:fa            دانلود رسانه توییتر (2025.12.02 ثابت)
-// @name:fi            Twitter Media Download (2025.12.02 Kiinteä)
-// @name:fo            Twitter Media Download (2025.12.02 Fast)
-// @name:fr            Twitter Media Download (2025.12.02 Correction)
-// @name:fr-CA         Twitter Media Download (2025.12.02 Correction)
-// @name:gd            Luchdaich sìos meadhanan Twitter (2025.12.02 stèidhichte)
-// @name:gl            Twitter Media Download (2025.12.02 Fixado)
-// @name:gu            ટ્વિટર મીડિયા ડાઉનલોડ (2025.12.02 સ્થિર)
-// @name:haw           Kāleʻa Twitter (2025.12.02 paʻa)
-// @name:he            הורדת מדיה בטוויטר (2025.12.02 קבועה)
-// @name:hi            ट्विटर मीडिया डाउनलोड (2025.12.02 फिक्स्ड)
-// @name:hr            Twitter Media preuzimanje (2025.12.02 fiksno)
-// @name:ht            Twitter Media Download (2025.12.02 fiks)
-// @name:hu            A Twitter Media letöltése (2025.12.02 rögzített)
-// @name:hy            Twitter Media Download (2025.12.02 ֆիքսված)
-// @name:id            Unduh Media Twitter (2025.12.02 diperbaiki)
-// @name:is            Twitter Media Download (2025.12.02 Fast)
-// @name:it            Download di Twitter Media (2025.12.02 FISSO)
-// @name:ja            Twitterメディアダウンロード（2025.12.02修正）
-// @name:ka            Twitter Media Download (2025.12.02 დაფიქსირდა)
-// @name:kk            Twitter Media Download (2025.12.02 тіркелген)
-// @name:km            ការទាញយកប្រព័ន្ធផ្សព្វផ្សាយ Twitter (2025.12.02 ថេរ)
-// @name:kn            ಟ್ವಿಟರ್ ಮಾಧ್ಯಮ ಡೌನ್‌ಲೋಡ್ (2025.12.02 ಸ್ಥಿರ)
-// @name:ko            트위터 미디어 다운로드 (2025.12.02 고정)
-// @name:ku            Twitter Media Download (2025.12.02 Fixed)
-// @name:ky            Twitter Media Download (2025.12.02 Fixed)
-// @name:la            Twitter Media Download (2025.12.02 Fixarum)
-// @name:lb            Twitter Medien eroflueden (2025.12.02 Fixéiert)
-// @name:lo            Twitter media ດາວໂຫລດ (2025.12.02 ຄົງທີ່)
-// @name:lt            „Twitter Media“ atsisiuntimas (fiksuota 2025.12.02)
-// @name:lv            Twitter multivides lejupielāde (2025.12.02 fiksēts)
-// @name:mg            Twitter Media Download (2025.12.02 Namboarina)
-// @name:mi            Twitter Media Tango (2025.12.02 Kua whakaritea)
-// @name:mk            Преземање на медиуми на Твитер (фиксно 2025.12.02)
-// @name:ml            ട്വിറ്റർ മീഡിയ ഡൗൺലോഡ് (2025.12.02 സ്ഥിരമായി)
-// @name:mn            Twitter Media татаж авах (2025.12.02 тогтмол)
-// @name:ms            Twitter Media Muat turun (2025.12.02 Tetap)
-// @name:mt            Twitter Media Download (2025.12.02 iffissat)
-// @name:my            Twitter Media Download (2025.12.02)
-// @name:ne            ट्विटर मिडिया डाउनलोड (20255.04.04.28 स्थिर)
-// @name:nl            Twitter Media Download (2025.12.02 opgelost)
-// @name:no            Twitter Media nedlasting (2025.12.02 Fast)
-// @name:ny            Twitter Media Download (2025.12.02 Okhazikika)
-// @name:pa            ਟਵਿੱਟਰ ਮੀਡੀਆ ਡਾ Download ਨਲੋਡ (2025.12.02 ਸਥਿਰ)
-// @name:pap           Medida di Twitter Descarga (2025.12.02 Fiho)
-// @name:pl            Pobieranie mediów na Twitterze (ustalone 2025.12.02)
-// @name:ps            د ټویټر میډیا ډاونلوډ (2025.04.04.28 ټاکل شوی)
-// @name:pt            Download de mídia do Twitter (2025.12.02 corrigido)
-// @name:pt-BR         Download de mídia do Twitter (2025.12.02 corrigido)
-// @name:ro            Descărcare media Twitter (2025.12.02 Fixată)
-// @name:ru            Скачать Twitter Media (2025.12.02 Исправлена)
-// @name:rw            Twitter Gukuramo (2025.12.02 Byagenwe)
-// @name:sg            Twitter media Télécharger (2025.12.02 A leke ni)
-// @name:si            ට්විටර් මාධ්ය බාගත කිරීම (2025.12.02 ස්ථාවර)
-// @name:sk            Stiahnutie médií na Twitteri (2025.12.02 Opravené)
-// @name:sl            Prenos medijev na Twitterju (2025.12.02 Fixed)
-// @name:sm            Twitter Media Download (2025.12.02 Tumau)
-// @name:sn            Twitter Media Download (2025.12.02 Yakagadziriswa)
-// @name:so            Twitter Media Media Download (2025.12.02 go’an)
-// @name:sr            Преузимање Твиттер Медиа (2025.12.02 фиксно)
-// @name:sv            Twitter media nedladdning (2025.12.02 fast)
-// @name:sw            Upakuaji wa media ya Twitter (2025.12.02 fasta)
-// @name:ta            ட்விட்டர் மீடியா பதிவிறக்கம் (2025.12.02 சரி செய்யப்பட்டது)
-// @name:te            ట్విట్టర్ మీడియా డౌన్‌లోడ్ (2025.12.02 పరిష్కరించబడింది)
-// @name:tg            Twitter Media Download (2025.04.04.28 Стратегия)
-// @name:th            ดาวน์โหลดสื่อ Twitter (2025.12.02 แก้ไข)
-// @name:ti            ትዊተር ሚድያ ዳውንሎድ (2025.12.02 ጽኑዕ)
-// @name:tk            Twitter Media göçürip almak (2025.12.02 kesgitlenen)
-// @name:tn            Bobegakgang jwa Twitter Latalo (2025.12.02 E Tlhomamisitswe)
-// @name:to            Twitter Mītia Download (2025.12.02 Tuʻunga)
-// @name:tpi           Twitter Midia Daonlodem (2025.12.02 Oli fiksimap)
-// @name:tr            Twitter Medya İndir (2025.12.02 Sabit)
-// @name:uk            Завантажити медіа Twitter (2025.12.02 Виправлено)
-// @name:ur            ٹویٹر میڈیا ڈاؤن لوڈ (2025.12.02 فکسڈ)
-// @name:uz            Twitter Media Download (2025.12.02 belgilangan)
-// @name:vi            Tải xuống phương tiện truyền thông Twitter (2025.04,28 đã sửa)
-// @name:xh            I-Twitter Demiedia Eendaba (2025.12.02 ilungisiwe)
-// @name:yi            טוויטטער מעדיע אראפקאפיע (2025.12.02 פאַרפעסטיקט)
-// @name:zh            Twitter 媒体下载 (2025.12.02 修复)
-// @name:zh-CN         Twitter 媒体下载 (2025.12.02 修复)
-// @name:zh-HK         Twitter 媒體下載 (2025.12.02 修復)
-// @name:zh-MO         Twitter 媒體下載 (2025.12.02 修復)
-// @name:zh-MY         Twitter 媒体下载 (2025.12.02 修复)
-// @name:zh-SG         Twitter 媒体下载 (2025.12.02 修复)
-// @name:zh-TW         Twitter 媒體下載 (2025.12.02 修復)
-// @name:zu            I-Twitter Media Download (2025.12.02 Ilungisiwe)
+// @name:af            Twitter Media Download (2026.11.30 vas)
+// @name:am            ትዊተር ሚዲያ አውርድ (2026.11.30 ተጠግኗል)
+// @name:ar            تنزيل Media Twitter (2026.11.30 ثابت)
+// @name:az            Twitter Media Yükləmə (2026.11.30 Sabit)
+// @name:be            Загрузка Twitter Media (2026.11.30 Выпраўлена)
+// @name:bem           Ukukongama kwa pa muulu (2026.11.30 ukwashintililwapo)
+// @name:bg            Изтегляне на медии в Twitter (2026.11.30 Фиксиран)
+// @name:bn            টুইটার মিডিয়া ডাউনলোড (2026.11.30 স্থির)
+// @name:bo            Twitter Media Download (2026.11.30 གཏན་འཁེལ་བྱུང་བ།)
+// @name:bs            Preuzimanje Twitter Media (2026.11.30 fiksnim)
+// @name:ca            Descàrrega de Twitter Media (2026.11.30 S’ha corregit)
+// @name:ceb           Download sa Twitter Media (2026.11.30 naayos)
+// @name:ckb           داگرتنی میدیای تویتەر (2026.11.30 چاککراوە)
+// @name:cs            Stahování médií Twitter (2026.11.30 Opraveno)
+// @name:cy            Lawrlwytho Cyfryngau Twitter (2026.11.30 sefydlog)
+// @name:da            Twitter Media Download (2026.11.30 Fixed)
+// @name:de            Download von Twitter Media (2026.11.30 behoben)
+// @name:dv            ޓްވިޓަރ މީޑިއާ ޑައުންލޯޑް (2026.11.30 ފިކްސްޑް)
+// @name:dz            Twitter Medownload (2026.11.30 བདེ་སྒྲིག་)
+// @name:el            Download Media Twitter (2026.11.30 Διορθώθηκε)
+// @name:en            Twitter Media Downloader (2026.11.30 Fixed)
+// @name:en-GB         Twitter Media Downloader (2026.11.30 Fixed)
+// @name:eo            Elŝuti Twitter Media (2026.11.30 Fiksita)
+// @name:es            Descarga de medios de Twitter (2026.11.30 solucionado)
+// @name:et            Twitteri meedia allalaadimine (2026.11.30 fikseeritud)
+// @name:eu            Twitter Media download (2026.11.30 Konpondu)
+// @name:fa            دانلود رسانه توییتر (2026.11.30 ثابت)
+// @name:fi            Twitter Media Download (2026.11.30 Kiinteä)
+// @name:fo            Twitter Media Download (2026.11.30 Fast)
+// @name:fr            Twitter Media Download (2026.11.30 Correction)
+// @name:fr-CA         Twitter Media Download (2026.11.30 Correction)
+// @name:gd            Luchdaich sìos meadhanan Twitter (2026.11.30 stèidhichte)
+// @name:gl            Twitter Media Download (2026.11.30 Fixado)
+// @name:gu            ટ્વિટર મીડિયા ડાઉનલોડ (2026.11.30 સ્થિર)
+// @name:haw           Kāleʻa Twitter (2026.11.30 paʻa)
+// @name:he            הורדת מדיה בטוויטר (2026.11.30 קבועה)
+// @name:hi            ट्विटर मीडिया डाउनलोड (2026.11.30 फिक्स्ड)
+// @name:hr            Twitter Media preuzimanje (2026.11.30 fiksno)
+// @name:ht            Twitter Media Download (2026.11.30 fiks)
+// @name:hu            A Twitter Media letöltése (2026.11.30 rögzített)
+// @name:hy            Twitter Media Download (2026.11.30 ֆիքսված)
+// @name:id            Unduh Media Twitter (2026.11.30 diperbaiki)
+// @name:is            Twitter Media Download (2026.11.30 Fast)
+// @name:it            Download di Twitter Media (2026.11.30 FISSO)
+// @name:ja            Twitterメディアダウンロード（2026.11.30修正）
+// @name:ka            Twitter Media Download (2026.11.30 დაფიქსირდა)
+// @name:kk            Twitter Media Download (2026.11.30 тіркелген)
+// @name:km            ការទាញយកប្រព័ន្ធផ្សព្វផ្សាយ Twitter (2026.11.30 ថេរ)
+// @name:kn            ಟ್ವಿಟರ್ ಮಾಧ್ಯಮ ಡೌನ್‌ಲೋಡ್ (2026.11.30 ಸ್ಥಿರ)
+// @name:ko            트위터 미디어 다운로드 (2026.11.30 고정)
+// @name:ku            Twitter Media Download (2026.11.30 Fixed)
+// @name:ky            Twitter Media Download (2026.11.30 Fixed)
+// @name:la            Twitter Media Download (2026.11.30 Fixarum)
+// @name:lb            Twitter Medien eroflueden (2026.11.30 Fixéiert)
+// @name:lo            Twitter media ດາວໂຫລດ (2026.11.30 ຄົງທີ່)
+// @name:lt            „Twitter Media“ atsisiuntimas (fiksuota 2026.11.30)
+// @name:lv            Twitter multivides lejupielāde (2026.11.30 fiksēts)
+// @name:mg            Twitter Media Download (2026.11.30 Namboarina)
+// @name:mi            Twitter Media Tango (2026.11.30 Kua whakaritea)
+// @name:mk            Преземање на медиуми на Твитер (фиксно 2026.11.30)
+// @name:ml            ട്വിറ്റർ മീഡിയ ഡൗൺലോഡ് (2026.11.30 സ്ഥിരമായി)
+// @name:mn            Twitter Media татаж авах (2026.11.30 тогтмол)
+// @name:ms            Twitter Media Muat turun (2026.11.30 Tetap)
+// @name:mt            Twitter Media Download (2026.11.30 iffissat)
+// @name:my            Twitter Media Download (2026.11.30)
+// @name:ne            ट्विटर मिडिया डाउनलोड (2026.11.30 स्थिर)
+// @name:nl            Twitter Media Download (2026.11.30 opgelost)
+// @name:no            Twitter Media nedlasting (2026.11.30 Fast)
+// @name:ny            Twitter Media Download (2026.11.30 Okhazikika)
+// @name:pa            ਟਵਿੱਟਰ ਮੀਡੀਆ ਡਾ Download ਨਲੋਡ (2026.11.30 ਸਥਿਰ)
+// @name:pap           Medida di Twitter Descarga (2026.11.30 Fiho)
+// @name:pl            Pobieranie mediów na Twitterze (ustalone 2026.11.30)
+// @name:ps            د ټویټر میډیا ډاونلوډ (2026.11.30 ټاکل شوی)
+// @name:pt            Download de mídia do Twitter (2026.11.30 corrigido)
+// @name:pt-BR         Download de mídia do Twitter (2026.11.30 corrigido)
+// @name:ro            Descărcare media Twitter (2026.11.30 Fixată)
+// @name:ru            Скачать Twitter Media (2026.11.30 Исправлена)
+// @name:rw            Twitter Gukuramo (2026.11.30 Byagenwe)
+// @name:sg            Twitter media Télécharger (2026.11.30 A leke ni)
+// @name:si            ට්විටර් මාධ්ය බාගත කිරීම (2026.11.30 ස්ථාවර)
+// @name:sk            Stiahnutie médií na Twitteri (2026.11.30 Opravené)
+// @name:sl            Prenos medijev na Twitterju (2026.11.30 Fixed)
+// @name:sm            Twitter Media Download (2026.11.30 Tumau)
+// @name:sn            Twitter Media Download (2026.11.30 Yakagadziriswa)
+// @name:so            Twitter Media Media Download (2026.11.30 go’an)
+// @name:sr            Преузимање Твиттер Медиа (2026.11.30 фиксно)
+// @name:sv            Twitter media nedladdning (2026.11.30 fast)
+// @name:sw            Upakuaji wa media ya Twitter (2026.11.30 fasta)
+// @name:ta            ட்விட்டர் மீடியா பதிவிறக்கம் (2026.11.30 சரி செய்யப்பட்டது)
+// @name:te            ట్విట్టర్ మీడియా డౌన్‌లోడ్ (2026.11.30 పరిష్కరించబడింది)
+// @name:tg            Twitter Media Download (2026.11.30 Стратегия)
+// @name:th            ดาวน์โหลดสื่อ Twitter (2026.11.30 แก้ไข)
+// @name:ti            ትዊተር ሚድያ ዳውንሎድ (2026.11.30 ጽኑዕ)
+// @name:tk            Twitter Media göçürip almak (2026.11.30 kesgitlenen)
+// @name:tn            Bobegakgang jwa Twitter Latalo (2026.11.30 E Tlhomamisitswe)
+// @name:to            Twitter Mītia Download (2026.11.30 Tuʻunga)
+// @name:tpi           Twitter Midia Daonlodem (2026.11.30 Oli fiksimap)
+// @name:tr            Twitter Medya İndir (2026.11.30 Sabit)
+// @name:uk            Завантажити медіа Twitter (2026.11.30 Виправлено)
+// @name:ur            ٹویٹر میڈیا ڈاؤن لوڈ (2026.11.30 فکسڈ)
+// @name:uz            Twitter Media Download (2026.11.30 belgilangan)
+// @name:vi            Tải xuống phương tiện truyền thông Twitter (2026.11.30 đã sửa)
+// @name:xh            I-Twitter Demiedia Eendaba (2026.11.30 ilungisiwe)
+// @name:yi            טוויטטער מעדיע אראפקאפיע (2026.11.30 פאַרפעסטיקט)
+// @name:zh            Twitter 媒体下载 (2026.11.30 修复)
+// @name:zh-CN         Twitter 媒体下载 (2026.11.30 修复)
+// @name:zh-HK         Twitter 媒體下載 (2026.11.30 修復)
+// @name:zh-MO         Twitter 媒體下載 (2026.11.30 修復)
+// @name:zh-MY         Twitter 媒体下载 (2026.11.30 修复)
+// @name:zh-SG         Twitter 媒体下载 (2026.11.30 修复)
+// @name:zh-TW         Twitter 媒體下載 (2026.11.30 修復)
+// @name:zu            I-Twitter Media Download (2026.11.30 Ilungisiwe)
 // @description        Download videos/pictures with one click | Automatically package them into a ZIP file for batch download
 // @description:af     Laai video’s/prente met een klik af, en ondersteun outomatiese verpakking as ’n zip -lêer om af te laai wanneer bondel aflaai. Ondersteun nuwe API -koppelvlak
 // @description:am     ቪዲዮዎችን / ስዕሎችን በአንድ ጠቅታ ያውርዱ እና የቡድን ማውረድ በሚረዱበት ጊዜ ለማውረድ ራስ-ሰር ማሸጊያዎችን እንደ ዚፕ ፋይል ይደግፉ. አዲስ የኤፒአይ በይነገጽን ይደግፉ
@@ -247,7 +247,7 @@
 // @grant              GM_download
 // @match              https://x.com/*
 // @match              https://twitter.com/*
-// @version            2026.4.2.2
+// @version            2026.11.30.1
 // @created            2025-03-11 08:11:29
 // @modified           2025-12-02 14:33:28
 // @require            https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js
@@ -288,7 +288,11 @@ const TMD = (function () {
             } else history = await this.storage()
             show_sensitive = GM_getValue('show_sensitive', false)
             document.head.insertAdjacentHTML('beforeend', '<style>' + this.css + (show_sensitive ? this.css_ss : '') + '</style>')
-            let observer = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(node => this.detect(node))))
+            this.detect(document.body)
+            let observer = new MutationObserver(ms => ms.forEach(m => {
+                m.addedNodes.forEach(node => this.detect(node))
+                if (m.removedNodes.length) this.detect(m.target)
+            }))
             observer.observe(document.body, { childList: true, subtree: true })
         },
         exportHistory: async function () {
@@ -324,16 +328,33 @@ const TMD = (function () {
             return `[${user_name} (@${user.screen_name})](https://x.com/i/web/status/${tweet_id})\n>  ${full_text}\n`
         },
         detect: function (node) {
-            let article = node.tagName == 'ARTICLE' && node || node.tagName == 'DIV' && (node.querySelector('article') || node.closest('article'))
-            if (article) this.addButtonTo(article)
-            let listitems = node.tagName == 'LI' && node.getAttribute('role') == 'listitem' && [node] || node.tagName == 'DIV' && node.querySelectorAll('li[role="listitem"]')
-            if (listitems) this.addButtonToMedia(listitems)
+            if (node.nodeType !== 1) return
+            let articles = []
+            if (node.matches('article')) articles.push(node)
+            articles.push(...node.querySelectorAll('article'))
+            if (node.closest('article') && !articles.includes(node.closest('article'))) articles.push(node.closest('article'))
+            articles.forEach(article => this.addButtonTo(article))
+            let listitem_selector = 'li[role="listitem"], div[role="listitem"]'
+            let listitems = []
+            if (node.matches(listitem_selector)) listitems.push(node)
+            listitems.push(...node.querySelectorAll(listitem_selector))
+            let closest_listitem = node.closest(listitem_selector)
+            if (closest_listitem && !listitems.includes(closest_listitem)) listitems.push(closest_listitem)
+            if (listitems.length) this.addButtonToMedia(listitems)
+        },
+        getStatusId: function (container) {
+            let reply = container.querySelector('div[role="group"] a[href*="in_reply_to="]')
+            let reply_id = reply && reply.href.match(/[?&]in_reply_to=(\d+)/)
+            if (reply_id) return reply_id[1]
+            let status = container.querySelector('a[href*="/status/"]')
+            let status_id = status && status.href.match(/\/status\/(\d+)/)
+            return status_id ? status_id[1] : undefined
         },
         addButtonTo: function (article) {
-            if (article.dataset.detected) return
-            article.dataset.detected = 'true'
+            if (article.querySelector('[data-tmd-article-download]')) return
             let media_selector = [
-                'a[href*="/photo/1"]',
+                'a[href*="/photo/"]',
+                'video',
                 'div[role="progressbar"]',
                 'button[data-testid="playButton"]',
                 'a[href="/settings/content_you_see"]', //hidden content
@@ -342,15 +363,33 @@ const TMD = (function () {
                 'div[aria-labelledby]>div:first-child>div[role="button"][tabindex="0"]' //for audio (experimental)
             ]
             let media = article.querySelector(media_selector.join(','))
-            let current_tweet_id = document.location.href.includes('/status/') 
-                ? document.location.href.split('/status/').pop().split('/').shift() 
-                : undefined
-            if (media) {
-                let status_id = current_tweet_id || article.querySelector('a[href*="/status/"]').href.split('/status/').pop().split('/').shift()
-                let btn_group = article.querySelector('div[role="group"]:last-of-type, ul.tweet-actions, ul.tweet-detail-actions')
-                let btn_share = Array.from(btn_group.querySelectorAll(':scope>div>div, li.tweet-action-item>a, li.tweet-detail-action-item>a')).pop().parentNode
-                let btn_down = btn_share.cloneNode(true)
-                btn_down.querySelector('button').removeAttribute('disabled')
+            let status_id = this.getStatusId(article)
+            let btn_group = Array.from(article.querySelectorAll('div[role="group"]')).find(group => group.querySelector('[data-engagement-action="share"], [data-engagement-action="reply"]'))
+                || article.querySelector('div[role="group"]:last-of-type, ul.tweet-actions, ul.tweet-detail-actions')
+            if (media && status_id && btn_group) {
+                let btn_share = btn_group.querySelector('[data-engagement-action="share"]')
+                let btn_down
+                if (btn_share && !is_tweetdeck) {
+                    btn_down = btn_share.cloneNode(true)
+                    btn_share.parentElement.insertBefore(btn_down, btn_share.nextSibling)
+                } else {
+                    btn_share = Array.from(btn_group.querySelectorAll(':scope>div>div, li.tweet-action-item>a, li.tweet-detail-action-item>a')).pop().parentNode
+                    btn_down = btn_share.cloneNode(true)
+                    btn_group.insertBefore(btn_down, btn_share)
+                }
+                btn_down.setAttribute('data-tmd-article-download', 'true')
+                let btn_down_button = btn_down.querySelector('button')
+                if (btn_down_button) {
+                    btn_down_button.removeAttribute('disabled')
+                    btn_down_button.removeAttribute('aria-expanded')
+                    btn_down_button.removeAttribute('aria-haspopup')
+                    btn_down_button.removeAttribute('aria-describedby')
+                    btn_down_button.removeAttribute('data-slot')
+                    btn_down_button.removeAttribute('data-base-ui-tooltip-trigger')
+                    btn_down_button.removeAttribute('id')
+                    btn_down_button.setAttribute('type', 'button')
+                }
+                btn_down.removeAttribute('data-engagement-action')
                 if (is_tweetdeck) {
                     btn_down.firstElementChild.innerHTML = '<svg viewBox="0 0 24 24" style="width: 18px; height: 18px;">' + this.svg + '</svg>'
                     btn_down.firstElementChild.removeAttribute('rel')
@@ -359,22 +398,26 @@ const TMD = (function () {
                     btn_down.querySelector('svg').innerHTML = this.svg
                 }
                 let is_exist = history.indexOf(status_id) >= 0
+                let label = is_exist ? lang.completed : lang.download
                 this.status(btn_down, 'tmd-down')
-                this.status(btn_down, is_exist ? 'completed' : 'download', is_exist ? lang.completed : lang.download)
-                btn_group.insertBefore(btn_down, btn_share.nextSibling)
-                btn_down.onclick = () => this.click(btn_down, status_id, is_exist)
+                this.status(btn_down, is_exist ? 'completed' : 'download', label)
+                if (btn_down_button) btn_down_button.setAttribute('aria-label', label)
+                btn_down.onclick = e => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    this.click(btn_down, status_id, is_exist)
+                }
                 if (show_sensitive) {
                     let btn_show = article.querySelector('div[aria-labelledby] div[role="button"][tabindex="0"]:not([data-testid]) > div[dir] > span > span')
                     if (btn_show) btn_show.click()
                 }
             }
             let imgs = article.querySelectorAll('a[href*="/photo/"]')
-            if (imgs.length > 1) {
-                let status_id = current_tweet_id || article.querySelector('a[href*="/status/"]').href.split('/status/').pop().split('/').shift()
-                let btn_group = article.querySelector('div[role="group"]:last-of-type')
-                let btn_share = Array.from(btn_group.querySelectorAll(':scope>div>div')).pop().parentNode
+            if (imgs.length > 1 && btn_group) {
                 imgs.forEach(img => {
-                    let index = img.href.split('/status/').pop().split('/').pop()
+                    if (img.parentNode.querySelector('.tmd-img')) return
+                    let index = img.href.match(/\/photo\/(\d+)/)
+                    index = index ? index[1] : undefined
                     let is_exist = history.indexOf(status_id) >= 0
                     let btn_down = document.createElement('div')
                     btn_down.innerHTML = '<div><div><svg viewBox="0 0 24 24" style="width: 18px; height: 18px;">' + this.svg + '</svg></div></div>'
@@ -383,23 +426,33 @@ const TMD = (function () {
                     img.parentNode.appendChild(btn_down)
                     btn_down.onclick = e => {
                         e.preventDefault()
+                        e.stopPropagation()
                         this.click(btn_down, status_id, is_exist, index)
                     }
                 })
             }
+            if (article.querySelector('[data-tmd-article-download]') || imgs.length > 1 && status_id && btn_group) article.dataset.detected = 'true'
         },
         addButtonToMedia: function (listitems) {
             listitems.forEach(li => {
-                if (li.dataset.detected) return
+                if (li.querySelector('.tmd-media')) return
+                let status_id = this.getStatusId(li)
+                if (!status_id) return
+                li.classList.add('tmd-media-item')
                 li.dataset.detected = 'true'
-                let status_id = li.querySelector('a[href*="/status/"]').href.split('/status/').pop().split('/').shift()
                 let is_exist = history.indexOf(status_id) >= 0
+                let label = is_exist ? lang.completed : lang.download
                 let btn_down = document.createElement('div')
                 btn_down.innerHTML = '<div><div><svg viewBox="0 0 24 24" style="width: 18px; height: 18px;">' + this.svg + '</svg></div></div>'
                 btn_down.classList.add('tmd-down', 'tmd-media')
-                this.status(btn_down, is_exist ? 'completed' : 'download', is_exist ? lang.completed : lang.download)
+                this.status(btn_down, is_exist ? 'completed' : 'download', label)
+                btn_down.title = label
                 li.appendChild(btn_down)
-                btn_down.onclick = () => this.click(btn_down, status_id, is_exist)
+                btn_down.onclick = e => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    this.click(btn_down, status_id, is_exist)
+                }
             })
         },
         selectTweetDialog: function (originalUser, quotedUser) {
@@ -993,7 +1046,8 @@ const TMD = (function () {
 .tmd-down:hover svg {color: rgba(29, 161, 242, 1.0);}
 .tmd-down:hover div:first-child:not(:last-child) {background-color: rgba(29, 161, 242, 0.1);}
 .tmd-down:active div:first-child:not(:last-child) {background-color: rgba(29, 161, 242, 0.2);}
-.tmd-down.tmd-media {position: absolute; right: 0;}
+.tmd-media-item {position: relative !important;}
+.tmd-down.tmd-media {position: absolute; right: 0; top: 0; z-index: 1;}
 .tmd-down.tmd-media > div {display: flex; border-radius: 99px; margin: 2px;}
 .tmd-down.tmd-media > div > div {display: flex; margin: 6px; color: #fff;}
 .tmd-down.tmd-media:hover > div {background-color: rgba(255,255,255, 0.6);}
