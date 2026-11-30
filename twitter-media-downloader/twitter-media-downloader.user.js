@@ -288,7 +288,11 @@ const TMD = (function () {
             } else history = await this.storage()
             show_sensitive = GM_getValue('show_sensitive', false)
             document.head.insertAdjacentHTML('beforeend', '<style>' + this.css + (show_sensitive ? this.css_ss : '') + '</style>')
-            let observer = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(node => this.detect(node))))
+            this.detect(document.body)
+            let observer = new MutationObserver(ms => ms.forEach(m => {
+                m.addedNodes.forEach(node => this.detect(node))
+                if (m.removedNodes.length) this.detect(m.target)
+            }))
             observer.observe(document.body, { childList: true, subtree: true })
         },
         exportHistory: async function () {
@@ -324,16 +328,33 @@ const TMD = (function () {
             return `[${user_name} (@${user.screen_name})](https://x.com/i/web/status/${tweet_id})\n>  ${full_text}\n`
         },
         detect: function (node) {
-            let article = node.tagName == 'ARTICLE' && node || node.tagName == 'DIV' && (node.querySelector('article') || node.closest('article'))
-            if (article) this.addButtonTo(article)
-            let listitems = node.tagName == 'LI' && node.getAttribute('role') == 'listitem' && [node] || node.tagName == 'DIV' && node.querySelectorAll('li[role="listitem"]')
-            if (listitems) this.addButtonToMedia(listitems)
+            if (node.nodeType !== 1) return
+            let articles = []
+            if (node.matches('article')) articles.push(node)
+            articles.push(...node.querySelectorAll('article'))
+            if (node.closest('article') && !articles.includes(node.closest('article'))) articles.push(node.closest('article'))
+            articles.forEach(article => this.addButtonTo(article))
+            let listitem_selector = 'li[role="listitem"], div[role="listitem"]'
+            let listitems = []
+            if (node.matches(listitem_selector)) listitems.push(node)
+            listitems.push(...node.querySelectorAll(listitem_selector))
+            let closest_listitem = node.closest(listitem_selector)
+            if (closest_listitem && !listitems.includes(closest_listitem)) listitems.push(closest_listitem)
+            if (listitems.length) this.addButtonToMedia(listitems)
+        },
+        getStatusId: function (container) {
+            let reply = container.querySelector('div[role="group"] a[href*="in_reply_to="]')
+            let reply_id = reply && reply.href.match(/[?&]in_reply_to=(\d+)/)
+            if (reply_id) return reply_id[1]
+            let status = container.querySelector('a[href*="/status/"]')
+            let status_id = status && status.href.match(/\/status\/(\d+)/)
+            return status_id ? status_id[1] : undefined
         },
         addButtonTo: function (article) {
-            if (article.dataset.detected) return
-            article.dataset.detected = 'true'
+            if (article.querySelector('[data-tmd-article-download]')) return
             let media_selector = [
-                'a[href*="/photo/1"]',
+                'a[href*="/photo/"]',
+                'video',
                 'div[role="progressbar"]',
                 'button[data-testid="playButton"]',
                 'a[href="/settings/content_you_see"]', //hidden content
@@ -342,15 +363,33 @@ const TMD = (function () {
                 'div[aria-labelledby]>div:first-child>div[role="button"][tabindex="0"]' //for audio (experimental)
             ]
             let media = article.querySelector(media_selector.join(','))
-            let current_tweet_id = document.location.href.includes('/status/') 
-                ? document.location.href.split('/status/').pop().split('/').shift() 
-                : undefined
-            if (media) {
-                let status_id = current_tweet_id || article.querySelector('a[href*="/status/"]').href.split('/status/').pop().split('/').shift()
-                let btn_group = article.querySelector('div[role="group"]:last-of-type, ul.tweet-actions, ul.tweet-detail-actions')
-                let btn_share = Array.from(btn_group.querySelectorAll(':scope>div>div, li.tweet-action-item>a, li.tweet-detail-action-item>a')).pop().parentNode
-                let btn_down = btn_share.cloneNode(true)
-                btn_down.querySelector('button').removeAttribute('disabled')
+            let status_id = this.getStatusId(article)
+            let btn_group = Array.from(article.querySelectorAll('div[role="group"]')).find(group => group.querySelector('[data-engagement-action="share"], [data-engagement-action="reply"]'))
+                || article.querySelector('div[role="group"]:last-of-type, ul.tweet-actions, ul.tweet-detail-actions')
+            if (media && status_id && btn_group) {
+                let btn_share = btn_group.querySelector('[data-engagement-action="share"]')
+                let btn_down
+                if (btn_share && !is_tweetdeck) {
+                    btn_down = btn_share.cloneNode(true)
+                    btn_share.parentElement.insertBefore(btn_down, btn_share.nextSibling)
+                } else {
+                    btn_share = Array.from(btn_group.querySelectorAll(':scope>div>div, li.tweet-action-item>a, li.tweet-detail-action-item>a')).pop().parentNode
+                    btn_down = btn_share.cloneNode(true)
+                    btn_group.insertBefore(btn_down, btn_share)
+                }
+                btn_down.setAttribute('data-tmd-article-download', 'true')
+                let btn_down_button = btn_down.querySelector('button')
+                if (btn_down_button) {
+                    btn_down_button.removeAttribute('disabled')
+                    btn_down_button.removeAttribute('aria-expanded')
+                    btn_down_button.removeAttribute('aria-haspopup')
+                    btn_down_button.removeAttribute('aria-describedby')
+                    btn_down_button.removeAttribute('data-slot')
+                    btn_down_button.removeAttribute('data-base-ui-tooltip-trigger')
+                    btn_down_button.removeAttribute('id')
+                    btn_down_button.setAttribute('type', 'button')
+                }
+                btn_down.removeAttribute('data-engagement-action')
                 if (is_tweetdeck) {
                     btn_down.firstElementChild.innerHTML = '<svg viewBox="0 0 24 24" style="width: 18px; height: 18px;">' + this.svg + '</svg>'
                     btn_down.firstElementChild.removeAttribute('rel')
@@ -359,22 +398,26 @@ const TMD = (function () {
                     btn_down.querySelector('svg').innerHTML = this.svg
                 }
                 let is_exist = history.indexOf(status_id) >= 0
+                let label = is_exist ? lang.completed : lang.download
                 this.status(btn_down, 'tmd-down')
-                this.status(btn_down, is_exist ? 'completed' : 'download', is_exist ? lang.completed : lang.download)
-                btn_group.insertBefore(btn_down, btn_share.nextSibling)
-                btn_down.onclick = () => this.click(btn_down, status_id, is_exist)
+                this.status(btn_down, is_exist ? 'completed' : 'download', label)
+                if (btn_down_button) btn_down_button.setAttribute('aria-label', label)
+                btn_down.onclick = e => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    this.click(btn_down, status_id, is_exist)
+                }
                 if (show_sensitive) {
                     let btn_show = article.querySelector('div[aria-labelledby] div[role="button"][tabindex="0"]:not([data-testid]) > div[dir] > span > span')
                     if (btn_show) btn_show.click()
                 }
             }
             let imgs = article.querySelectorAll('a[href*="/photo/"]')
-            if (imgs.length > 1) {
-                let status_id = current_tweet_id || article.querySelector('a[href*="/status/"]').href.split('/status/').pop().split('/').shift()
-                let btn_group = article.querySelector('div[role="group"]:last-of-type')
-                let btn_share = Array.from(btn_group.querySelectorAll(':scope>div>div')).pop().parentNode
+            if (imgs.length > 1 && btn_group) {
                 imgs.forEach(img => {
-                    let index = img.href.split('/status/').pop().split('/').pop()
+                    if (img.parentNode.querySelector('.tmd-img')) return
+                    let index = img.href.match(/\/photo\/(\d+)/)
+                    index = index ? index[1] : undefined
                     let is_exist = history.indexOf(status_id) >= 0
                     let btn_down = document.createElement('div')
                     btn_down.innerHTML = '<div><div><svg viewBox="0 0 24 24" style="width: 18px; height: 18px;">' + this.svg + '</svg></div></div>'
@@ -383,23 +426,33 @@ const TMD = (function () {
                     img.parentNode.appendChild(btn_down)
                     btn_down.onclick = e => {
                         e.preventDefault()
+                        e.stopPropagation()
                         this.click(btn_down, status_id, is_exist, index)
                     }
                 })
             }
+            if (article.querySelector('[data-tmd-article-download]') || imgs.length > 1 && status_id && btn_group) article.dataset.detected = 'true'
         },
         addButtonToMedia: function (listitems) {
             listitems.forEach(li => {
-                if (li.dataset.detected) return
+                if (li.querySelector('.tmd-media')) return
+                let status_id = this.getStatusId(li)
+                if (!status_id) return
+                li.classList.add('tmd-media-item')
                 li.dataset.detected = 'true'
-                let status_id = li.querySelector('a[href*="/status/"]').href.split('/status/').pop().split('/').shift()
                 let is_exist = history.indexOf(status_id) >= 0
+                let label = is_exist ? lang.completed : lang.download
                 let btn_down = document.createElement('div')
                 btn_down.innerHTML = '<div><div><svg viewBox="0 0 24 24" style="width: 18px; height: 18px;">' + this.svg + '</svg></div></div>'
                 btn_down.classList.add('tmd-down', 'tmd-media')
-                this.status(btn_down, is_exist ? 'completed' : 'download', is_exist ? lang.completed : lang.download)
+                this.status(btn_down, is_exist ? 'completed' : 'download', label)
+                btn_down.title = label
                 li.appendChild(btn_down)
-                btn_down.onclick = () => this.click(btn_down, status_id, is_exist)
+                btn_down.onclick = e => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    this.click(btn_down, status_id, is_exist)
+                }
             })
         },
         selectTweetDialog: function (originalUser, quotedUser) {
@@ -993,7 +1046,8 @@ const TMD = (function () {
 .tmd-down:hover svg {color: rgba(29, 161, 242, 1.0);}
 .tmd-down:hover div:first-child:not(:last-child) {background-color: rgba(29, 161, 242, 0.1);}
 .tmd-down:active div:first-child:not(:last-child) {background-color: rgba(29, 161, 242, 0.2);}
-.tmd-down.tmd-media {position: absolute; right: 0;}
+.tmd-media-item {position: relative !important;}
+.tmd-down.tmd-media {position: absolute; right: 0; top: 0; z-index: 1;}
 .tmd-down.tmd-media > div {display: flex; border-radius: 99px; margin: 2px;}
 .tmd-down.tmd-media > div > div {display: flex; margin: 6px; color: #fff;}
 .tmd-down.tmd-media:hover > div {background-color: rgba(255,255,255, 0.6);}
