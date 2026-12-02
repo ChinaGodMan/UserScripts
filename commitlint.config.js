@@ -1,6 +1,4 @@
-const { defineConfig } = require('cz-git')
-
-module.exports = defineConfig({
+module.exports = {
     rules: {
         // @see: https://commitlint.js.org/#/reference-rules
     },
@@ -27,13 +25,12 @@ module.exports = defineConfig({
             { value: 'style', name: 'style:    💄  不影响代码意义的变动', emoji: '💄' },
             { value: 'refactor', name: 'refactor: ♻️   代码重构，既不修复bug也不新增功能', emoji: '♻️' },
             { value: 'perf', name: 'perf:     ⚡️  提升性能的代码变动', emoji: '⚡️' },
-            { value: 'test', name: 'test:     ✅  添加或修正测试', emoji: ':✅' },
+            { value: 'test', name: 'test:     ✅  添加或修正测试', emoji: '✅' },
             { value: 'build', name: 'build:    📦️   影响构建系统或外部依赖的变动', emoji: '📦️' },
             { value: 'ci', name: 'ci:       🎡  修改CI配置文件和脚本', emoji: '🎡' },
             { value: 'chore', name: 'chore:    🔨  其他不修改源代码或测试文件的变动', emoji: '🔨' },
             { value: 'revert', name: 'revert:   ⏪️  回滚之前的提交', emoji: '⏪️' }
-        ]
-        ,
+        ],
         useEmoji: false,
         emojiAlign: 'center',
         useAI: false,
@@ -64,4 +61,4 @@ module.exports = defineConfig({
         defaultScope: '',
         defaultSubject: ''
     }
-})
+}
