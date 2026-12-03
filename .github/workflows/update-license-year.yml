@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.QWY_SYNC_BOT_TOKEN }}
 
       - name: Update license year
         run: python .github/update_license_year.py
