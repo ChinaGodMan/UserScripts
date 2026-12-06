@@ -17,15 +17,27 @@ jobs:
         uses: jaywcjlove/github-action-contributors@main
         id: contributors
         with:
-          filter-author: (action-assistant\[bot\]|renovate\[bot\]|renovate-bot|@github-actions-bot|dependabot\[bot\]|ImgBotApp|imgbot\[bot\])
+          filter-author: (action-assistant\[bot\]|renovate\[bot\]|renovate-bot|@github-actions-bot|dependabot\[bot\]|ImgBotApp|imgbot\[bot\]|fossabot|github-actions\[bot\])
           avatarSize: 42
-      - name: Modify docs/README.md
+          excludeBots: false
+      - name: Modify README files
         run: |
           escapedHtmlList=$(echo -e '${{steps.contributors.outputs.htmlList}}' | sed ':a;N;$!ba;s/\n/\\n/g;s/\\n$//')
           openDelimiter='<!--AUTO_GENERATED_PLEASE_DONT_DELETE_IT-->'
           closeDelimiter='<!--AUTO_GENERATED_PLEASE_DONT_DELETE_IT-END-->'
-          sed -i "/$openDelimiter/,/$closeDelimiter/c\\$openDelimiter$escapedHtmlList$closeDelimiter" docs/README.md
-          git diff --quiet --exit-code docs/README.md || echo "CHANGES_DETECTED=true" >> "$GITHUB_ENV"
+          files=$(jq -r '.files[]
+            | .source as $src
+            | .fold as $fold
+            | ($src | sub("/[^/]+$"; "")) as $dir
+            | [$src] + [.target[] | "\($dir)/\(.)\(if $fold == "" then "" else "/" + $fold end)/README.md"]
+            | .[]' utils/docs/translate_readme.json)
+          echo "$files" | while IFS= read -r file; do
+            [ -f "$file" ] || { echo "skip (missing): $file"; continue; }
+            sed -i "/$openDelimiter/,/$closeDelimiter/c\\$openDelimiter$escapedHtmlList$closeDelimiter" "$file"
+            echo "updated: $file"
+          done
+
+          git diff --quiet || echo "CHANGES_DETECTED=true" >> "$GITHUB_ENV"
       - name: 设置机器人提交
         run: |
           gpg --batch --import <(echo "${{ secrets.GPG_PRIVATE_KEY }}")
@@ -37,8 +49,8 @@ jobs:
         if: env.CHANGES_DETECTED == 'true'
         run: |
           git pull
-          git add docs/README.md
-          git commit -n -m "docs: 更新贡献者列表" || true
+          git add docs/
+          git commit -n -m "docs(contributors): 更新本存储库优秀贡献者们" || true
           git push
           if [ $? -ne 0 ]; then
             git pull --rebase
