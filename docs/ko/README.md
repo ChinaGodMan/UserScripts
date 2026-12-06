@@ -3259,11 +3259,16 @@ Bilibili 라이브 룸 차단 도구，지원 관리 목록，일괄 차단，�
 
 <!--AUTO_GENERATED_PLEASE_DONT_DELETE_IT-->
 <a href="https://github.com/ChinaGodMan" title="人民的勤务员"><img src="https://avatars.githubusercontent.com/u/96548841?v=4" width="42;" alt="人民的勤务员"/></a>
-<a href="https://github.com/ChinaGodBot" title="사람들의 로봇"><img src="https://avatars.githubusercontent.com/u/177234083?v=4" width="42;" alt="사람들의 로봇"/></a>
+<a href="https://github.com/ChinaGodBot" title="人民的机器人"><img src="https://avatars.githubusercontent.com/u/177234083?v=4" width="42;" alt="人民的机器人"/></a>
+<a href="https://github.com/MaMihLaPiNaTaPaI0" title="MaMihLaPiNaTaPaI0"><img src="https://avatars.githubusercontent.com/u/105922392?v=4" width="42;" alt="MaMihLaPiNaTaPaI0"/></a>
 <a href="https://github.com/Metric640" title="Metric"><img src="https://avatars.githubusercontent.com/u/2054928?v=4" width="42;" alt="Metric"/></a>
 <a href="https://github.com/molanp" title="molanp"><img src="https://avatars.githubusercontent.com/u/104612722?v=4" width="42;" alt="molanp"/></a>
 <a href="https://github.com/Yoobohl" title="Yoobohl"><img src="https://avatars.githubusercontent.com/u/54564019?v=4" width="42;" alt="Yoobohl"/></a>
-<a href="https://github.com/fossabot" title="fossabot"><img src="https://avatars.githubusercontent.com/u/29791463?v=4" width="42;" alt="fossabot"/></a>
+<a href="https://github.com/MehdiMamas" title="Mehdi"><img src="https://avatars.githubusercontent.com/u/46635765?v=4" width="42;" alt="Mehdi"/></a>
+<a href="https://github.com/chc39615" title="chc39615"><img src="https://avatars.githubusercontent.com/u/20580188?v=4" width="42;" alt="chc39615"/></a>
+<a href="https://github.com/javalover123" title="javalover123"><img src="https://avatars.githubusercontent.com/u/9191388?v=4" width="42;" alt="javalover123"/></a>
+<a href="https://github.com/paponius" title="paponius"><img src="https://avatars.githubusercontent.com/u/14345371?v=4" width="42;" alt="paponius"/></a>
+<a href="https://github.com/Peter-JXL" title="peter"><img src="https://avatars.githubusercontent.com/u/45090349?v=4" width="42;" alt="peter"/></a>
 <!--AUTO_GENERATED_PLEASE_DONT_DELETE_IT-END-->
 
 기여 목록:： [contributors](https://github.com/jaywcjlove/github-action-contributors). 자동으로 생성됨 <a href="https://github.com/jaywcjlove" title="동생의 노래"><img src="https://avatars.githubusercontent.com/u/1680273?v=4" width="36;" alt="동생의 노래"/></a>
