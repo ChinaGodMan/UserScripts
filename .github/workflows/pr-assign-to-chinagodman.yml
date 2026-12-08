@@ -40,9 +40,18 @@ jobs:
               console.log(`跳过请求审阅，因为 PR 的作者是 ${prAuthor}，也是仓库拥有者，无需审查!`);
             }
 
+            // 自动回复
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: pull_number,
-              body: `@${prAuthor} 你好,人民的勤务员将尽快审查合并此次请求！🚀  [自动回复,请勿跟帖] `
+              body: [
+                `Hi, ${prAuthor}!`,
+                '',
+                '人民的勤务员将尽快审查合并此次请求！',
+                '',
+                'ChinaGodMan will review and merge this pull request as soon as possible!',
+                '',
+                '<div align="right"><sub><i>🤖 自动回复（机器人） / Automated reply (bot)</i></sub></div>'
+              ].join('\n')
             });
