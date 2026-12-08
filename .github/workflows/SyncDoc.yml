@@ -10,7 +10,7 @@ on:
 
 jobs:
   run-python:
-    if: ${{ github.event.commits[0].committer.username != 'ChinaGodBot' }}
+    if: ${{ github.actor != 'ChinaGodBot' && github.event.commits[0].committer.username != 'ChinaGodBot' }}
     runs-on: ubuntu-24.04
     env:
       TZ: Asia/Shanghai

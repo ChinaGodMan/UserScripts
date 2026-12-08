@@ -17,7 +17,7 @@ jobs:
         uses: jaywcjlove/github-action-contributors@main
         id: contributors
         with:
-          filter-author: (action-assistant\[bot\]|renovate\[bot\]|renovate-bot|@github-actions-bot|dependabot\[bot\]|ImgBotApp|imgbot\[bot\]|fossabot|github-actions\[bot\])
+          filter-author: (action-assistant\[bot\]|renovate\[bot\]|renovate-bot|@github-actions-bot|dependabot\[bot\]|ImgBotApp|imgbot\[bot\]|fossabot|github-actions\[bot\]|ChinaGodBot)
           avatarSize: 42
           excludeBots: false
       - name: Modify README files
