@@ -26,7 +26,7 @@
     }
   ],
   "devDependencies": {
-    "@eslint/json": "^2.1.1",
+    "@eslint/json": "^2.1.2",
     "@eslint/markdown": "^9.0.0",
     "@stylistic/eslint-plugin": "^6.0.1",
     "czg": "^1.14.1",
