@@ -1,5 +1,11 @@
 # **🛠️ MISSAV M3U8 视频下载工具 更新日志**
 
+### **📅 2026.12.8.1**
+
+**修复**: 替换地址 [Alegrasose #345124](https://greasyfork.org/zh-CN/scripts/528160/discussions/345124)<br>
+
+---
+
 ### **📅 2025.04.27.1347**
 
 **新增**: 添加域名`missav.live`的支持

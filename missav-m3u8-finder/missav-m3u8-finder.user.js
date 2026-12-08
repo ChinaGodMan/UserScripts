@@ -97,7 +97,7 @@
 // @compatible         edge
 // @compatible         opera
 // @compatible         safari
-// @version            2026.3.31.1
+// @version            2026.12.8.1
 // @Created            2025-02-26 23:55:34
 // @modified           2025-02-26 23:55:34
 // ==/UserScript==
@@ -242,7 +242,7 @@
         tools.appendChild(flexDiv)
         const videoDoc = document.querySelector('.order-first')
         if (videoDoc != undefined) {
-            const prefix = 'https://surrit.com/'
+            const prefix = 'https://c.surrit.com/'
             const suffix = '/playlist.m3u8'
             const nodeValue = document.evaluate(
                 '/html/body/script[5]/text()',
