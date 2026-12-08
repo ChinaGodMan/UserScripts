@@ -13,7 +13,7 @@
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/missav-m3u8-finder/README_vi.md">Tiếng Việt</a> |
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/missav-m3u8-finder/README_zh-TW.md">繁體中文</a>
     <br>
-    <em><sub>👆️访问 GitHub 上的自述文件以获得更好的体验。</sub></em>
+    <em><sub>👆️access GitHub Readme file on the app for a better experience。</sub></em>
     </h6>
 </div>
 
@@ -59,13 +59,16 @@
     <p>「 Sniff the real download address of the video from the current missav playback page and download it 」</p>
     <img src="https://views.whatilearened.today/views/github/528160/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/missav-m3u8-finder/missav-m3u8-finder.user.js?color=%23990000">
-    <img src="https://img.shields.io/greasyfork/dt/528160?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=Number%20of%20users">
-    <img src="https://img.shields.io/badge/dynamic/json?&label=Daily%20check%20updates&query=$.528160&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
+    <img src="https://img.shields.io/greasyfork/dt/528160?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=number%20of%20users">
+    <img src="https://img.shields.io/badge/dynamic/json?&label=Daily%20check%20for%20updates&query=$.528160&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/missav-m3u8-finder">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/528160">Greasy
-            Fork</a></p><details><summary style="color:#FFD700">Update records</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/missav-m3u8-finder/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ MISSAV M3U8 Video download tool Update log</strong></h1>
+            Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/missav-m3u8-finder/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ MISSAV M3U8 Video download tool Change log</strong></h1>
+<h3><strong>📅 2026.12.8.1</strong></h3>
+<p><strong>repair</strong>: Replace address <a href="https://greasyfork.org/zh-CN/scripts/528160/discussions/345124">Alegrasose #345124</a><br></p>
+<hr />
 <h3><strong>📅 2025.04.27.1347</strong></h3>
-<p><strong>New</strong>: Add a domain name<code>missav.live</code>Support</p>
+<p><strong>New</strong>: Add domain name<code>missav.live</code>support</p>
 <hr />
 <h3><strong>📅 2025.02.26.2355</strong></h3>
 <p><strong>New</strong>: •Modified some codes，Optimized program performance.</p>

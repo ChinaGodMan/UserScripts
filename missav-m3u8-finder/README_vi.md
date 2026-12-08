@@ -13,7 +13,7 @@
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/missav-m3u8-finder/README_vi.md">Tiếng Việt</a> |
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/missav-m3u8-finder/README_zh-TW.md">繁體中文</a>
     <br>
-    <em><sub>👆️访问 GitHub 上的自述文件以获得更好的体验。</sub></em>
+    <em><sub>👆️truy cập GitHub Tập tin Readme trên ứng dụng để có trải nghiệm tốt hơn。</sub></em>
     </h6>
 </div>
 
@@ -59,16 +59,19 @@
     <p>「 Đánh hơi địa chỉ tải xuống thực của video từ trang phát lại Missav hiện tại và tải xuống 」</p>
     <img src="https://views.whatilearened.today/views/github/528160/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/missav-m3u8-finder/missav-m3u8-finder.user.js?color=%23990000">
-    <img src="https://img.shields.io/greasyfork/dt/528160?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=S%E1%BB%91%20l%C6%B0%E1%BB%A3ng%20ng%C6%B0%E1%BB%9Di%20d%C3%B9ng">
-    <img src="https://img.shields.io/badge/dynamic/json?&label=C%E1%BA%ADp%20nh%E1%BA%ADt%20ki%E1%BB%83m%20tra%20h%C3%A0ng%20ng%C3%A0y&query=$.528160&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
+    <img src="https://img.shields.io/greasyfork/dt/528160?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=s%E1%BB%91%20l%C6%B0%E1%BB%A3ng%20ng%C6%B0%E1%BB%9Di%20d%C3%B9ng">
+    <img src="https://img.shields.io/badge/dynamic/json?&label=Ki%E1%BB%83m%20tra%20c%E1%BA%ADp%20nh%E1%BA%ADt%20h%C3%A0ng%20ng%C3%A0y&query=$.528160&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/missav-m3u8-finder">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/528160">Greasy
-            Fork</a></p><details><summary style="color:#FFD700">Cập nhật hồ sơ</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/missav-m3u8-finder/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ MISSAV M3U8 Công cụ tải xuống video Cập nhật nhật ký</strong></h1>
+            Fork</a></p><details><summary style="color:#FFD700">Cập nhật bản ghi</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/missav-m3u8-finder/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ MISSAV M3U8 Công cụ tải video Nhật ký thay đổi</strong></h1>
+<h3><strong>📅 2026.12.8.1</strong></h3>
+<p><strong>Sửa chữa</strong>: Thay thế địa chỉ <a href="https://greasyfork.org/zh-CN/scripts/528160/discussions/345124">Alegrasose #345124</a><br></p>
+<hr />
 <h3><strong>📅 2025.04.27.1347</strong></h3>
-<p><strong>Mới</strong>: Thêm một tên miền<code>missav.live</code>Ủng hộ</p>
+<p><strong>Mới</strong>: Thêm tên miền<code>missav.live</code>ủng hộ</p>
 <hr />
 <h3><strong>📅 2025.02.26.2355</strong></h3>
-<p><strong>Mới</strong>: •Sửa đổi một số mã，Hiệu suất chương trình tối ưu hóa.</p>
+<p><strong>Mới</strong>: •Đã sửa đổi một số mã，Hiệu suất chương trình được tối ưu hóa.</p>
 <hr /></details>
     <img src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/stats/528160.png">
 </div></center>
