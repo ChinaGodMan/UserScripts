@@ -1,0 +1,10 @@
+name: eof-newline
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check EOF newline
+        run: bash .github/workflows/check-eof-newline.sh --warn-only
