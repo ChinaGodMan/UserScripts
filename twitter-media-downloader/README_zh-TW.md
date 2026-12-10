@@ -64,7 +64,7 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新記錄</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒體下載 更新日誌</strong></h1>
-<h2><strong>📅 2025.11.30.1</strong></h2>
+<h2><strong>📅 2026.11.30.1</strong></h2>
 <p><strong>修復</strong>: 🔨 因 X 更新網頁樣式，同步更新腳本 <a href="https://github.com/Peter-JXL">Peter-JXL</a>修復於<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
 <hr />
 <h3><strong>📅 2025.04.28.1719</strong></h3>

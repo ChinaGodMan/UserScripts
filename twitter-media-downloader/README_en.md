@@ -64,7 +64,7 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter media download Change log</strong></h1>
-<h2><strong>📅 2025.11.30.1</strong></h2>
+<h2><strong>📅 2026.11.30.1</strong></h2>
 <p><strong>repair</strong>: 🔨 because X Update web page style，Synchronous update script <a href="https://github.com/Peter-JXL">Peter-JXL</a>fixed in<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
 <hr />
 <h3><strong>📅 2025.04.28.1719</strong></h3>

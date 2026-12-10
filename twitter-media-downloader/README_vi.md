@@ -64,7 +64,7 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Cập nhật bản ghi</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter tải xuống phương tiện Nhật ký thay đổi</strong></h1>
-<h2><strong>📅 2025.11.30.1</strong></h2>
+<h2><strong>📅 2026.11.30.1</strong></h2>
 <p><strong>Sửa chữa</strong>: 🔨 bởi vì X Cập nhật kiểu trang web，Kịch bản cập nhật đồng bộ <a href="https://github.com/Peter-JXL">Peter-JXL</a>cố định trong<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
 <hr />
 <h3><strong>📅 2025.04.28.1719</strong></h3>
@@ -72,7 +72,7 @@
 <strong>ảnh chụp màn hình</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
 <hr />
 <h3><strong>📅 2025.04.28.1503</strong></h3>
-<p><strong>Sửa chữa</strong>: 2025.04.28,đã sửa<code>Api</code>Vấn đề không thể tải media bình thường sau khi hết hiệu lực<br>
+<p><strong>Sửa chữa</strong>: 2025.04.28,đã sửa<code>Api</code>Vấn đề không thể tải media bình thường sau khi vô hiệu hóa<br>
 <strong>Sửa chữa</strong>: Mã sửa lỗi đến từ GreasyFork người dùng<a href="https://greasyfork.org/users/1462596">goemon2017</a>được xuất bản<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
 <hr />
 <h3><strong>📅 2025.03.13.0544</strong></h3>
@@ -85,7 +85,7 @@
 <strong>Địa chỉ kiểm tra</strong>: <a href="https://x.com/elonmusk/status/1899865564773859555">Elon Musk</a> <br>
 <strong>Kiểm tra ảnh chụp màn hình</strong>: <img alt="el.png" src="https://s2.loli.net/2025/03/13/L5gcNm7XvAGxsnw.png" /> <br>
 <strong>Mới</strong>: Ảnh chụp màn hình xem trước hiển thị trong các bài đăng có chứa liên kết sẽ không được tải xuống,và thêm gợi ý <br> <img alt="link.png" src="https://s2.loli.net/2025/03/13/e4EsrYtjHXRzMTh.png" /> <br>
-<strong>Mới</strong>: Để trích xuất tập tin phương tiện khi trống,Báo lỗi trực tiếp.<br></p>
+<strong>Mới</strong>: Để trích xuất tập tin phương tiện khi trống,Báo cáo lỗi trực tiếp.<br></p>
 <hr />
 <h3><strong>📅 2025.03.11.0811</strong></h3>
 <p><strong>Mới</strong>: • Khi tải xuống hàng loạt,được đóng gói thành một zip tài liệu</p>
