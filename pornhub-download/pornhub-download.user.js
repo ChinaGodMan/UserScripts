@@ -100,7 +100,7 @@
 // @compatible         opera
 // @compatible         safari
 // @compatible         kiwi
-// @version            2026.3.31.1
+// @version            2026.12.12.1
 // @created            2025-03-05 01:45:13
 // @modified           2025-03-05 01:45:13
 // ==/UserScript==
@@ -313,6 +313,7 @@ https://greasyfork.org/zh-CN/scripts/551131
                 }
                 xhr.send()
             }
+            urlInfo.reverse()
             return urlInfo
         }
 
@@ -338,6 +339,8 @@ https://greasyfork.org/zh-CN/scripts/551131
                     input.className = 'download-url-input'
                     input.value = item.url
                     input.readOnly = true
+                    input.addEventListener('focus', function () { this.select() })
+                    input.addEventListener('click', function () { this.select() })
 
                     const copyBtn = document.createElement('button')
                     copyBtn.className = 'download-url-copy'
