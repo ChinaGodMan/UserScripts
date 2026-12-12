@@ -13,7 +13,7 @@
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/pornhub-download/README_vi.md">Tiếng Việt</a> |
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/pornhub-download/README_zh-TW.md">繁體中文</a>
     <br>
-    <em><sub>👆️访问 GitHub 上的自述文件以获得更好的体验。</sub></em>
+    <em><sub>👆️access GitHub Readme file on for a better experience。</sub></em>
     </h6>
 </div>
 
@@ -64,6 +64,9 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/pornhub-download">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/528800">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/pornhub-download/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ Pornhub Video one-click download Change log</strong></h1>
+<h3><strong>📅 2026.12.12.1</strong></h3>
+<p><strong>New</strong>: Sort clarity from high to low，Link text automatically selected<br></p>
+<hr />
 <h3><strong>📅 2026.3.31.1</strong></h3>
 <p><strong>optimization</strong>: Optimize code,from<a href="https://greasyfork.org/zh-CN/scripts/551131">pure fun – Pornhub video downloader</a> </p>
 <hr />

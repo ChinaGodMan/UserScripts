@@ -13,7 +13,7 @@
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/pornhub-download/README_vi.md">Tiếng Việt</a> |
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/pornhub-download/README_zh-TW.md">繁體中文</a>
     <br>
-    <em><sub>👆️访问 GitHub 上的自述文件以获得更好的体验。</sub></em>
+    <em><sub>👆️truy cập GitHub Bật file Readme để có trải nghiệm tốt hơn。</sub></em>
     </h6>
 </div>
 
@@ -64,8 +64,11 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/pornhub-download">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/528800">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Cập nhật bản ghi</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/pornhub-download/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ Pornhub Tải xuống video bằng một cú nhấp chuột Nhật ký thay đổi</strong></h1>
+<h3><strong>📅 2026.12.12.1</strong></h3>
+<p><strong>Mới</strong>: Sắp xếp độ rõ ràng từ cao đến thấp，Văn bản liên kết được chọn tự động<br></p>
+<hr />
 <h3><strong>📅 2026.3.31.1</strong></h3>
-<p><strong>tối ưu hóa</strong>: Mã tối ưu hóa,từ<a href="https://greasyfork.org/zh-CN/scripts/551131">niềm vui thuần túy – Pornhub trình tải xuống video</a> </p>
+<p><strong>tối ưu hóa</strong>: Mã tối ưu hóa,từ<a href="https://greasyfork.org/zh-CN/scripts/551131">niềm vui thuần khiết – Pornhub trình tải xuống video</a> </p>
 <hr />
 <h3><strong>📅 2025.05.01.0128</strong></h3>
 <p><strong>Sửa chữa</strong>: Xóa video đã tải xuống，Dấu cách ở cuối tên tệp<a href="https://greasyfork.org/scripts/528800/discussions/296954">#296954</a></p>
