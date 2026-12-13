@@ -7,11 +7,18 @@ from writer import process_file
 
 USE_FLAG = False
 langmap = read_json('utils/docs/lang_map.json')
+TIP_LOCALES = read_json('utils/docs/tip_locales.json')
 national = []
 for lang_dict in langmap["langs"]:
     for lang_code, lang_info in lang_dict.items():
         value = lang_info["flag"] + " " + lang_info["title"] if USE_FLAG else lang_info["title"]
         national.append({lang_code: value})
+
+def apply_tip_locale(html: str, file: str = '') -> str:
+    match = re.match(r'README_([a-zA-Z\-]+)\.md', file or '')
+    lang_code = match.group(1) if match else "zh-CN"
+    tip = TIP_LOCALES.get(lang_code) or TIP_LOCALES.get("zh-CN", "")
+    return html.replace('{{tip_locale}}', tip)
 
 
 def find_locale(key_to_find):
@@ -63,18 +70,20 @@ def main():
         md_old = re.findall(r'README[^"]*\.md', olddescriptions)  # 从readme文件中获取
         md_new = get_md_files(script_directory)  # 获取当前脚本目录下的所有过滤后的md文件
         all_in_old = all(md in set(md_old) for md in md_new)  # 如果当前过滤后的readme文件名都md_old 不进行替换
-        if all_in_old:  # 哪怕导航栏模版发生变动,只要导航栏指向github的链接没变动就不进行替换
-            print("链接在内容中存在")
+        #if all_in_old:  # 哪怕导航栏模版发生变动,只要导航栏指向github的链接没变动就不进行替换
+            #print("链接在内容中存在")
             # continue
 
-        # 相等跳过
-        if olddescriptions + "\n" == descriptions:  # 换行符添加上,就这样了能用就行
+        # 生产的新文本和原来的老的相等跳过 zh-CN
+        zh_desc = apply_tip_locale(descriptions)
+        if olddescriptions + "\n" == zh_desc:  # 换行符添加上,就这样了能用就行
             continue
         else:
             print(f"----\033[94m[{script.get('name', '')}]\033[0m\033[92m 内容变化,执行替换\033[0m")
         for md_file in md_new:
             file_path = os.path.join(script_directory, md_file)
-            process_file(file_path, descriptions, start_tag, end_tag, "head")
+            new_desc = apply_tip_locale(descriptions, md_file)
+            process_file(file_path, new_desc, start_tag, end_tag, "head")
 
 
 if __name__ == "__main__":
