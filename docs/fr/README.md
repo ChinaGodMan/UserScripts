@@ -206,9 +206,9 @@ Supprimer les liens soulignés sur tous les sites，et gérer les nouveaux liens
         <img hight=16 width=15 src="https://img.icons8.com/color/48/maintenance.png">Installer</a>
 </blockquote>
 <h3>
-    <a href="../../../highlight-keywords-mini">
+    <a href="../../highlight-keywords-mini">
         <picture><source type="image/png" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/highlight-keywords-mini.png"><img width=18 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/highlight-keywords-mini.png" width=18></a>
-    <a href="../../../highlight-keywords-mini">Mettre en surbrillance les mots clés Web</a>&nbsp;
+    <a href="../../highlight-keywords-mini">Mettre en surbrillance les mots clés Web</a>&nbsp;
     <a href="https://greasyfork.org/scripts/498905">
         <img src="https://img.shields.io/greasyfork/dt/498905?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=nombre%20d%E2%80%99utilisateurs"></a>
     <a href="https://twitter.com/intent/tweet?text=Just%20discovered%20this%20epic%20userscript!&url=https://github.com/ChinaGodMan/UserScripts/tree/main/highlight-keywords-mini&hashtags=greasemonkey,userscripts,javascript">
@@ -223,14 +223,14 @@ Mots-clés personnalisés mettant en surbrillance sur les pages Web, y compris l
         <img height=13 src="https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/images/icons/platforms/tampermonkey/icon28.png"><img height=13.5 src="https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/images/svg/vm.svg"><img height=13 src="https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/images/icons/platforms/scriptcat/icon108.png"><img height=13 src="https://github.com/ChinaGodMan/UserScriptsHistory/blob/main/images/icons/platforms/orangemonkey/icon112.png"></a>
     <a href="https://greasyfork.org/scripts/498905">
         Greasemonkey</a> /
-    <a href="../../../highlight-keywords-mini/README_en.md">
+    <a href="../../highlight-keywords-mini/README_en.md">
         <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/paper-sheet/white.svg"><img height=13 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/paper-sheet/black.svg"></picture></a>
-    <a href="../../../highlight-keywords-mini/README_en.md">
+    <a href="../../highlight-keywords-mini/README_en.md">
         fichier Lisez-moi</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
         <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">discuter</a> /
-    <a href="../../../highlight-keywords-mini/highlight-keywords-mini.user.js">
+    <a href="../../highlight-keywords-mini/highlight-keywords-mini.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">Code source</a> /
         <a href="https://github.com/ChinaGodMan/UserScripts/raw/main/highlight-keywords-mini/highlight-keywords-mini.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/maintenance.png">Installer</a>
@@ -618,13 +618,7 @@ Convertir les liens de texte en liens clickables
         </a>
 </h3>
 
-<details>
-    <summary>Ajouter une liste d’utilisateurs sur la barre de navigation,console,Collecte etc..</summary>
-    <br><blockquote>
-        <a href="https://github.com/ChinaGodMan/UserScripts/tree/main/greasyfork-user-control-panel-button">
-            <img width=511 src="https://s2.loli.net/2024/08/05/MXF8JdpqnyreuRf.png"></a>
-    </blockquote>
-</details>
+Ajouter une liste d’utilisateurs sur la barre de navigation,console,Collecte etc..
 
 <blockquote>
     <a href="https://greasyfork.org/scripts/501880">
@@ -3338,7 +3332,7 @@ Merci de votre intérêt pour ce projet！Nous avons développé ce qui suit<a h
 
 [Tampermonkey]: http://tampermonkey.net/ "singe bourreur"
 [Violentmonkey]: https://violentmonkey.github.io/ "singe violent"
-[Macaque]: https://macaque.app/ "macaque"
+[Macaque]: https://macaque.app/ "macaques"
 [Macaquer]: https://img.xwyue.com/i/2024/08/02/66acc93b56b9f.png
 [Stay]: https://apps.apple.com/cn/app/stay-for-safari-%E6%B5%8F%E8%A7%88%E5%99%A8%E4%BC%B4%E4%BE%A3/id1591620171 "Stay-for-safari"
 [stayr]: https://img.xwyue.com/i/2024/08/02/66acc93b56b6c.png

@@ -206,9 +206,9 @@
         <img hight=16 width=15 src="https://img.icons8.com/color/48/maintenance.png">安裝</a>
 </blockquote>
 <h3>
-    <a href="../../../highlight-keywords-mini">
+    <a href="../../highlight-keywords-mini">
         <picture><source type="image/png" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/highlight-keywords-mini.png"><img width=18 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/highlight-keywords-mini.png" width=18></a>
-    <a href="../../../highlight-keywords-mini">網頁關鍵詞高亮顯示</a>&nbsp;
+    <a href="../../highlight-keywords-mini">網頁關鍵詞高亮顯示</a>&nbsp;
     <a href="https://greasyfork.org/scripts/498905">
         <img src="https://img.shields.io/greasyfork/dt/498905?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=%E4%BD%BF%E7%94%A8%E8%80%85%E6%95%B8%E9%87%8F"></a>
     <a href="https://twitter.com/intent/tweet?text=Just%20discovered%20this%20epic%20userscript!&url=https://github.com/ChinaGodMan/UserScripts/tree/main/highlight-keywords-mini&hashtags=greasemonkey,userscripts,javascript">
@@ -223,14 +223,14 @@
         <img height=13 src="https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/images/icons/platforms/tampermonkey/icon28.png"><img height=13.5 src="https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/images/svg/vm.svg"><img height=13 src="https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/images/icons/platforms/scriptcat/icon108.png"><img height=13 src="https://github.com/ChinaGodMan/UserScriptsHistory/blob/main/images/icons/platforms/orangemonkey/icon112.png"></a>
     <a href="https://greasyfork.org/scripts/498905">
         Greasemonkey</a> /
-    <a href="../../../highlight-keywords-mini/README_zh-TW.md">
+    <a href="../../highlight-keywords-mini/README_zh-TW.md">
         <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/paper-sheet/white.svg"><img height=13 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/paper-sheet/black.svg"></picture></a>
-    <a href="../../../highlight-keywords-mini/README_zh-TW.md">
+    <a href="../../highlight-keywords-mini/README_zh-TW.md">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
         <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">討論</a> /
-    <a href="../../../highlight-keywords-mini/highlight-keywords-mini.user.js">
+    <a href="../../highlight-keywords-mini/highlight-keywords-mini.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">原始碼</a> /
         <a href="https://github.com/ChinaGodMan/UserScripts/raw/main/highlight-keywords-mini/highlight-keywords-mini.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/maintenance.png">安裝</a>
@@ -618,13 +618,7 @@
         </a>
 </h3>
 
-<details>
-    <summary>在導覽列上新增使用者列表,主機,收藏等..</summary>
-    <br><blockquote>
-        <a href="https://github.com/ChinaGodMan/UserScripts/tree/main/greasyfork-user-control-panel-button">
-            <img width=511 src="https://s2.loli.net/2024/08/05/MXF8JdpqnyreuRf.png"></a>
-    </blockquote>
-</details>
+在導覽列上新增使用者列表,主機,收藏等..
 
 <blockquote>
     <a href="https://greasyfork.org/scripts/501880">

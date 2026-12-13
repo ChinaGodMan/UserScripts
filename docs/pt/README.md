@@ -206,9 +206,9 @@
         <img hight=16 width=15 src="https://img.icons8.com/color/48/maintenance.png">Instalar</a>
 </blockquote>
 <h3>
-    <a href="../../../highlight-keywords-mini">
+    <a href="../../highlight-keywords-mini">
         <picture><source type="image/png" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/highlight-keywords-mini.png"><img width=18 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/highlight-keywords-mini.png" width=18></a>
-    <a href="../../../highlight-keywords-mini">Destaque palavras -chave da web</a>&nbsp;
+    <a href="../../highlight-keywords-mini">Destaque palavras -chave da web</a>&nbsp;
     <a href="https://greasyfork.org/scripts/498905">
         <img src="https://img.shields.io/greasyfork/dt/498905?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=n%C3%BAmero%20de%20usu%C3%A1rios"></a>
     <a href="https://twitter.com/intent/tweet?text=Just%20discovered%20this%20epic%20userscript!&url=https://github.com/ChinaGodMan/UserScripts/tree/main/highlight-keywords-mini&hashtags=greasemonkey,userscripts,javascript">
@@ -223,14 +223,14 @@ Destaque de palavras -chave personalizadas em páginas da web, incluindo carrega
         <img height=13 src="https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/images/icons/platforms/tampermonkey/icon28.png"><img height=13.5 src="https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/images/svg/vm.svg"><img height=13 src="https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/images/icons/platforms/scriptcat/icon108.png"><img height=13 src="https://github.com/ChinaGodMan/UserScriptsHistory/blob/main/images/icons/platforms/orangemonkey/icon112.png"></a>
     <a href="https://greasyfork.org/scripts/498905">
         Greasemonkey</a> /
-    <a href="../../../highlight-keywords-mini/README_en.md">
+    <a href="../../highlight-keywords-mini/README_en.md">
         <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/paper-sheet/white.svg"><img height=13 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/paper-sheet/black.svg"></picture></a>
-    <a href="../../../highlight-keywords-mini/README_en.md">
+    <a href="../../highlight-keywords-mini/README_en.md">
         arquivo leia-me</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
         <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">discutir</a> /
-    <a href="../../../highlight-keywords-mini/highlight-keywords-mini.user.js">
+    <a href="../../highlight-keywords-mini/highlight-keywords-mini.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">Código fonte</a> /
         <a href="https://github.com/ChinaGodMan/UserScripts/raw/main/highlight-keywords-mini/highlight-keywords-mini.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/maintenance.png">Instalar</a>
@@ -618,13 +618,7 @@ Converter links de texto em links clicáveis
         </a>
 </h3>
 
-<details>
-    <summary>-BR  Adicionar lista de usuários na barra de navegação,console,Coleção etc..</summary>
-    <br><blockquote>
-        <a href="https://github.com/ChinaGodMan/UserScripts/tree/main/greasyfork-user-control-panel-button">
-            <img width=511 src="https://s2.loli.net/2024/08/05/MXF8JdpqnyreuRf.png"></a>
-    </blockquote>
-</details>
+-BR  Adicionar lista de usuários na barra de navegação,console,Coleção etc..
 
 <blockquote>
     <a href="https://greasyfork.org/scripts/501880">
@@ -3360,7 +3354,7 @@ Obrigado pelo seu interesse neste projeto！Desenvolvemos o seguinte<a href="../
 [x_link]: https://www.xbext.com/ "XNavegador"
 [vm]: https://img.xwyue.com/i/2024/08/02/66ac94776b711.png "macaco violento"
 [cat]: https://img.xwyue.com/i/2024/08/02/66ac94776a4e6.png
-[cat_link]: https://docs.scriptcat.org/ "gato de roteiro"
+[cat_link]: https://docs.scriptcat.org/ "gato de script"
 [TM]: https://img.xwyue.com/i/2024/08/02/66ac94776a4f8.png "macaco adulterador"
 [le]: https://img.xwyue.com/i/2024/08/02/66ac9deb3647d.png
 [le_link]: https://lemurbrowser.com/ "Navegador lêmure"

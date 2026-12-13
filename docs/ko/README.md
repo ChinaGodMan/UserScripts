@@ -206,9 +206,9 @@
         <img hight=16 width=15 src="https://img.icons8.com/color/48/maintenance.png">설치하다</a>
 </blockquote>
 <h3>
-    <a href="../../../highlight-keywords-mini">
+    <a href="../../highlight-keywords-mini">
         <picture><source type="image/png" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/highlight-keywords-mini.png"><img width=18 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/highlight-keywords-mini.png" width=18></a>
-    <a href="../../../highlight-keywords-mini">웹 키워드를 강조 표시합니다</a>&nbsp;
+    <a href="../../highlight-keywords-mini">웹 키워드를 강조 표시합니다</a>&nbsp;
     <a href="https://greasyfork.org/scripts/498905">
         <img src="https://img.shields.io/greasyfork/dt/498905?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%88%98"></a>
     <a href="https://twitter.com/intent/tweet?text=Just%20discovered%20this%20epic%20userscript!&url=https://github.com/ChinaGodMan/UserScripts/tree/main/highlight-keywords-mini&hashtags=greasemonkey,userscripts,javascript">
@@ -223,14 +223,14 @@
         <img height=13 src="https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/images/icons/platforms/tampermonkey/icon28.png"><img height=13.5 src="https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/images/svg/vm.svg"><img height=13 src="https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/images/icons/platforms/scriptcat/icon108.png"><img height=13 src="https://github.com/ChinaGodMan/UserScriptsHistory/blob/main/images/icons/platforms/orangemonkey/icon112.png"></a>
     <a href="https://greasyfork.org/scripts/498905">
         Greasemonkey</a> /
-    <a href="../../../highlight-keywords-mini/README_ko.md">
+    <a href="../../highlight-keywords-mini/README_ko.md">
         <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/paper-sheet/white.svg"><img height=13 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/paper-sheet/black.svg"></picture></a>
-    <a href="../../../highlight-keywords-mini/README_ko.md">
+    <a href="../../highlight-keywords-mini/README_ko.md">
         읽어보기 파일</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
         <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">논의하다</a> /
-    <a href="../../../highlight-keywords-mini/highlight-keywords-mini.user.js">
+    <a href="../../highlight-keywords-mini/highlight-keywords-mini.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">소스 코드</a> /
         <a href="https://github.com/ChinaGodMan/UserScripts/raw/main/highlight-keywords-mini/highlight-keywords-mini.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/maintenance.png">설치하다</a>
@@ -618,13 +618,7 @@
         </a>
 </h3>
 
-<details>
-    <summary>탐색 표시줄에 사용자 목록 추가,콘솔,수집 등..</summary>
-    <br><blockquote>
-        <a href="https://github.com/ChinaGodMan/UserScripts/tree/main/greasyfork-user-control-panel-button">
-            <img width=511 src="https://s2.loli.net/2024/08/05/MXF8JdpqnyreuRf.png"></a>
-    </blockquote>
-</details>
+탐색 표시줄에 사용자 목록 추가,콘솔,수집 등..
 
 <blockquote>
     <a href="https://greasyfork.org/scripts/501880">
@@ -3199,7 +3193,7 @@ Bilibili 라이브 룸 차단 도구，지원 관리 목록，일괄 차단，�
 
 > [!IMPORTANT]
 >
-> -   _기타 기반 **Chromium** 커널 브라우저（如国内套皮浏览器）일반적으로 사용할 수 있습니다 Chrome 확장하다。_
+> -   _기타 기반 **Chromium** 커널 브라우저（국내 커버 브라우저와 같은）일반적으로 사용할 수 있습니다 Chrome 확장하다。_
 > -   _꼭 이용해주세요 **Tampermonkey 공식 버전** 확장하다，其他的用户각본管理器可能导致**제대로 작동하지 않음**脚本。_
 > -   _스크립트를 다시 설치하고 싶다면，꼭 기억해주세요 Tampermonkey 펼친**휴지통에서 완전히 삭제**스크립트가 끝나면 스크립트를 다시 설치하십시오.。_
 
@@ -3227,7 +3221,7 @@ Bilibili 라이브 룸 차단 도구，지원 관리 목록，일괄 차단，�
 >
 > -   <a href="https://github.com/BonjourFeng" title=""><img src="https://avatars.githubusercontent.com/u/33033091?v=4" width="42;" alt="FengFeng"/></a> :+1:
 > -   仓库내부에所有`README.md`파일 헤더 소개 및 설치 내역 표 복사[FengFeng](https://github.com/BonjourFeng)창고[Github-Search-Purification](https://github.com/BonjourFeng/Github-Search-Purification)内[README.md](https://github.com/BonjourFeng/Github-Search-Purification/blob/main/README.md)파일 내용
-> -   本仓库的子仓库`UserScriptsHistory`자동 업데이트 설치 기록 테이블 이미지 코드도 복사되어 사용됩니다.[FengFeng](https://github.com/BonjourFeng)창고[Script-History](https://github.com/BonjourFeng/Script-History)내의 코드[main.py](https://github.com/BonjourFeng/Script-History/blob/main/source/main.py)
+> -   이 창고의 하위 창고`UserScriptsHistory`자동 업데이트 설치 기록 테이블 이미지 코드도 복사되어 사용됩니다.[FengFeng](https://github.com/BonjourFeng)창고[Script-History](https://github.com/BonjourFeng/Script-History)내의 코드[main.py](https://github.com/BonjourFeng/Script-History/blob/main/source/main.py)
 
 > [!TIP]
 >
@@ -3301,7 +3295,7 @@ MIT 라이선스는 허용적인 오픈 소스 라이선스 계약입니다.，�
 
 ## 🛡️ 보안 정책
 
-취약점을 발견한 경우，하나 열어주세요[초안 보안 권장사항](https://github.com/ChinaGodMan/UserScripts/security/advisories/new)。
+취약점을 발견한 경우，하나 열어주세요[초안 보안 권장 사항](https://github.com/ChinaGodMan/UserScripts/security/advisories/new)。
 
 Pull Request도 환영합니다，하지만 보안상의 이유로，다음 주소로 이메일을 보내주세요. <china.qinwuyuan@gmail.com> 공개하기 전에 답변을 기다리세요.。
 자세한 내용은 다음을 참조하세요. <a href="../SECURITY.md"><strong>보안 정책</strong></a>
