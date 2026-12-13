@@ -19,6 +19,7 @@ import time
 import threading
 import urllib.parse
 from urllib.request import urlopen
+from curl_cffi import requests
 
 # 黑名单：不需要翻译的中文文本
 blacklist = ["人民的勤务员", "简体中文", "繁體中文", "日本語"]
@@ -141,11 +142,11 @@ def translate_text(text, target_lang):
     # 调用翻译 API 进行翻译
     api_url = 'https://translate.googleapis.com/translate_a/single'
     params = {'client': 'gtx', 'dt': 't', 'sl': 'auto', 'tl': target_lang, 'q': text}
-    full_url = api_url + '?' + urllib.parse.urlencode(params)
     try:
         # 调用 API 获取翻译
-        response = urlopen(full_url)
-        data = response.read().decode('utf-8')
+        response = requests.get(api_url, params=params, impersonate="chrome", timeout=15)
+        response.raise_for_status()
+        data = response.text
         parsed_data = json.loads(data.replace("'", "\u2019"))
         translations = []
         for segment in parsed_data[0]:
@@ -184,7 +185,7 @@ def translate_worker(chinese_texts, translations, lang):
 def translate_and_save(lines, chinese_texts, lang, shrink, file_path):
     translations = {}  # 每种语言有自己的翻译结果
     threads = []
-    chunk_size = len(chinese_texts) // 2 or 1  # 加大数量
+    chunk_size = len(chinese_texts) // 50 or 1  # 加大数量
     for i in range(0, len(chinese_texts), chunk_size):
         chunk = chinese_texts[i:i + chunk_size]
         thread = threading.Thread(target=translate_worker, args=(chunk, translations, lang))
