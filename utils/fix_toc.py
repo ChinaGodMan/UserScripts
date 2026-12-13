@@ -13,7 +13,8 @@ readme_end_tag = "<!--README-TOC-END-->"
 reg_group_toc = r'href="(.*?)"'  # 脚本目录导航
 reg_return = r'<div align="right"><a href="(.*?)">(.*?)</a></div>'  # 每个脚本组下的返回
 reg_readme = r"\((#[^)]+)\)"  # readme导航
-reg_relative = r'<a href="([./][^"]+)">'  # 相对路径
+# 相对路径开头的 ./ 或 ../（HTML 属性和 Markdown 链接）
+reg_relative = re.compile(r'((?:href|src|srcset)="|\]\()(\.\.?/)')
 
 
 group_toc_template = 'href="{}"'
@@ -21,8 +22,8 @@ return_link_template = '<div align="right"><a href="{}">{}</a></div>'
 readme_toc_template = "({})"
 
 if is_file_updated_more_than("docs/README.md", 15):
-  print("[SKIP] README.md 没有新提交，跳过处理TOC。")
-  sys.exit(0)
+    print("[SKIP] README.md 没有新提交，跳过处理TOC。")
+    #sys.exit(0)
 
 docs = read_json("utils/docs/translate_readme.json")
 
@@ -33,29 +34,10 @@ def replace_links(match, template):
     return template.format(updated_link, *match.groups()[1:])
 
 
-def modify_path(path):
-    if path.startswith('./'):
-        return '../' + path[2:]
-    elif path.startswith('../'):
-        return '../../' + path[3:]
-    return path
-
-
-def get_top_path(paths):
-    paths = sorted(set(paths), key=len)
-    top_level_paths = []
-    for path in paths:
-        """
-        ../chatgpt-code-styling/#readme
-        ../chatgpt-code-styling/chatgpt-code-styling.user.js
-        ../chatgpt-code-styling
-        只保留,防止多次替换../chatgpt-code-styling
-        """
-        if '/' not in path.strip('./').strip('../'):
-            top_level_paths.append(path)
-        elif "README.md" in path:
-            top_level_paths.append(path)
-    return top_level_paths
+def add_parent_level(match):
+    # ./ -> ../    ../ -> ../../
+    new_prefix = '../' if match.group(2) == './' else '../../'
+    return match.group(1) + new_prefix
 
 
 for item in docs['files']:
@@ -83,11 +65,8 @@ for item in docs['files']:
             updated_content = re.sub(reg_return, lambda match: replace_links(match, return_link_template), content)
 
             if lang != '':  # 跳过 docs/README.md
-                # 增加上级相对路径
-                matches = re.findall(reg_relative, updated_content)
-                matches = get_top_path(matches)
-                for match in matches:
-                    modified_path = modify_path(match)
-                    updated_content = updated_content.replace(match, modified_path)
+                # 增加上级相对路径，每个链接只处理一次
+                updated_content = reg_relative.sub(add_parent_level, updated_content)
+
             with open(readme, 'w', encoding='utf-8', newline='\n') as file:
                 file.write(updated_content)
