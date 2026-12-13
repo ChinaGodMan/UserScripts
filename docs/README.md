@@ -130,7 +130,7 @@
     <a href="../scroll-button/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../scroll-button/scroll-button.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -166,7 +166,7 @@
     <a href="../clipboard-manager/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../clipboard-manager/clipboard-manager.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -198,7 +198,7 @@
     <a href="../remove-link-underlines/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../remove-link-underlines/remove-link-underlines.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -228,7 +228,7 @@
     <a href="../highlight-keywords-mini/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../highlight-keywords-mini/highlight-keywords-mini.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -264,7 +264,7 @@
     <a href="../highlight-keywords/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../highlight-keywords/highlight-keywords.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -300,7 +300,7 @@
     <a href="../scroll-to-top-button/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../scroll-to-top-button/scroll-to-top-button.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -338,7 +338,7 @@
     <a href="../popup-window/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../popup-window/popup-window.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -376,7 +376,7 @@
     <a href="../colorful-table/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../colorful-table/colorful-table.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -408,7 +408,7 @@
     <a href="../text-to-link/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../text-to-link/text-to-link.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -446,7 +446,7 @@
     <a href="../web-clipper/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../web-clipper/web-clipper.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -488,7 +488,7 @@
     <a href="../greasyfork-link/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../greasyfork-link/greasyfork-link.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -524,7 +524,7 @@
     <a href="../greasyfork-utility-toolkit/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../greasyfork-utility-toolkit/greasyfork-utility-toolkit.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -562,7 +562,7 @@
     <a href="../script-finder-plus/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../script-finder-plus/script-finder-plus.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -600,7 +600,7 @@
     <a href="../greasyfork-ranks/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../greasyfork-ranks/greasyfork-ranks.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -636,7 +636,7 @@
     <a href="../greasyfork-user-control-panel-button/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../greasyfork-user-control-panel-button/greasyfork-user-control-panel-button.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -672,7 +672,7 @@
     <a href="../greasyfork-markdown-toolbar/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../greasyfork-markdown-toolbar/greasyfork-markdown-toolbar.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -704,7 +704,7 @@
     <a href="../greasyfork-search/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../greasyfork-search/greasyfork-search.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -740,7 +740,7 @@
     <a href="../greasyfork-discussion-watcher/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../greasyfork-discussion-watcher/greasyfork-discussion-watcher.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -778,7 +778,7 @@
     <a href="../greasyfork-webhook-sync-enhanced/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../greasyfork-webhook-sync-enhanced/greasyfork-webhook-sync-enhanced.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -816,7 +816,7 @@
     <a href="../greasyfork-user-scripts-data-visualization/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../greasyfork-user-scripts-data-visualization/greasyfork-user-scripts-data-visualization.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -854,7 +854,7 @@
     <a href="../greasyfork-user-registration-time/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../greasyfork-user-registration-time/greasyfork-user-registration-time.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -894,7 +894,7 @@
     <a href="../greasyfork-unupdated-script/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../greasyfork-unupdated-script/greasyfork-unupdated-script.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -936,7 +936,7 @@
     <a href="../missav-explorer/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../missav-explorer/missav-explorer.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -968,7 +968,7 @@
     <a href="../missav-auto-login-helper/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../missav-auto-login-helper/missav-auto-login-helper.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1000,7 +1000,7 @@
     <a href="../thisav-auto-login-helper/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../thisav-auto-login-helper/thisav-auto-login-helper.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1032,7 +1032,7 @@
     <a href="../jable-auto-login-helper/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../jable-auto-login-helper/jable-auto-login-helper.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1070,7 +1070,7 @@
     <a href="../missav-m3u8-finder/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../missav-m3u8-finder/missav-m3u8-finder.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1108,7 +1108,7 @@
     <a href="../xvideos-enhance/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../xvideos-enhance/xvideos-enhance.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1146,7 +1146,7 @@
     <a href="../pornhub-download/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../pornhub-download/pornhub-download.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1184,7 +1184,7 @@
     <a href="../xhamster-downloader/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../xhamster-downloader/xhamster-downloader.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1222,7 +1222,7 @@
     <a href="../xnxx-downloader/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../xnxx-downloader/xnxx-downloader.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1260,7 +1260,7 @@
     <a href="../missav-enhancer/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../missav-enhancer/missav-enhancer.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1292,7 +1292,7 @@
     <a href="../cnm.r18/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../cnm.r18/cnm.r18.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1328,7 +1328,7 @@
     <a href="../google-block-search-sites/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../google-block-search-sites/google-block-search-sites.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1364,7 +1364,7 @@
     <a href="../google-advanced-search/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../google-advanced-search/google-advanced-search.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1404,7 +1404,7 @@
     <a href="../github-repo-size-view/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-repo-size-view/github-repo-size-view.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1444,7 +1444,7 @@
     <a href="../github-sort-by-date/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-sort-by-date/github-sort-by-date.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1480,7 +1480,7 @@
     <a href="../github-folder-downloader/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-folder-downloader/github-folder-downloader.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1518,7 +1518,7 @@
     <a href="../github-raw-file-plus/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-raw-file-plus/github-raw-file-plus.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1556,7 +1556,7 @@
     <a href="../github-commit-viewer/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-commit-viewer/github-commit-viewer.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1592,7 +1592,7 @@
     <a href="../github-file-list-beautifier-plus/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-file-list-beautifier-plus/github-file-list-beautifier-plus.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1624,7 +1624,7 @@
     <a href="../github-device-authorization/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-device-authorization/github-device-authorization.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1662,7 +1662,7 @@
     <a href="../github-linguist-expand/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-linguist-expand/github-linguist-expand.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1700,7 +1700,7 @@
     <a href="../github-repository-navigator/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-repository-navigator/github-repository-navigator.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1738,7 +1738,7 @@
     <a href="../github-jsdelivr-link/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-jsdelivr-link/github-jsdelivr-link.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1776,7 +1776,7 @@
     <a href="../github-gist-copier/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-gist-copier/github-gist-copier.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1816,7 +1816,7 @@
     <a href="../github-comment-translate/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-comment-translate/github-comment-translate.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1854,7 +1854,7 @@
     <a href="../github-starred-repo-note/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-starred-repo-note/github-starred-repo-note.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1894,7 +1894,7 @@
     <a href="../github-to-deepwiki/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-to-deepwiki/github-to-deepwiki.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1934,7 +1934,7 @@
     <a href="../github-no-copilot/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-no-copilot/github-no-copilot.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -1974,7 +1974,7 @@
     <a href="../github-email-finder/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-email-finder/github-email-finder.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2013,7 +2013,7 @@
     <a href="../github-file-size-viewer/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-file-size-viewer/github-file-size-viewer.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2054,7 +2054,7 @@
     <a href="../github-co-authors/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-co-authors/github-co-authors.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2086,7 +2086,7 @@ github-notification-inbox-toggle 开发版本
     <a href="../github-notification-inbox-toggle/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-notification-inbox-toggle/github-notification-inbox-toggle.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2124,7 +2124,7 @@ github-notification-inbox-toggle 开发版本
     <a href="../github-clone-button/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../github-clone-button/github-clone-button.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2160,7 +2160,7 @@ github-notification-inbox-toggle 开发版本
     <a href="../no-zh-terminator/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../no-zh-terminator/no-zh-terminator.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2192,7 +2192,7 @@ github-notification-inbox-toggle 开发版本
     <a href="../translate-only-chinese/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../translate-only-chinese/translate-only-chinese.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2228,7 +2228,7 @@ github-notification-inbox-toggle 开发版本
     <a href="../smart-translator-tool/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../smart-translator-tool/smart-translator-tool.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2270,7 +2270,7 @@ github-notification-inbox-toggle 开发版本
     <a href="../chatgpt-plus/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../chatgpt-plus/chatgpt-plus.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2302,7 +2302,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../chatgpt-code-styling/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../chatgpt-code-styling/chatgpt-code-styling.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2338,7 +2338,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../chatgpt-counter/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../chatgpt-counter/chatgpt-counter.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2376,7 +2376,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../chatgpt-copy-code-button/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../chatgpt-copy-code-button/chatgpt-copy-code-button.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2414,7 +2414,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../chatgpt-code-hightlight/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../chatgpt-code-hightlight/chatgpt-code-hightlight.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2446,7 +2446,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../chatgpt-code-tools/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../chatgpt-code-tools/chatgpt-code-tools.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2478,7 +2478,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../chatgpt-insert-text/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../chatgpt-insert-text/chatgpt-insert-text.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2510,7 +2510,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../chatgpt-save-conversation/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../chatgpt-save-conversation/chatgpt-save-conversation.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2544,7 +2544,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../chatgpt-easy-management/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../chatgpt-easy-management/chatgpt-easy-management.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2578,7 +2578,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../csdn-blocker/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../csdn-blocker/csdn-blocker.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2610,7 +2610,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../clean-blog-articles/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../clean-blog-articles/clean-blog-articles.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2642,7 +2642,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../zhihu-black/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../zhihu-black/zhihu-black.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2674,7 +2674,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../wechat-black/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../wechat-black/wechat-black.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2706,7 +2706,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../weibo-mobile-redirect/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../weibo-mobile-redirect/weibo-mobile-redirect.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2746,7 +2746,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../twitter-hide-reposts/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../twitter-hide-reposts/twitter-hide-reposts.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2760,7 +2760,7 @@ ChatGPT 让代码字体变小 并且自动折行
 <h3>
     <a href="../twitter-media-downloader">
         <picture><source type="image/png" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/x.svg"><img width=18 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/x.svg" width=18></a>
-    <a href="../twitter-media-downloader">Twitter 媒体下载 (2025.12.02 修复)</a>&nbsp;
+    <a href="../twitter-media-downloader">Twitter 媒体下载 (2026.11.30 修复)</a>&nbsp;
     <a href="https://greasyfork.org/scripts/529453">
         <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=%E7%94%A8%E6%88%B7%E6%95%B0%E9%87%8F"></a>
     <a href="https://twitter.com/intent/tweet?text=Just%20discovered%20this%20epic%20userscript!&url=https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader&hashtags=greasemonkey,userscripts,javascript">
@@ -2786,7 +2786,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../twitter-media-downloader/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../twitter-media-downloader/twitter-media-downloader.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2820,7 +2820,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../twitter-download-blocklist/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../twitter-download-blocklist/twitter-download-blocklist.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2859,7 +2859,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../twitter-show-date-normally/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../twitter-show-date-normally/twitter-show-date-normally.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2895,7 +2895,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../twitter(X)-plus/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../twitter(X)-plus/twitter(X)-plus.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2937,7 +2937,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../youtube-helper/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../youtube-helper/youtube-helper.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -2971,7 +2971,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../youtube-watch-later-shortcut/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../youtube-watch-later-shortcut/youtube-watch-later-shortcut.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -3003,7 +3003,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../youtube-better-volume-control/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../youtube-better-volume-control/youtube-better-volume-control.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -3035,7 +3035,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../youtube-dynamic-grid/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../youtube-dynamic-grid/youtube-dynamic-grid.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -3075,7 +3075,7 @@ ChatGPT 让代码字体变小 并且自动折行
     <a href="../youtube-pro-audio-ambient/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../youtube-pro-audio-ambient/youtube-pro-audio-ambient.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -3109,7 +3109,7 @@ TikTok 在个人资料上显示更多扩展信息
     <a href="../tiktok-user-info/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../tiktok-user-info/tiktok-user-info.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -3143,7 +3143,7 @@ TikTok 在个人资料上显示更多扩展信息
     <a href="../bilibili-video-downloader/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../bilibili-video-downloader/bilibili-video-downloader.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
@@ -3175,7 +3175,7 @@ TikTok 在个人资料上显示更多扩展信息
     <a href="../bilibili-liveroom-filter/#readme">
         自述文件</a> /
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">
-        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
+        <picture><source type="image/svg+xml" media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/white.svg"><img height=12 src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/images/icons/speech-bubble-square/black.svg"></picture></a>
     <a href="https://github.com/ChinaGodMan/UserScripts/discussions">讨论</a> /
     <a href="../bilibili-liveroom-filter/bilibili-liveroom-filter.user.js">
         <img hight=16 width=15 src="https://img.icons8.com/color/48/code.png">源码</a> /
