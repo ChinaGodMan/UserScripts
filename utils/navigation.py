@@ -55,34 +55,20 @@ def main():
     end_tag = "<!--NAVIGATION-END-->"
     for script in scripts:
         script_directory = script.get('directory', '')
-        cnfile_path = os.path.join(script_directory, "README.md")
-
-        # Linux和Windows统一排序方式,防止ci在github运行时排序不一致
-        # ! fix: 排序应从滤过后中获取，不是从目录中获取
         md_files = sorted(get_md_files(script_directory))
 
-        # 生成html和获取文件中的html
+        # 生产占位 html
         descriptions = build_html(md_files, script_directory)
-        olddescriptions = get_file_description(cnfile_path, start_tag, end_tag)
-        olddescriptions = olddescriptions if olddescriptions is not None else "1"
-
-        # 从md文件中获取所有readme文件名
-        md_old = re.findall(r'README[^"]*\.md', olddescriptions)  # 从readme文件中获取
-        md_new = get_md_files(script_directory)  # 获取当前脚本目录下的所有过滤后的md文件
-        all_in_old = all(md in set(md_old) for md in md_new)  # 如果当前过滤后的readme文件名都md_old 不进行替换
-        #if all_in_old:  # 哪怕导航栏模版发生变动,只要导航栏指向github的链接没变动就不进行替换
-            #print("链接在内容中存在")
-            # continue
-
-        # 生产的新文本和原来的老的相等跳过 zh-CN
-        zh_desc = apply_tip_locale(descriptions)
-        if olddescriptions + "\n" == zh_desc:  # 换行符添加上,就这样了能用就行
-            continue
-        else:
-            print(f"----\033[94m[{script.get('name', '')}]\033[0m\033[92m 内容变化,执行替换\033[0m")
-        for md_file in md_new:
+        p = False
+        for md_file in md_files:
             file_path = os.path.join(script_directory, md_file)
             new_desc = apply_tip_locale(descriptions, md_file)
+            old_desc = get_file_description(file_path, start_tag, end_tag) or "1"
+            if old_desc + "\n" == new_desc:
+              continue
+            if not p :
+              p = True
+              print(f"----\033[94m[{script.get('name', '')}]\033[0m\033[92m 内容变化,执行替换:\033[0m")
             process_file(file_path, new_desc, start_tag, end_tag, "head")
 
 
