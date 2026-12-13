@@ -69,9 +69,9 @@ def generate_html_table(scripts):
         script_description = sreach_result.description_matches[0]
 
         # 跳转到对应语言的readme
-        readme_file_name = f'README_{LANG_CODE}.md'
+        readme_file_name = f'/README_{LANG_CODE}.md'
         if not os.path.exists(f'{script.get("directory")}/{readme_file_name}'):
-            readme_file_name = "README_en.md"
+            readme_file_name = "/README_en.md"
 
         # 直接跳转到目录
         if LANG_CODE == "zh-CN":
