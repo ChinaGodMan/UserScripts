@@ -13,7 +13,7 @@
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/twitter-media-downloader/README_vi.md">Tiếng Việt</a> |
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/twitter-media-downloader/README_zh-TW.md">繁體中文</a>
     <br>
-    <em><sub>👆️입장 GitHub 더 나은 경험을 위한 앱의 Readme 파일。</sub></em>
+    <em><sub>👆️ GitHub에서 확인하시면 더 나은 읽기 경험을 얻을 수 있습니다.</sub></em>
     </h6>
 </div>
 

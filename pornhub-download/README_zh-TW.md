@@ -13,7 +13,7 @@
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/pornhub-download/README_vi.md">Tiếng Việt</a> |
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/pornhub-download/README_zh-TW.md">繁體中文</a>
     <br>
-    <em><sub>👆️訪問 GitHub 上的自述文件以獲得更好的體驗。</sub></em>
+    <em><sub>👆️ 前往 GitHub 查看，閱讀體驗更佳。</sub></em>
     </h6>
 </div>
 

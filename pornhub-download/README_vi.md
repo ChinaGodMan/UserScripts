@@ -13,7 +13,7 @@
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/pornhub-download/README_vi.md">Tiếng Việt</a> |
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/pornhub-download/README_zh-TW.md">繁體中文</a>
     <br>
-    <em><sub>👆️truy cập GitHub Bật file Readme để có trải nghiệm tốt hơn。</sub></em>
+    <em><sub>👆️ Truy cập GitHub để xem, trải nghiệm đọc sẽ tốt hơn.</sub></em>
     </h6>
 </div>
 

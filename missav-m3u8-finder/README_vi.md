@@ -13,7 +13,7 @@
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/missav-m3u8-finder/README_vi.md">Tiếng Việt</a> |
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/missav-m3u8-finder/README_zh-TW.md">繁體中文</a>
     <br>
-    <em><sub>👆️truy cập GitHub Tập tin Readme trên ứng dụng để có trải nghiệm tốt hơn。</sub></em>
+    <em><sub>👆️ Truy cập GitHub để xem, trải nghiệm đọc sẽ tốt hơn.</sub></em>
     </h6>
 </div>
 

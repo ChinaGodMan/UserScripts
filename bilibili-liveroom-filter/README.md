@@ -11,7 +11,7 @@
         </picture>
         <a href="https://github.com/ChinaGodMan/UserScripts/blob/main/bilibili-liveroom-filter/README.md">简体中文</a>
     <br>
-    <em><sub>👆️访问 GitHub 上的自述文件以获得更好的体验。</sub></em>
+    <em><sub>👆️ 前往 GitHub 查看，阅读体验更佳。</sub></em>
     </h6>
 </div>
 
