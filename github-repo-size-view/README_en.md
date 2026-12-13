@@ -69,7 +69,7 @@
 <p><strong>repair</strong>: Fixed an issue where private repositories of logged-in users could not be obtained<br></p>
 <hr />
 <h3><strong>📅 2026.3.16.1</strong></h3>
-<p><strong>New</strong>: 在个人material页显示<code>Check Gist 资料</code><br><img alt="2026.03.16" src="https://files.seeusercontent.com/2026/03/16/1Kqb/pic_1773644853242.png" /><br>from<a href="https://greasyfork.org/zh-CN/scripts/559202">GitHub: View User Gists</a><br>
+<p><strong>New</strong>: in personalmaterialPage display<code>Check Gist material</code><br><img alt="2026.03.16" src="https://files.seeusercontent.com/2026/03/16/1Kqb/pic_1773644853242.png" /><br>from<a href="https://greasyfork.org/zh-CN/scripts/559202">GitHub: View User Gists</a><br>
 <strong>repair</strong>: Revise<code>Code</code>Button search logic<br></p>
 <hr />
 <h3><strong>📅 2026.3.14.1</strong></h3>

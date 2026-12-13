@@ -30,7 +30,7 @@
 <img src="https://img.shields.io/badge/dynamic/json?&label=%E4%BB%8A%E6%97%A5%E6%89%80%E6%9C%89%E8%85%B3%E6%9C%AC%E5%AE%89%E8%A3%9D%E6%95%B8&query=$.totalDailyInstalls&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&style=for-the-badge&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/total_installs.json" alt="Total Daily Installs">
 <img src="https://img.shields.io/badge/dynamic/json?&label=%E8%85%B3%E6%9C%AC%E6%95%B8%E9%87%8F&query=$.numScripts&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&style=for-the-badge&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/total_installs.json" alt="Scripts Count"><br>
 <img src="https://img.shields.io/badge/dynamic/json?&label=%E6%89%80%E6%9C%89%E5%A5%BD%E8%A9%95&query=$.totalGoodRatings&logo=greasyfork&logoColor=white&labelColor=%23670000&color=4CAF50&style=for-the-badge&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/total_installs.json" alt="Good Ratings">
-<img src="https://img.shields.io/badge/dynamic/json?&label=所有一般&query=$.totalOkRatings&logo=greasyfork&logoColor=white&labelColor=%23670000&color=FF9800&style=for-the-badge&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/total_installs.json" alt="Ok Ratings">
+<img src="https://img.shields.io/badge/dynamic/json?&label=%E6%89%80%E6%9C%89%E4%B8%80%E8%88%AC&query=$.totalOkRatings&logo=greasyfork&logoColor=white&labelColor=%23670000&color=FF9800&style=for-the-badge&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/total_installs.json" alt="Ok Ratings">
 <img src="https://img.shields.io/badge/dynamic/json?label=%E6%89%80%E6%9C%89%E5%B7%AE%E8%A9%95&query=$.totalBadRatings&logo=greasyfork&logoColor=white&labelColor=%23670000&color=F44336&style=for-the-badge&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/total_installs.json" alt="Bad Ratings">
 <a href="https://www.codefactor.io/repository/github/ChinaGodMan/UserScripts" target="_blank"><img src="https://img.shields.io/codefactor/grade/github/ChinaGodMan/UserScripts?label=%E4%BB%A3%E7%A2%BC%E8%B3%AA%E9%87%8F&logo=codefactor&logoColor=white&labelColor=464646&color=b5fc7b&style=for-the-badge" alt="CodeQuality"></a>
 <a href="https://github.com/ChinaGodMan/UserScripts" target="_blank"><img src="https://img.shields.io/github/stars/ChinaGodMan/UserScripts?label=%E6%98%9F%E6%A8%99&logo=github&logoColor=white&labelColor=black&color=FF69B4&style=for-the-badge" alt="Stars"></a>
@@ -67,7 +67,7 @@
             href="https://greasyfork.org/scripts/537310">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新記錄</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/github-file-size-viewer/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ GitHub 顯示文件和文件夾大小 更新日誌</strong></h1>
 <h3><strong>📅 2025.9.2.1</strong></h3>
-<p><strong>新增</strong>: <a href="https://github.com/aspen138">aspen138</a>在<a href="https://github.com/ChinaGodMan/UserScripts/issues/188">#188</a> 添加了新功能<code>顯示文件數量</code> </p>
+<p><strong>新增</strong>: <a href="https://github.com/aspen138">aspen138</a>在<a href="https://github.com/ChinaGodMan/UserScripts/issues/188">#188</a> 新增了新功能<code>顯示文件數量</code> </p>
 <details>
   <summary>功能展示</summary>
 <img src="https://s2.loli.net/2025/09/02/PS6w42WGiOLrqRZ.png" alt="功能顯示" width="500" height="900">
@@ -93,7 +93,7 @@
 
 ## 使用方法
 
--   確保配置了有效的 GitHub 個人訪問令牌（`GITHUB_TOKEN`）[此處](https://github.com/settings/tokens/new?description=GitHub%20File%20Size%20Viewer&scopes=repo)生成新令牌，以避免 API 請求限制。
+-   確保配置了有效的 GitHub 個人訪問令牌（`GITHUB_TOKEN`）[此處](https://github.com/settings/tokens/new?description=GitHub%20File%20Size%20Viewer&scopes=repo)產生新令牌，以避免 API 請求限制。
 -   打開任意 GitHub 倉庫頁面，腳本會自動運行，並在文件/文件夾鏈接旁顯示大小。
 
 <!--AUTHORS-->

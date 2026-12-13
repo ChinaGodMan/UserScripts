@@ -59,21 +59,21 @@
     <p>「 Remove ads | Backstage play | Autoplay | Custom fast forward time | Full title | More features... 」</p>
     <img src="https://views.whatilearened.today/views/github/529125/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/missav-enhancer/missav-enhancer.user.js?color=%23990000">
-    <img src="https://img.shields.io/greasyfork/dt/529125?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=用户数量">
-    <img src="https://img.shields.io/badge/dynamic/json?&label=每日检查更新次数&query=$.529125&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
+    <img src="https://img.shields.io/greasyfork/dt/529125?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=number%20of%20users">
+    <img src="https://img.shields.io/badge/dynamic/json?&label=Daily%20check%20for%20updates&query=$.529125&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/missav-enhancer">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529125">Greasy
-            Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/missav-enhancer/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ MissAV 增强小助手 更新日志</strong></h1>
+            Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/missav-enhancer/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ MissAV Enhance assistant Change log</strong></h1>
 <h3><strong>📅 2026.11.7.1</strong></h3>
-<p><strong>修复</strong>: 适配 MissAV 网站改版，更新视频页 DOM 选择器（<code>div.flex-1.order-first</code> / <code>div.relative</code> / <code>video.player</code>），女优资料面板选择器调整并增加空值防护，避免脚本失效。 <br></p>
+<p><strong>repair</strong>: adaptation MissAV Website revision，Update video page DOM selector（<code>div.flex-1.order-first</code> / <code>div.relative</code> / <code>video.player</code>），The selector of the actress profile panel has been adjusted and null value protection added.，Avoid script failure。 <br></p>
 <h3><strong>📅 2025.04.27.1345</strong></h3>
-<p><strong>新增</strong>: 支持新域名<code>missav.live</code> <br></p>
+<p><strong>New</strong>: Support new domain names<code>missav.live</code> <br></p>
 <h3><strong>📅 2025.03.11.0544</strong></h3>
-<p><strong>新增</strong>: •播放页面显示女优信息 <br>
-<strong>截图</strong>: <img alt="missav.png" src="https://s2.loli.net/2025/03/11/i4R6aDeNUSwuABK.png" /></p>
+<p><strong>New</strong>: •The playback page displays actress information <br>
+<strong>screenshot</strong>: <img alt="missav.png" src="https://s2.loli.net/2025/03/11/i4R6aDeNUSwuABK.png" /></p>
 <hr />
 <h3><strong>📅 2025.03.07.2114</strong></h3>
-<p><strong>新增</strong>: •初始版本</p>
+<p><strong>New</strong>: •initial version</p>
 <hr /></details>
     <img src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/stats/529125.png">
 </div></center>

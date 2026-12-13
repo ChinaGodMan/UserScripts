@@ -81,7 +81,7 @@
 <p><strong>새로운</strong>: 다음에 추가<code>read=unread</code>매개변수,읽지 않은 메시지만 추출,이 버전이 최종 버전입니다..<a href="https://greasyfork.org/discussions/greasyfork/259731">#259731</a>GreasyFork 사이트 내 알림이 점진적으로 지원되었습니다.,스크립트는 의미를 잃게 됩니다..</p>
 <hr />
 <h3><strong>📅 2024/9/11 07:52 - Ver 1.4.0.0</strong></h3>
-<p><strong>새로운</strong>: 새로 열린 토론을 건너뛰세요.,并且在마지막 화자와 일치用户 ID 실패 시,匹配最后发言人.</p>
+<p><strong>새로운</strong>: 새로 열린 토론을 건너뛰세요.,그리고마지막 화자와 일치사용자 ID 실패 시,마지막 화자와 일치.</p>
 <hr />
 <h3><strong>📅 2024/9/7 09:06 - Ver 1.3.0.0</strong></h3>
 <p><strong>개선하다</strong>: 대신 사이트의 토론 목록을 사용하세요.，정보에 카테고리 추가。</p>

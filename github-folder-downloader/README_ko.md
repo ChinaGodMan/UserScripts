@@ -59,19 +59,19 @@
     <p>「 다운로드 버튼 추가，특정 파일을 쉽게 다운로드할 수 있습니다. GitHub 접는 사람。 」</p>
     <img src="https://views.whatilearened.today/views/github/505496/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/github-folder-downloader/github-folder-downloader.user.js?color=%23990000">
-    <img src="https://img.shields.io/greasyfork/dt/505496?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=用户数量">
-    <img src="https://img.shields.io/badge/dynamic/json?&label=每日检查更新次数&query=$.505496&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
+    <img src="https://img.shields.io/greasyfork/dt/505496?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%88%98">
+    <img src="https://img.shields.io/badge/dynamic/json?&label=%EB%A7%A4%EC%9D%BC%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%20%ED%99%95%EC%9D%B8&query=$.505496&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/github-folder-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/505496">Greasy
-            Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/github-folder-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ GitHub 文件夹下载 更新日志</strong></h1>
+            Fork</a></p><details><summary style="color:#FFD700">기록 업데이트</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/github-folder-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ GitHub 폴더 다운로드 변경 로그</strong></h1>
 <h3><strong>📅 2026/11/23 - Ver 0.7.0.24</strong></h3>
-<p><strong>修复</strong>: GitHub 重新渲染文件夹工具栏后（例如登录状态下加载“Add file”按钮）下载按钮消失的问题，按钮丢失时自动重新注入；修复 <code>&lt;/details&gt;</code> 拼写错误；找不到锚点元素时不再报错</p>
+<p><strong>수리하다</strong>: GitHub 폴더 도구 모음을 다시 렌더링한 후（예를 들어 로그인 시 로드“Add file”단추）다운로드 버튼이 사라지는 문제，버튼 분실 시 자동으로 재주입；수리하다 <code>&lt;/details&gt;</code> 철자가 틀린；앵커 요소를 찾을 수 없을 때 더 이상 오류가 보고되지 않습니다.</p>
 <hr />
 <h3><strong>📅 2024/8/28 09:46 - Ver 0.7.0.2</strong></h3>
-<p><strong>优化</strong>: 移出原脚本的检测链接发生变化的监听器，添加新的监听器用于支持在仓库主页跳转目录时显示按钮</p>
+<p><strong>최적화</strong>: 원본 스크립트에서 링크 변경을 감지하기 위한 리스너 제거，창고 홈페이지의 디렉토리로 이동할 때 버튼 표시를 지원하는 새 리스너를 추가하세요.</p>
 <hr />
 <h3><strong>📅 2024/8/28 04:21 - Ver 0.7</strong></h3>
-<p><strong>修复</strong>: 替换失效的选择器</p>
+<p><strong>수리하다</strong>: 손상된 선택기 교체</p>
 <hr /></details>
     <img src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/stats/505496.png">
 </div></center>

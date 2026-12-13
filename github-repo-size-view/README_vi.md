@@ -69,7 +69,7 @@
 <p><strong>Sửa chữa</strong>: Đã khắc phục sự cố không thể lấy được kho riêng của người dùng đã đăng nhập<br></p>
 <hr />
 <h3><strong>📅 2026.3.16.1</strong></h3>
-<p><strong>Mới</strong>: 在个人vật liệu页显示<code>Kiểm tra Gist 资料</code><br><img alt="2026.03.16" src="https://files.seeusercontent.com/2026/03/16/1Kqb/pic_1773644853242.png" /><br>từ<a href="https://greasyfork.org/zh-CN/scripts/559202">GitHub: View User Gists</a><br>
+<p><strong>Mới</strong>: trong cá nhânvật liệuHiển thị trang<code>Kiểm tra Gist vật liệu</code><br><img alt="2026.03.16" src="https://files.seeusercontent.com/2026/03/16/1Kqb/pic_1773644853242.png" /><br>từ<a href="https://greasyfork.org/zh-CN/scripts/559202">GitHub: View User Gists</a><br>
 <strong>Sửa chữa</strong>: Ôn lại<code>Code</code>Logic tìm kiếm nút<br></p>
 <hr />
 <h3><strong>📅 2026.3.14.1</strong></h3>

@@ -59,19 +59,19 @@
     <p>「 Add a download button，Allows easy downloading of specific GitHub folder。 」</p>
     <img src="https://views.whatilearened.today/views/github/505496/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/github-folder-downloader/github-folder-downloader.user.js?color=%23990000">
-    <img src="https://img.shields.io/greasyfork/dt/505496?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=用户数量">
-    <img src="https://img.shields.io/badge/dynamic/json?&label=每日检查更新次数&query=$.505496&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
+    <img src="https://img.shields.io/greasyfork/dt/505496?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=number%20of%20users">
+    <img src="https://img.shields.io/badge/dynamic/json?&label=Daily%20check%20for%20updates&query=$.505496&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/github-folder-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/505496">Greasy
-            Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/github-folder-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ GitHub 文件夹下载 更新日志</strong></h1>
+            Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/github-folder-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ GitHub Folder download Change log</strong></h1>
 <h3><strong>📅 2026/11/23 - Ver 0.7.0.24</strong></h3>
-<p><strong>修复</strong>: GitHub 重新渲染文件夹工具栏后（例如登录状态下加载“Add file”按钮）下载按钮消失的问题，按钮丢失时自动重新注入；修复 <code>&lt;/details&gt;</code> 拼写错误；找不到锚点元素时不再报错</p>
+<p><strong>repair</strong>: GitHub After re-rendering folder toolbar（For example, loading when logged in“Add file”button）Download button disappears problem，Automatically re-inject when button is lost；repair <code>&lt;/details&gt;</code> misspelling；No more errors will be reported when the anchor element cannot be found</p>
 <hr />
 <h3><strong>📅 2024/8/28 09:46 - Ver 0.7.0.2</strong></h3>
-<p><strong>优化</strong>: 移出原脚本的检测链接发生变化的监听器，添加新的监听器用于支持在仓库主页跳转目录时显示按钮</p>
+<p><strong>optimization</strong>: Remove the listener for detecting link changes in the original script，Add a new listener to support displaying buttons when jumping to directories on the warehouse homepage</p>
 <hr />
 <h3><strong>📅 2024/8/28 04:21 - Ver 0.7</strong></h3>
-<p><strong>修复</strong>: 替换失效的选择器</p>
+<p><strong>repair</strong>: Replace broken selectors</p>
 <hr /></details>
     <img src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/stats/505496.png">
 </div></center>

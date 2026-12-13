@@ -81,7 +81,7 @@
 <p><strong>Mới</strong>: Thêm vào<code>read=unread</code>tham số,Chỉ trích xuất các tin nhắn chưa đọc,Phiên bản này là cuối cùng.<a href="https://greasyfork.org/discussions/greasyfork/259731">#259731</a>GreasyFork Thông báo tại chỗ đã dần được hỗ trợ,Chữ viết sẽ mất đi ý nghĩa.</p>
 <hr />
 <h3><strong>📅 2024/9/11 07:52 - Ver 1.4.0.0</strong></h3>
-<p><strong>Mới</strong>: Bỏ qua cuộc thảo luận mới mở của riêng bạn,并且在Phù hợp với người nói cuối cùng用户 ID về sự thất bại,匹配最后发言人.</p>
+<p><strong>Mới</strong>: Bỏ qua cuộc thảo luận mới mở của riêng bạn,và trongPhù hợp với người nói cuối cùngngười dùng ID về sự thất bại,Phù hợp với người nói cuối cùng.</p>
 <hr />
 <h3><strong>📅 2024/9/7 09:06 - Ver 1.3.0.0</strong></h3>
 <p><strong>cải thiện </strong>: Thay vào đó hãy sử dụng danh sách thảo luận của trang web，Thêm danh mục vào thông tin。</p>
