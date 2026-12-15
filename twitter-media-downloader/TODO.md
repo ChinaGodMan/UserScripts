@@ -1,0 +1,29 @@
+👀 记录问题，有空更新
+
+## 脚本待解决
+
+- [ ] 修复 `相片區的"Always show sensitive content (始終顯示敏感內容)"功能會失效` GreasyFork [#345706](https://greasyfork.org/zh-CN/scripts/529453/discussions/345706)
+- [ ] 修复 `在回复的推文详情页下载其他关联推文会错误下载本详情的图片` GitHub [#301](https://github.com/ChinaGodMan/UserScripts/issues/301)
+- [ ] 修复 `进度条下载失败任务会造成在等待和失败两个状态同时更新，还会显示成负数`
+
+---
+
+## 脚本待开发
+
+- [ ] 新功能 `Choose media quality for download 下载时选择媒体质量` GitHub [#381](https://github.com/ChinaGodMan/UserScripts/issues/381)
+- [ ] 对推文帖子中内容过滤（对出现的用户名 @xxxx 全部过滤掉）
+- [ ] 新功能 设置界面里面增加`{date-time-local}`
+- [ ] 新功能 `formatDate` 函数对返回的本地时间应增加对应时区偏移量方便文件名区分
+- [ ] 新功能 `下载时对媒体写入EXIF信息`
+  - [ ] 支持图片 EXIF（推文、作者、来源 URL）
+  - [ ] 写入从 json 获取的推文日期(统一为用户时区)
+    - [ ] 写入 DateTimeOriginal / CreateDate
+    - [ ] 写入 OffsetTime 时区信息
+    - [ ] 支持对 X 在2026.12月取消掉视频文件创建时间的问题写入时间
+- [ ] 新功能 `addButtonToMedia` 增加 [跳转/媒体/用户名] 选项
+  - [ ] [跳转]快速跳转帖子详情 [媒体]快速打开该用户的媒体页面 [用户名]用于显示
+  - [ ] 搜索时在每个媒体全部添加 `https://x.com/search?q=&src=typed_query&f=media`
+  - [ ] 在个人资料页的媒体页面只显示`跳转` 按钮
+  - [ ] 在设置里增加跳转方式 [当前页面/新窗口]  
+![ResizedImage_2026-12-16_02-44-02_5126.jpg](https://files.seeusercontent.com/2026/12/15/wEo9/ResizedImage_2026-12-16_02-44-02.jpg)
+
