@@ -64,6 +64,9 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/pornhub-download">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/528800">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/pornhub-download/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ Pornhub Video one-click download Change log</strong></h1>
+<h3><strong>📅 2026.12.16.1</strong></h3>
+<p><strong>New</strong>: Add publisher name to file name<br></p>
+<hr />
 <h3><strong>📅 2026.12.12.1</strong></h3>
 <p><strong>New</strong>: Sort clarity from high to low，Link text automatically selected<br></p>
 <hr />

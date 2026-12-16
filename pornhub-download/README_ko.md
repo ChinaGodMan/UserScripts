@@ -64,6 +64,9 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/pornhub-download">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/528800">Greasy
             Fork</a></p><details><summary style="color:#FFD700">기록 업데이트</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/pornhub-download/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ Pornhub 비디오 원클릭 다운로드 변경 로그</strong></h1>
+<h3><strong>📅 2026.12.16.1</strong></h3>
+<p><strong>새로운</strong>: 파일 이름에 게시자 이름 추가<br></p>
+<hr />
 <h3><strong>📅 2026.12.12.1</strong></h3>
 <p><strong>새로운</strong>: 선명도를 높은 것에서 낮은 것 순으로 정렬합니다.，링크 텍스트가 자동으로 선택됨<br></p>
 <hr />

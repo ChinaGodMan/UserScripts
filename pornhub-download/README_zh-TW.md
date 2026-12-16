@@ -64,6 +64,9 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/pornhub-download">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/528800">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新記錄</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/pornhub-download/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️ Pornhub 影片一鍵下載 更新日誌</strong></h1>
+<h3><strong>📅 2026.12.16.1</strong></h3>
+<p><strong>新增</strong>: 檔案名稱增加發布者名稱<br></p>
+<hr />
 <h3><strong>📅 2026.12.12.1</strong></h3>
 <p><strong>新增</strong>: 清晰度由高到低排序，連結文字自動選中<br></p>
 <hr />
