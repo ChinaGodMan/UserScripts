@@ -100,7 +100,7 @@
 // @compatible         opera
 // @compatible         safari
 // @compatible         kiwi
-// @version            2026.12.12.1
+// @version            2026.12.16.1
 // @created            2025-03-05 01:45:13
 // @modified           2025-03-05 01:45:13
 // ==/UserScript==
@@ -411,7 +411,14 @@ https://greasyfork.org/zh-CN/scripts/551131
     function sanitizeTitle() {
         var title = document.title
         title = title.replace(/- Pornhub\.com/, '')
+        const modelName = getModelName()
+        if (modelName) title = `[${modelName}] ${title}`
         return title.replace(/[/:*?"<>|]/g, '_').trim()
+    }
+
+    function getModelName() {
+        const selectors = ['.userInfo .usernameWrap a.bolded','.userInfoContainer .usernameWrapper a[href]'] //第一个为pc, 第二个为手机布局
+        return document.querySelector(selectors.join(', '))?.textContent.trim() || null
     }
 
     //下载函数
