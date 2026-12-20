@@ -458,6 +458,65 @@ const TMD = (function () {
             let status_id = status && status.href.match(/\/status\/(\d+)/)
             return status_id ? status_id[1] : undefined
         },
+        createArticleDownloadButton: function (btn_group, status_id) {
+            let btn_share = btn_group.querySelector('[data-engagement-action="share"]')
+            let btn_down
+            if (btn_share && !is_tweetdeck) {
+                btn_down = btn_share.cloneNode(true)
+                btn_share.parentElement.insertBefore(btn_down, btn_share.nextSibling)
+            } else {
+                const lastBtn = Array.from(btn_group.querySelectorAll(':scope>div>div, li.tweet-action-item>a, li.tweet-detail-action-item>a')).pop()
+                if (!lastBtn || !lastBtn.parentNode) return null
+                btn_share = lastBtn.parentNode
+                btn_down = btn_share.cloneNode(true)
+                btn_group.insertBefore(btn_down, btn_share)
+            }
+            btn_down.setAttribute('data-tmd-article-download', 'true')
+            let btn_down_button = btn_down.querySelector('button')
+            if (btn_down_button) {
+                ['disabled', 'aria-expanded', 'aria-haspopup', 'aria-describedby', 'data-slot', 'data-base-ui-tooltip-trigger', 'id']
+                    .forEach(attr => btn_down_button.removeAttribute(attr))
+                btn_down_button.setAttribute('type', 'button')
+            }
+            btn_down.removeAttribute('data-engagement-action')
+            if (is_tweetdeck) {
+                btn_down.firstElementChild.innerHTML = '<svg viewBox="0 0 24 24" style="width: 18px; height: 18px;">' + this.svg + '</svg>'
+                btn_down.firstElementChild.removeAttribute('rel')
+                btn_down.classList.replace('pull-left', 'pull-right')
+            } else {
+                const svgEl = btn_down.querySelector('svg')
+                if (svgEl) svgEl.innerHTML = this.svg
+            }
+            let is_exist = history.indexOf(status_id) >= 0
+            let label = is_exist ? lang.completed : lang.download
+            this.status(btn_down, 'tmd-down')
+            this.status(btn_down, is_exist ? 'completed' : 'download', label)
+            if (btn_down_button) btn_down_button.setAttribute('aria-label', label)
+            btn_down.onclick = e => {
+                e.preventDefault()
+                e.stopPropagation()
+                this.click(btn_down, status_id, is_exist)
+            }
+            return btn_down
+        },
+        addPhotoOverlayButtons: function (imgs, status_id) {
+            imgs.forEach(img => {
+                if (img.parentNode.querySelector('.tmd-img')) return
+                let index = img.href.match(/\/photo\/(\d+)/)
+                index = index ? index[1] : undefined
+                let is_exist = history.indexOf(status_id) >= 0
+                let btn_down = document.createElement('div')
+                btn_down.innerHTML = '<div><div><svg viewBox="0 0 24 24" style="width: 18px; height: 18px;">' + this.svg + '</svg></div></div>'
+                btn_down.classList.add('tmd-down', 'tmd-img')
+                this.status(btn_down, 'download')
+                img.parentNode.appendChild(btn_down)
+                btn_down.onclick = e => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    this.click(btn_down, status_id, is_exist, index)
+                }
+            })
+        },
         addButtonTo: function (article) {
             if (article.querySelector('[data-tmd-article-download]')) return
             let media_selector = [
@@ -475,49 +534,8 @@ const TMD = (function () {
             let btn_group = Array.from(article.querySelectorAll('div[role="group"]')).find(group => group.querySelector('[data-engagement-action="share"], [data-engagement-action="reply"]'))
                 || article.querySelector('div[role="group"]:last-of-type, ul.tweet-actions, ul.tweet-detail-actions')
             if (media && status_id && btn_group) {
-                let btn_share = btn_group.querySelector('[data-engagement-action="share"]')
-                let btn_down
-                if (btn_share && !is_tweetdeck) {
-                    btn_down = btn_share.cloneNode(true)
-                    btn_share.parentElement.insertBefore(btn_down, btn_share.nextSibling)
-                } else {
-                    const lastBtn = Array.from(btn_group.querySelectorAll(':scope>div>div, li.tweet-action-item>a, li.tweet-detail-action-item>a')).pop()
-                    if (!lastBtn || !lastBtn.parentNode) return
-                    btn_share = lastBtn.parentNode
-                    btn_down = btn_share.cloneNode(true)
-                    btn_group.insertBefore(btn_down, btn_share)
-                }
-                btn_down.setAttribute('data-tmd-article-download', 'true')
-                let btn_down_button = btn_down.querySelector('button')
-                if (btn_down_button) {
-                    btn_down_button.removeAttribute('disabled')
-                    btn_down_button.removeAttribute('aria-expanded')
-                    btn_down_button.removeAttribute('aria-haspopup')
-                    btn_down_button.removeAttribute('aria-describedby')
-                    btn_down_button.removeAttribute('data-slot')
-                    btn_down_button.removeAttribute('data-base-ui-tooltip-trigger')
-                    btn_down_button.removeAttribute('id')
-                    btn_down_button.setAttribute('type', 'button')
-                }
-                btn_down.removeAttribute('data-engagement-action')
-                if (is_tweetdeck) {
-                    btn_down.firstElementChild.innerHTML = '<svg viewBox="0 0 24 24" style="width: 18px; height: 18px;">' + this.svg + '</svg>'
-                    btn_down.firstElementChild.removeAttribute('rel')
-                    btn_down.classList.replace('pull-left', 'pull-right')
-                } else {
-                    const svgEl = btn_down.querySelector('svg')
-                    if (svgEl) svgEl.innerHTML = this.svg
-                }
-                let is_exist = history.indexOf(status_id) >= 0
-                let label = is_exist ? lang.completed : lang.download
-                this.status(btn_down, 'tmd-down')
-                this.status(btn_down, is_exist ? 'completed' : 'download', label)
-                if (btn_down_button) btn_down_button.setAttribute('aria-label', label)
-                btn_down.onclick = e => {
-                    e.preventDefault()
-                    e.stopPropagation()
-                    this.click(btn_down, status_id, is_exist)
-                }
+                const btn_down = this.createArticleDownloadButton(btn_group, status_id)
+                if (!btn_down) return
                 if (show_sensitive) {
                     let btn_show = article.querySelector('div[aria-labelledby] div[role="button"][tabindex="0"]:not([data-testid]) > div[dir] > span > span')
                     if (btn_show) btn_show.click()
@@ -525,22 +543,7 @@ const TMD = (function () {
             }
             let imgs = article.querySelectorAll('a[href*="/photo/"]')
             if (imgs.length > 1 && btn_group) {
-                imgs.forEach(img => {
-                    if (img.parentNode.querySelector('.tmd-img')) return
-                    let index = img.href.match(/\/photo\/(\d+)/)
-                    index = index ? index[1] : undefined
-                    let is_exist = history.indexOf(status_id) >= 0
-                    let btn_down = document.createElement('div')
-                    btn_down.innerHTML = '<div><div><svg viewBox="0 0 24 24" style="width: 18px; height: 18px;">' + this.svg + '</svg></div></div>'
-                    btn_down.classList.add('tmd-down', 'tmd-img')
-                    this.status(btn_down, 'download')
-                    img.parentNode.appendChild(btn_down)
-                    btn_down.onclick = e => {
-                        e.preventDefault()
-                        e.stopPropagation()
-                        this.click(btn_down, status_id, is_exist, index)
-                    }
-                })
+                this.addPhotoOverlayButtons(imgs, status_id)
             }
             if (article.querySelector('[data-tmd-article-download]') || imgs.length > 1 && status_id && btn_group) article.dataset.detected = 'true'
         },
@@ -697,6 +700,47 @@ const TMD = (function () {
                 })
             })
         },
+        resolveTargetTweet: async function (json) {
+            const origMedias = getMediasFromResult(json)
+            const quotedResult = unwrapTweet(json?.quoted_status_result?.result)
+            const quotedMedias = getMediasFromResult(quotedResult)
+            if (origMedias && quotedMedias) {
+                const origU = getUserFromResult(json)
+                const quotU = getUserFromResult(quotedResult)
+                const choice = await this.selectTweetDialog(`${origU.name} @${origU.screen_name}`, `${quotU.name} @${quotU.screen_name}`)
+                if (!choice) return null
+                return choice === 'quoted' ? quotedResult : json
+            }
+            return !origMedias && quotedMedias ? quotedResult : json
+        },
+        resolveMediaUrl: function (media) {
+            if (media.type == 'photo') return media.media_url_https + ':orig'
+            const mp4Variants = (media.video_info?.variants || [])
+                .filter(n => n.content_type == 'video/mp4')
+                .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))
+            if (!mp4Variants.length) throw new Error('No downloadable MP4 stream found')
+            return mp4Variants[0].url
+        },
+        buildDownloadTasks: function (medias, out, info, index) {
+            const baseTemplate = out.replace(/\.?\{file-ext\}/, '')
+            const tasks = medias.map((media, i) => {
+                info.url = this.resolveMediaUrl(media)
+                info.file = info.url.split('/').pop().split(/[:?]/).shift()
+                info['file-name'] = info.file.split('.').shift()
+                info['file-ext'] = info.file.split('.').pop()
+                info['file-type'] = media.type.replace('animated_', '')
+                const indexSuffix = (medias.length > 1 || index) && !out.match('{file-name}') ? '-' + (index ? index - 1 : i) : ''
+                info.out = buildSafeFilename(baseTemplate, info, `${indexSuffix}.${info['file-ext']}`)
+                return { url: info.url, name: info.out }
+            })
+            let zipFileName
+            if (tasks.length > 1) {
+                const uniqueTypes = [...new Set(medias.map(m => m.type.replace('animated_', '')))]
+                const zipInfo = { ...info, 'file-type': uniqueTypes.length === 1 ? uniqueTypes[0] : 'media' }
+                zipFileName = buildSafeFilename(baseTemplate, zipInfo, '.zip')
+            }
+            return { tasks, zipFileName }
+        },
         click: async function (btn, status_id, is_exist, index) {
             if (btn.classList.contains('loading')) return
             this.status(btn, 'loading')
@@ -704,102 +748,50 @@ const TMD = (function () {
                 let out = (await GM_getValue('filename', filename)).split('\n').join('')
                 let save_history = await GM_getValue('save_history', true)
                 let json = await this.fetchJson(status_id)
-
-                // 解包并分别检测原推文和引用推文的媒体
-                const origMedias = getMediasFromResult(json)
-                const quotedResult = unwrapTweet(json?.quoted_status_result?.result)
-                const quotedMedias = getMediasFromResult(quotedResult)
-
-                let selectedResult = json
-                if (origMedias && quotedMedias) {
-                    // 仅当原推文和引用推文同时包含媒体时，才弹窗让用户选择
-                    const origU = getUserFromResult(json)
-                    const quotU = getUserFromResult(quotedResult)
-                    let originalUser = `${origU.name} @${origU.screen_name}`
-                    let quotedUser = `${quotU.name} @${quotU.screen_name}`
-
-                    let choice = await this.selectTweetDialog(originalUser, quotedUser)
-                    if (!choice) {
-                        this.status(btn, 'download', lang.download)
-                        return // 用户取消选择
-                    }
-                    selectedResult = choice === 'quoted' ? quotedResult : json
-                } else if (!origMedias && quotedMedias) {
-                    // 只有引用推文含媒体时直接下载引用推文，无需无效弹窗
-                    selectedResult = quotedResult
+                let selectedResult = await this.resolveTargetTweet(json)
+                if (!selectedResult) {
+                    this.status(btn, 'download', lang.download)
+                    return
                 }
 
                 let tweet = selectedResult?.legacy
                 let user = getUserFromResult(selectedResult)
                 let medias = getMediasFromResult(selectedResult)
                 if (!medias) {
-                    if (selectedResult?.card || json?.card) {
-                        this.status(btn, 'failed', 'This tweet contains a link, which is not supported by this script.')
-                    } else {
-                        this.status(btn, 'failed', 'MEDIA_NOT_FOUND')
-                    }
+                    const msg = selectedResult?.card || json?.card
+                        ? 'This tweet contains a link, which is not supported by this script.'
+                        : 'MEDIA_NOT_FOUND'
+                    this.status(btn, 'failed', msg)
                     return
                 }
 
-                let target_status_id = selectedResult?.rest_id || tweet?.id_str || status_id
                 let dtMatch = out.match(/\{date-time(?:-local)?:([^{}]+)\}/)
                 let datetime = dtMatch ? dtMatch[1].replace(/[\\/|<>*?:"]/g, v => invalid_chars[v]) : 'YYYYMMDD-hhmmss'
-                let info = {}
-                info['status-id'] = target_status_id
-                info['user-name'] = sanitizeText(user.name, true)
-                info['user-id'] = user.screen_name
-                info['date-time'] = this.formatDate(tweet.created_at, datetime)
-                info['date-time-local'] = this.formatDate(tweet.created_at, datetime, true)
-                info['full-text'] = sanitizeText(getFullTextFromResult(selectedResult), false)
+                let info = {
+                    'status-id': selectedResult?.rest_id || tweet?.id_str || status_id,
+                    'user-name': sanitizeText(user.name, true),
+                    'user-id': user.screen_name,
+                    'date-time': this.formatDate(tweet.created_at, datetime),
+                    'date-time-local': this.formatDate(tweet.created_at, datetime, true),
+                    'full-text': sanitizeText(getFullTextFromResult(selectedResult), false)
+                }
 
                 if (index) {
                     const picked = medias[index - 1]
                     medias = picked ? [picked] : []
                 }
-                if (medias.length > 0) {
-                    const baseTemplate = out.replace(/\.?\{file-ext\}/, '')
-                    let tasks = medias.map((media, i) => {
-                        let mediaUrl
-                        if (media.type == 'photo') {
-                            mediaUrl = media.media_url_https + ':orig'
-                        } else {
-                            const mp4Variants = (media.video_info?.variants || [])
-                                .filter(n => n.content_type == 'video/mp4')
-                                .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))
-                            if (!mp4Variants.length) throw new Error('No downloadable MP4 stream found')
-                            mediaUrl = mp4Variants[0].url
-                        }
-                        info.url = mediaUrl
-                        info.file = info.url.split('/').pop().split(/[:?]/).shift()
-                        info['file-name'] = info.file.split('.').shift()
-                        info['file-ext'] = info.file.split('.').pop()
-                        info['file-type'] = media.type.replace('animated_', '')
-                        const indexSuffix = (medias.length > 1 || index) && !out.match('{file-name}') ? '-' + (index ? index - 1 : i) : ''
-                        const suffix = `${indexSuffix}.${info['file-ext']}`
-                        info.out = buildSafeFilename(baseTemplate, info, suffix)
-                        return { url: info.url, name: info.out }
-                    })
-
-                    // 生成更干净的 ZIP 文件名（不带首个文件的 -0.jpg 后缀）
-                    let zipFileName
-                    if (tasks.length > 1) {
-                        const uniqueTypes = [...new Set(medias.map(m => m.type.replace('animated_', '')))]
-                        const zipInfo = {
-                            ...info,
-                            'file-type': uniqueTypes.length === 1 ? uniqueTypes[0] : 'media'
-                        }
-                        zipFileName = buildSafeFilename(baseTemplate, zipInfo, '.zip')
-                    }
-
-                    const historyMeta = {
-                        user_name: user.name,
-                        screen_name: user.screen_name,
-                        full_text: getFullTextFromResult(selectedResult)
-                    }
-                    this.downloader.add(tasks, btn, save_history, is_exist, status_id, await GM_getValue('enable_packaging', true), zipFileName, historyMeta)
-                } else {
+                if (!medias.length) {
                     this.status(btn, 'failed', 'MEDIA_NOT_FOUND')
+                    return
                 }
+
+                const { tasks, zipFileName } = this.buildDownloadTasks(medias, out, info, index)
+                const historyMeta = {
+                    user_name: user.name,
+                    screen_name: user.screen_name,
+                    full_text: getFullTextFromResult(selectedResult)
+                }
+                this.downloader.add(tasks, btn, save_history, is_exist, status_id, await GM_getValue('enable_packaging', true), zipFileName, historyMeta)
             } catch (err) {
                 console.error('[TMD] Download error:', err)
                 this.status(btn, 'failed', err?.message || 'Download failed')
