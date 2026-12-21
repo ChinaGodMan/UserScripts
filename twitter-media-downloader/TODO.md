@@ -3,8 +3,8 @@
 ## 脚本待解决
 
 - [ ] 修复 `相片區的"Always show sensitive content (始終顯示敏感內容)"功能會失效` GreasyFork [#345706](https://greasyfork.org/zh-CN/scripts/529453/discussions/345706)
-- [ ] 修复 `在回复的推文详情页下载其他关联推文会错误下载本详情的图片` GitHub [#301](https://github.com/ChinaGodMan/UserScripts/issues/301)
-- [ ] 修复 `进度条下载失败任务会造成在等待和失败两个状态同时更新，还会显示成负数`
+- [x] 修复 `在回复的推文详情页下载其他关联推文会错误下载本详情的图片` GitHub [#301](https://github.com/ChinaGodMan/UserScripts/issues/301) 新版本[2026.12.2]于[#391](https://github.com/ChinaGodMan/UserScripts/pull/391)解决问题
+- [x] 修复 `进度条下载失败任务会造成在等待和失败两个状态同时更新，还会显示成负数` 新版本[2026.12.2]于[#391](https://github.com/ChinaGodMan/UserScripts/pull/391)解决问题
 
 ---
 
