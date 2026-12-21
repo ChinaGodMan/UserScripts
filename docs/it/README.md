@@ -3255,6 +3255,7 @@ Per utilizzare qualsiasi script，Per prima cosa devi installare il browser **Ta
 <a href="https://github.com/ChinaGodMan" title="人民的勤务员"><img src="https://avatars.githubusercontent.com/u/96548841?v=4" width="42;" alt="人民的勤务员"/></a>
 <a href="https://github.com/MaMihLaPiNaTaPaI0" title="MaMihLaPiNaTaPaI0"><img src="https://avatars.githubusercontent.com/u/105922392?v=4" width="42;" alt="MaMihLaPiNaTaPaI0"/></a>
 <a href="https://github.com/Metric640" title="Metric"><img src="https://avatars.githubusercontent.com/u/2054928?v=4" width="42;" alt="Metric"/></a>
+<a href="https://github.com/darkkid0" title="darkkid"><img src="https://avatars.githubusercontent.com/u/17024064?v=4" width="42;" alt="darkkid"/></a>
 <a href="https://github.com/molanp" title="molanp"><img src="https://avatars.githubusercontent.com/u/104612722?v=4" width="42;" alt="molanp"/></a>
 <a href="https://github.com/Yoobohl" title="Yoobohl"><img src="https://avatars.githubusercontent.com/u/54564019?v=4" width="42;" alt="Yoobohl"/></a>
 <a href="https://github.com/MehdiMamas" title="Mehdi"><img src="https://avatars.githubusercontent.com/u/46635765?v=4" width="42;" alt="Mehdi"/></a>
