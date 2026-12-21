@@ -55,7 +55,7 @@
 <!--SHIELDS-END-->
 <!--HISTORY-->
 <center><div align="center">
-    <h1>Twitter Media Downloader (2026.11.30 Fixed)</h1>
+    <h1>Twitter Media Downloader (2026.12.21 Fixed)</h1>
     <p>「 Download videos/pictures with one click, and support automatic packaging as a ZIP file to download when batch downloads. Support new API interface 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
@@ -64,6 +64,35 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter media download Change log</strong></h1>
+<h3><strong>📅 2026.12.21.2</strong></h3>
+<h3>Modify content</h3>
+<h3>1. Fixed the issue where the file name of a single file download failed and became random. UUID question（association #365）</h3>
+<ul>
+<li><strong>reason</strong>：Multiple file packaging ZIP in africa Firefox Use in browser <code>fetch</code> + Homology <code>Blob</code> + <code>&lt;a download&gt;</code> download，Filename is always normal；And single file（and close packaged multiple files）call directly <code>GM_download</code>，In partial Grease Monkey download mode / Easily lost in browser environment <code>name</code> parameters and fall back to internal <code>blob:</code> URL of random UUID（like <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
+<li><strong>repair</strong>：No Firefox Under browser，Single file and do not package multiple files instead use and ZIP consistent <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> Download method；like <code>fetch</code> Exceptions automatically fall back to <code>GM_download</code>（Firefox Keep the original <code>GM_download</code> logic），At the same time, <code>URL.revokeObjectURL</code> Release delay extended to 60s Avoid interruptions in large file downloads。</li>
+</ul>
+<h3>2. Fix multiple hidden Bug</h3>
+<ul>
+<li><strong>Export Markdown history</strong>：Will <code>invalid_chars</code> Promoted to a shared variable within the module，repair <code>generateMarkdown</code> interim report <code>ReferenceError: invalid_chars is not defined</code> question；Tweet summaries are cached when the download is complete（<code>download_history_meta</code>，Clear simultaneously when clearing history），Prioritize reading the local cache when exporting，old record press 3 concurrent + 150ms Pull in batches at intervals，Single item deleted/Restricted tweets are automatically downgraded to link-only，avoid triggers <code>429</code> or abort the entire export。</li>
+<li><strong>Quote Tweets vs. Card Tweets</strong>：</li>
+<li>Increased quote tweets <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）Unpack。</li>
+<li>Only if the original tweet and quoted tweet<strong>at the same time</strong>Choose one of the pop-up windows only when media is included；If only the quoted tweet contains media, the quoted tweet will be downloaded directly.（and use the quote tweet <code>rest_id</code>）。</li>
+<li>Adjustment <code>card</code> Judgment order：First determine whether there is downloadable media，No longer accidentally kill media tweets that also have card fields；When there is indeed no media, it will prompt that the link card is not supported.。</li>
+<li><strong>Interface exception and progress bar count</strong>：</li>
+<li><code>fetchJson</code> complete <code>cookies.ct0</code> Null value check、HTTP Status code check and deleted/Restricted Tweet Handling；<code>click()</code> overall package <code>try/catch</code>，Correctly restore button state after failure and retry，No more stuck spinning in circles。</li>
+<li>repair <code>TODO.md</code> Progress bar failure count issue recorded in（ZIP Make up for failed pull <code>thread--</code>，The waiting number is changed to <code>Math.max(0, tasks.length - thread)</code>，No more negative numbers）。</li>
+<li><strong>The file name is the same as ZIP Naming optimization</strong>：</li>
+<li>compatible X new version <code>user_results.result.core</code> The username field is the same as <code>note_tweet</code> Long tweet text，Replenish <code>&lt;</code> <code>&gt;</code> and control character filtering。</li>
+<li>multiple files ZIP Remove the name of the first file <code>-0.jpg</code> redundant suffix（Same type as <code>..._photo.zip</code>，mixed media for <code>..._media.zip</code>）。</li>
+<li>For very long file names UTF-8 Byte-level safe truncation（limit 240 within bytes、Do not truncate Emoji agent pair、Prioritize compression <code>{full-text}</code> and retain the suffix with <code>status-id</code>），Also prevent file names from ending with <code>.</code> Begin as a hidden file。</li>
+</ul>
+<h2>Verification status</h2>
+<ul>
+<li>Already in X Page actual test single video/Single picture/multiple files ZIP download，File names are back to normal。</li>
+<li>Passed the warehouse <code>npm run lint</code>（ESLint）and end newline check。</li>
+<li>Single file passed、quote tweet、card tweets、<code>429</code> Exception recovery、mix ZIP name、Long Chinese truncation and Markdown History export simulation test。</li>
+</ul>
+<hr />
 <h2><strong>📅 2026.11.30.1</strong></h2>
 <p><strong>repair</strong>: 🔨 because X Update web page style，Synchronous update script <a href="https://github.com/Peter-JXL">Peter-JXL</a>fixed in<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
 <hr />

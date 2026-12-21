@@ -55,7 +55,7 @@
 <!--SHIELDS-END-->
 <!--HISTORY-->
 <center><div align="center">
-    <h1>트위터 미디어 다운로드 (2026.11.30 고정)</h1>
+    <h1>트위터 미디어 다운로드 (2026.12.21 고정)</h1>
     <p>「 한 번의 클릭으로 비디오/사진을 다운로드하고 배치 다운로드 할 때 다운로드 할 수있는 zip 파일로 자동 포장을 지원하십시오. 새로운 API 인터페이스를 지원합니다 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
@@ -64,6 +64,35 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">기록 업데이트</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 미디어 다운로드 변경 로그</strong></h1>
+<h3><strong>📅 2026.12.21.2</strong></h3>
+<h3>콘텐츠 수정</h3>
+<h3>1. 단일 파일 다운로드 시 파일명이 실패하여 랜덤해지는 문제를 수정하였습니다. UUID 질문（협회 #365）</h3>
+<ul>
+<li><strong>이유</strong>：다중 파일 패키징 ZIP 아프리카에서 Firefox 브라우저에서 사용 <code>fetch</code> + 상동성 <code>Blob</code> + <code>&lt;a download&gt;</code> 다운로드，파일 이름은 항상 정상입니다；그리고 단일 파일（패키지된 여러 파일을 닫습니다.）직접 전화하다 <code>GM_download</code>，부분 그리스 몽키 다운로드 모드에서 / 브라우저 환경에서 쉽게 잃음 <code>name</code> 매개변수를 사용하고 내부로 돌아갑니다. <code>blob:</code> URL 무작위의 UUID（좋다 <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
+<li><strong>수리하다</strong>：아니요 Firefox 브라우저 아래，단일 파일을 사용하고 여러 파일을 패키지하지 말고 대신 ZIP 일관된 <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> 다운로드 방법；좋다 <code>fetch</code> 예외는 자동으로 다음으로 대체됩니다. <code>GM_download</code>（Firefox 원본을 유지하세요 <code>GM_download</code> 논리），동시에, <code>URL.revokeObjectURL</code> 출시 지연이 다음으로 연장되었습니다. 60s 대용량 파일 다운로드 시 중단 방지。</li>
+</ul>
+<h3>2. 숨겨진 여러 개 수정 Bug</h3>
+<ul>
+<li><strong>내보내다 Markdown 역사</strong>：할 것이다 <code>invalid_chars</code> 모듈 내에서 공유 변수로 승격됨，수리하다 <code>generateMarkdown</code> 중간보고 <code>ReferenceError: invalid_chars is not defined</code> 질문；다운로드가 완료되면 트윗 요약이 캐시됩니다.（<code>download_history_meta</code>，기록 삭제시 동시에 삭제），내보낼 때 로컬 캐시 읽기 우선순위 지정，오래된 레코드 프레스 3 경쟁 상대 + 150ms 간격을 두고 일괄적으로 가져오기，단일 항목이 삭제되었습니다./제한된 트윗은 자동으로 링크 전용으로 다운그레이드됩니다.，방아쇠를 피하다 <code>429</code> 또는 전체 내보내기를 중단합니다.。</li>
+<li><strong>인용 트윗과 카드 트윗 비교</strong>：</li>
+<li>인용 트윗 증가 <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）짐 등에서 꺼내다。</li>
+<li>원본 트윗과 인용 트윗만 해당<strong>동시에</strong>미디어가 포함된 경우에만 팝업 창 중 하나를 선택하세요.；인용된 트윗에만 미디어가 포함된 경우 인용된 트윗이 직접 다운로드됩니다.（그리고 인용 트윗을 사용해 보세요 <code>rest_id</code>）。</li>
+<li>조정 <code>card</code> 판결명령：먼저 다운로드 가능한 미디어가 있는지 확인하세요.，더 이상 카드 필드가 있는 미디어 트윗을 실수로 삭제하지 않습니다.；실제로 미디어가 없으면 링크 카드가 지원되지 않는다는 메시지가 표시됩니다.。</li>
+<li><strong>인터페이스 예외 및 진행률 표시줄 수</strong>：</li>
+<li><code>fetchJson</code> 완벽한 <code>cookies.ct0</code> Null 값 확인、HTTP 상태코드 확인 및 삭제/제한된 트윗 처리；<code>click()</code> 전체 패키지 <code>try/catch</code>，실패 후 버튼 상태를 올바르게 복원하고 다시 시도하세요.，더 이상 원을 그리며 맴돌지 마세요.。</li>
+<li>수리하다 <code>TODO.md</code> 진행률 표시줄 실패 횟수 문제가 기록되었습니다.（ZIP 실패한 풀을 보충하세요 <code>thread--</code>，대기번호는 다음으로 변경됩니다. <code>Math.max(0, tasks.length - thread)</code>，더 이상 음수는 없습니다）。</li>
+<li><strong>파일명은 와 같습니다 ZIP 명명 최적화</strong>：</li>
+<li>호환 가능 X 새 버전 <code>user_results.result.core</code> 사용자 이름 필드는 다음과 같습니다. <code>note_tweet</code> 긴 트윗 텍스트，다시 채우다 <code>&lt;</code> <code>&gt;</code> 및 제어 문자 필터링。</li>
+<li>여러 파일 ZIP 첫 번째 파일의 이름을 제거하십시오. <code>-0.jpg</code> 중복 접미사（다음과 같은 유형 <code>..._photo.zip</code>，혼합 매체 <code>..._media.zip</code>）。</li>
+<li>매우 긴 파일 이름의 경우 UTF-8 바이트 수준의 안전한 자르기（한계 240 바이트 이내、자르지 않음 Emoji 에이전트 쌍、압축 우선순위 <code>{full-text}</code> 접미사를 유지합니다. <code>status-id</code>），또한 파일 이름이 다음으로 끝나지 않도록 하십시오. <code>.</code> 숨겨진 파일로 시작。</li>
+</ul>
+<h2>확인 상태</h2>
+<ul>
+<li>이미 있음 X 페이지 실제 테스트 싱글 영상/단일 사진/여러 파일 ZIP 다운로드，파일 이름이 정상으로 돌아왔습니다.。</li>
+<li>창고를 통과했습니다 <code>npm run lint</code>（ESLint）개행 검사를 종료합니다。</li>
+<li>단일 파일이 통과됨、트윗을 인용하다、카드 트윗、<code>429</code> 예외 복구、혼합 ZIP 이름、긴 중국어 잘림 및 Markdown 이력 내보내기 시뮬레이션 테스트。</li>
+</ul>
+<hr />
 <h2><strong>📅 2026.11.30.1</strong></h2>
 <p><strong>수리하다</strong>: 🔨 왜냐하면 X 웹페이지 스타일 업데이트，동기 업데이트 스크립트 <a href="https://github.com/Peter-JXL">Peter-JXL</a>고정<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
 <hr />

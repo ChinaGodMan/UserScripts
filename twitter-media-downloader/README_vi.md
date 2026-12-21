@@ -55,7 +55,7 @@
 <!--SHIELDS-END-->
 <!--HISTORY-->
 <center><div align="center">
-    <h1>Tải xuống phương tiện truyền thông Twitter (2026.11.30 đã sửa)</h1>
+    <h1>Tải xuống phương tiện truyền thông Twitter (2026.12.21 đã sửa)</h1>
     <p>「 Tải xuống video/hình ảnh chỉ bằng một cú nhấp chuột và hỗ trợ bao bì tự động dưới dạng tệp zip để tải xuống khi tải xuống hàng loạt. Hỗ trợ giao diện API mới 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
@@ -64,6 +64,35 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Cập nhật bản ghi</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter tải xuống phương tiện Nhật ký thay đổi</strong></h1>
+<h3><strong>📅 2026.12.21.2</strong></h3>
+<h3>Sửa đổi nội dung</h3>
+<h3>1. Đã khắc phục sự cố trong đó tên tệp của một lần tải xuống tệp không thành công và trở thành ngẫu nhiên. UUID câu hỏi（sự kết hợp #365）</h3>
+<ul>
+<li><strong>lý do</strong>：Đóng gói nhiều tập tin ZIP ở Châu Phi Firefox Sử dụng trong trình duyệt <code>fetch</code> + Tương đồng <code>Blob</code> + <code>&lt;a download&gt;</code> tải về，Tên file luôn bình thường；Và tập tin duy nhất（và đóng nhiều tập tin được đóng gói）gọi trực tiếp <code>GM_download</code>，Ở chế độ tải xuống một phần Grease Monkey / Dễ bị mất trong môi trường trình duyệt <code>name</code> các tham số và quay trở lại nội bộ <code>blob:</code> URL ngẫu nhiên UUID（giống <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
+<li><strong>Sửa chữa</strong>：KHÔNG Firefox Dưới trình duyệt，Một tệp duy nhất và không đóng gói nhiều tệp thay vào đó hãy sử dụng và ZIP nhất quán <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> Phương pháp tải xuống；giống <code>fetch</code> Các ngoại lệ tự động quay trở lại <code>GM_download</code>（Firefox Giữ bản gốc <code>GM_download</code> logic），Đồng thời, <code>URL.revokeObjectURL</code> Độ trễ phát hành kéo dài đến 60s Tránh gián đoạn khi tải xuống tệp lớn。</li>
+</ul>
+<h3>2. Sửa nhiều ẩn Bug</h3>
+<ul>
+<li><strong>Xuất khẩu Markdown lịch sử</strong>：Sẽ <code>invalid_chars</code> Được thăng cấp thành một biến được chia sẻ trong mô-đun，Sửa chữa <code>generateMarkdown</code> báo cáo tạm thời <code>ReferenceError: invalid_chars is not defined</code> câu hỏi；Tóm tắt Tweet được lưu trữ khi quá trình tải xuống hoàn tất（<code>download_history_meta</code>，Xóa đồng thời khi xóa lịch sử），Ưu tiên đọc bộ đệm cục bộ khi xuất，máy ghi âm cũ 3 đồng thời + 150ms Kéo theo từng đợt，Đã xóa một mục/Các tweet bị hạn chế sẽ tự động bị hạ cấp xuống chỉ có liên kết，tránh các tác nhân <code>429</code> hoặc hủy bỏ toàn bộ quá trình xuất。</li>
+<li><strong>Tweet trích dẫn so với Tweet thẻ</strong>：</li>
+<li>Tăng tweet trích dẫn <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）Giải nén。</li>
+<li>Chỉ khi tweet gốc và tweet được trích dẫn<strong>cùng lúc</strong>Chỉ chọn một trong các cửa sổ bật lên khi có phương tiện；Nếu chỉ tweet được trích dẫn chứa phương tiện thì tweet được trích dẫn sẽ được tải xuống trực tiếp.（và sử dụng trích dẫn tweet <code>rest_id</code>）。</li>
+<li>Điều chỉnh <code>card</code> Lệnh xét xử：Trước tiên hãy xác định xem có phương tiện có thể tải xuống hay không，Không còn vô tình giết chết các tweet phương tiện cũng có trường thẻ；Khi thực sự không có phương tiện, nó sẽ nhắc rằng thẻ liên kết không được hỗ trợ.。</li>
+<li><strong>Ngoại lệ giao diện và số thanh tiến trình</strong>：</li>
+<li><code>fetchJson</code> hoàn thành <code>cookies.ct0</code> Kiểm tra giá trị null、HTTP Kiểm tra và xóa mã trạng thái/Xử lý Tweet bị hạn chế；<code>click()</code> gói tổng thể <code>try/catch</code>，Khôi phục chính xác trạng thái nút sau khi thất bại và thử lại，Không còn bị mắc kẹt khi quay vòng tròn。</li>
+<li>Sửa chữa <code>TODO.md</code> Vấn đề về số lần lỗi trên thanh tiến trình được ghi lại trong（ZIP Bù đắp cho lần kéo không thành công <code>thread--</code>，Số chờ được đổi thành <code>Math.max(0, tasks.length - thread)</code>，Không còn số âm）。</li>
+<li><strong>Tên tập tin giống như ZIP Tối ưu hóa việc đặt tên</strong>：</li>
+<li>tương thích X phiên bản mới <code>user_results.result.core</code> Trường tên người dùng giống như <code>note_tweet</code> Văn bản tweet dài，Bổ sung <code>&lt;</code> <code>&gt;</code> và điều khiển lọc ký tự。</li>
+<li>nhiều tập tin ZIP Xóa tên của tập tin đầu tiên <code>-0.jpg</code> hậu tố dư thừa（Cùng loại với <code>..._photo.zip</code>，phương tiện truyền thông hỗn hợp cho <code>..._media.zip</code>）。</li>
+<li>Đối với tên tập tin rất dài UTF-8 Cắt ngắn an toàn ở cấp độ byte（giới hạn 240 trong byte、Đừng cắt ngắn Emoji cặp đại lý、Ưu tiên nén <code>{full-text}</code> và giữ lại hậu tố với <code>status-id</code>），Đồng thời ngăn tên tệp kết thúc bằng <code>.</code> Bắt đầu như một tập tin ẩn。</li>
+</ul>
+<h2>Trạng thái xác minh</h2>
+<ul>
+<li>Đã có trong X Trang thử nghiệm thực tế video đơn/Hình ảnh đơn/nhiều tập tin ZIP tải về，Tên tập tin đã trở lại bình thường。</li>
+<li>Đã qua kho <code>npm run lint</code>（ESLint）và kết thúc kiểm tra dòng mới。</li>
+<li>Một tập tin đã được thông qua、trích dẫn tweet、tweet thẻ、<code>429</code> Phục hồi ngoại lệ、trộn ZIP tên、Tiếng Trung cắt ngắn và Markdown Kiểm tra mô phỏng xuất lịch sử。</li>
+</ul>
+<hr />
 <h2><strong>📅 2026.11.30.1</strong></h2>
 <p><strong>Sửa chữa</strong>: 🔨 bởi vì X Cập nhật kiểu trang web，Kịch bản cập nhật đồng bộ <a href="https://github.com/Peter-JXL">Peter-JXL</a>cố định trong<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
 <hr />
@@ -72,7 +101,7 @@
 <strong>ảnh chụp màn hình</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
 <hr />
 <h3><strong>📅 2025.04.28.1503</strong></h3>
-<p><strong>Sửa chữa</strong>: 2025.04.28,đã sửa<code>Api</code>Vấn đề không thể tải media bình thường sau khi vô hiệu hóa<br>
+<p><strong>Sửa chữa</strong>: 2025.04.28,đã sửa<code>Api</code>Vấn đề không thể tải media bình thường sau khi hết hiệu lực<br>
 <strong>Sửa chữa</strong>: Mã sửa lỗi đến từ GreasyFork người dùng<a href="https://greasyfork.org/users/1462596">goemon2017</a>được xuất bản<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
 <hr />
 <h3><strong>📅 2025.03.13.0544</strong></h3>
@@ -85,13 +114,13 @@
 <strong>Địa chỉ kiểm tra</strong>: <a href="https://x.com/elonmusk/status/1899865564773859555">Elon Musk</a> <br>
 <strong>Kiểm tra ảnh chụp màn hình</strong>: <img alt="el.png" src="https://s2.loli.net/2025/03/13/L5gcNm7XvAGxsnw.png" /> <br>
 <strong>Mới</strong>: Ảnh chụp màn hình xem trước hiển thị trong các bài đăng có chứa liên kết sẽ không được tải xuống,và thêm gợi ý <br> <img alt="link.png" src="https://s2.loli.net/2025/03/13/e4EsrYtjHXRzMTh.png" /> <br>
-<strong>Mới</strong>: Để trích xuất tập tin phương tiện khi trống,Báo cáo lỗi trực tiếp.<br></p>
+<strong>Mới</strong>: Để trích xuất tập tin phương tiện khi trống,Báo lỗi trực tiếp.<br></p>
 <hr />
 <h3><strong>📅 2025.03.11.0811</strong></h3>
 <p><strong>Mới</strong>: • Khi tải xuống hàng loạt,được đóng gói thành một zip tài liệu</p>
 <hr />
 <h3><strong>📅 2025.12.01.01</strong></h3>
-<p><strong>Mới</strong>: • Khi một tweet được phát hiện có chứa một tweet trích dẫn và tweet trích dẫn chứa phương tiện，Một hộp thoại bật lên cho phép người dùng chọn tải xuống tweet gốc hoặc phương tiện trích dẫn tweet đó. <a href="https://github.com/ChinaGodMan/UserScripts/pull/235">#235</a>  </p>
+<p><strong>Mới</strong>: • Khi một tweet được phát hiện có chứa một tweet trích dẫn và tweet trích dẫn chứa phương tiện truyền thông，Một hộp thoại bật lên cho phép người dùng chọn tải xuống tweet gốc hoặc phương tiện trích dẫn tweet đó. <a href="https://github.com/ChinaGodMan/UserScripts/pull/235">#235</a>  </p>
 <hr /></details>
     <img src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/stats/529453.png">
 </div></center>

@@ -55,7 +55,7 @@
 <!--SHIELDS-END-->
 <!--HISTORY-->
 <center><div align="center">
-    <h1>Twitter 媒体下载 (2026.11.30 修复)</h1>
+    <h1>Twitter 媒体下载 (2026.12.21 修复)</h1>
     <p>「 一键下载视频/图片,支持批量下载时自动打包为一个ZIP文件下载.支持新版API接口 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
@@ -64,6 +64,35 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h3><strong>📅 2026.12.21.2</strong></h3>
+<h3>修改内容</h3>
+<h3>1. 修复单文件下载文件名失效变成随机 UUID 的问题（关联 #365）</h3>
+<ul>
+<li><strong>原因</strong>：多文件打包 ZIP 在非 Firefox 浏览器中使用 <code>fetch</code> + 同源 <code>Blob</code> + <code>&lt;a download&gt;</code> 下载，文件名始终正常；而单文件（及关闭打包的多文件）直接调用 <code>GM_download</code>，在部分油猴下载模式 / 浏览器环境下容易丢失 <code>name</code> 参数并回退为内部 <code>blob:</code> URL 的随机 UUID（如 <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
+<li><strong>修复</strong>：非 Firefox 浏览器下，单文件与不打包多文件改为使用与 ZIP 一致的 <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> 方式下载；若 <code>fetch</code> 异常自动回退到 <code>GM_download</code>（Firefox 保持原 <code>GM_download</code> 逻辑），同时将 <code>URL.revokeObjectURL</code> 释放延迟延长至 60s 避免大文件下载中断。</li>
+</ul>
+<h3>2. 修复多项隐藏 Bug</h3>
+<ul>
+<li><strong>导出 Markdown 历史</strong>：将 <code>invalid_chars</code> 提升为模块内共享变量，修复 <code>generateMarkdown</code> 中报 <code>ReferenceError: invalid_chars is not defined</code> 的问题；下载完成时顺手缓存推文摘要（<code>download_history_meta</code>，清空历史时同步清除），导出时优先读取本地缓存，旧记录按 3 并发 + 150ms 间隔分批拉取，单条已删/受限推文自动降级为纯链接，避免触发 <code>429</code> 或中断整次导出。</li>
+<li><strong>引用推文与卡片推文</strong>：</li>
+<li>引用推文增加 <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）解包。</li>
+<li>仅当原推文和引用推文<strong>同时</strong>含媒体时才弹窗二选一；若只有引用推文含媒体则直接下载引用推文（并使用引用推文的 <code>rest_id</code>）。</li>
+<li>调整 <code>card</code> 判断顺序：先判断是否有可下载媒体，不再误杀同时带卡片字段的媒体推文；确实无媒体时再提示链接卡片不支持。</li>
+<li><strong>接口异常与进度条计数</strong>：</li>
+<li><code>fetchJson</code> 补齐 <code>cookies.ct0</code> 空值检查、HTTP 状态码检查与已删/受限推文处理；<code>click()</code> 整体包裹 <code>try/catch</code>，失败后正确恢复按钮状态并可重试，不再卡死转圈。</li>
+<li>修复 <code>TODO.md</code> 中记录的进度条失败计数问题（ZIP 拉取失败补上 <code>thread--</code>，等待数改为 <code>Math.max(0, tasks.length - thread)</code>，不再出现负数）。</li>
+<li><strong>文件名与 ZIP 命名优化</strong>：</li>
+<li>兼容 X 新版 <code>user_results.result.core</code> 用户名字段与 <code>note_tweet</code> 长推文正文，补充 <code>&lt;</code> <code>&gt;</code> 及控制字符过滤。</li>
+<li>多文件 ZIP 命名去除首个文件的 <code>-0.jpg</code> 冗余后缀（同类型如 <code>..._photo.zip</code>，混合媒体为 <code>..._media.zip</code>）。</li>
+<li>对超长文件名做 UTF-8 字节级安全截断（限制 240 字节内、不截断 Emoji 代理对、优先压缩 <code>{full-text}</code> 并保留后缀与 <code>status-id</code>），同时防止文件名以 <code>.</code> 开头变成隐藏文件。</li>
+</ul>
+<h2>验证情况</h2>
+<ul>
+<li>已在 X 页面实测单视频/单图/多文件 ZIP 下载，文件名均恢复正常。</li>
+<li>已通过仓库 <code>npm run lint</code>（ESLint）及末尾换行符检查。</li>
+<li>已通过单文件、引用推文、卡片推文、<code>429</code> 异常恢复、混合 ZIP 命名、长中文截断与 Markdown 历史导出模拟测试。</li>
+</ul>
+<hr />
 <h2><strong>📅 2026.11.30.1</strong></h2>
 <p><strong>修复</strong>: 🔨 因 X 更新网页样式，同步更新脚本 <a href="https://github.com/Peter-JXL">Peter-JXL</a>修复于<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
 <hr />
