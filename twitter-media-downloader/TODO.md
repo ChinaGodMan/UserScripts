@@ -13,7 +13,7 @@
 - [ ] 新功能 `Choose media quality for download 下载时选择媒体质量` GitHub [#381](https://github.com/ChinaGodMan/UserScripts/issues/381)
 - [ ] 对推文帖子中内容过滤（对出现的用户名 @xxxx 全部过滤掉）
 - [ ] 新功能 设置界面里面增加`{date-time-local}`
-- [ ] 新功能 `formatDate` 函数对返回的本地时间应增加对应时区偏移量方便文件名区分
+- [ ] 新功能 `formatDate` 函数对返回的本地系统时区时间字符串加上“L”
 - [ ] 新功能 `下载时对媒体写入EXIF信息`
   - [ ] 支持图片 EXIF（推文、作者、来源 URL）
   - [ ] 写入从 json 获取的推文日期(统一为用户时区)
@@ -27,3 +27,10 @@
   - [ ] 在设置里增加跳转方式 [当前页面/新窗口]  
 ![ResizedImage_2026-12-16_02-44-02_5126.jpg](https://files.seeusercontent.com/2026/12/15/wEo9/ResizedImage_2026-12-16_02-44-02.jpg)
 
+- [ ]新功能 UI 适配移动端
+- [ ]新功能 增加下载进度、历史查看 UI
+- [ ]新功能 考虑在本地存储的`meta`中写入更多的信息，例如[下载时间] [贴文标签] [推文的媒体统计(数量、类型)] [该用户总下载了多少次]
+- [ ] 从 json 中获取用户19位长uid(user_results)用于文件名，在前面添加“ID”用于区分帖子id(也可以进行短编码)
+  - [ ] 本地进行以键保存uid，键值以数组存放用户的`screen_name`,每次下载时写入
+    - [ ] 浏览用户界面时，显示出该用户记录过的历史`screen_name`，如果就一个且相同就不显示,方便对本地已经用`screen_name`创建的目录进行`screen_name`映射
+    - [ ] 以后分类照片就用长id创建目录，不用`screen_name`创建
