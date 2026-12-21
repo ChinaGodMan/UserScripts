@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 
 warn_only=0
+fix=0
 for arg in "$@"; do
   case "$arg" in
     --warn-only) warn_only=1 ;;
+    --fix) fix=1 ;;
     *) echo "未知参数：$arg" >&2; exit 2 ;;
   esac
 done
@@ -24,8 +26,13 @@ git ls-files -z | while IFS= read -r -d '' f; do
   [ -s "$f" ] || continue
   grep -Iq . "$f" || continue
   if [ -n "$(tail -c 1 "$f")" ]; then
-    echo "${flag}${label}：$f" >&2
-    echo x >> "$tmp"
+    if [ "$fix" -eq 1 ]; then
+      printf '\n' >> "$f"
+      echo "🔧 已修复：$f" >&2
+    else
+      echo "${flag}${label}：$f" >&2
+      echo x >> "$tmp"
+    fi
   fi
 done
 
@@ -38,4 +45,8 @@ if [ -s "$tmp" ]; then
   exit 1
 fi
 
-echo "✅ 所有被检查的文件均以换行符结尾。"
+if [ "$fix" -eq 1 ]; then
+  echo "✅ 修复完成，所有被检查的文件均以换行符结尾。" >&2
+else
+  echo "✅ 所有被检查的文件均以换行符结尾。"
+fi

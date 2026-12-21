@@ -7,4 +7,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Check EOF newline
-        run: bash .github/workflows/check-eof-newline.sh --warn-only
+        run: bash .github/workflows/check-eof-newline.sh
