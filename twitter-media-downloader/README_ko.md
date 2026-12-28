@@ -55,8 +55,8 @@
 <!--SHIELDS-END-->
 <!--HISTORY-->
 <center><div align="center">
-    <h1>트위터 미디어 다운로드 (2026.12.21 고정)</h1>
-    <p>「 한 번의 클릭으로 비디오/사진을 다운로드하고 배치 다운로드 할 때 다운로드 할 수있는 zip 파일로 자동 포장을 지원하십시오. 새로운 API 인터페이스를 지원합니다 」</p>
+    <h1>트위터 미디어 다운로드</h1>
+    <p>「 클릭 한 번으로 동영상과 사진 다운로드. ZIP 압축, 화질 선택, 다운로드 기록, EXIF/XMP 메타데이터, 사용자 지정 파일명, 인용 게시물 지원. 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
     <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%88%98">
@@ -64,6 +64,73 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">기록 업데이트</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 미디어 다운로드 변경 로그</strong></h1>
+<h3><strong>📅 2026.12.28.1</strong></h3>
+<h4>새로운 기능</h4>
+<p><strong>다운로드</strong></p>
+<ul>
+<li>다운로드 시 미디어 품질을 선택하세요.：매번 물어보세요（기본）/ 제일 높은 / 가운데 / 낮은（#381）</li>
+<li>원본 게시물과 인용 게시물 모두에 미디어가 포함된 경우，지원하다「모두 다운로드」</li>
+<li>동시 다운로드 수를 설정할 수 있습니다.（1–10，기본 5）</li>
+<li>진행 목록 다운로드：각 파일의 크기 표시、백분율 및 상태</li>
+<li>다운로드 기록：아바타 표시、사용자 이름、텍스트、미디어 수、다운로드 시간 및 게시물 링크</li>
+<li>다운로드 진행 상황을 열려면 왼쪽 하단에 있는 개수를 클릭하세요.；Oil Monkey 메뉴에서 직접 다운로드 기록을 엽니다.</li>
+<li>모든 작업이 완료되면 왼쪽 하단에 있는 카운트가 자동으로 숨겨집니다.（실패한 작업이 있을 때 유지）</li>
+<li>원본 게시물에 미디어가 없습니다.、인용글을 다운로드하는 경우에만，원본 게시물도 다운로드 완료로 표시될 수 있습니다.（기본적으로 활성화됨，동시에 켜야합니다「다운로드 기록 저장」）</li>
+<li>오른쪽 하단에 참조 화살표가 있는 완료 아이콘，직접 다운로드와 구별，페이지를 새로 고친 후 유지</li>
+<li>원본 게시물 기록은 다운로드 내역에 없으며, Markdown 내보내기에 표시됨</li>
+</ul>
+<p><strong>메타데이터</strong></p>
+<ul>
+<li>JPEG 쓰다 EXIF 그리고 XMP（텍스트、작가、소스 링크、미디어 마크업、게시 시간 및 시간대）</li>
+<li>MP4 쓰다 XMP；현지 시간만 2026-12-01 영상 제작 이후 작성된 글</li>
+<li>포토타임、비디오 시간、사진 트윗 정보、영상 트윗 정보를 별도로 켜고 끌 수 있습니다.</li>
+</ul>
+<p><strong>파일 이름</strong></p>
+<ul>
+<li>새 태그 추가：<code>{user-uid}</code>（가져오다 <code>ID</code> 접두사 사용자 절대 ID）、<code>{index}</code>、<code>{total}</code>、<code>{date_time}</code>、<code>{date_time_local}</code></li>
+<li><code>{file-type}</code> 표시 이름은 사용자 정의 가능（좋다 <code>photo</code> → <code>img</code>）</li>
+<li>게시물에 미디어가 하나만 있는 경우，<code>{index}</code> 구분 기호는 자동으로 생략됩니다.</li>
+<li>밑줄 친 시간 형식은 다음과 같습니다. <code>20230109_184238</code></li>
+<li>기본적으로 현지 시간이 추가됩니다. <code>L</code>，설정에서 끌 수 있습니다</li>
+<li><code>{full-text}</code> 자동 필터링 <code>@사용자 이름</code></li>
+<li>설정 인터페이스에서 파일 이름 실시간 미리보기</li>
+</ul>
+<p><strong>인터페이스</strong></p>
+<ul>
+<li>주제：시스템을 따르세요 / 어두운 / 연한 색（기본）</li>
+<li>화면에 맞게 인터페이스를 설정하세요.，통합된 팝업 창 스타일，열 때 배경이 스크롤되지 않습니다.</li>
+<li>미디어 페이지가 추가되었습니다.「게시물 열기」단추，미디어 검색 페이지도「사용자 미디어 페이지 열기」버튼 및 사용자 이름 라벨</li>
+<li>현재 페이지 / 새 창 바로가기 전환 버튼：미디어 페이지에만 표시됨，드래그 웰트 지원</li>
+</ul>
+<p><strong>국제화</strong></p>
+<ul>
+<li>새로운 인터페이스 텍스트는 영어를 지원합니다、일본어、简体中文、중국어 번체</li>
+<li>일련의 번역은 여러 언어 코드와 일치할 수 있습니다.</li>
+</ul>
+<h4>데이터 저장</h4>
+<ul>
+<li><code>download_history_meta</code> 새로운：다운로드 시간、메디아/사진/동영상/GIF 수량、아바타 링크、사용자는 절대적으로 ID</li>
+<li><code>download_history_meta</code> 새로운 <code>quote_only</code>、<code>quoted_id</code>：마크는 인용된 게시물의 원본 게시물만 다운로드했습니다.，인용 게시물을 기록하고 ID</li>
+<li>새로운 <code>user_screen_names</code>：확실히 사용자에 따라 ID 열쇠로，사용된 사용자 이름 기록</li>
+<li>새로운 설정 항목 추가 <code>mark_quote_source</code>，백업으로 내보내기 및 가져오기</li>
+</ul>
+<h4>의존하다</h4>
+<ul>
+<li>새로운 <code>@require https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js</code></li>
+</ul>
+<h4>수리하다</h4>
+<ul>
+<li>다운로드 버튼을 비디오 플레이어 컨트롤 스트립에 삽입할 수 있습니다.、재생 버튼을 가리는 문제</li>
+<li>상세페이지에서 영상 출처 링크가 현재 게시글로 착각될 수 있습니다. ID 질문</li>
+<li>세부정보 페이지의 기본 게시물 버튼을 사용하면 인용된 게시물을 가져올 수 있습니다. ID，이로 인해 메인 포스트 미디어를 다운로드할 수 없습니다.、선택창이 뜨지 않는 문제</li>
+<li>인용된 카드의 사진은 메인 게시물을 기반으로 할 수 있습니다. ID 다운로드 버튼 추가 문제</li>
+</ul>
+<h3>업그레이드 참고사항</h3>
+<ul>
+<li>파일 일련 번호는 다음에서 시작됩니다. <code>0</code> 시작改为从 <code>1</code> 开始，새로 다운로드한 파일 이름이 이전 버전과 일치하지 않습니다.</li>
+<li>인용된 게시물에서만 다운로드한 원본 게시물은 자동으로 표시되지 않습니다.，다운로드하려면 다시 클릭해야 합니다.</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.21.2</strong></h3>
 <h3>콘텐츠 수정</h3>
 <h3>1. 단일 파일 다운로드 시 파일명이 실패하여 랜덤해지는 문제를 수정하였습니다. UUID 질문（협회 #365）</h3>
@@ -88,7 +155,7 @@
 </ul>
 <h2>확인 상태</h2>
 <ul>
-<li>이미 있음 X 페이지 실제 테스트 싱글 영상/단일 사진/여러 파일 ZIP 다운로드，파일 이름이 정상으로 돌아왔습니다.。</li>
+<li>이미 X 페이지 실제 테스트 싱글 영상/단일 사진/여러 파일 ZIP 다운로드，파일 이름이 정상으로 돌아왔습니다.。</li>
 <li>창고를 통과했습니다 <code>npm run lint</code>（ESLint）개행 검사를 종료합니다。</li>
 <li>단일 파일이 통과됨、트윗을 인용하다、카드 트윗、<code>429</code> 예외 복구、혼합 ZIP 이름、긴 중국어 잘림 및 Markdown 이력 내보내기 시뮬레이션 테스트。</li>
 </ul>
@@ -184,9 +251,9 @@
 ---
 
 <!--AUTHORS-->
-## 💖 스크립트는 다음 스크립트를 참조하거나 사용했습니다:
-[@Tiande](https://greasyfork.org/users/24324) ---- [Twitter/X Media Downloader](https://greasyfork.org/scripts/495368)<br>
-[@Tianyin](https://greasyfork.org/users/164321) ---- [Twitter Media Downloader](https://greasyfork.org/scripts/423001)
+## 💖 해당 스크립트는 다음 스크립트를 참조하거나 사용합니다.:
+[🧑‍💻 **@천인**](https://greasyfork.org/users/164321) ⇒ 📜 _[Twitter Media Downloader](https://greasyfork.org/scripts/423001)_<br>
+[🧑‍💻 **@kmcbest**](https://greasyfork.org/users/109556) ⇒ 📜 _[X.com/Twitter Original Images + Save with Metadata + Auto-Like](https://greasyfork.org/scripts/548930)_
 <!--AUTHORS-END-->
 [@goemon2017](https://greasyfork.org/users/1462596) ---- [#296626-589742](https://greasyfork.org/scripts/423001/discussions/296626#comment-589742)
 

@@ -55,8 +55,8 @@
 <!--SHIELDS-END-->
 <!--HISTORY-->
 <center><div align="center">
-    <h1>Twitter Media Downloader (2026.12.21 Fixed)</h1>
-    <p>「 Download videos/pictures with one click, and support automatic packaging as a ZIP file to download when batch downloads. Support new API interface 」</p>
+    <h1>Twitter Media Downloader</h1>
+    <p>「 Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts. 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
     <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=number%20of%20users">
@@ -64,6 +64,73 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter media download Change log</strong></h1>
+<h3><strong>📅 2026.12.28.1</strong></h3>
+<h4>new features</h4>
+<p><strong>download</strong></p>
+<ul>
+<li>Select media quality when downloading：Ask every time（default）/ Highest / middle / Low（#381）</li>
+<li>When both the original post and the quoted post contain media，support「Download all」</li>
+<li>The number of concurrent downloads can be set（1–10，default 5）</li>
+<li>Download progress list：Show the size of each file、Percentage and Status</li>
+<li>Download history：Show avatar、username、text、Number of media、Download time and post link</li>
+<li>Click the count in the lower left corner to open the download progress；Open the download history directly from the Oil Monkey menu</li>
+<li>After all tasks are completed, the count in the lower left corner will be automatically hidden.（Keep when there are failed tasks）</li>
+<li>Original post has no media、Only when downloading cited posts，The original post can also be marked as download complete（Enabled by default，Need to be turned on at the same time「Save download history」）</li>
+<li>Done icon with reference arrow in the lower right corner，Differentiate from direct download，Keep after refreshing the page</li>
+<li>The original post record is not in the download history and Markdown Shown in export</li>
+</ul>
+<p><strong>Metadata</strong></p>
+<ul>
+<li>JPEG write EXIF and XMP（text、author、Source link、media markup、Posting time and time zone）</li>
+<li>MP4 write XMP；local time only 2026-12-01 Post written since video creation time</li>
+<li>photo time、video time、photo tweet information、Video tweet information can be turned on and off separately</li>
+</ul>
+<p><strong>file name</strong></p>
+<ul>
+<li>Add new tag：<code>{user-uid}</code>（bring <code>ID</code> prefix user absolute ID）、<code>{index}</code>、<code>{total}</code>、<code>{date_time}</code>、<code>{date_time_local}</code></li>
+<li><code>{file-type}</code> display name is customizable（like <code>photo</code> → <code>img</code>）</li>
+<li>When the post has only one media，<code>{index}</code> and its separators are automatically omitted</li>
+<li>The underlined time format is <code>20230109_184238</code></li>
+<li>Local time is appended by default <code>L</code>，Can be turned off in settings</li>
+<li><code>{full-text}</code> automatic filtering <code>@username</code></li>
+<li>Real-time preview of file names in the setting interface</li>
+</ul>
+<p><strong>interface</strong></p>
+<ul>
+<li>theme：Follow the system / Dark / light color（default）</li>
+<li>Set the interface to adapt to the screen，Unified pop-up window styles，Background does not scroll when opened</li>
+<li>Media page added「open post」button，Search media page also「Open user media page」Buttons and username labels</li>
+<li>Current page / New window shortcut switch button：Only shown on media pages，Support dragging welts</li>
+</ul>
+<p><strong>internationalization</strong></p>
+<ul>
+<li>The new interface text supports English、Japanese、简体中文、Traditional Chinese</li>
+<li>A set of translations can match multiple language codes</li>
+</ul>
+<h4>data storage</h4>
+<ul>
+<li><code>download_history_meta</code> New：Download time、media/photo/video/GIF quantity、Avatar link、User absolutely ID</li>
+<li><code>download_history_meta</code> New <code>quote_only</code>、<code>quoted_id</code>：Mark only downloaded the original post of the quoted post，and record citation posts ID</li>
+<li>New <code>user_screen_names</code>：Definitely based on user ID as key，Record used usernames</li>
+<li>Add new setting item <code>mark_quote_source</code>，Export and import with backup</li>
+</ul>
+<h4>rely</h4>
+<ul>
+<li>New <code>@require https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js</code></li>
+</ul>
+<h4>repair</h4>
+<ul>
+<li>Download button may be inserted into video player control strip、Problem covering play button</li>
+<li>The video source link may be mistaken for the current post in the details page ID question</li>
+<li>The main post button in the details page may fetch quoted posts ID，As a result, the main post media cannot be downloaded.、Problem with selection box not popping up</li>
+<li>The pictures in the quoted card may be based on the main post ID Problem adding download button</li>
+</ul>
+<h3>Note on upgrade</h3>
+<ul>
+<li>The file serial number starts from <code>0</code> start改为从 <code>1</code> 开始，The newly downloaded file name is inconsistent with the old version</li>
+<li>The original post that has only been downloaded from the quoted post will not be automatically marked.，Need to click again to download</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.21.2</strong></h3>
 <h3>Modify content</h3>
 <h3>1. Fixed the issue where the file name of a single file download failed and became random. UUID question（association #365）</h3>
@@ -184,9 +251,9 @@ This script helps you download quickly Twitter/X Pictures and videos on the plat
 ---
 
 <!--AUTHORS-->
-## 💖 The script referenced or used the following script:
-[@Tiande](https://greasyfork.org/users/24324) ---- [Twitter/X Media Downloader](https://greasyfork.org/scripts/495368)<br>
-[@Tianyin](https://greasyfork.org/users/164321) ---- [Twitter Media Downloader](https://greasyfork.org/scripts/423001)
+## 💖 The script refers to or uses the following script:
+[🧑‍💻 **@Tianyin**](https://greasyfork.org/users/164321) ⇒ 📜 _[Twitter Media Downloader](https://greasyfork.org/scripts/423001)_<br>
+[🧑‍💻 **@kmcbest**](https://greasyfork.org/users/109556) ⇒ 📜 _[X.com/Twitter Original Images + Save with Metadata + Auto-Like](https://greasyfork.org/scripts/548930)_
 <!--AUTHORS-END-->
 [@goemon2017](https://greasyfork.org/users/1462596) ---- [#296626-589742](https://greasyfork.org/scripts/423001/discussions/296626#comment-589742)
 
