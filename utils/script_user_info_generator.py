@@ -18,7 +18,7 @@ import json
 import os
 import sys
 
-import requests
+from curl_cffi import requests
 from content_snippet import get_file_description
 from helper import get_md_files, is_file_updated_more_than
 from writer import process_file_plus
@@ -29,7 +29,7 @@ def fetch_script_json(greasyfork_id, is_sleazy=False, retrie=True):
     base_site_url = base_url.replace('api.', '')
     url = f'{base_url}/scripts/{greasyfork_id}.json'
     try:
-        response = requests.get(url)
+        response = requests.get(url, impersonate="chrome")
         if response.status_code == 404 and retrie:
             return fetch_script_json(greasyfork_id, not is_sleazy, False)
         response.raise_for_status()
