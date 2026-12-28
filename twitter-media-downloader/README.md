@@ -55,8 +55,8 @@
 <!--SHIELDS-END-->
 <!--HISTORY-->
 <center><div align="center">
-    <h1>Twitter 媒体下载 (2026.12.21 修复)</h1>
-    <p>「 一键下载视频/图片,支持批量下载时自动打包为一个ZIP文件下载.支持新版API接口 」</p>
+    <h1>Twitter 媒体下载</h1>
+    <p>「 一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
     <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=%E7%94%A8%E6%88%B7%E6%95%B0%E9%87%8F">
@@ -64,6 +64,73 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h3><strong>📅 2026.12.28.1</strong></h3>
+<h4>新功能</h4>
+<p><strong>下载</strong></p>
+<ul>
+<li>下载时选择媒体画质：每次询问（默认）/ 最高 / 中 / 低（#381）</li>
+<li>原帖与引用帖都包含媒体时，支持「全部下载」</li>
+<li>下载并发数可设置（1–10，默认 5）</li>
+<li>下载进度列表：显示每个文件的大小、百分比和状态</li>
+<li>下载历史：显示头像、用户名、正文、媒体数量、下载时间和帖子链接</li>
+<li>点击左下角计数打开下载进度；油猴菜单直接打开下载历史</li>
+<li>任务全部完成后自动隐藏左下角计数（有失败任务时保留）</li>
+<li>原帖没有媒体、只下载引用帖时，原帖也可标记为下载完成（默认开启，需同时开启「保存下载记录」）</li>
+<li>完成图标右下角带引用箭头，与直接下载区分，刷新页面后保留</li>
+<li>原帖记录不在下载历史和 Markdown 导出中显示</li>
+</ul>
+<p><strong>元数据</strong></p>
+<ul>
+<li>JPEG 写入 EXIF 和 XMP（正文、作者、来源链接、媒体标记、发帖时间和时区）</li>
+<li>MP4 写入 XMP；仅对本地时间 2026-12-01 起的帖子写入视频创建时间</li>
+<li>照片时间、视频时间、照片推文信息、视频推文信息可分别开关</li>
+</ul>
+<p><strong>文件名</strong></p>
+<ul>
+<li>新增标签：<code>{user-uid}</code>（带 <code>ID</code> 前缀的用户绝对 ID）、<code>{index}</code>、<code>{total}</code>、<code>{date_time}</code>、<code>{date_time_local}</code></li>
+<li><code>{file-type}</code> 的显示名称可自定义（如 <code>photo</code> → <code>img</code>）</li>
+<li>帖子只有一个媒体时，<code>{index}</code> 及其分隔符自动省略</li>
+<li>下划线时间格式为 <code>20230109_184238</code></li>
+<li>本地时间默认追加 <code>L</code>，可在设置中关闭</li>
+<li><code>{full-text}</code> 自动过滤 <code>@用户名</code></li>
+<li>设置界面实时预览文件名</li>
+</ul>
+<p><strong>界面</strong></p>
+<ul>
+<li>主题：跟随系统 / 深色 / 浅色（默认）</li>
+<li>设置界面自适应屏幕，弹窗样式统一，打开时背景不滚动</li>
+<li>媒体页增加「打开帖子」按钮，搜索媒体页另有「打开用户媒体页」按钮和用户名标签</li>
+<li>当前页 / 新窗口快捷切换按钮：仅在媒体页显示，支持拖动贴边</li>
+</ul>
+<p><strong>国际化</strong></p>
+<ul>
+<li>新增的界面文字支持英语、日语、简体中文、繁体中文</li>
+<li>一组翻译可匹配多个语言代码</li>
+</ul>
+<h4>数据存储</h4>
+<ul>
+<li><code>download_history_meta</code> 新增：下载时间、媒体/照片/视频/GIF 数量、头像链接、用户绝对 ID</li>
+<li><code>download_history_meta</code> 新增 <code>quote_only</code>、<code>quoted_id</code>：标记仅下载了引用帖的原帖，并记录引用帖 ID</li>
+<li>新增 <code>user_screen_names</code>：以用户绝对 ID 为键，记录用过的用户名</li>
+<li>新增设置项 <code>mark_quote_source</code>，随备份导出和导入</li>
+</ul>
+<h4>依赖</h4>
+<ul>
+<li>新增 <code>@require https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js</code></li>
+</ul>
+<h4>修复</h4>
+<ul>
+<li>下载按钮可能插入到视频播放器控制条、覆盖播放按钮的问题</li>
+<li>详情页中可能把视频来源链接误认为当前帖子 ID 的问题</li>
+<li>详情页中主帖按钮可能取到引用帖 ID，导致无法下载主帖媒体、不弹出选择框的问题</li>
+<li>引用卡片内的图片可能按主帖 ID 添加下载按钮的问题</li>
+</ul>
+<h3>升级注意</h3>
+<ul>
+<li>文件序号从 <code>0</code> 开始改为从 <code>1</code> 开始，新下载的文件名与旧版不一致</li>
+<li>此前只下载过引用帖的原帖不会自动补标记，需再点一次下载</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.21.2</strong></h3>
 <h3>修改内容</h3>
 <h3>1. 修复单文件下载文件名失效变成随机 UUID 的问题（关联 #365）</h3>
@@ -185,8 +252,8 @@
 
 <!--AUTHORS-->
 ## 💖 脚本参考或使用了以下脚本:
-[@Tiande](https://greasyfork.org/users/24324) ---- [Twitter/X Media Downloader](https://greasyfork.org/scripts/495368)<br>
-[@天音](https://greasyfork.org/users/164321) ---- [Twitter Media Downloader](https://greasyfork.org/scripts/423001)
+[🧑‍💻 **@天音**](https://greasyfork.org/users/164321) ⇒ 📜 _[Twitter Media Downloader](https://greasyfork.org/scripts/423001)_<br>
+[🧑‍💻 **@kmcbest**](https://greasyfork.org/users/109556) ⇒ 📜 _[X.com/Twitter Original Images + Save with Metadata + Auto-Like](https://greasyfork.org/scripts/548930)_
 <!--AUTHORS-END-->
 [@goemon2017](https://greasyfork.org/users/1462596) ---- [#296626-589742](https://greasyfork.org/scripts/423001/discussions/296626#comment-589742)
 

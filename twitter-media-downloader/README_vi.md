@@ -55,8 +55,8 @@
 <!--SHIELDS-END-->
 <!--HISTORY-->
 <center><div align="center">
-    <h1>Tải xuống phương tiện truyền thông Twitter (2026.12.21 đã sửa)</h1>
-    <p>「 Tải xuống video/hình ảnh chỉ bằng một cú nhấp chuột và hỗ trợ bao bì tự động dưới dạng tệp zip để tải xuống khi tải xuống hàng loạt. Hỗ trợ giao diện API mới 」</p>
+    <h1>Tải xuống phương tiện truyền thông Twitter</h1>
+    <p>「 Tải video và hình ảnh chỉ với một cú nhấp. Đóng gói ZIP, chọn chất lượng, lịch sử tải, siêu dữ liệu EXIF/XMP, tên tệp tùy chỉnh và bài trích dẫn. 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
     <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=s%E1%BB%91%20l%C6%B0%E1%BB%A3ng%20ng%C6%B0%E1%BB%9Di%20d%C3%B9ng">
@@ -64,6 +64,73 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Cập nhật bản ghi</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter tải xuống phương tiện Nhật ký thay đổi</strong></h1>
+<h3><strong>📅 2026.12.28.1</strong></h3>
+<h4>tính năng mới</h4>
+<p><strong>tải về</strong></p>
+<ul>
+<li>Chọn chất lượng phương tiện khi tải xuống：Hỏi mọi lúc（mặc định）/ Cao nhất / ở giữa / Thấp（#381）</li>
+<li>Khi cả bài gốc và bài được trích dẫn đều chứa phương tiện，ủng hộ「Tải xuống tất cả」</li>
+<li>Số lượng tải xuống đồng thời có thể được thiết lập（1–10，mặc định 5）</li>
+<li>Tải xuống danh sách tiến trình：Hiển thị kích thước của mỗi tập tin、Tỷ lệ phần trăm và trạng thái</li>
+<li>Lịch sử tải xuống：Hiển thị hình đại diện、tên người dùng、chữ、Số lượng phương tiện truyền thông、Thời gian tải xuống và đăng liên kết</li>
+<li>Bấm vào số đếm ở góc dưới bên trái để mở tiến trình tải xuống；Mở lịch sử tải xuống trực tiếp từ menu Oil Monkey</li>
+<li>Sau khi hoàn thành tất cả các nhiệm vụ, số đếm ở góc dưới bên trái sẽ tự động bị ẩn.（Giữ lại khi có nhiệm vụ thất bại）</li>
+<li>Bài viết gốc không có phương tiện truyền thông、Chỉ khi tải bài viết được trích dẫn，Bài đăng gốc cũng có thể được đánh dấu là tải xuống hoàn tất（Được bật theo mặc định，Cần phải bật cùng lúc「Lưu lịch sử tải xuống」）</li>
+<li>Biểu tượng xong có mũi tên tham chiếu ở góc dưới bên phải，Phân biệt với tải trực tiếp，Giữ lại sau khi làm mới trang</li>
+<li>Bản ghi bài đăng gốc không có trong lịch sử tải xuống và Markdown Thể hiện trong xuất khẩu</li>
+</ul>
+<p><strong>Siêu dữ liệu</strong></p>
+<ul>
+<li>JPEG viết EXIF Và XMP（chữ、tác giả、Liên kết nguồn、đánh dấu phương tiện truyền thông、Thời gian đăng bài và múi giờ）</li>
+<li>MP4 viết XMP；chỉ giờ địa phương 2026-12-01 Bài viết được viết từ lúc tạo video</li>
+<li>thời gian chụp ảnh、thời gian video、thông tin tweet ảnh、Thông tin tweet video có thể được bật và tắt riêng biệt</li>
+</ul>
+<p><strong>tên tập tin</strong></p>
+<ul>
+<li>Thêm thẻ mới：<code>{user-uid}</code>（mang đến  <code>ID</code> tiền tố người dùng tuyệt đối ID）、<code>{index}</code>、<code>{total}</code>、<code>{date_time}</code>、<code>{date_time_local}</code></li>
+<li><code>{file-type}</code> tên hiển thị có thể tùy chỉnh（giống <code>photo</code> → <code>img</code>）</li>
+<li>Khi bài viết chỉ có một media，<code>{index}</code> và dấu phân cách của nó sẽ tự động bị bỏ qua</li>
+<li>Định dạng thời gian được gạch chân là <code>20230109_184238</code></li>
+<li>Giờ địa phương được thêm theo mặc định <code>L</code>，Có thể tắt trong cài đặt</li>
+<li><code>{full-text}</code> lọc tự động <code>@tên người dùng</code></li>
+<li>Xem trước tên tệp theo thời gian thực trong giao diện cài đặt</li>
+</ul>
+<p><strong>giao diện</strong></p>
+<ul>
+<li>chủ đề：Theo dõi hệ thống / Tối tăm / màu sáng（mặc định）</li>
+<li>Đặt giao diện thích ứng với màn hình，Các kiểu cửa sổ bật lên thống nhất，Nền không cuộn khi mở</li>
+<li>Đã thêm trang phương tiện「mở bài」cái nút，Trang tìm kiếm phương tiện cũng「Mở trang phương tiện người dùng」Các nút và nhãn tên người dùng</li>
+<li>Trang hiện tại / Nút chuyển đổi lối tắt cửa sổ mới：Chỉ hiển thị trên các trang truyền thông，Hỗ trợ kéo mối hàn</li>
+</ul>
+<p><strong>quốc tế hóa</strong></p>
+<ul>
+<li>Giao diện văn bản mới hỗ trợ tiếng Anh、tiếng Nhật、简体中文、Tiếng Trung phồn thể</li>
+<li>Một bộ bản dịch có thể khớp với nhiều mã ngôn ngữ</li>
+</ul>
+<h4>lưu trữ dữ liệu</h4>
+<ul>
+<li><code>download_history_meta</code> Mới：Thời gian tải xuống、phương tiện truyền thông/bức ảnh/băng hình/GIF Số lượng、Liên kết hình đại diện、Người dùng hoàn toàn ID</li>
+<li><code>download_history_meta</code> Mới <code>quote_only</code>、<code>quoted_id</code>：Mark chỉ tải bài gốc của bài trích dẫn，và ghi lại bài viết trích dẫn ID</li>
+<li>Mới <code>user_screen_names</code>：Chắc chắn dựa trên người dùng ID làm chìa khóa，Ghi lại tên người dùng đã sử dụng</li>
+<li>Thêm mục cài đặt mới <code>mark_quote_source</code>，Xuất và nhập với bản sao lưu</li>
+</ul>
+<h4>phụ thuộc</h4>
+<ul>
+<li>Mới <code>@require https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js</code></li>
+</ul>
+<h4>Sửa chữa</h4>
+<ul>
+<li>Nút tải xuống có thể được chèn vào dải điều khiển trình phát video、Vấn đề che nút phát</li>
+<li>Link nguồn video có thể bị nhầm với bài viết hiện tại ở trang chi tiết ID câu hỏi</li>
+<li>Nút bài đăng chính trong trang chi tiết có thể lấy các bài viết được trích dẫn ID，Kết quả là không thể tải xuống phương tiện bài đăng chính.、Vấn đề với hộp lựa chọn không bật lên</li>
+<li>Những hình ảnh trong thẻ trích dẫn có thể dựa trên bài viết chính ID Sự cố khi thêm nút tải xuống</li>
+</ul>
+<h3>Lưu ý khi nâng cấp</h3>
+<ul>
+<li>Số sê-ri của tập tin bắt đầu từ <code>0</code> bắt đầu改为从 <code>1</code> 开始，Tên file mới tải về không trùng với phiên bản cũ</li>
+<li>Bài viết gốc chỉ được tải xuống từ bài đăng được trích dẫn sẽ không được tự động đánh dấu.，Cần click lại để tải về</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.21.2</strong></h3>
 <h3>Sửa đổi nội dung</h3>
 <h3>1. Đã khắc phục sự cố trong đó tên tệp của một lần tải xuống tệp không thành công và trở thành ngẫu nhiên. UUID câu hỏi（sự kết hợp #365）</h3>
@@ -101,7 +168,7 @@
 <strong>ảnh chụp màn hình</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
 <hr />
 <h3><strong>📅 2025.04.28.1503</strong></h3>
-<p><strong>Sửa chữa</strong>: 2025.04.28,đã sửa<code>Api</code>Vấn đề không thể tải media bình thường sau khi hết hiệu lực<br>
+<p><strong>Sửa chữa</strong>: 2025.04.28,đã sửa<code>Api</code>Vấn đề không thể tải media bình thường sau khi vô hiệu hóa<br>
 <strong>Sửa chữa</strong>: Mã sửa lỗi đến từ GreasyFork người dùng<a href="https://greasyfork.org/users/1462596">goemon2017</a>được xuất bản<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
 <hr />
 <h3><strong>📅 2025.03.13.0544</strong></h3>
@@ -184,9 +251,9 @@ Kịch bản này giúp bạn tải xuống nhanh chóng Twitter/X Hình ảnh v
 ---
 
 <!--AUTHORS-->
-## 💖 Tập lệnh được tham chiếu hoặc sử dụng tập lệnh sau:
-[@Tiande](https://greasyfork.org/users/24324) ---- [Twitter/X Media Downloader](https://greasyfork.org/scripts/495368)<br>
-[@Tianyin](https://greasyfork.org/users/164321) ---- [Twitter Media Downloader](https://greasyfork.org/scripts/423001)
+## 💖 Tập lệnh đề cập đến hoặc sử dụng tập lệnh sau:
+[🧑‍💻 **@Thiên âm**](https://greasyfork.org/users/164321) ⇒ 📜 _[Twitter Media Downloader](https://greasyfork.org/scripts/423001)_<br>
+[🧑‍💻 **@kmcbest**](https://greasyfork.org/users/109556) ⇒ 📜 _[X.com/Twitter Original Images + Save with Metadata + Auto-Like](https://greasyfork.org/scripts/548930)_
 <!--AUTHORS-END-->
 [@goemon2017](https://greasyfork.org/users/1462596) ---- [#296626-589742](https://greasyfork.org/scripts/423001/discussions/296626#comment-589742)
 
