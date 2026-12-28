@@ -225,33 +225,33 @@
 // @description:zh-SG 一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
 // @description:zh-TW 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
 // @description:zu    Landa amavidiyo nezithombe ngokuchofoza okukodwa. Ukupakisha kwe-ZIP, ukukhetha ikhwalithi, umlando, i-EXIF/XMP, amagama amafayela akho namaphosti acashuniwe.
-// @author             goemon2017,天音,Tiande,人民的勤务员 <china.qinwuyuan@gmail.com>
-// @namespace          https://github.com/ChinaGodMan/UserScripts
-// @supportURL         https://github.com/ChinaGodMan/UserScripts/issues
-// @homepage           https://github.com/ChinaGodMan/UserScripts
-// @homepageURL        https://github.com/ChinaGodMan/UserScripts
-// @license            MIT
-// @icon               https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/x.svg
-// @compatible         chrome
-// @compatible         firefox
-// @compatible         edge
-// @compatible         opera
-// @compatible         safari
-// @compatible         kiwi
-// @compatible         qq
-// @compatible         via
-// @compatible         brave
-// @grant              GM_registerMenuCommand
-// @grant              GM_setValue
-// @grant              GM_getValue
-// @grant              GM_download
-// @match              https://x.com/*
-// @match              https://twitter.com/*
-// @version            2026.12.28.1
-// @require            https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js
-// @require            https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js
-// @downloadURL        https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
-// @updateURL          https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
+// @author            goemon2017,天音,Tiande,人民的勤务员 <china.qinwuyuan@gmail.com>
+// @namespace         https://github.com/ChinaGodMan/UserScripts
+// @supportURL        https://github.com/ChinaGodMan/UserScripts/issues
+// @homepage          https://github.com/ChinaGodMan/UserScripts
+// @homepageURL       https://github.com/ChinaGodMan/UserScripts
+// @license           MIT
+// @icon              https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/x.svg
+// @compatible        chrome
+// @compatible        firefox
+// @compatible        edge
+// @compatible        opera
+// @compatible        safari
+// @compatible        kiwi
+// @compatible        qq
+// @compatible        via
+// @compatible        brave
+// @grant             GM_registerMenuCommand
+// @grant             GM_setValue
+// @grant             GM_getValue
+// @grant             GM_download
+// @match             https://x.com/*
+// @match             https://twitter.com/*
+// @version           2026.12.28.1
+// @require           https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js
+// @require           https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js
+// @downloadURL       https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
+// @updateURL         https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
 // ==/UserScript==
 
 /**
@@ -442,7 +442,7 @@ const TMDMeta = (function () {
     }
     const xmlEscape = (s) => String(s || '')
          // eslint-disable-next-line no-control-regex
-        .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')
+        .replace(/[\u0000-\u0008\v\f\u000e-\u001f]/g, '')
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 
