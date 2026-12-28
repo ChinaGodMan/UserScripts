@@ -895,7 +895,7 @@ const TMD = (function () {
                 btn_down.onclick = e => {
                     e.preventDefault()
                     e.stopPropagation()
-                    this.click(btn_down, status_id, is_exist, index)
+                    this.click(btn_down, status_id, is_exist, index, img.href.match(/\/status\/(\d+)\/photo\//)?.[1])
                 }
             })
         },
@@ -1026,14 +1026,14 @@ const TMD = (function () {
             })
             return this.dialog(lang.ui.chooseQuality, items)
         },
-        resolveTargetTweets: async function (json, allowAll) {
+        resolveTargetTweets: async function (json, allowAll, photo_id) {
             const origMedias = getMediasFromResult(json)
             const quotedResult = unwrapTweet(json?.quoted_status_result?.result)
             const quotedMedias = getMediasFromResult(quotedResult)
             if (origMedias && quotedMedias) {
-                // 点单张图片上的按钮时,固定选项下直接下载原帖的这张图
+                // 点单张图片上的按钮时,按图片链接里的帖子 ID 判断来源,不弹选择框
                 let choice = getConfig('quote_target')
-                if (!allowAll && choice !== 'ask') choice = 'original'
+                if (!allowAll) choice = photo_id === quotedResult.rest_id ? 'quoted' : 'original'
                 if (choice === 'ask') {
                     const origU = getUserFromResult(json)
                     const quotU = getUserFromResult(quotedResult)
@@ -1116,7 +1116,7 @@ const TMD = (function () {
             const medias = [{ type: 'photo', media_url_https: 'https://pbs.twimg.com/media/GAbc123.jpg' }, video('video', 'GDef456'), video('animated_gif', 'GHi789')]
             return this.buildDownloadTasks(medias, template.split('\n').join(''), info, undefined, null, 3).tasks.map(t => t.name).join('\n')
         },
-        click: async function (btn, status_id, is_exist, index) {
+        click: async function (btn, status_id, is_exist, index, photo_id) {
             if (btn.classList.contains('loading')) return
             this.status(btn, 'loading')
             const fail = (message) => this.status(btn, 'failed', message)
@@ -1125,7 +1125,7 @@ const TMD = (function () {
                 let out = getConfig('filename').split('\n').join('')
                 let save_history = getConfig('save_history')
                 let json = await this.fetchJson(status_id)
-                const targets = await this.resolveTargetTweets(json, !index)
+                const targets = await this.resolveTargetTweets(json, !index, photo_id)
                 if (!targets.length) return cancel()
 
                 const appendL = getConfig('append_local_suffix')
