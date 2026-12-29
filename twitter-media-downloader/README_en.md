@@ -69,11 +69,11 @@
 <ul>
 <li>Setting items“Quotation post download content”：Ask every time（default）、Download original post、Download quote、Download both。It only takes effect when both the original post and the referenced post have media.。</li>
 <li>Configuration items <code>use_first_screen_name</code>（Off by default，Not displayed in the settings interface）：After opening，in the download file name <code>{user-id}</code> Use the oldest recorded username for this user。</li>
-<li>Download history search：Nick name、<code>@user名</code>（Contains previous names）、text、Post ID、用户 ID。</li>
-<li>按下载日期或发布日期filter，press picture / video / GIF 筛选，New and old sorting。</li>
+<li>Download history search：Nick name、<code>@username</code>（Contains previous names）、text、Post ID、user ID。</li>
+<li>By download date or release datefilter，press picture / video / GIF filter，New and old sorting。</li>
 <li>Delete a single record、Delete selected records in batches，Confirm before deletion。When deleting reference post records，Also delete the original post record just because it was marked。</li>
 <li>Export filter results as CSV，Copy post link，Click on the user name to see only that user。</li>
-<li>Statistics page：Post、media、Total number of authors，今sky / 7 天 / 30 Downloads per day，close 14 day chart，Most downloaded 10 authors。</li>
+<li>Statistics page：Post、media、Total number of authors，nowsky / 7 sky / 30 Downloads per day，close 14 day chart，Most downloaded 10 authors。</li>
 <li>Download record save posting time <code>posted_at</code>。</li>
 </ul>
 <h4>change</h4>
@@ -152,7 +152,7 @@
 </ul>
 <h3>Note on upgrade</h3>
 <ul>
-<li>The file serial number starts from <code>0</code> start改为从 <code>1</code> 开始，The newly downloaded file name is inconsistent with the old version</li>
+<li>The file serial number starts from <code>0</code> startChange from <code>1</code> start，The newly downloaded file name is inconsistent with the old version</li>
 <li>The original post that has only been downloaded from the quoted post will not be automatically marked.，Need to click again to download</li>
 </ul>
 <hr />

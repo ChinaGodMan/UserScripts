@@ -69,8 +69,8 @@
 <ul>
 <li>設定項“引用帖下載內容”：每次詢問（預設）、下載原帖、下載引用帖、兩個都下載。僅當原帖和引用帖都有媒體時生效。</li>
 <li>配置項 <code>use_first_screen_name</code>（預設關閉，不在設定介面顯示）：開啟後，下載檔案名稱中的 <code>{user-id}</code> 使用該用戶最早記錄的用戶名。</li>
-<li>下載歷史搜尋：暱稱、<code>@使用者名</code>（含曾用名）、正文、貼文 ID、用户 ID。</li>
-<li>按下载日期或发布日期篩選，按圖片 / 影片 / GIF 筛选，新舊排序。</li>
+<li>下載歷史搜尋：暱稱、<code>@使用者名稱</code>（含曾用名）、正文、貼文 ID、使用者 ID。</li>
+<li>按下载日期或发布日期篩選，按圖片 / 影片 / GIF 篩選，新舊排序。</li>
 <li>刪除單一記錄、大量刪除所選記錄，刪除前確認。刪除引用貼文記錄時，一併刪除僅因它標記的原帖記錄。</li>
 <li>將篩選結果匯出為 CSV，複製貼文連結，點擊用戶名只看該用戶。</li>
 <li>統計頁：貼文、媒體、作者總數，今天 / 7 天 / 30 天下載量，近 14 天圖表，下載最多的 10 位作者。</li>
@@ -80,7 +80,7 @@
 <ul>
 <li>點選單張圖片的儲存按鈕時，按圖片連結中的帖子 ID 判斷來源，直接下載，不再彈出貼文選擇框。</li>
 <li>重做下載面板樣式：長文件名單行截斷，字號和進度條縮小。</li>
-<li>新增的介面文字支持 en、ja、zh-CN、zh-TW，其他語言顯示英文。</li>
+<li>新增的界面文字支持 en、ja、zh-CN、zh-TW，其他語言顯示英文。</li>
 <li><code>quote_target</code> 和 <code>use_first_screen_name</code> 納入備份與復原。</li>
 </ul>
 <h4>相容性</h4>
@@ -129,7 +129,7 @@
 </ul>
 <p><strong>國際化</strong></p>
 <ul>
-<li>新增的介面文字支援英語、日語、简体中文、繁體中文</li>
+<li>新增的介面文字支援英語、日本人、简体中文、繁體中文</li>
 <li>一組翻譯可符合多個語言程式碼</li>
 </ul>
 <h4>資料儲存</h4>
@@ -152,7 +152,7 @@
 </ul>
 <h3>升級注意</h3>
 <ul>
-<li>文件序號從 <code>0</code> 開始改为从 <code>1</code> 开始，新下載的檔案名稱與舊版不一致</li>
+<li>文件序號從 <code>0</code> 開始改为从 <code>1</code> 開始，新下載的檔案名稱與舊版不一致</li>
 <li>先前只下載過引用貼文的原帖不會自動補標記，需再點一次下載</li>
 </ul>
 <hr />
@@ -165,7 +165,7 @@
 </ul>
 <h3>2. 修復多項隱藏 Bug</h3>
 <ul>
-<li><strong>匯出 Markdown 歷史</strong>：將 <code>invalid_chars</code> 提升為模組內共享變數，修復 <code>generateMarkdown</code> 中報 <code>ReferenceError: invalid_chars is not defined</code> 的問題；下載完成時順手快取推文摘要（<code>download_history_meta</code>，清空歷史記錄時同步清除），導出時優先讀取本機緩存，舊記錄按 3 並行 + 150ms 間隔分批拉取，單條已刪/受限推文自動降級為純鏈接，避免觸發 <code>429</code> 或中斷整次導出。</li>
+<li><strong>匯出 Markdown 歷史</strong>：將 <code>invalid_chars</code> 提升為模組內共享變數，修復 <code>generateMarkdown</code> 中報 <code>ReferenceError: invalid_chars is not defined</code> 的問題；下載完成時順手快取推文摘要（<code>download_history_meta</code>，清空歷史記錄時同步清除），導出時優先讀取本機緩存，舊記錄按 3 平行線 + 150ms 間隔分批拉取，單條已刪/受限推文自動降級為純鏈接，避免觸發 <code>429</code> 或中斷整次導出。</li>
 <li><strong>引用推文與卡片推文</strong>：</li>
 <li>引用推文增加 <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）解包。</li>
 <li>僅當原推文和引用推文<strong>同時</strong>含媒體時才彈窗二選一；若只有引用推文含媒體則直接下載引用推文（並使用引用推文的 <code>rest_id</code>）。</li>

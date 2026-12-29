@@ -69,11 +69,11 @@
 <ul>
 <li>Mục cài đặt“Nội dung tải bài trích dẫn”：Hỏi mọi lúc（mặc định）、Tải bài viết gốc、Tải xuống báo giá、Tải xuống cả hai。Nó chỉ có hiệu lực khi cả bài đăng gốc và bài đăng được tham chiếu đều có phương tiện.。</li>
 <li>Các mục cấu hình <code>use_first_screen_name</code>（Tắt theo mặc định，Không hiển thị trong giao diện cài đặt）：Sau khi mở，trong tên tệp tải xuống <code>{user-id}</code> Sử dụng tên người dùng được ghi lại lâu đời nhất cho người dùng này。</li>
-<li>Tìm kiếm lịch sử tải xuống：biệt danh、<code>@người dùng名</code>（Chứa tên trước đó）、chữ、Bưu kiện ID、用户 ID。</li>
-<li>按下载日期或发布日期lọc，báo chí hình ảnh / băng hình / GIF 筛选，Phân loại mới và cũ。</li>
+<li>Tìm kiếm lịch sử tải xuống：biệt danh、<code>@người dùngtên</code>（Chứa tên trước đó）、chữ、Bưu kiện ID、người dùng ID。</li>
+<li>Theo ngày tải xuống hoặc ngày phát hànhlọc，báo chí hình ảnh / băng hình / GIF lọc，Phân loại mới và cũ。</li>
 <li>Xóa một bản ghi、Xóa các bản ghi đã chọn theo lô，Xác nhận trước khi xóa。Khi xóa bản ghi bài tham khảo，Đồng thời xóa bản ghi bài gốc chỉ vì nó đã được đánh dấu。</li>
 <li>Xuất kết quả lọc dưới dạng CSV，Sao chép liên kết bài đăng，Bấm vào tên người dùng để chỉ xem người dùng đó。</li>
-<li>Trang thống kê：Bưu kiện、phương tiện truyền thông、Tổng số tác giả，今bầu trời / 7 天 / 30 Số lượt tải xuống mỗi ngày，đóng 14 biểu đồ ngày，Được tải xuống nhiều nhất 10 tác giả。</li>
+<li>Trang thống kê：Bưu kiện、phương tiện truyền thông、Tổng số tác giả，Hiện naybầu trời / 7 bầu trời / 30 Số lượt tải xuống mỗi ngày，đóng 14 biểu đồ ngày，Được tải xuống nhiều nhất 10 tác giả。</li>
 <li>Tải bản ghi tiết kiệm thời gian đăng bài <code>posted_at</code>。</li>
 </ul>
 <h4>thay đổi</h4>
@@ -152,7 +152,7 @@
 </ul>
 <h3>Lưu ý khi nâng cấp</h3>
 <ul>
-<li>Số sê-ri của tập tin bắt đầu từ <code>0</code> bắt đầu改为从 <code>1</code> 开始，Tên file mới tải về không trùng với phiên bản cũ</li>
+<li>Số sê-ri của tập tin bắt đầu từ <code>0</code> bắt đầuThay đổi từ <code>1</code> bắt đầu，Tên file mới tải về không trùng với phiên bản cũ</li>
 <li>Bài viết gốc chỉ được tải xuống từ bài đăng được trích dẫn sẽ không được tự động đánh dấu.，Cần click lại để tải về</li>
 </ul>
 <hr />
