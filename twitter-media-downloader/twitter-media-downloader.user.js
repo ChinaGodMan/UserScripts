@@ -1,257 +1,257 @@
 // ==UserScript==
-// @name              Twitter/X Media Downloader
-// @name:af           Twitter Media Download
-// @name:am           ትዊተር ሚዲያ አውርድ
-// @name:ar           تنزيل Media Twitter
-// @name:az           Twitter Media Yükləmə
-// @name:be           Загрузка Twitter Media
-// @name:bem          Ukukongama kwa pa muulu
-// @name:bg           Изтегляне на медии в Twitter
-// @name:bn           টুইটার মিডিয়া ডাউনলোড
-// @name:bo           Twitter Media Download
-// @name:bs           Preuzimanje Twitter Media
-// @name:ca           Descàrrega de Twitter Media
-// @name:ceb          Download sa Twitter Media
-// @name:ckb          داگرتنی میدیای تویتەر
-// @name:cs           Stahování médií Twitter
-// @name:cy           Lawrlwytho Cyfryngau Twitter
-// @name:da           Twitter Media Download
-// @name:de           Download von Twitter Media
-// @name:dv           ޓްވިޓަރ މީޑިއާ ޑައުންލޯޑް
-// @name:dz           Twitter Medownload
-// @name:el           Download Media Twitter
-// @name:en           Twitter Media Downloader
-// @name:en-GB        Twitter Media Downloader
-// @name:eo           Elŝuti Twitter Media
-// @name:es           Descarga de medios de Twitter
-// @name:et           Twitteri meedia allalaadimine
-// @name:eu           Twitter Media download
-// @name:fa           دانلود رسانه توییتر
-// @name:fi           Twitter Media Download
-// @name:fo           Twitter Media Download
-// @name:fr           Twitter Media Download
-// @name:fr-CA        Twitter Media Download
-// @name:gd           Luchdaich sìos meadhanan Twitter
-// @name:gl           Twitter Media Download
-// @name:gu           ટ્વિટર મીડિયા ડાઉનલોડ
-// @name:haw          Kāleʻa Twitter
-// @name:he           הורדת מדיה בטוויטר
-// @name:hi           ट्विटर मीडिया डाउनलोड
-// @name:hr           Twitter Media preuzimanje
-// @name:ht           Twitter Media Download
-// @name:hu           A Twitter Media letöltése
-// @name:hy           Twitter Media Download
-// @name:id           Unduh Media Twitter
-// @name:is           Twitter Media Download
-// @name:it           Download di Twitter Media
-// @name:ja           Twitterメディアダウンロード
-// @name:ka           Twitter Media Download
-// @name:kk           Twitter Media Download
-// @name:km           ការទាញយកប្រព័ន្ធផ្សព្វផ្សាយ Twitter
-// @name:kn           ಟ್ವಿಟರ್ ಮಾಧ್ಯಮ ಡೌನ್‌ಲೋಡ್
-// @name:ko           트위터 미디어 다운로드
-// @name:ku           Twitter Media Download
-// @name:ky           Twitter Media Download
-// @name:la           Twitter Media Download
-// @name:lb           Twitter Medien eroflueden
-// @name:lo           Twitter media ດາວໂຫລດ
-// @name:lt           „Twitter Media“ atsisiuntimas
-// @name:lv           Twitter multivides lejupielāde
-// @name:mg           Twitter Media Download
-// @name:mi           Twitter Media Tango
-// @name:mk           Преземање на медиуми на Твитер
-// @name:ml           ട്വിറ്റർ മീഡിയ ഡൗൺലോഡ്
-// @name:mn           Twitter Media татаж авах
-// @name:ms           Twitter Media Muat turun
-// @name:mt           Twitter Media Download
-// @name:my           Twitter Media Download
-// @name:ne           ट्विटर मिडिया डाउनलोड
-// @name:nl           Twitter Media Download
-// @name:no           Twitter Media nedlasting
-// @name:ny           Twitter Media Download
-// @name:pa           ਟਵਿੱਟਰ ਮੀਡੀਆ ਡਾਊਨਲੋਡ
-// @name:pap          Medida di Twitter Descarga
-// @name:pl           Pobieranie mediów na Twitterze
-// @name:ps           د ټویټر میډیا ډاونلوډ
-// @name:pt           Download de mídia do Twitter
-// @name:pt-BR        Download de mídia do Twitter
-// @name:ro           Descărcare media Twitter
-// @name:ru           Скачать Twitter Media
-// @name:rw           Twitter Gukuramo
-// @name:sg           Twitter media Télécharger
-// @name:si           ට්විටර් මාධ්‍ය බාගත කිරීම
-// @name:sk           Stiahnutie médií na Twitteri
-// @name:sl           Prenos medijev na Twitterju
-// @name:sm           Twitter Media Download
-// @name:sn           Twitter Media Download
-// @name:so           Twitter Media Download
-// @name:sr           Преузимање Твиттер Медиа
-// @name:sv           Twitter media nedladdning
-// @name:sw           Upakuaji wa media ya Twitter
-// @name:ta           ட்விட்டர் மீடியா பதிவிறக்கம்
-// @name:te           ట్విట్టర్ మీడియా డౌన్‌లోడ్
-// @name:tg           Twitter Media Download
-// @name:th           ดาวน์โหลดสื่อ Twitter
-// @name:ti           ትዊተር ሚድያ ዳውንሎድ
-// @name:tk           Twitter Media göçürip almak
-// @name:tn           Bobegakgang jwa Twitter Latalo
-// @name:to           Twitter Mītia Download
-// @name:tpi          Twitter Midia Daonlodem
-// @name:tr           Twitter Medya İndir
-// @name:uk           Завантажити медіа Twitter
-// @name:ur           ٹویٹر میڈیا ڈاؤن لوڈ
-// @name:uz           Twitter Media Download
-// @name:vi           Tải xuống phương tiện truyền thông Twitter
-// @name:xh           I-Twitter Demiedia Eendaba
-// @name:yi           טוויטטער מעדיע אראפקאפיע
-// @name:zh           Twitter 媒体下载
-// @name:zh-CN        Twitter 媒体下载
-// @name:zh-HK        Twitter 媒體下載
-// @name:zh-MO        Twitter 媒體下載
-// @name:zh-MY        Twitter 媒体下载
-// @name:zh-SG        Twitter 媒体下载
-// @name:zh-TW        Twitter 媒體下載
-// @name:zu           I-Twitter Media Download
-// @description       Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts.
-// @description:af    Laai video’s/prente met een klik af. ZIP-verpakking, gehaltekeuse, aflaaigeskiedenis, EXIF/XMP-metadata, eie lêernaam en aangehaalde plasings.
-// @description:am    ቪዲዮዎችንና ስዕሎችን በአንድ ጠቅታ ያውርዱ። ዚፕ ማሸግ፣ የጥራት ምርጫ፣ የማውረድ ታሪክ፣ EXIF/XMP ሜታዳታ፣ ብጁ የፋይል ስም እና የተጠቀሱ ልጥፎች።
-// @description:ar    تنزيل الفيديوهات والصور بنقرة واحدة. حزم ZIP، اختيار الجودة، سجل التنزيل، بيانات EXIF/XMP، أسماء ملفات مخصصة، ودعم المنشورات المقتبسة.
-// @description:az    Videoları və şəkilləri bir kliklə yükləyin. ZIP paketləmə, keyfiyyət seçimi, yükləmə tarixçəsi, EXIF/XMP metadata, fərdi fayl adları və sitat paylaşımlar.
-// @description:be    Спампоўка відэа і малюнкаў адным пстрычкай. ZIP-архівы, выбар якасці, гісторыя, метаданыя EXIF/XMP, свае назвы файлаў і цытаваныя допісы.
-// @description:bem   Kopololeni amavidyo ne fikope ne ku tinikisha kamo. ZIP, ukusala ubusuma, ilyashi lya fyo mwakopolola, EXIF/XMP, amashina ya mafailo na ifyalembwa fyayambulwa.
-// @description:bg    Изтегляне на видео и снимки с едно щракване. ZIP пакетиране, избор на качество, история, EXIF/XMP метаданни, собствени имена на файлове и цитирани публикации.
-// @description:bn    এক ক্লিকে ভিডিও ও ছবি ডাউনলোড। ZIP প্যাকেজিং, মান নির্বাচন, ডাউনলোড ইতিহাস, EXIF/XMP মেটাডেটা, কাস্টম ফাইলনাম এবং উদ্ধৃত পোস্ট।
-// @description:bo    བརྙན་འཕྲིན་དང་པར་རིས་སྣུན་གཅིག་གིས་ཕབ་ལེན། ZIP ཐུམ་སྒྲིལ། སྤུས་ཚད་འདེམས་པ། ཕབ་ལེན་ལོ་རྒྱུས། EXIF/XMP། ཡིག་ཆའི་མིང་རང་བཟོ། ལུང་འདྲེན་འཕྲིན་ཡིག
-// @description:bs    Preuzmite videozapise i slike jednim klikom. ZIP pakovanje, izbor kvaliteta, historija preuzimanja, EXIF/XMP metapodaci, vlastita imena datoteka i citirane objave.
-// @description:ca    Descarrega vídeos i imatges amb un clic. Paquets ZIP, selecció de qualitat, historial, metadades EXIF/XMP, noms de fitxer personalitzats i publicacions citades.
-// @description:ceb   I-download ang video ug litrato sa usa ka pag-klik. ZIP, pagpili sa kalidad, kasaysayan sa download, EXIF/XMP metadata, kaugalingong ngalan sa file ug gikutlo nga post.
-// @description:ckb   ڤیدیۆ و وێنە بە یەک کلیک دابەزێنە. پاکێجی ZIP، هەڵبژاردنی کوالێتی، مێژووی داگرتن، مێتاداتای EXIF/XMP، ناوی فایلی تایبەت و پۆستی وەرگیراو.
-// @description:cs    Stahujte videa a obrázky jedním kliknutím. Balení do ZIP, volba kvality, historie stahování, metadata EXIF/XMP, vlastní názvy souborů a citované příspěvky.
-// @description:cy    Lawrlwythwch fideos a lluniau ag un clic. Pecynnu ZIP, dewis ansawdd, hanes lawrlwytho, metadata EXIF/XMP, enwau ffeil personol a phostiadau a ddyfynnwyd.
-// @description:da    Download videoer og billeder med ét klik. ZIP-pakning, valg af kvalitet, downloadhistorik, EXIF/XMP-metadata, egne filnavne og citerede opslag.
-// @description:de    Videos und Bilder mit einem Klick herunterladen. ZIP-Paket, Qualitätswahl, Downloadverlauf, EXIF/XMP-Metadaten, eigene Dateinamen und zitierte Posts.
-// @description:dv    އެއް ކްލިކުން ވީޑިއޯ އާއި ފޮޓޯ ޑައުންލޯޑް ކުރޭ. ZIP، ކޮލިޓީ ހޮވުން، ޑައުންލޯޑް ހިސްޓްރީ، EXIF/XMP، ފައިލް ނަން ބަދަލުކުރުން އަދި ކޯޓް ޕޯސްޓް.
-// @description:dz    ཨེབ་གཏང་གཅིག་གིས་ བརྙན་འཕྲིན་དང་པར་རིས་ཕབ་ལེན། ZIP ཐུམ་སྒྲིལ། སྤུས་ཚད་གདམ་ཁ། ཕབ་ལེན་སྤྱོད་ཤུལ། EXIF/XMP། ཡིག་སྣོད་མིང་རང་བཟོ། ལུང་དྲངས་པོསིཊི།
-// @description:el    Λήψη βίντεο και εικόνων με ένα κλικ. Συσκευασία ZIP, επιλογή ποιότητας, ιστορικό λήψεων, μεταδεδομένα EXIF/XMP, προσαρμοσμένα ονόματα και παρατιθέμενες αναρτήσεις.
-// @description:en    Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts.
-// @description:en-GB Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts.
-// @description:eo    Elŝutu filmetojn kaj bildojn per unu klako. ZIP-pakado, elekto de kvalito, elŝuta historio, EXIF/XMP-metadatenoj, propraj dosiernomoj kaj cititaj afiŝoj.
-// @description:es    Descarga vídeos e imágenes con un clic. Empaquetado ZIP, selección de calidad, historial, metadatos EXIF/XMP, nombres de archivo personalizados y publicaciones citadas.
-// @description:et    Laadige videod ja pildid alla ühe klõpsuga. ZIP-pakkimine, kvaliteedi valik, ajalugu, EXIF/XMP metaandmed, oma failinimed ja tsiteeritud postitused.
-// @description:eu    Deskargatu bideoak eta irudiak klik batez. ZIP paketatzea, kalitate-aukera, deskarga-historia, EXIF/XMP metadatuak, fitxategi-izen pertsonalizatuak eta aipatutako argitalpenak.
-// @description:fa    دانلود ویدیو و تصویر با یک کلیک. بسته‌بندی ZIP، انتخاب کیفیت، تاریخچه دانلود، فراداده EXIF/XMP، نام فایل دلخواه و پست‌های نقل‌قول‌شده.
-// @description:fi    Lataa videot ja kuvat yhdellä napsautuksella. ZIP-pakkaus, laadun valinta, lataushistoria, EXIF/XMP-metatiedot, omat tiedostonimet ja lainatut julkaisut.
-// @description:fo    Tak video og myndir niður við einum klikki. ZIP-pakking, val av góðsku, søga, EXIF/XMP metadátur, egin fílunøvn og siteraðir postar.
-// @description:fr    Téléchargez vidéos et images en un clic. Archive ZIP, choix de la qualité, historique, métadonnées EXIF/XMP, noms de fichiers personnalisés et posts cités.
-// @description:fr-CA Téléchargez vidéos et images en un clic. Archive ZIP, choix de la qualité, historique, métadonnées EXIF/XMP, noms de fichiers personnalisés et publications citées.
-// @description:gd    Luchdaich sìos bhideothan is dealbhan le aon bhriogadh. Pasgan ZIP, taghadh càileachd, eachdraidh, meata-dàta EXIF/XMP, ainmean fhaidhlichean agad fhèin agus puist às-aithriste.
-// @description:gl    Descarga vídeos e imaxes cun clic. Paquetes ZIP, selección de calidade, historial, metadatos EXIF/XMP, nomes de ficheiro personalizados e publicacións citadas.
-// @description:gu    એક ક્લિકમાં વિડિઓ અને ચિત્રો ડાઉનલોડ કરો. ZIP પેકેજિંગ, ગુણવત્તા પસંદગી, ડાઉનલોડ ઇતિહાસ, EXIF/XMP મેટાડેટા, કસ્ટમ ફાઇલનામ અને ક્વોટ પોસ્ટ.
-// @description:haw   Hoʻoiho i nā wikiō a me nā kiʻi me hoʻokahi kaomi. ʻOpihi ZIP, koho ʻano, mōʻaukala hoʻoiho, EXIF/XMP, inoa faila ponoʻī a me nā pou i haʻi ʻia.
-// @description:he    הורדת סרטונים ותמונות בלחיצה אחת. אריזת ZIP, בחירת איכות, היסטוריית הורדות, מטא-נתוני EXIF/XMP, שמות קבצים מותאמים ופוסטים מצוטטים.
-// @description:hi    एक क्लिक में वीडियो और चित्र डाउनलोड करें। ZIP पैकेजिंग, गुणवत्ता चयन, डाउनलोड इतिहास, EXIF/XMP मेटाडेटा, कस्टम फ़ाइल नाम और उद्धृत पोस्ट।
-// @description:hr    Preuzmite videozapise i slike jednim klikom. ZIP pakiranje, odabir kvalitete, povijest preuzimanja, EXIF/XMP metapodaci, vlastiti nazivi datoteka i citirane objave.
-// @description:ht    Telechaje videyo ak foto ak yon sèl klik. Pake ZIP, chwa kalite, istwa telechajman, metadone EXIF/XMP, non fichye pèsonalize ak pòs yo site.
-// @description:hu    Videók és képek letöltése egy kattintással. ZIP-csomagolás, minőségválasztás, előzmények, EXIF/XMP metaadatok, egyéni fájlnevek és idézett bejegyzések.
-// @description:hy    Ներբեռնեք տեսանյութեր և նկարներ մեկ կտտոցով։ ZIP փաթեթավորում, որակի ընտրություն, պատմություն, EXIF/XMP մետատվյալներ, ֆայլերի անուններ և մեջբերված գրառումներ։
-// @description:id    Unduh video dan gambar dengan satu klik. Kemasan ZIP, pilihan kualitas, riwayat unduhan, metadata EXIF/XMP, nama file kustom, dan postingan kutipan.
-// @description:is    Sæktu myndbönd og myndir með einum smelli. ZIP-pökkun, val á gæðum, niðurhalssaga, EXIF/XMP lýsigögn, eigin skráanöfn og tilvitnaðar færslur.
-// @description:it    Scarica video e immagini con un clic. Archivi ZIP, scelta della qualità, cronologia, metadati EXIF/XMP, nomi file personalizzati e post citati.
-// @description:ja    動画・画像をワンクリックで保存。ZIP 一括保存、画質選択、ダウンロード履歴、EXIF/XMP メタデータ、ファイル名カスタマイズ、引用ポストに対応。
-// @description:ka    ჩამოტვირთეთ ვიდეო და სურათები ერთი დაწკაპუნებით. ZIP შეფუთვა, ხარისხის არჩევა, ისტორია, EXIF/XMP მეტამონაცემები, ფაილის სახელები და ციტირებული პოსტები.
-// @description:kk    Бейнелер мен суреттерді бір басумен жүктеңіз. ZIP буу, сапа таңдау, жүктеу тарихы, EXIF/XMP метадеректері, өз файл атаулары және дәйексөз жазбалар.
-// @description:km    ទាញយកវីដេអូ និងរូបភាពដោយចុចម្តង។ ខ្ចប់ ZIP ជ្រើសគុណភាព ប្រវត្តិទាញយក ទិន្នន័យ EXIF/XMP ឈ្មោះឯកសារផ្ទាល់ខ្លួន និងប្រកាសដកស្រង់។
-// @description:kn    ಒಂದು ಕ್ಲಿಕ್‌ನಲ್ಲಿ ವೀಡಿಯೊ ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ZIP, ಗುಣಮಟ್ಟ ಆಯ್ಕೆ, ಡೌನ್‌ಲೋಡ್ ಇತಿಹಾಸ, EXIF/XMP ಮೆಟಾಡೇಟಾ, ಕಸ್ಟಮ್ ಫೈಲ್ ಹೆಸರು ಮತ್ತು ಉಲ್ಲೇಖಿತ ಪೋಸ್ಟ್.
-// @description:ko    클릭 한 번으로 동영상과 사진 다운로드. ZIP 압축, 화질 선택, 다운로드 기록, EXIF/XMP 메타데이터, 사용자 지정 파일명, 인용 게시물 지원.
-// @description:ku    Vîdyo û wêneyan bi klîkekê daxin. Pakêta ZIP, hilbijartina kalîteyê, dîroka daxistinê, metadata EXIF/XMP, navên pelan ên taybet û şandiyên veguhaztî.
-// @description:ky    Видео жана сүрөттөрдү бир чыкылдатуу менен жүктөңүз. ZIP, сапат тандоо, жүктөө тарыхы, EXIF/XMP метадайындары, өз файл аттары жана цитаталанган посттор.
-// @description:la    Pelliculas et imagines uno ictu depone. Fasciculi ZIP, electio qualitatis, historia, metadata EXIF/XMP, nomina propria et nuntii citati.
-// @description:lb    Videoen a Biller mat engem Klick eroflueden. ZIP-Pak, Qualitéitswiel, Verlaf, EXIF/XMP-Metadaten, eege Dateinimm an zitéiert Bäiträg.
-// @description:lo    ດາວໂຫລດວິດີໂອ ແລະຮູບພາບດ້ວຍຄລິກດຽວ. ຫໍ່ ZIP, ເລືອກຄຸນນະພາບ, ປະຫວັດການດາວໂຫລດ, ຂໍ້ມູນ EXIF/XMP, ຊື່ໄຟລ໌ກຳນົດເອງ ແລະໂພສອ້າງອີງ.
-// @description:lt    Atsisiųskite vaizdo įrašus ir paveikslėlius vienu paspaudimu. ZIP, kokybės pasirinkimas, istorija, EXIF/XMP metaduomenys, savi failų vardai ir cituojami įrašai.
-// @description:lv    Lejupielādējiet video un attēlus ar vienu klikšķi. ZIP, kvalitātes izvēle, vēsture, EXIF/XMP metadati, pielāgoti failu nosaukumi un citētas ziņas.
-// @description:mg    Sintony amin’ny tsindry iray ny video sy sary. Fonosana ZIP, safidy kalitao, tantaran’ny fisintonana, EXIF/XMP, anaran-drakitra manokana ary lahatsoratra notsongaina.
-// @description:mi    Tikiake ataata me ngā whakaahua ki te pāwhiri kotahi. Mōkihi ZIP, kōwhiri kounga, hītori tikiake, raraunga EXIF/XMP, ingoa kōnae whaiaro me ngā pānui kōrero.
-// @description:mk    Преземете видеа и слики со еден клик. ZIP пакување, избор на квалитет, историја, EXIF/XMP метаподатоци, сопствени имиња на датотеки и цитирани објави.
-// @description:ml    വീഡിയോകളും ചിത്രങ്ങളും ഒറ്റ ക്ലിക്കിൽ ഡൗൺലോഡ് ചെയ്യുക. ZIP, ഗുണനിലവാരം തിരഞ്ഞെടുക്കൽ, ഡൗൺലോഡ് ചരിത്രം, EXIF/XMP, ഇഷ്ടമുള്ള ഫയൽ പേര്, ഉദ്ധരിച്ച പോസ്റ്റുകൾ.
-// @description:mn    Видео, зургийг нэг товшилтоор татна. ZIP багц, чанар сонгох, татсан түүх, EXIF/XMP мета өгөгдөл, өөрийн файлын нэр, эшлэсэн нийтлэл.
-// @description:ms    Muat turun video dan gambar dengan satu klik. Pakej ZIP, pilihan kualiti, sejarah muat turun, metadata EXIF/XMP, nama fail tersuai dan siaran petikan.
-// @description:mt    Niżżel vidjows u stampi bi klikk waħda. Pakkett ZIP, għażla tal-kwalità, storja, metadata EXIF/XMP, ismijiet ta’ fajls personalizzati u posts ikkwotati.
-// @description:my    ဗီဒီယိုနှင့်ပုံများကို တစ်ချက်နှိပ်ရုံဖြင့် ဒေါင်းလုဒ်လုပ်ပါ။ ZIP၊ အရည်အသွေးရွေးချယ်မှု၊ မှတ်တမ်း၊ EXIF/XMP၊ ဖိုင်အမည်စိတ်ကြိုက်နှင့် ကိုးကားပို့စ်များ။
-// @description:ne    एक क्लिकमा भिडियो र चित्र डाउनलोड गर्नुहोस्। ZIP प्याकेजिङ, गुणस्तर छनोट, डाउनलोड इतिहास, EXIF/XMP मेटाडाटा, आफ्नै फाइल नाम र उद्धृत पोस्ट।
-// @description:nl    Download video’s en foto’s met één klik. ZIP-pakket, kwaliteitskeuze, downloadgeschiedenis, EXIF/XMP-metadata, eigen bestandsnamen en geciteerde posts.
-// @description:no    Last ned videoer og bilder med ett klikk. ZIP-pakking, valg av kvalitet, nedlastingshistorikk, EXIF/XMP-metadata, egne filnavn og siterte innlegg.
-// @description:ny    Tsitsani makanema ndi zithunzi ndi dinani kamodzi. ZIP, kusankha khalidwe, mbiri yotsitsa, EXIF/XMP, mayina a mafayilo anu ndi zolemba zogwidwa mawu.
-// @description:pa    ਇੱਕ ਕਲਿੱਕ ਨਾਲ ਵੀਡੀਓ ਅਤੇ ਤਸਵੀਰਾਂ ਡਾਊਨਲੋਡ ਕਰੋ। ZIP ਪੈਕਿੰਗ, ਗੁਣਵੱਤਾ ਚੋਣ, ਇਤਿਹਾਸ, EXIF/XMP ਮੈਟਾਡਾਟਾ, ਕਸਟਮ ਫ਼ਾਈਲ ਨਾਮ ਅਤੇ ਹਵਾਲਾ ਪੋਸਟਾਂ।
-// @description:pap   Download video i potrèt ku un klik. Paketenan ZIP, skohe kalidat, historia di download, metadata EXIF/XMP, nòmber di archivo personalisá i post sitá.
-// @description:pl    Pobieraj filmy i zdjęcia jednym kliknięciem. Paczki ZIP, wybór jakości, historia pobierania, metadane EXIF/XMP, własne nazwy plików i cytowane posty.
-// @description:ps    ویډیوګانې او انځورونه په یو کلیک ډاونلوډ کړئ. ZIP بنډل، د کیفیت ټاکنه، د ډاونلوډ تاریخ، EXIF/XMP میټاډاټا، خپل د فایل نومونه او نقل شوي پوسټونه.
-// @description:pt    Transfira vídeos e imagens com um clique. Pacotes ZIP, escolha de qualidade, histórico, metadados EXIF/XMP, nomes de ficheiro personalizados e publicações citadas.
-// @description:pt-BR Baixe vídeos e imagens com um clique. Pacotes ZIP, escolha de qualidade, histórico, metadados EXIF/XMP, nomes de arquivo personalizados e posts citados.
-// @description:ro    Descărcați videoclipuri și imagini cu un clic. Arhive ZIP, alegerea calității, istoric, metadate EXIF/XMP, nume de fișiere personalizate și postări citate.
-// @description:ru    Скачивание видео и картинок в один клик. ZIP-архивы, выбор качества, история загрузок, метаданные EXIF/XMP, свои имена файлов и цитируемые посты.
-// @description:rw    Kuramo videwo n’amafoto ukanze rimwe. Gupakira ZIP, guhitamo ubwiza, amateka, EXIF/XMP, amazina y’amadosiye wihitiyemo n’ubutumwa bwavuzwe.
-// @description:sg    Téléchargé avidéo na afoto na clic oko. ZIP, soro ti nzoni ni, historique, EXIF/XMP, iri ti fichier ti mo mveni na amessage so a cité.
-// @description:si    වීඩියෝ සහ පින්තූර එක් ක්ලික් කිරීමකින් බාගන්න. ZIP ඇසුරුම්, ගුණත්ව තේරීම, ඉතිහාසය, EXIF/XMP පාරදත්ත, අභිරුචි ගොනු නම් සහ උපුටා දැක්වූ පළ කිරීම්.
-// @description:sk    Sťahujte videá a obrázky jedným kliknutím. Balenie do ZIP, výber kvality, história, metadáta EXIF/XMP, vlastné názvy súborov a citované príspevky.
-// @description:sl    Prenesite videoposnetke in slike z enim klikom. Pakiranje ZIP, izbira kakovosti, zgodovina, metapodatki EXIF/XMP, lastna imena datotek in citirane objave.
-// @description:sm    La’u mai vitiō ma ata i le kiliki e tasi. Afifi ZIP, filifiliga o le lelei, tala’aga, EXIF/XMP, igoa faila patino ma pou ua sii mai.
-// @description:sn    Dhawunirodha mavhidhiyo nemifananidzo nekudzvanya kamwe. ZIP, kusarudza mhando, nhoroondo, EXIF/XMP, mazita emafaira ako uye zvinyorwa zvakatorwa mashoko.
-// @description:so    Soo deji fiidiyowyo iyo sawirro hal guji. Xirmo ZIP, doorashada tayada, taariikhda, xogta EXIF/XMP, magacyo fayl gaar ah iyo qoraallo la soo xigtay.
-// @description:sr    Преузмите видео записе и слике једним кликом. ZIP паковање, избор квалитета, историја, EXIF/XMP метаподаци, сопствена имена датотека и цитиране објаве.
-// @description:sv    Ladda ner videor och bilder med ett klick. ZIP-paket, kvalitetsval, nedladdningshistorik, EXIF/XMP-metadata, egna filnamn och citerade inlägg.
-// @description:sw    Pakua video na picha kwa mbofyo mmoja. Ufungaji wa ZIP, chaguo la ubora, historia, metadata ya EXIF/XMP, majina maalum ya faili na machapisho yaliyonukuliwa.
-// @description:ta    வீடியோக்கள், படங்களை ஒரே கிளிக்கில் பதிவிறக்கவும். ZIP, தரத் தேர்வு, பதிவிறக்க வரலாறு, EXIF/XMP மெட்டாடேட்டா, தனிப்பயன் கோப்புப் பெயர், மேற்கோள் பதிவுகள்.
-// @description:te    వీడియోలు, చిత్రాలను ఒకే క్లిక్‌తో డౌన్‌లోడ్ చేయండి. ZIP, నాణ్యత ఎంపిక, డౌన్‌లోడ్ చరిత్ర, EXIF/XMP మెటాడేటా, అనుకూల ఫైల్ పేర్లు, కోట్ పోస్ట్‌లు.
-// @description:tg    Видео ва расмҳоро бо як клик боргирӣ кунед. Бастаи ZIP, интихоби сифат, таърих, метамаълумоти EXIF/XMP, номҳои файли худӣ ва паёмҳои иқтибосшуда.
-// @description:th    ดาวน์โหลดวิดีโอและรูปภาพในคลิกเดียว รวมไฟล์ ZIP เลือกคุณภาพ ประวัติการดาวน์โหลด เมทาดาทา EXIF/XMP ตั้งชื่อไฟล์เอง และรองรับโพสต์อ้างอิง
-// @description:ti    ቪድዮታትን ስእልታትን ብሓደ ጠውቂ ኣውርድ። ዚፕ ምዕሻግ፣ ምምራጽ ጽሬት፣ ታሪኽ ምውራድ፣ EXIF/XMP፣ ናይ ውልቂ ስም ፋይልን ዝተጠቕሱ ፖስታትን።
-// @description:tk    Wideolary we suratlary bir basyşda göçürip alyň. ZIP gaplama, hil saýlamak, taryh, EXIF/XMP metamaglumat, öz faýl atlary we sitata ýazgylar.
-// @description:tn    Laisolola dibidio le ditshwantsho ka go tobetsa gangwe. Phuthelo ya ZIP, tlhopho ya boleng, hisitori, EXIF/XMP, maina a difaele le diposo tse di nopotsweng.
-// @description:to    Download e vitiō mo e fakatātā ’aki ha kiliki ’e taha. Kofukofu ZIP, fili tu’unga, hisitōlia, EXIF/XMP, hingoa faile pē ’a’au mo e ngaahi post kuo lave ki ai.
-// @description:tpi   Daonlodem ol vidio mo pikja wetem wan klik. ZIP, jusum kwaliti, histri blong daonlod, EXIF/XMP, nem blong fael yu yet mo ol post oli kotem.
-// @description:tr    Video ve resimleri tek tıkla indirin. ZIP paketleme, kalite seçimi, indirme geçmişi, EXIF/XMP meta verisi, özel dosya adları ve alıntı gönderiler.
-// @description:uk    Завантажуйте відео та зображення одним клацанням. ZIP-архіви, вибір якості, історія, метадані EXIF/XMP, власні назви файлів і цитовані дописи.
-// @description:ur    ایک کلک میں ویڈیوز اور تصاویر ڈاؤن لوڈ کریں۔ ZIP پیکیجنگ، معیار کا انتخاب، ڈاؤن لوڈ کی تاریخ، EXIF/XMP میٹا ڈیٹا، اپنی مرضی کے فائل نام اور اقتباس پوسٹس۔
-// @description:uz    Video va rasmlarni bir bosishda yuklab oling. ZIP, sifat tanlash, yuklash tarixi, EXIF/XMP metamaʼlumot, maxsus fayl nomlari va iqtibos postlar.
-// @description:vi    Tải video và hình ảnh chỉ với một cú nhấp. Đóng gói ZIP, chọn chất lượng, lịch sử tải, siêu dữ liệu EXIF/XMP, tên tệp tùy chỉnh và bài trích dẫn.
-// @description:xh    Khuphela iividiyo nemifanekiso ngocofa olunye. Ukupakisha kwe-ZIP, ukukhetha umgangatho, imbali, i-EXIF/XMP, amagama eefayile akho neposti ezicatshuliweyo.
-// @description:yi    אראפקאפיע ווידיאס און בילדער מיט איין קליק. ZIP פעקל, קוואַליטעט ברירה, היסטאָריע, EXIF/XMP, אייגענע טעקע־נעמען און ציטירטע פּאָסטן.
-// @description:zh    一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
-// @description:zh-CN 一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
-// @description:zh-HK 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
-// @description:zh-MO 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
-// @description:zh-MY 一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
-// @description:zh-SG 一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
-// @description:zh-TW 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
-// @description:zu    Landa amavidiyo nezithombe ngokuchofoza okukodwa. Ukupakisha kwe-ZIP, ukukhetha ikhwalithi, umlando, i-EXIF/XMP, amagama amafayela akho namaphosti acashuniwe.
-// @author            goemon2017,天音,Tiande,人民的勤务员 <china.qinwuyuan@gmail.com>
-// @namespace         https://github.com/ChinaGodMan/UserScripts
-// @supportURL        https://github.com/ChinaGodMan/UserScripts/issues
-// @homepage          https://github.com/ChinaGodMan/UserScripts
-// @homepageURL       https://github.com/ChinaGodMan/UserScripts
-// @license           MIT
-// @icon              https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/x.svg
-// @compatible        chrome
-// @compatible        firefox
-// @compatible        edge
-// @compatible        opera
-// @compatible        safari
-// @compatible        kiwi
-// @compatible        qq
-// @compatible        via
-// @compatible        brave
-// @grant             GM_registerMenuCommand
-// @grant             GM_setValue
-// @grant             GM_getValue
-// @grant             GM_download
-// @match             https://x.com/*
-// @match             https://twitter.com/*
-// @version           2026.12.28.1
-// @require           https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js
-// @require           https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js
-// @downloadURL       https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
-// @updateURL         https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
+// @name               Twitter/X Media Downloader
+// @name:af            Twitter Media Download
+// @name:am            ትዊተር ሚዲያ አውርድ
+// @name:ar            تنزيل Media Twitter
+// @name:az            Twitter Media Yükləmə
+// @name:be            Загрузка Twitter Media
+// @name:bem           Ukukongama kwa pa muulu
+// @name:bg            Изтегляне на медии в Twitter
+// @name:bn            টুইটার মিডিয়া ডাউনলোড
+// @name:bo            Twitter Media Download
+// @name:bs            Preuzimanje Twitter Media
+// @name:ca            Descàrrega de Twitter Media
+// @name:ceb           Download sa Twitter Media
+// @name:ckb           داگرتنی میدیای تویتەر
+// @name:cs            Stahování médií Twitter
+// @name:cy            Lawrlwytho Cyfryngau Twitter
+// @name:da            Twitter Media Download
+// @name:de            Download von Twitter Media
+// @name:dv            ޓްވިޓަރ މީޑިއާ ޑައުންލޯޑް
+// @name:dz            Twitter Medownload
+// @name:el            Download Media Twitter
+// @name:en            Twitter Media Downloader
+// @name:en-GB         Twitter Media Downloader
+// @name:eo            Elŝuti Twitter Media
+// @name:es            Descarga de medios de Twitter
+// @name:et            Twitteri meedia allalaadimine
+// @name:eu            Twitter Media download
+// @name:fa            دانلود رسانه توییتر
+// @name:fi            Twitter Media Download
+// @name:fo            Twitter Media Download
+// @name:fr            Twitter Media Download
+// @name:fr-CA         Twitter Media Download
+// @name:gd            Luchdaich sìos meadhanan Twitter
+// @name:gl            Twitter Media Download
+// @name:gu            ટ્વિટર મીડિયા ડાઉનલોડ
+// @name:haw           Kāleʻa Twitter
+// @name:he            הורדת מדיה בטוויטר
+// @name:hi            ट्विटर मीडिया डाउनलोड
+// @name:hr            Twitter Media preuzimanje
+// @name:ht            Twitter Media Download
+// @name:hu            A Twitter Media letöltése
+// @name:hy            Twitter Media Download
+// @name:id            Unduh Media Twitter
+// @name:is            Twitter Media Download
+// @name:it            Download di Twitter Media
+// @name:ja            Twitterメディアダウンロード
+// @name:ka            Twitter Media Download
+// @name:kk            Twitter Media Download
+// @name:km            ការទាញយកប្រព័ន្ធផ្សព្វផ្សាយ Twitter
+// @name:kn            ಟ್ವಿಟರ್ ಮಾಧ್ಯಮ ಡೌನ್‌ಲೋಡ್
+// @name:ko            트위터 미디어 다운로드
+// @name:ku            Twitter Media Download
+// @name:ky            Twitter Media Download
+// @name:la            Twitter Media Download
+// @name:lb            Twitter Medien eroflueden
+// @name:lo            Twitter media ດາວໂຫລດ
+// @name:lt            „Twitter Media“ atsisiuntimas
+// @name:lv            Twitter multivides lejupielāde
+// @name:mg            Twitter Media Download
+// @name:mi            Twitter Media Tango
+// @name:mk            Преземање на медиуми на Твитер
+// @name:ml            ട്വിറ്റർ മീഡിയ ഡൗൺലോഡ്
+// @name:mn            Twitter Media татаж авах
+// @name:ms            Twitter Media Muat turun
+// @name:mt            Twitter Media Download
+// @name:my            Twitter Media Download
+// @name:ne            ट्विटर मिडिया डाउनलोड
+// @name:nl            Twitter Media Download
+// @name:no            Twitter Media nedlasting
+// @name:ny            Twitter Media Download
+// @name:pa            ਟਵਿੱਟਰ ਮੀਡੀਆ ਡਾਊਨਲੋਡ
+// @name:pap           Medida di Twitter Descarga
+// @name:pl            Pobieranie mediów na Twitterze
+// @name:ps            د ټویټر میډیا ډاونلوډ
+// @name:pt            Download de mídia do Twitter
+// @name:pt-BR         Download de mídia do Twitter
+// @name:ro            Descărcare media Twitter
+// @name:ru            Скачать Twitter Media
+// @name:rw            Twitter Gukuramo
+// @name:sg            Twitter media Télécharger
+// @name:si            ට්විටර් මාධ්‍ය බාගත කිරීම
+// @name:sk            Stiahnutie médií na Twitteri
+// @name:sl            Prenos medijev na Twitterju
+// @name:sm            Twitter Media Download
+// @name:sn            Twitter Media Download
+// @name:so            Twitter Media Download
+// @name:sr            Преузимање Твиттер Медиа
+// @name:sv            Twitter media nedladdning
+// @name:sw            Upakuaji wa media ya Twitter
+// @name:ta            ட்விட்டர் மீடியா பதிவிறக்கம்
+// @name:te            ట్విట్టర్ మీడియా డౌన్‌లోడ్
+// @name:tg            Twitter Media Download
+// @name:th            ดาวน์โหลดสื่อ Twitter
+// @name:ti            ትዊተር ሚድያ ዳውንሎድ
+// @name:tk            Twitter Media göçürip almak
+// @name:tn            Bobegakgang jwa Twitter Latalo
+// @name:to            Twitter Mītia Download
+// @name:tpi           Twitter Midia Daonlodem
+// @name:tr            Twitter Medya İndir
+// @name:uk            Завантажити медіа Twitter
+// @name:ur            ٹویٹر میڈیا ڈاؤن لوڈ
+// @name:uz            Twitter Media Download
+// @name:vi            Tải xuống phương tiện truyền thông Twitter
+// @name:xh            I-Twitter Demiedia Eendaba
+// @name:yi            טוויטטער מעדיע אראפקאפיע
+// @name:zh            Twitter 媒体下载
+// @name:zh-CN         Twitter 媒体下载
+// @name:zh-HK         Twitter 媒體下載
+// @name:zh-MO         Twitter 媒體下載
+// @name:zh-MY         Twitter 媒体下载
+// @name:zh-SG         Twitter 媒体下载
+// @name:zh-TW         Twitter 媒體下載
+// @name:zu            I-Twitter Media Download
+// @description        Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts.
+// @description:af     Laai video’s/prente met een klik af. ZIP-verpakking, gehaltekeuse, aflaaigeskiedenis, EXIF/XMP-metadata, eie lêernaam en aangehaalde plasings.
+// @description:am     ቪዲዮዎችንና ስዕሎችን በአንድ ጠቅታ ያውርዱ። ዚፕ ማሸግ፣ የጥራት ምርጫ፣ የማውረድ ታሪክ፣ EXIF/XMP ሜታዳታ፣ ብጁ የፋይል ስም እና የተጠቀሱ ልጥፎች።
+// @description:ar     تنزيل الفيديوهات والصور بنقرة واحدة. حزم ZIP، اختيار الجودة، سجل التنزيل، بيانات EXIF/XMP، أسماء ملفات مخصصة، ودعم المنشورات المقتبسة.
+// @description:az     Videoları və şəkilləri bir kliklə yükləyin. ZIP paketləmə, keyfiyyət seçimi, yükləmə tarixçəsi, EXIF/XMP metadata, fərdi fayl adları və sitat paylaşımlar.
+// @description:be     Спампоўка відэа і малюнкаў адным пстрычкай. ZIP-архівы, выбар якасці, гісторыя, метаданыя EXIF/XMP, свае назвы файлаў і цытаваныя допісы.
+// @description:bem    Kopololeni amavidyo ne fikope ne ku tinikisha kamo. ZIP, ukusala ubusuma, ilyashi lya fyo mwakopolola, EXIF/XMP, amashina ya mafailo na ifyalembwa fyayambulwa.
+// @description:bg     Изтегляне на видео и снимки с едно щракване. ZIP пакетиране, избор на качество, история, EXIF/XMP метаданни, собствени имена на файлове и цитирани публикации.
+// @description:bn     এক ক্লিকে ভিডিও ও ছবি ডাউনলোড। ZIP প্যাকেজিং, মান নির্বাচন, ডাউনলোড ইতিহাস, EXIF/XMP মেটাডেটা, কাস্টম ফাইলনাম এবং উদ্ধৃত পোস্ট।
+// @description:bo     བརྙན་འཕྲིན་དང་པར་རིས་སྣུན་གཅིག་གིས་ཕབ་ལེན། ZIP ཐུམ་སྒྲིལ། སྤུས་ཚད་འདེམས་པ། ཕབ་ལེན་ལོ་རྒྱུས། EXIF/XMP། ཡིག་ཆའི་མིང་རང་བཟོ། ལུང་འདྲེན་འཕྲིན་ཡིག
+// @description:bs     Preuzmite videozapise i slike jednim klikom. ZIP pakovanje, izbor kvaliteta, historija preuzimanja, EXIF/XMP metapodaci, vlastita imena datoteka i citirane objave.
+// @description:ca     Descarrega vídeos i imatges amb un clic. Paquets ZIP, selecció de qualitat, historial, metadades EXIF/XMP, noms de fitxer personalitzats i publicacions citades.
+// @description:ceb    I-download ang video ug litrato sa usa ka pag-klik. ZIP, pagpili sa kalidad, kasaysayan sa download, EXIF/XMP metadata, kaugalingong ngalan sa file ug gikutlo nga post.
+// @description:ckb    ڤیدیۆ و وێنە بە یەک کلیک دابەزێنە. پاکێجی ZIP، هەڵبژاردنی کوالێتی، مێژووی داگرتن، مێتاداتای EXIF/XMP، ناوی فایلی تایبەت و پۆستی وەرگیراو.
+// @description:cs     Stahujte videa a obrázky jedním kliknutím. Balení do ZIP, volba kvality, historie stahování, metadata EXIF/XMP, vlastní názvy souborů a citované příspěvky.
+// @description:cy     Lawrlwythwch fideos a lluniau ag un clic. Pecynnu ZIP, dewis ansawdd, hanes lawrlwytho, metadata EXIF/XMP, enwau ffeil personol a phostiadau a ddyfynnwyd.
+// @description:da     Download videoer og billeder med ét klik. ZIP-pakning, valg af kvalitet, downloadhistorik, EXIF/XMP-metadata, egne filnavne og citerede opslag.
+// @description:de     Videos und Bilder mit einem Klick herunterladen. ZIP-Paket, Qualitätswahl, Downloadverlauf, EXIF/XMP-Metadaten, eigene Dateinamen und zitierte Posts.
+// @description:dv     އެއް ކްލިކުން ވީޑިއޯ އާއި ފޮޓޯ ޑައުންލޯޑް ކުރޭ. ZIP، ކޮލިޓީ ހޮވުން، ޑައުންލޯޑް ހިސްޓްރީ، EXIF/XMP، ފައިލް ނަން ބަދަލުކުރުން އަދި ކޯޓް ޕޯސްޓް.
+// @description:dz     ཨེབ་གཏང་གཅིག་གིས་ བརྙན་འཕྲིན་དང་པར་རིས་ཕབ་ལེན། ZIP ཐུམ་སྒྲིལ། སྤུས་ཚད་གདམ་ཁ། ཕབ་ལེན་སྤྱོད་ཤུལ། EXIF/XMP། ཡིག་སྣོད་མིང་རང་བཟོ། ལུང་དྲངས་པོསིཊི།
+// @description:el     Λήψη βίντεο και εικόνων με ένα κλικ. Συσκευασία ZIP, επιλογή ποιότητας, ιστορικό λήψεων, μεταδεδομένα EXIF/XMP, προσαρμοσμένα ονόματα και παρατιθέμενες αναρτήσεις.
+// @description:en     Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts.
+// @description:en-GB  Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts.
+// @description:eo     Elŝutu filmetojn kaj bildojn per unu klako. ZIP-pakado, elekto de kvalito, elŝuta historio, EXIF/XMP-metadatenoj, propraj dosiernomoj kaj cititaj afiŝoj.
+// @description:es     Descarga vídeos e imágenes con un clic. Empaquetado ZIP, selección de calidad, historial, metadatos EXIF/XMP, nombres de archivo personalizados y publicaciones citadas.
+// @description:et     Laadige videod ja pildid alla ühe klõpsuga. ZIP-pakkimine, kvaliteedi valik, ajalugu, EXIF/XMP metaandmed, oma failinimed ja tsiteeritud postitused.
+// @description:eu     Deskargatu bideoak eta irudiak klik batez. ZIP paketatzea, kalitate-aukera, deskarga-historia, EXIF/XMP metadatuak, fitxategi-izen pertsonalizatuak eta aipatutako argitalpenak.
+// @description:fa     دانلود ویدیو و تصویر با یک کلیک. بسته‌بندی ZIP، انتخاب کیفیت، تاریخچه دانلود، فراداده EXIF/XMP، نام فایل دلخواه و پست‌های نقل‌قول‌شده.
+// @description:fi     Lataa videot ja kuvat yhdellä napsautuksella. ZIP-pakkaus, laadun valinta, lataushistoria, EXIF/XMP-metatiedot, omat tiedostonimet ja lainatut julkaisut.
+// @description:fo     Tak video og myndir niður við einum klikki. ZIP-pakking, val av góðsku, søga, EXIF/XMP metadátur, egin fílunøvn og siteraðir postar.
+// @description:fr     Téléchargez vidéos et images en un clic. Archive ZIP, choix de la qualité, historique, métadonnées EXIF/XMP, noms de fichiers personnalisés et posts cités.
+// @description:fr-CA  Téléchargez vidéos et images en un clic. Archive ZIP, choix de la qualité, historique, métadonnées EXIF/XMP, noms de fichiers personnalisés et publications citées.
+// @description:gd     Luchdaich sìos bhideothan is dealbhan le aon bhriogadh. Pasgan ZIP, taghadh càileachd, eachdraidh, meata-dàta EXIF/XMP, ainmean fhaidhlichean agad fhèin agus puist às-aithriste.
+// @description:gl     Descarga vídeos e imaxes cun clic. Paquetes ZIP, selección de calidade, historial, metadatos EXIF/XMP, nomes de ficheiro personalizados e publicacións citadas.
+// @description:gu     એક ક્લિકમાં વિડિઓ અને ચિત્રો ડાઉનલોડ કરો. ZIP પેકેજિંગ, ગુણવત્તા પસંદગી, ડાઉનલોડ ઇતિહાસ, EXIF/XMP મેટાડેટા, કસ્ટમ ફાઇલનામ અને ક્વોટ પોસ્ટ.
+// @description:haw    Hoʻoiho i nā wikiō a me nā kiʻi me hoʻokahi kaomi. ʻOpihi ZIP, koho ʻano, mōʻaukala hoʻoiho, EXIF/XMP, inoa faila ponoʻī a me nā pou i haʻi ʻia.
+// @description:he     הורדת סרטונים ותמונות בלחיצה אחת. אריזת ZIP, בחירת איכות, היסטוריית הורדות, מטא-נתוני EXIF/XMP, שמות קבצים מותאמים ופוסטים מצוטטים.
+// @description:hi     एक क्लिक में वीडियो और चित्र डाउनलोड करें। ZIP पैकेजिंग, गुणवत्ता चयन, डाउनलोड इतिहास, EXIF/XMP मेटाडेटा, कस्टम फ़ाइल नाम और उद्धृत पोस्ट।
+// @description:hr     Preuzmite videozapise i slike jednim klikom. ZIP pakiranje, odabir kvalitete, povijest preuzimanja, EXIF/XMP metapodaci, vlastiti nazivi datoteka i citirane objave.
+// @description:ht     Telechaje videyo ak foto ak yon sèl klik. Pake ZIP, chwa kalite, istwa telechajman, metadone EXIF/XMP, non fichye pèsonalize ak pòs yo site.
+// @description:hu     Videók és képek letöltése egy kattintással. ZIP-csomagolás, minőségválasztás, előzmények, EXIF/XMP metaadatok, egyéni fájlnevek és idézett bejegyzések.
+// @description:hy     Ներբեռնեք տեսանյութեր և նկարներ մեկ կտտոցով։ ZIP փաթեթավորում, որակի ընտրություն, պատմություն, EXIF/XMP մետատվյալներ, ֆայլերի անուններ և մեջբերված գրառումներ։
+// @description:id     Unduh video dan gambar dengan satu klik. Kemasan ZIP, pilihan kualitas, riwayat unduhan, metadata EXIF/XMP, nama file kustom, dan postingan kutipan.
+// @description:is     Sæktu myndbönd og myndir með einum smelli. ZIP-pökkun, val á gæðum, niðurhalssaga, EXIF/XMP lýsigögn, eigin skráanöfn og tilvitnaðar færslur.
+// @description:it     Scarica video e immagini con un clic. Archivi ZIP, scelta della qualità, cronologia, metadati EXIF/XMP, nomi file personalizzati e post citati.
+// @description:ja     動画・画像をワンクリックで保存。ZIP 一括保存、画質選択、ダウンロード履歴、EXIF/XMP メタデータ、ファイル名カスタマイズ、引用ポストに対応。
+// @description:ka     ჩამოტვირთეთ ვიდეო და სურათები ერთი დაწკაპუნებით. ZIP შეფუთვა, ხარისხის არჩევა, ისტორია, EXIF/XMP მეტამონაცემები, ფაილის სახელები და ციტირებული პოსტები.
+// @description:kk     Бейнелер мен суреттерді бір басумен жүктеңіз. ZIP буу, сапа таңдау, жүктеу тарихы, EXIF/XMP метадеректері, өз файл атаулары және дәйексөз жазбалар.
+// @description:km     ទាញយកវីដេអូ និងរូបភាពដោយចុចម្តង។ ខ្ចប់ ZIP ជ្រើសគុណភាព ប្រវត្តិទាញយក ទិន្នន័យ EXIF/XMP ឈ្មោះឯកសារផ្ទាល់ខ្លួន និងប្រកាសដកស្រង់។
+// @description:kn     ಒಂದು ಕ್ಲಿಕ್‌ನಲ್ಲಿ ವೀಡಿಯೊ ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ZIP, ಗುಣಮಟ್ಟ ಆಯ್ಕೆ, ಡೌನ್‌ಲೋಡ್ ಇತಿಹಾಸ, EXIF/XMP ಮೆಟಾಡೇಟಾ, ಕಸ್ಟಮ್ ಫೈಲ್ ಹೆಸರು ಮತ್ತು ಉಲ್ಲೇಖಿತ ಪೋಸ್ಟ್.
+// @description:ko     클릭 한 번으로 동영상과 사진 다운로드. ZIP 압축, 화질 선택, 다운로드 기록, EXIF/XMP 메타데이터, 사용자 지정 파일명, 인용 게시물 지원.
+// @description:ku     Vîdyo û wêneyan bi klîkekê daxin. Pakêta ZIP, hilbijartina kalîteyê, dîroka daxistinê, metadata EXIF/XMP, navên pelan ên taybet û şandiyên veguhaztî.
+// @description:ky     Видео жана сүрөттөрдү бир чыкылдатуу менен жүктөңүз. ZIP, сапат тандоо, жүктөө тарыхы, EXIF/XMP метадайындары, өз файл аттары жана цитаталанган посттор.
+// @description:la     Pelliculas et imagines uno ictu depone. Fasciculi ZIP, electio qualitatis, historia, metadata EXIF/XMP, nomina propria et nuntii citati.
+// @description:lb     Videoen a Biller mat engem Klick eroflueden. ZIP-Pak, Qualitéitswiel, Verlaf, EXIF/XMP-Metadaten, eege Dateinimm an zitéiert Bäiträg.
+// @description:lo     ດາວໂຫລດວິດີໂອ ແລະຮູບພາບດ້ວຍຄລິກດຽວ. ຫໍ່ ZIP, ເລືອກຄຸນນະພາບ, ປະຫວັດການດາວໂຫລດ, ຂໍ້ມູນ EXIF/XMP, ຊື່ໄຟລ໌ກຳນົດເອງ ແລະໂພສອ້າງອີງ.
+// @description:lt     Atsisiųskite vaizdo įrašus ir paveikslėlius vienu paspaudimu. ZIP, kokybės pasirinkimas, istorija, EXIF/XMP metaduomenys, savi failų vardai ir cituojami įrašai.
+// @description:lv     Lejupielādējiet video un attēlus ar vienu klikšķi. ZIP, kvalitātes izvēle, vēsture, EXIF/XMP metadati, pielāgoti failu nosaukumi un citētas ziņas.
+// @description:mg     Sintony amin’ny tsindry iray ny video sy sary. Fonosana ZIP, safidy kalitao, tantaran’ny fisintonana, EXIF/XMP, anaran-drakitra manokana ary lahatsoratra notsongaina.
+// @description:mi     Tikiake ataata me ngā whakaahua ki te pāwhiri kotahi. Mōkihi ZIP, kōwhiri kounga, hītori tikiake, raraunga EXIF/XMP, ingoa kōnae whaiaro me ngā pānui kōrero.
+// @description:mk     Преземете видеа и слики со еден клик. ZIP пакување, избор на квалитет, историја, EXIF/XMP метаподатоци, сопствени имиња на датотеки и цитирани објави.
+// @description:ml     വീഡിയോകളും ചിത്രങ്ങളും ഒറ്റ ക്ലിക്കിൽ ഡൗൺലോഡ് ചെയ്യുക. ZIP, ഗുണനിലവാരം തിരഞ്ഞെടുക്കൽ, ഡൗൺലോഡ് ചരിത്രം, EXIF/XMP, ഇഷ്ടമുള്ള ഫയൽ പേര്, ഉദ്ധരിച്ച പോസ്റ്റുകൾ.
+// @description:mn     Видео, зургийг нэг товшилтоор татна. ZIP багц, чанар сонгох, татсан түүх, EXIF/XMP мета өгөгдөл, өөрийн файлын нэр, эшлэсэн нийтлэл.
+// @description:ms     Muat turun video dan gambar dengan satu klik. Pakej ZIP, pilihan kualiti, sejarah muat turun, metadata EXIF/XMP, nama fail tersuai dan siaran petikan.
+// @description:mt     Niżżel vidjows u stampi bi klikk waħda. Pakkett ZIP, għażla tal-kwalità, storja, metadata EXIF/XMP, ismijiet ta’ fajls personalizzati u posts ikkwotati.
+// @description:my     ဗီဒီယိုနှင့်ပုံများကို တစ်ချက်နှိပ်ရုံဖြင့် ဒေါင်းလုဒ်လုပ်ပါ။ ZIP၊ အရည်အသွေးရွေးချယ်မှု၊ မှတ်တမ်း၊ EXIF/XMP၊ ဖိုင်အမည်စိတ်ကြိုက်နှင့် ကိုးကားပို့စ်များ။
+// @description:ne     एक क्लिकमा भिडियो र चित्र डाउनलोड गर्नुहोस्। ZIP प्याकेजिङ, गुणस्तर छनोट, डाउनलोड इतिहास, EXIF/XMP मेटाडाटा, आफ्नै फाइल नाम र उद्धृत पोस्ट।
+// @description:nl     Download video’s en foto’s met één klik. ZIP-pakket, kwaliteitskeuze, downloadgeschiedenis, EXIF/XMP-metadata, eigen bestandsnamen en geciteerde posts.
+// @description:no     Last ned videoer og bilder med ett klikk. ZIP-pakking, valg av kvalitet, nedlastingshistorikk, EXIF/XMP-metadata, egne filnavn og siterte innlegg.
+// @description:ny     Tsitsani makanema ndi zithunzi ndi dinani kamodzi. ZIP, kusankha khalidwe, mbiri yotsitsa, EXIF/XMP, mayina a mafayilo anu ndi zolemba zogwidwa mawu.
+// @description:pa     ਇੱਕ ਕਲਿੱਕ ਨਾਲ ਵੀਡੀਓ ਅਤੇ ਤਸਵੀਰਾਂ ਡਾਊਨਲੋਡ ਕਰੋ। ZIP ਪੈਕਿੰਗ, ਗੁਣਵੱਤਾ ਚੋਣ, ਇਤਿਹਾਸ, EXIF/XMP ਮੈਟਾਡਾਟਾ, ਕਸਟਮ ਫ਼ਾਈਲ ਨਾਮ ਅਤੇ ਹਵਾਲਾ ਪੋਸਟਾਂ।
+// @description:pap    Download video i potrèt ku un klik. Paketenan ZIP, skohe kalidat, historia di download, metadata EXIF/XMP, nòmber di archivo personalisá i post sitá.
+// @description:pl     Pobieraj filmy i zdjęcia jednym kliknięciem. Paczki ZIP, wybór jakości, historia pobierania, metadane EXIF/XMP, własne nazwy plików i cytowane posty.
+// @description:ps     ویډیوګانې او انځورونه په یو کلیک ډاونلوډ کړئ. ZIP بنډل، د کیفیت ټاکنه، د ډاونلوډ تاریخ، EXIF/XMP میټاډاټا، خپل د فایل نومونه او نقل شوي پوسټونه.
+// @description:pt     Transfira vídeos e imagens com um clique. Pacotes ZIP, escolha de qualidade, histórico, metadados EXIF/XMP, nomes de ficheiro personalizados e publicações citadas.
+// @description:pt-BR  Baixe vídeos e imagens com um clique. Pacotes ZIP, escolha de qualidade, histórico, metadados EXIF/XMP, nomes de arquivo personalizados e posts citados.
+// @description:ro     Descărcați videoclipuri și imagini cu un clic. Arhive ZIP, alegerea calității, istoric, metadate EXIF/XMP, nume de fișiere personalizate și postări citate.
+// @description:ru     Скачивание видео и картинок в один клик. ZIP-архивы, выбор качества, история загрузок, метаданные EXIF/XMP, свои имена файлов и цитируемые посты.
+// @description:rw     Kuramo videwo n’amafoto ukanze rimwe. Gupakira ZIP, guhitamo ubwiza, amateka, EXIF/XMP, amazina y’amadosiye wihitiyemo n’ubutumwa bwavuzwe.
+// @description:sg     Téléchargé avidéo na afoto na clic oko. ZIP, soro ti nzoni ni, historique, EXIF/XMP, iri ti fichier ti mo mveni na amessage so a cité.
+// @description:si     වීඩියෝ සහ පින්තූර එක් ක්ලික් කිරීමකින් බාගන්න. ZIP ඇසුරුම්, ගුණත්ව තේරීම, ඉතිහාසය, EXIF/XMP පාරදත්ත, අභිරුචි ගොනු නම් සහ උපුටා දැක්වූ පළ කිරීම්.
+// @description:sk     Sťahujte videá a obrázky jedným kliknutím. Balenie do ZIP, výber kvality, história, metadáta EXIF/XMP, vlastné názvy súborov a citované príspevky.
+// @description:sl     Prenesite videoposnetke in slike z enim klikom. Pakiranje ZIP, izbira kakovosti, zgodovina, metapodatki EXIF/XMP, lastna imena datotek in citirane objave.
+// @description:sm     La’u mai vitiō ma ata i le kiliki e tasi. Afifi ZIP, filifiliga o le lelei, tala’aga, EXIF/XMP, igoa faila patino ma pou ua sii mai.
+// @description:sn     Dhawunirodha mavhidhiyo nemifananidzo nekudzvanya kamwe. ZIP, kusarudza mhando, nhoroondo, EXIF/XMP, mazita emafaira ako uye zvinyorwa zvakatorwa mashoko.
+// @description:so     Soo deji fiidiyowyo iyo sawirro hal guji. Xirmo ZIP, doorashada tayada, taariikhda, xogta EXIF/XMP, magacyo fayl gaar ah iyo qoraallo la soo xigtay.
+// @description:sr     Преузмите видео записе и слике једним кликом. ZIP паковање, избор квалитета, историја, EXIF/XMP метаподаци, сопствена имена датотека и цитиране објаве.
+// @description:sv     Ladda ner videor och bilder med ett klick. ZIP-paket, kvalitetsval, nedladdningshistorik, EXIF/XMP-metadata, egna filnamn och citerade inlägg.
+// @description:sw     Pakua video na picha kwa mbofyo mmoja. Ufungaji wa ZIP, chaguo la ubora, historia, metadata ya EXIF/XMP, majina maalum ya faili na machapisho yaliyonukuliwa.
+// @description:ta     வீடியோக்கள், படங்களை ஒரே கிளிக்கில் பதிவிறக்கவும். ZIP, தரத் தேர்வு, பதிவிறக்க வரலாறு, EXIF/XMP மெட்டாடேட்டா, தனிப்பயன் கோப்புப் பெயர், மேற்கோள் பதிவுகள்.
+// @description:te     వీడియోలు, చిత్రాలను ఒకే క్లిక్‌తో డౌన్‌లోడ్ చేయండి. ZIP, నాణ్యత ఎంపిక, డౌన్‌లోడ్ చరిత్ర, EXIF/XMP మెటాడేటా, అనుకూల ఫైల్ పేర్లు, కోట్ పోస్ట్‌లు.
+// @description:tg     Видео ва расмҳоро бо як клик боргирӣ кунед. Бастаи ZIP, интихоби сифат, таърих, метамаълумоти EXIF/XMP, номҳои файли худӣ ва паёмҳои иқтибосшуда.
+// @description:th     ดาวน์โหลดวิดีโอและรูปภาพในคลิกเดียว รวมไฟล์ ZIP เลือกคุณภาพ ประวัติการดาวน์โหลด เมทาดาทา EXIF/XMP ตั้งชื่อไฟล์เอง และรองรับโพสต์อ้างอิง
+// @description:ti     ቪድዮታትን ስእልታትን ብሓደ ጠውቂ ኣውርድ። ዚፕ ምዕሻግ፣ ምምራጽ ጽሬት፣ ታሪኽ ምውራድ፣ EXIF/XMP፣ ናይ ውልቂ ስም ፋይልን ዝተጠቕሱ ፖስታትን።
+// @description:tk     Wideolary we suratlary bir basyşda göçürip alyň. ZIP gaplama, hil saýlamak, taryh, EXIF/XMP metamaglumat, öz faýl atlary we sitata ýazgylar.
+// @description:tn     Laisolola dibidio le ditshwantsho ka go tobetsa gangwe. Phuthelo ya ZIP, tlhopho ya boleng, hisitori, EXIF/XMP, maina a difaele le diposo tse di nopotsweng.
+// @description:to     Download e vitiō mo e fakatātā ’aki ha kiliki ’e taha. Kofukofu ZIP, fili tu’unga, hisitōlia, EXIF/XMP, hingoa faile pē ’a’au mo e ngaahi post kuo lave ki ai.
+// @description:tpi    Daonlodem ol vidio mo pikja wetem wan klik. ZIP, jusum kwaliti, histri blong daonlod, EXIF/XMP, nem blong fael yu yet mo ol post oli kotem.
+// @description:tr     Video ve resimleri tek tıkla indirin. ZIP paketleme, kalite seçimi, indirme geçmişi, EXIF/XMP meta verisi, özel dosya adları ve alıntı gönderiler.
+// @description:uk     Завантажуйте відео та зображення одним клацанням. ZIP-архіви, вибір якості, історія, метадані EXIF/XMP, власні назви файлів і цитовані дописи.
+// @description:ur     ایک کلک میں ویڈیوز اور تصاویر ڈاؤن لوڈ کریں۔ ZIP پیکیجنگ، معیار کا انتخاب، ڈاؤن لوڈ کی تاریخ، EXIF/XMP میٹا ڈیٹا، اپنی مرضی کے فائل نام اور اقتباس پوسٹس۔
+// @description:uz     Video va rasmlarni bir bosishda yuklab oling. ZIP, sifat tanlash, yuklash tarixi, EXIF/XMP metamaʼlumot, maxsus fayl nomlari va iqtibos postlar.
+// @description:vi     Tải video và hình ảnh chỉ với một cú nhấp. Đóng gói ZIP, chọn chất lượng, lịch sử tải, siêu dữ liệu EXIF/XMP, tên tệp tùy chỉnh và bài trích dẫn.
+// @description:xh     Khuphela iividiyo nemifanekiso ngocofa olunye. Ukupakisha kwe-ZIP, ukukhetha umgangatho, imbali, i-EXIF/XMP, amagama eefayile akho neposti ezicatshuliweyo.
+// @description:yi     אראפקאפיע ווידיאס און בילדער מיט איין קליק. ZIP פעקל, קוואַליטעט ברירה, היסטאָריע, EXIF/XMP, אייגענע טעקע־נעמען און ציטירטע פּאָסטן.
+// @description:zh     一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
+// @description:zh-CN  一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
+// @description:zh-HK  一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
+// @description:zh-MO  一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
+// @description:zh-MY  一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
+// @description:zh-SG  一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
+// @description:zh-TW  一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
+// @description:zu     Landa amavidiyo nezithombe ngokuchofoza okukodwa. Ukupakisha kwe-ZIP, ukukhetha ikhwalithi, umlando, i-EXIF/XMP, amagama amafayela akho namaphosti acashuniwe.
+// @author             goemon2017,天音,Tiande,人民的勤务员 <china.qinwuyuan@gmail.com>
+// @namespace          https://github.com/ChinaGodMan/UserScripts
+// @supportURL         https://github.com/ChinaGodMan/UserScripts/issues
+// @homepage           https://github.com/ChinaGodMan/UserScripts
+// @homepageURL        https://github.com/ChinaGodMan/UserScripts
+// @license            MIT
+// @icon               https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/x.svg
+// @compatible         chrome
+// @compatible         firefox
+// @compatible         edge
+// @compatible         opera
+// @compatible         safari
+// @compatible         kiwi
+// @compatible         qq
+// @compatible         via
+// @compatible         brave
+// @grant              GM_registerMenuCommand
+// @grant              GM_setValue
+// @grant              GM_getValue
+// @grant              GM_download
+// @match              https://x.com/*
+// @match              https://twitter.com/*
+// @version            2026.12.29.1
+// @require            https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js
+// @require            https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js
+// @downloadURL        https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
+// @updateURL          https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
 // ==/UserScript==
 
 /**
@@ -282,6 +282,8 @@ const DEFAULT_CONFIG = Object.freeze({
     enable_packaging: true,
     max_concurrency: 5, // 同时下载的文件数上限 (1-10)
     media_quality: 'orig', // ask / orig / medium / low
+    quote_target: 'ask', // ask / original / quoted / all
+    use_first_screen_name: false, // true = 下载时文件名使用最早记录的用户名 (不在设置界面显示)
     theme: 'light', // system / dark / light
     write_time_photo: false,
     write_time_video: false,
@@ -586,6 +588,7 @@ const TMDBackup = (function () {
         filename: v => typeof v === 'string',
         max_concurrency: v => Number.isInteger(Number(v)) && v >= 1 && v <= 10,
         media_quality: v => ['ask', 'orig', 'medium', 'low'].includes(v),
+        quote_target: v => ['ask', 'original', 'quoted', 'all'].includes(v),
         theme: v => ['system', 'dark', 'light'].includes(v),
         file_type_names: isObject,
         toggle_position: v => isObject(v) && typeof v.y === 'number',
@@ -593,7 +596,7 @@ const TMDBackup = (function () {
         download_history_meta: isObject,
         user_screen_names: v => isObject(v) && Object.values(v).every(Array.isArray)
     }
-    for (const key of ['save_history', 'mark_quote_source', 'show_sensitive', 'enable_packaging', 'write_metadata', 'write_time_photo', 'write_time_video', 'write_info_photo', 'write_info_video', 'append_local_suffix', 'x_plus_open_mode']) {
+    for (const key of ['save_history', 'mark_quote_source', 'show_sensitive', 'enable_packaging', 'write_metadata', 'write_time_photo', 'write_time_video', 'write_info_photo', 'write_info_video', 'append_local_suffix', 'x_plus_open_mode', 'use_first_screen_name']) {
         KEYS[key] = v => typeof v === 'boolean'
     }
     const exportData = async () => {
@@ -893,7 +896,7 @@ const TMD = (function () {
                 btn_down.onclick = e => {
                     e.preventDefault()
                     e.stopPropagation()
-                    this.click(btn_down, status_id, is_exist, index)
+                    this.click(btn_down, status_id, is_exist, index, img.href.match(/\/status\/(\d+)\/photo\//)?.[1])
                 }
             })
         },
@@ -1024,20 +1027,25 @@ const TMD = (function () {
             })
             return this.dialog(lang.ui.chooseQuality, items)
         },
-        resolveTargetTweets: async function (json, allowAll) {
+        resolveTargetTweets: async function (json, allowAll, photo_id) {
             const origMedias = getMediasFromResult(json)
             const quotedResult = unwrapTweet(json?.quoted_status_result?.result)
             const quotedMedias = getMediasFromResult(quotedResult)
             if (origMedias && quotedMedias) {
-                const origU = getUserFromResult(json)
-                const quotU = getUserFromResult(quotedResult)
-                const items = [
-                    ['original', `${lang.original} (by ${origU.name} @${origU.screen_name})`],
-                    ['quoted', `${lang.quote} (by ${quotU.name} @${quotU.screen_name})`]
-                ]
-                if (allowAll) items.push(['all', lang.ui.downloadAll])
-                const choice = await this.dialog(lang.choose, items)
-                if (!choice) return []
+                // 点单张图片上的按钮时,按图片链接里的帖子 ID 判断来源,不弹选择框
+                let choice = getConfig('quote_target')
+                if (!allowAll) choice = photo_id === quotedResult.rest_id ? 'quoted' : 'original'
+                if (choice === 'ask') {
+                    const origU = getUserFromResult(json)
+                    const quotU = getUserFromResult(quotedResult)
+                    const items = [
+                        ['original', `${lang.original} (by ${origU.name} @${origU.screen_name})`],
+                        ['quoted', `${lang.quote} (by ${quotU.name} @${quotU.screen_name})`]
+                    ]
+                    if (allowAll) items.push(['all', lang.ui.downloadAll])
+                    choice = await this.dialog(lang.choose, items)
+                    if (!choice) return []
+                }
                 if (choice === 'all') return [json, quotedResult]
                 return [choice === 'quoted' ? quotedResult : json]
             }
@@ -1109,7 +1117,7 @@ const TMD = (function () {
             const medias = [{ type: 'photo', media_url_https: 'https://pbs.twimg.com/media/GAbc123.jpg' }, video('video', 'GDef456'), video('animated_gif', 'GHi789')]
             return this.buildDownloadTasks(medias, template.split('\n').join(''), info, undefined, null, 3).tasks.map(t => t.name).join('\n')
         },
-        click: async function (btn, status_id, is_exist, index) {
+        click: async function (btn, status_id, is_exist, index, photo_id) {
             if (btn.classList.contains('loading')) return
             this.status(btn, 'loading')
             const fail = (message) => this.status(btn, 'failed', message)
@@ -1118,7 +1126,7 @@ const TMD = (function () {
                 let out = getConfig('filename').split('\n').join('')
                 let save_history = getConfig('save_history')
                 let json = await this.fetchJson(status_id)
-                const targets = await this.resolveTargetTweets(json, !index)
+                const targets = await this.resolveTargetTweets(json, !index, photo_id)
                 if (!targets.length) return cancel()
 
                 const appendL = getConfig('append_local_suffix')
@@ -1128,6 +1136,10 @@ const TMD = (function () {
                     photoInfo: getConfig('write_info_photo'),
                     videoInfo: getConfig('write_info_video')
                 }
+                // 需手动开启,任何页面下载都生效
+                const firstNames = getConfig('use_first_screen_name')
+                    ? await GM_getValue('user_screen_names', {})
+                    : {}
                 const entries = []
                 for (const result of targets) {
                     let medias = getMediasFromResult(result)
@@ -1158,7 +1170,7 @@ const TMD = (function () {
                         quality,
                         'status-id': statusId,
                         'user-name': sanitizeText(user.name, true),
-                        'user-id': user.screen_name,
+                        'user-id': firstNames[userResult?.rest_id]?.[0] || user.screen_name,
                         'user-uid': userResult?.rest_id ? `ID${userResult.rest_id}` : '',
                         'full-text': sanitizeText(stripMentions(fullText), false),
                         ...this.dateTokens(out, tweet.created_at, appendL)
@@ -1181,6 +1193,7 @@ const TMD = (function () {
                             user_name: user.name,
                             screen_name: user.screen_name,
                             full_text: fullText,
+                            posted_at: new Date(tweet.created_at).getTime() || 0,
                             user_id: userResult?.rest_id || '',
                             avatar: userResult?.avatar?.image_url || userResult?.legacy?.profile_image_url_https || '',
                             media_count: medias.length,
@@ -1231,62 +1244,235 @@ const TMD = (function () {
                 parent.appendChild(node)
                 return node
             }
+            const trash = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>'
+            const query = { q: '', from: '', to: '', type: '', basis: 'download', order: 'new' }
+            const selected = new Set()
+            let data = [], shown = []
             const renderList = (list) => {
                 if (!records.length) el(list, 'div', 'tmd-empty', lang.ui.noTasks)
                 records.forEach(r => {
-                    const row = el(list, 'div', 'tmd-row')
-                    el(row, 'div', '', r.name)
+                    const row = el(list, 'div', 'tmd-row tmd-task')
+                    el(row, 'div', 'tmd-name', r.name).title = r.name
+                    const percent = r.state === 'done' ? 100 : r.total ? Math.min(100, Math.round(r.loaded / r.total * 100)) : null
                     const bar = el(row, 'progress')
                     bar.max = 100
-                    const percent = r.total ? Math.min(100, Math.round(r.loaded / r.total * 100)) : null
-                    if (r.state === 'done') bar.value = 100
-                    else if (r.state === 'failed') bar.value = 0
+                    if (r.state === 'failed') bar.value = 0
                     else if (percent !== null) bar.value = percent
-                    const mb = (r.loaded / 1048576).toFixed(1)
-                    el(row, 'small', '', `${lang.ui[r.state]} · ${mb} MB${percent === null ? '' : ` · ${percent}%`}${r.error ? ` · ${r.error}` : ''}`)
+                    el(row, 'small', r.state === 'failed' ? 'tmd-error' : '', `${lang.ui[r.state]} · ${(r.loaded / 1048576).toFixed(1)} MB${percent === null ? '' : ` · ${percent}%`}${r.error ? ` · ${r.error}` : ''}`)
                 })
             }
-            // 只显示记录里实际存在的字段,旧记录缺什么就不显示什么
-            const renderHistory = async (list) => {
+            // 删除记录:下载记录和元数据一起删,只为它标记的原帖也一并删除
+            const removeHistory = async (targets) => {
+                const cache = await GM_getValue('download_history_meta', {})
+                const ids = new Set(targets)
+                Object.keys(cache).forEach(key => {
+                    if (cache[key].quote_only && targets.includes(cache[key].quoted_id)) ids.add(key)
+                })
+                ids.forEach(key => {
+                    delete cache[key]
+                    quoteIds.delete(key)
+                    selected.delete(key)
+                })
+                history = history.filter(key => !ids.has(key))
+                const saved = await GM_getValue('download_history', [])
+                await GM_setValue('download_history', saved.filter(key => !ids.has(key)))
+                await GM_setValue('download_history_meta', cache)
+                data = data.filter(item => !ids.has(item.id))
+            }
+            const confirmRemove = async (ids) => {
+                if (!ids.length) return
+                if (!await TMD.dialog(lang.ui.deleteConfirm.replace('{n}', ids.length), [[true, lang.ui.proceed]])) return
+                await removeHistory(ids)
+                render(false)
+            }
+            const load = async () => {
                 const cache = await GM_getValue('download_history_meta', {})
                 const users = await GM_getValue('user_screen_names', {})
-                if (tab !== 'history') return
+                data = Object.entries(cache).filter(([, m]) => !m.quote_only).map(([id, m]) => ({
+                    id,
+                    m,
+                    names: users[m.user_id] || [],
+                    // 优先用保存的发帖时间,旧记录由帖子 ID 推算
+                    posted: m.posted_at || (/^\d{15,}$/.test(id) ? Number(BigInt(id) >> 22n) + 1288834974657 : 0)
+                }))
+            }
+            const day = (time) => time ? TMD.formatDate(time, 'YYYYMMDD', true).replace(/(\d{4})(\d\d)/, '$1-$2-') : ''
+            const search = () => {
+                const words = query.q.toLowerCase().split(/\s+/).filter(Boolean)
+                const time = item => (query.basis === 'post' ? item.posted : item.m.downloaded_at) || 0
+                return data.filter(item => {
+                    const { m } = item
+                    const haystack = [item.id, m.user_name, m.screen_name, m.user_id, m.full_text, ...item.names].join(' ').toLowerCase()
+                    // @用户名 只匹配用户名(含曾用名),其他关键词匹配全部内容
+                    if (!words.every(w => w.startsWith('@') ? [m.screen_name, ...item.names].some(n => n?.toLowerCase().includes(w.slice(1))) : haystack.includes(w))) return false
+                    if (query.type && !(m[`${query.type}_count`] > 0)) return false
+                    const date = day(time(item))
+                    return (!query.from || date >= query.from) && (!query.to || (date && date <= query.to))
+                }).sort((a, b) => (time(b) - time(a)) * (query.order === 'new' ? 1 : -1))
+            }
+            const exportCsv = () => {
+                const cell = v => `"${String(v ?? '').replace(/^[=+\-@]/, '\'$&').replace(/"/g, '""')}"`
+                const rows = shown.map(({ id, m }) => [id, m.user_name, m.screen_name, m.downloaded_at ? new Date(m.downloaded_at).toLocaleString() : '', m.media_count, `https://x.com/i/web/status/${id}`, m.full_text].map(cell).join(','))
+                triggerBlobDownload(new Blob(['\ufeff' + ['id,name,username,downloaded,media,url,text', ...rows].join('\r\n')], { type: 'text/csv' }), `twitter_history_(${rows.length}).csv`)
+            }
+            const renderHistory = (list) => {
                 list.textContent = ''
-                const entries = Object.entries(cache).filter(([, m]) => !m.quote_only).sort((a, b) => (b[1].downloaded_at || 0) - (a[1].downloaded_at || 0))
-                if (!entries.length) el(list, 'div', 'tmd-empty', lang.ui.noHistory)
-                entries.slice(0, limit).forEach(([id, m]) => {
+                shown = search()
+                panel.querySelector('.tmd-count').textContent = lang.ui.resultCount.replace('{n}', shown.length).replace('{s}', selected.size)
+                if (!shown.length) el(list, 'div', 'tmd-empty', lang.ui.noHistory)
+                shown.slice(0, limit).forEach(({ id, m, names, posted }) => {
                     const row = el(list, 'div', 'tmd-row tmd-item')
+                    const check = el(row, 'input')
+                    check.type = 'checkbox'
+                    check.checked = selected.has(id)
+                    check.onchange = () => {
+                        if (check.checked) selected.add(id)
+                        else selected.delete(id)
+                        renderHistory(list)
+                    }
                     if (m.avatar) el(row, 'img', 'tmd-avatar').src = m.avatar
                     const body = el(row, 'div', 'tmd-body')
-                    el(body, 'b', '', `${m.user_name || ''}${m.screen_name ? ` @${m.screen_name}` : ''}`)
-                    if (m.full_text) el(body, 'div', 'tmd-text', m.full_text)
-                    const counts = [[lang.ui.media, m.media_count], [lang.ui.photo, m.photo_count], [lang.ui.video, m.video_count], [lang.ui.gif, m.gif_count]]
-                        .filter(([, n]) => n > 0).map(([label, n]) => `${label} ${n}`).join(' · ')
-                    if (counts) el(body, 'small', '', counts)
-                    if (m.downloaded_at) el(body, 'small', '', `${lang.ui.downloadedAt} ${new Date(m.downloaded_at).toLocaleString()}`)
-                    if (m.user_id) el(body, 'small', '', `ID ${m.user_id}`)
-                    const names = (users[m.user_id] || []).filter(n => n !== m.screen_name)
-                    if (names.length) el(body, 'small', '', `${lang.ui.otherNames}: ${names.map(n => '@' + n).join(', ')}`)
-                    const link = el(body, 'a', '', lang.ui.openPost)
+                    const name = el(body, 'b', 'tmd-name', `${m.user_name || ''}${m.screen_name ? ` @${m.screen_name}` : ''}`)
+                    name.title = lang.ui.filterUser
+                    name.onclick = () => {
+                        query.q = `@${m.screen_name || ''}`
+                        render(false)
+                    }
+                    if (m.full_text) el(body, 'div', 'tmd-text', m.full_text).title = m.full_text
+                    const counts = [[lang.ui.photo, m.photo_count], [lang.ui.video, m.video_count], [lang.ui.gif, m.gif_count]]
+                        .filter(([, n]) => n > 0).map(([label, n]) => `${label} ${n}`)
+                    el(body, 'small', '', [...counts, posted && `${lang.ui.posted} ${day(posted)}`, m.downloaded_at && `${lang.ui.downloadedAt} ${day(m.downloaded_at)}`].filter(Boolean).join(' · '))
+                    const others = names.filter(n => n !== m.screen_name)
+                    if (others.length) el(body, 'small', '', `${lang.ui.otherNames}: ${others.map(n => '@' + n).join(', ')}`)
+                    const actions = el(row, 'div', 'tmd-actions')
+                    const link = el(actions, 'a', '', '↗')
+                    link.title = lang.ui.openPost
                     link.href = `https://x.com/i/web/status/${id}`
                     link.target = '_blank'
+                    const copy = el(actions, 'button', '', '⧉')
+                    copy.title = lang.ui.copyLink
+                    copy.onclick = async () => {
+                        await navigator.clipboard.writeText(link.href)
+                        copy.textContent = '✓'
+                    }
+                    const del = el(actions, 'button', 'tmd-del')
+                    del.innerHTML = trash
+                    del.onclick = () => confirmRemove([id])
                 })
-                if (entries.length > limit) {
+                if (shown.length > limit) {
                     el(list, 'button', 'tmd-pill', lang.ui.loadMore).onclick = () => {
                         limit += 50
                         renderHistory(list)
                     }
                 }
             }
-            const render = () => {
+            const buildBar = (bar, list) => {
+                const update = () => {
+                    limit = 50
+                    selected.clear()
+                    renderHistory(list)
+                }
+                const field = (parent, tag, key, type) => {
+                    const input = el(parent, tag)
+                    if (type) input.type = type
+                    input.oninput = () => {
+                        query[key] = input.value
+                        update()
+                    }
+                    return input
+                }
+                const searchInput = field(bar, 'input', 'q', 'search')
+                searchInput.placeholder = lang.ui.searchHint
+                searchInput.value = query.q
+                const dates = el(bar, 'div', 'tmd-line')
+                const select = (key, items) => {
+                    const input = field(dates, 'select', key)
+                    items.forEach(([value, text]) => { el(input, 'option', '', text).value = value })
+                    input.value = query[key]
+                }
+                select('basis', [['download', lang.ui.downloadDate], ['post', lang.ui.postDate]])
+                const from = field(dates, 'input', 'from', 'date')
+                from.value = query.from
+                el(dates, 'span', '', '–')
+                const to = field(dates, 'input', 'to', 'date')
+                to.value = query.to
+                select('type', [['', lang.ui.allTypes], ['photo', lang.ui.photo], ['video', lang.ui.video], ['gif', lang.ui.gif]])
+                select('order', [['new', lang.ui.newest], ['old', lang.ui.oldest]])
+                const tools = el(bar, 'div', 'tmd-line')
+                el(tools, 'span', 'tmd-count')
+                const button = (text, action) => { el(tools, 'button', 'tmd-chip', text).onclick = action }
+                button(lang.ui.selectAll, () => {
+                    const all = shown.every(item => selected.has(item.id))
+                    shown.forEach(item => all ? selected.delete(item.id) : selected.add(item.id))
+                    renderHistory(list)
+                })
+                button(lang.ui.deleteSelected, () => confirmRemove([...selected]))
+                button(lang.ui.exportCsv, exportCsv)
+                button(lang.ui.reset, () => {
+                    Object.assign(query, { q: '', from: '', to: '', type: '', basis: 'download', order: 'new' })
+                    selected.clear()
+                    render(false)
+                })
+            }
+            const renderStats = (list) => {
+                const sum = key => data.reduce((n, item) => n + (item.m[key] || 0), 0)
+                const since = days => {
+                    const start = new Date()
+                    start.setHours(0, 0, 0, 0)
+                    start.setDate(start.getDate() - days + 1)
+                    return data.filter(item => item.m.downloaded_at >= start.getTime()).length
+                }
+                const authors = new Map()
+                data.forEach(({ m }) => {
+                    const key = m.user_id || m.screen_name
+                    const author = authors.get(key) || { name: m.screen_name, count: 0 }
+                    author.count++
+                    authors.set(key, author)
+                })
+                const cards = el(list, 'div', 'tmd-cards')
+                for (const [label, value] of [[lang.ui.posts, data.length], [lang.ui.media, sum('media_count')], [lang.ui.photo, sum('photo_count')], [lang.ui.video, sum('video_count')], [lang.ui.gif, sum('gif_count')], [lang.ui.authors, authors.size], [lang.ui.today, since(1)], [lang.ui.days7, since(7)], [lang.ui.days30, since(30)]]) {
+                    const card = el(cards, 'div', 'tmd-card')
+                    el(card, 'b', '', String(value))
+                    el(card, 'small', '', label)
+                }
+                const chart = (title, items, onClick) => {
+                    el(list, 'h4', '', title)
+                    const max = Math.max(1, ...items.map(i => i[1]))
+                    items.forEach(([label, value]) => {
+                        const row = el(list, 'div', 'tmd-stat')
+                        el(row, 'span', 'tmd-name', label)
+                        el(el(row, 'div'), 'i').style.width = `${value / max * 100}%`
+                        el(row, 'span', '', String(value))
+                        if (onClick) row.onclick = () => onClick(label)
+                    })
+                }
+                const days = Array.from({ length: 14 }, (_, i) => day(Date.now() - i * 86400000))
+                chart(lang.ui.last14, days.map(d => [d, data.filter(item => day(item.m.downloaded_at) === d).length]))
+                chart(lang.ui.topAuthors, [...authors.values()].sort((a, b) => b.count - a.count).slice(0, 10).map(a => [`@${a.name}`, a.count]), name => {
+                    query.q = name
+                    tab = 'history'
+                    render(false)
+                })
+            }
+            let ticket = 0
+            const render = async (reload = true) => {
                 renderTimer = null
                 if (!panel) return
+                const current = ++ticket
+                if (tab !== 'list' && reload) await load()
+                if (!panel || current !== ticket) return
                 const list = panel.querySelector('.tmd-list')
+                const bar = panel.querySelector('.tmd-bar')
                 panel.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab))
                 panel.querySelector('[data-act="clear"]').style.display = tab === 'list' ? '' : 'none'
                 list.textContent = ''
+                bar.textContent = ''
                 if (tab === 'list') renderList(list)
-                else renderHistory(list)
+                else if (tab === 'stats') renderStats(list)
+                else {
+                    buildBar(bar, list)
+                    renderHistory(list)
+                }
             }
             const refresh = () => {
                 if (panel && tab === 'list' && !renderTimer) renderTimer = setTimeout(render, 200)
@@ -1311,10 +1497,11 @@ const TMD = (function () {
                 panel = document.createElement('div')
                 panel.className = 'tmd-overlay'
                 panel.dataset.tmd = 'panel'
-                panel.innerHTML = '<div class="tmd-sheet tmd-panel"><div class="tmd-tabs"><button class="tmd-pill" data-tab="list"></button><button class="tmd-pill" data-tab="history"></button></div><div class="tmd-list"></div><button class="tmd-pill" data-act="clear"></button><button class="tmd-link" data-act="close"></button></div>'
+                panel.innerHTML = '<div class="tmd-sheet tmd-panel"><div class="tmd-tabs"><button class="tmd-pill" data-tab="list"></button><button class="tmd-pill" data-tab="history"></button><button class="tmd-pill" data-tab="stats"></button></div><div class="tmd-bar"></div><div class="tmd-list"></div><button class="tmd-pill" data-act="clear"></button><button class="tmd-link" data-act="close"></button></div>'
                 const setText = (selector, value) => { panel.querySelector(selector).textContent = value }
                 setText('[data-tab="list"]', lang.ui.list)
                 setText('[data-tab="history"]', lang.ui.history)
+                setText('[data-tab="stats"]', lang.ui.stats)
                 setText('[data-act="clear"]', lang.ui.clearFinished)
                 setText('[data-act="close"]', lang.ui.close)
                 panel.onclick = e => {
@@ -1701,6 +1888,7 @@ const TMD = (function () {
             await checkbox('write_info_video', lang.ui.infoVideo)
             const suffix = await checkbox('append_local_suffix', lang.ui.appendL)
             await select('media_quality', lang.ui.quality, [['ask', lang.ui.ask], ['orig', lang.ui.best], ['medium', lang.ui.medium], ['low', lang.ui.low]])
+            await select('quote_target', lang.ui.quoteTarget, [['ask', lang.ui.ask], ['original', lang.ui.onlyOriginal], ['quoted', lang.ui.onlyQuoted], ['all', lang.ui.both]])
             const theme = await select('theme', lang.ui.theme, [['system', lang.ui.themeSystem], ['dark', lang.ui.themeDark], ['light', lang.ui.themeLight]])
             theme.addEventListener('change', () => { document.documentElement.dataset.tmdTheme = theme.value })
             const jump = $element(options, 'label', 'tmd-option')
@@ -1914,10 +2102,10 @@ const TMD = (function () {
             return found ? found[1] : this.language.en
         },
         language: {
-            'en': { tags: { 'user-name': 'Display name', 'user-id': 'Username after @', 'user-uid': 'Permanent user ID with ID prefix', 'status-id': 'Post ID', 'date-time': 'Post time (UTC)', 'date-time-local': 'Post time (local)', 'date_time': 'Post time (UTC), underscore format', 'date_time_local': 'Post time (local), underscore format', 'full-text': 'Post text', 'file-type': 'photo, video or gif', 'file-name': 'Original file name', 'index': 'Media number, starting at 1', 'total': 'Number of media in the post' }, ui: { markQuote: 'Mark the source post when only the quoted post is downloaded', queued: 'Queued', concurrency: 'Simultaneous downloads', medium: 'Medium', low: 'Low', exportData: 'Export backup', importData: 'Import backup', importMode: 'How should the backup be imported?', merge: 'Merge (keep existing data)', overwrite: 'Overwrite existing data', importDone: 'Import finished. The page will reload.', importFailed: 'Import failed: not a valid backup file.', typeNames: 'Custom {file-type} names', downloadAll: 'Download all', noStream: 'No downloadable MP4 stream found', linkUnsupported: 'This post contains a link card, which is not supported.', noMedia: 'No media found', downloadFailed: 'Download failed', zipFailed: 'ZIP download failed', proceed: 'Continue', appendL: 'Append "L" to local time', suffixWarning: 'Older versions did not distinguish time zones. To stay compatible with media you already downloaded, unchecking is not recommended.', theme: 'Theme', themeSystem: 'Follow system', themeDark: 'Dark', themeLight: 'Light', preview: 'Filename preview', exportError: 'Failed to export history. See the console for details.', unavailable: 'Post not found or unavailable', exportHistory: 'Export history (Markdown)', newTab: 'New tab', currentTab: 'Current tab', toggleTitle: 'Click to change how links open', openPost: 'Open post', openMedia: 'Open user media', chooseQuality: 'Choose quality', best: 'Best', ask: 'Ask every time', loading: 'Downloading', processing: 'Processing', packing: 'Waiting for ZIP', done: 'Done', failed: 'Failed', noTasks: 'No download tasks', noHistory: 'No download history', media: 'Media', photo: 'Photos', video: 'Videos', gif: 'GIF', downloadedAt: 'Downloaded', otherNames: 'Other usernames', loadMore: 'Load more', list: 'Downloads', history: 'History', clearFinished: 'Clear finished', close: 'Close', showList: 'Show downloads', timePhoto: 'Write photo time', timeVideo: 'Write video time (posts from 2026-12-01)', infoPhoto: 'Write post info to photos', infoVideo: 'Write post info to videos', quality: 'Quality', openInNewTab: 'Open links in a new tab', listHistory: 'Downloads and history' }, download: 'Download', completed: 'Download Completed', settings: 'Settings', dialog: { title: 'Download Settings', save: 'Save', save_history: 'Remember download history', clear_history: '(Clear)', clear_confirm: 'Clear download history?', show_sensitive: 'Always show sensitive content', pattern: 'File Name Pattern' }, enable_packaging: 'Package multiple files into a ZIP', original: 'Original Tweet', quote: 'Quoted Tweet', cancel: 'Cancel', choose: 'Select media to download' },
-            'ja': { tags: { 'user-name': '表示名', 'user-id': '@ の後のユーザー名', 'user-uid': 'ID 接頭辞付きの固定ユーザー ID', 'status-id': 'ポスト ID', 'date-time': '投稿日時 (UTC)', 'date-time-local': '投稿日時 (ローカル)', 'date_time': '投稿日時 (UTC)、アンダースコア形式', 'date_time_local': '投稿日時 (ローカル)、アンダースコア形式', 'full-text': 'ポスト本文', 'file-type': 'photo / video / gif', 'file-name': '元のファイル名', 'index': 'メディア番号 (1 から)', 'total': 'ポスト内のメディア数' }, ui: { markQuote: '引用元のみ保存した場合、元ポストにも印を付ける', queued: '待機中', concurrency: '同時ダウンロード数', medium: '中', low: '低', exportData: 'バックアップを書き出す', importData: 'バックアップを読み込む', importMode: '読み込み方法を選択', merge: '統合（既存データを残す）', overwrite: '上書きする', importDone: '読み込みが完了しました。ページを再読み込みします。', importFailed: '読み込みに失敗しました。有効なバックアップファイルではありません。', typeNames: '{file-type} の表示名', downloadAll: 'すべてダウンロード', noStream: 'ダウンロードできる MP4 がありません', linkUnsupported: 'リンクカードを含むポストには対応していません。', noMedia: 'メディアが見つかりません', downloadFailed: 'ダウンロードに失敗しました', zipFailed: 'ZIP の保存に失敗しました', proceed: '続行', appendL: 'ローカル時刻に「L」を付ける', suffixWarning: '旧バージョンは時刻の区別がありませんでした。保存済みファイルとの互換性のため、オフにすることはおすすめしません。', theme: 'テーマ', themeSystem: 'システムに合わせる', themeDark: 'ダーク', themeLight: 'ライト', preview: 'ファイル名プレビュー', exportError: '履歴の書き出しに失敗しました。コンソールを確認してください。', unavailable: 'ポストが見つからないか利用できません', exportHistory: '履歴を書き出す (Markdown)', newTab: '新しいタブ', currentTab: '現在のタブ', toggleTitle: 'クリックで開き方を切り替え', openPost: 'ポストを開く', openMedia: 'メディア欄を開く', chooseQuality: '画質を選択', best: '最高', ask: '毎回確認', loading: 'ダウンロード中', processing: '処理中', packing: 'ZIP 待ち', done: '完了', failed: '失敗', noTasks: 'ダウンロードはありません', noHistory: '履歴はありません', media: 'メディア', photo: '写真', video: '動画', gif: 'GIF', downloadedAt: 'ダウンロード日時', otherNames: '他のユーザー名', loadMore: 'さらに読み込む', list: 'ダウンロード一覧', history: '履歴', clearFinished: '終了分を消去', close: '閉じる', showList: 'ダウンロード一覧を表示', timePhoto: '写真に日時を書き込む', timeVideo: '動画に日時を書き込む（2026-12-01 以降）', infoPhoto: '写真にポスト情報を書き込む', infoVideo: '動画にポスト情報を書き込む', quality: '画質', openInNewTab: '新しいタブで開く', listHistory: 'ダウンロード一覧と履歴' }, download: 'ダウンロード', completed: 'ダウンロード完了', settings: '設定', dialog: { title: 'ダウンロード設定', save: '保存', save_history: 'ダウンロード履歴を保存する', clear_history: '(クリア)', clear_confirm: 'ダウンロード履歴を削除する？', show_sensitive: 'センシティブな内容を常に表示する', pattern: 'ファイル名パターン' }, enable_packaging: '複数ファイルを ZIP にパッケージ化する', original: '元のツイート', quote: '引用ツイート', cancel: 'キャンセル', choose: 'メディアを選択' },
-            'zh,zh-cn': { tags: { 'user-name': '显示昵称', 'user-id': '@ 后面的用户名', 'user-uid': '带 ID 前缀的用户绝对 ID', 'status-id': '帖子 ID', 'date-time': '发帖时间 (UTC)', 'date-time-local': '发帖时间 (本地)', 'date_time': '发帖时间 (UTC)，下划线格式', 'date_time_local': '发帖时间 (本地)，下划线格式', 'full-text': '帖子正文', 'file-type': 'photo / video / gif', 'file-name': '原始文件名', 'index': '媒体序号，从 1 开始', 'total': '帖子中的媒体总数' }, ui: { markQuote: '仅下载引用帖时，原帖也标记完成', queued: '排队中', concurrency: '下载并发数', medium: '中', low: '低', exportData: '导出备份', importData: '导入备份', importMode: '选择导入方式', merge: '合并（跳过已有数据）', overwrite: '覆盖原有数据', importDone: '导入完成，页面即将刷新。', importFailed: '导入失败：不是有效的备份文件。', typeNames: '自定义 {file-type} 名称', downloadAll: '全部下载', noStream: '没有可下载的 MP4 视频流', linkUnsupported: '暂不支持带链接卡片的帖子。', noMedia: '未找到媒体', downloadFailed: '下载失败', zipFailed: 'ZIP 下载失败', proceed: '继续', appendL: '在本地时间后添加“L”', suffixWarning: '旧版本的脚本没有区分时间，为了更好的兼容之前下载的媒体文件不建议取消', theme: '主题', themeSystem: '跟随系统', themeDark: '深色模式', themeLight: '浅色模式', preview: '文件名预览', exportError: '导出历史失败，请查看控制台。', unavailable: '帖子不存在或无法访问', exportHistory: '导出下载历史 (Markdown)', newTab: '新窗口', currentTab: '当前页', toggleTitle: '点击切换打开方式', openPost: '打开帖子', openMedia: '打开该用户的媒体页', chooseQuality: '选择画质', best: '最高', ask: '每次询问', loading: '下载中', processing: '处理中', packing: '待打包', done: '完成', failed: '失败', noTasks: '暂无下载任务', noHistory: '暂无下载历史', media: '媒体', photo: '照片', video: '视频', gif: 'GIF', downloadedAt: '下载于', otherNames: '其他用户名', loadMore: '加载更多', list: '下载列表', history: '下载历史', clearFinished: '清除已结束', close: '关闭', showList: '点击查看下载列表', timePhoto: '写入照片时间', timeVideo: '写入视频时间(仅 2026-12-01 起的帖子)', infoPhoto: '写入推文信息到照片', infoVideo: '写入推文信息到视频', quality: '画质', openInNewTab: '跳转时打开新窗口', listHistory: '下载列表与历史' }, download: '下载', completed: '下载完成', settings: '设置', dialog: { title: '下载设置', save: '保存', save_history: '保存下载记录', clear_history: '(清除)', clear_confirm: '确认要清除下载记录？', show_sensitive: '自动显示敏感的内容', pattern: '文件名格式' }, enable_packaging: '多文件打包成 ZIP', original: '原始推文', quote: '引用推文', cancel: '取消', choose: '选择要下载的媒体' },
-            'zh-hant,zh-tw': { tags: { 'user-name': '顯示暱稱', 'user-id': '@ 後面的使用者名稱', 'user-uid': '帶 ID 前綴的使用者絕對 ID', 'status-id': '貼文 ID', 'date-time': '發文時間 (UTC)', 'date-time-local': '發文時間 (本地)', 'date_time': '發文時間 (UTC)，底線格式', 'date_time_local': '發文時間 (本地)，底線格式', 'full-text': '貼文內容', 'file-type': 'photo / video / gif', 'file-name': '原始檔名', 'index': '媒體序號，從 1 開始', 'total': '貼文中的媒體總數' }, ui: { markQuote: '僅下載引用貼文時，原貼文也標記完成', queued: '排隊中', concurrency: '下載並行數', medium: '中', low: '低', exportData: '匯出備份', importData: '匯入備份', importMode: '選擇匯入方式', merge: '合併（略過已有資料）', overwrite: '覆蓋原有資料', importDone: '匯入完成，頁面即將重新整理。', importFailed: '匯入失敗：不是有效的備份檔案。', typeNames: '自訂 {file-type} 名稱', downloadAll: '全部下載', noStream: '沒有可下載的 MP4 影片串流', linkUnsupported: '暫不支援附連結卡片的貼文。', noMedia: '找不到媒體', downloadFailed: '下載失敗', zipFailed: 'ZIP 下載失敗', proceed: '繼續', appendL: '在本地時間後加上「L」', suffixWarning: '舊版本的腳本沒有區分時間，為了更好地相容之前下載的媒體檔案，不建議取消', theme: '主題', themeSystem: '跟隨系統', themeDark: '深色模式', themeLight: '淺色模式', preview: '檔名預覽', exportError: '匯出歷史失敗，請查看主控台。', unavailable: '貼文不存在或無法存取', exportHistory: '匯出下載歷史 (Markdown)', newTab: '新視窗', currentTab: '目前頁面', toggleTitle: '點擊切換開啟方式', openPost: '開啟貼文', openMedia: '開啟該使用者的媒體頁', chooseQuality: '選擇畫質', best: '最高', ask: '每次詢問', loading: '下載中', processing: '處理中', packing: '待打包', done: '完成', failed: '失敗', noTasks: '暫無下載任務', noHistory: '暫無下載記錄', media: '媒體', photo: '照片', video: '影片', gif: 'GIF', downloadedAt: '下載於', otherNames: '其他使用者名稱', loadMore: '載入更多', list: '下載列表', history: '下載歷史', clearFinished: '清除已結束', close: '關閉', showList: '點擊查看下載列表', timePhoto: '寫入照片時間', timeVideo: '寫入影片時間(僅 2026-12-01 起的貼文)', infoPhoto: '寫入推文資訊到照片', infoVideo: '寫入推文資訊到影片', quality: '畫質', openInNewTab: '跳轉時開啟新視窗', listHistory: '下載列表與歷史' }, download: '下載', completed: '下載完成', settings: '設置', dialog: { title: '下載設置', save: '保存', save_history: '保存下載記錄', clear_history: '(清除)', clear_confirm: '確認要清除下載記錄？', show_sensitive: '自動顯示敏感的内容', pattern: '文件名規則' }, enable_packaging: '多文件打包成 ZIP', original: '原始推文', quote: '引用推文', cancel: '取消', choose: '選擇要下載的媒體' }
+            'en': { tags: { 'user-name': 'Display name', 'user-id': 'Username after @', 'user-uid': 'Permanent user ID with ID prefix', 'status-id': 'Post ID', 'date-time': 'Post time (UTC)', 'date-time-local': 'Post time (local)', 'date_time': 'Post time (UTC), underscore format', 'date_time_local': 'Post time (local), underscore format', 'full-text': 'Post text', 'file-type': 'photo, video or gif', 'file-name': 'Original file name', 'index': 'Media number, starting at 1', 'total': 'Number of media in the post' }, ui: { stats: 'Stats', filterUser: 'Filter by this user', posted: 'Posted', copyLink: 'Copy link', searchHint: 'Search name, @user, text, ID', downloadDate: 'Download date', postDate: 'Post date', allTypes: 'All types', newest: 'Newest', oldest: 'Oldest', selectAll: 'Select all', deleteSelected: 'Delete selected', exportCsv: 'Export CSV', reset: 'Reset', posts: 'Posts', authors: 'Authors', today: 'Today', days7: '7 days', days30: '30 days', last14: 'Last 14 days', topAuthors: 'Top authors', deleteConfirm: 'Delete {n} records?', resultCount: '{n} results · {s} selected', quoteTarget: 'Quote posts', onlyOriginal: 'Original post', onlyQuoted: 'Quoted post', both: 'Both', markQuote: 'Mark the source post when only the quoted post is downloaded', queued: 'Queued', concurrency: 'Simultaneous downloads', medium: 'Medium', low: 'Low', exportData: 'Export backup', importData: 'Import backup', importMode: 'How should the backup be imported?', merge: 'Merge (keep existing data)', overwrite: 'Overwrite existing data', importDone: 'Import finished. The page will reload.', importFailed: 'Import failed: not a valid backup file.', typeNames: 'Custom {file-type} names', downloadAll: 'Download all', noStream: 'No downloadable MP4 stream found', linkUnsupported: 'This post contains a link card, which is not supported.', noMedia: 'No media found', downloadFailed: 'Download failed', zipFailed: 'ZIP download failed', proceed: 'Continue', appendL: 'Append "L" to local time', suffixWarning: 'Older versions did not distinguish time zones. To stay compatible with media you already downloaded, unchecking is not recommended.', theme: 'Theme', themeSystem: 'Follow system', themeDark: 'Dark', themeLight: 'Light', preview: 'Filename preview', exportError: 'Failed to export history. See the console for details.', unavailable: 'Post not found or unavailable', exportHistory: 'Export history (Markdown)', newTab: 'New tab', currentTab: 'Current tab', toggleTitle: 'Click to change how links open', openPost: 'Open post', openMedia: 'Open user media', chooseQuality: 'Choose quality', best: 'Best', ask: 'Ask every time', loading: 'Downloading', processing: 'Processing', packing: 'Waiting for ZIP', done: 'Done', failed: 'Failed', noTasks: 'No download tasks', noHistory: 'No download history', media: 'Media', photo: 'Photos', video: 'Videos', gif: 'GIF', downloadedAt: 'Downloaded', otherNames: 'Other usernames', loadMore: 'Load more', list: 'Downloads', history: 'History', clearFinished: 'Clear finished', close: 'Close', showList: 'Show downloads', timePhoto: 'Write photo time', timeVideo: 'Write video time (posts from 2026-12-01)', infoPhoto: 'Write post info to photos', infoVideo: 'Write post info to videos', quality: 'Quality', openInNewTab: 'Open links in a new tab', listHistory: 'Downloads and history' }, download: 'Download', completed: 'Download Completed', settings: 'Settings', dialog: { title: 'Download Settings', save: 'Save', save_history: 'Remember download history', clear_history: '(Clear)', clear_confirm: 'Clear download history?', show_sensitive: 'Always show sensitive content', pattern: 'File Name Pattern' }, enable_packaging: 'Package multiple files into a ZIP', original: 'Original Tweet', quote: 'Quoted Tweet', cancel: 'Cancel', choose: 'Select media to download' },
+            'ja': { tags: { 'user-name': '表示名', 'user-id': '@ の後のユーザー名', 'user-uid': 'ID 接頭辞付きの固定ユーザー ID', 'status-id': 'ポスト ID', 'date-time': '投稿日時 (UTC)', 'date-time-local': '投稿日時 (ローカル)', 'date_time': '投稿日時 (UTC)、アンダースコア形式', 'date_time_local': '投稿日時 (ローカル)、アンダースコア形式', 'full-text': 'ポスト本文', 'file-type': 'photo / video / gif', 'file-name': '元のファイル名', 'index': 'メディア番号 (1 から)', 'total': 'ポスト内のメディア数' }, ui: { stats: '統計', filterUser: 'このユーザーで絞り込む', posted: '投稿', copyLink: 'リンクをコピー', searchHint: '名前・@ユーザー・本文・ID を検索', downloadDate: '保存日', postDate: '投稿日', allTypes: 'すべての種類', newest: '新しい順', oldest: '古い順', selectAll: 'すべて選択', deleteSelected: '選択を削除', exportCsv: 'CSV 出力', reset: 'リセット', posts: 'ポスト', authors: '作者', today: '今日', days7: '過去7日', days30: '過去30日', last14: '過去14日間', topAuthors: '保存数の多い作者', deleteConfirm: '{n} 件の記録を削除しますか？', resultCount: '{n} 件 · 選択 {s}', quoteTarget: '引用ポストの保存対象', onlyOriginal: '元のポスト', onlyQuoted: '引用されたポスト', both: '両方', markQuote: '引用元のみ保存した場合、元ポストにも印を付ける', queued: '待機中', concurrency: '同時ダウンロード数', medium: '中', low: '低', exportData: 'バックアップを書き出す', importData: 'バックアップを読み込む', importMode: '読み込み方法を選択', merge: '統合（既存データを残す）', overwrite: '上書きする', importDone: '読み込みが完了しました。ページを再読み込みします。', importFailed: '読み込みに失敗しました。有効なバックアップファイルではありません。', typeNames: '{file-type} の表示名', downloadAll: 'すべてダウンロード', noStream: 'ダウンロードできる MP4 がありません', linkUnsupported: 'リンクカードを含むポストには対応していません。', noMedia: 'メディアが見つかりません', downloadFailed: 'ダウンロードに失敗しました', zipFailed: 'ZIP の保存に失敗しました', proceed: '続行', appendL: 'ローカル時刻に「L」を付ける', suffixWarning: '旧バージョンは時刻の区別がありませんでした。保存済みファイルとの互換性のため、オフにすることはおすすめしません。', theme: 'テーマ', themeSystem: 'システムに合わせる', themeDark: 'ダーク', themeLight: 'ライト', preview: 'ファイル名プレビュー', exportError: '履歴の書き出しに失敗しました。コンソールを確認してください。', unavailable: 'ポストが見つからないか利用できません', exportHistory: '履歴を書き出す (Markdown)', newTab: '新しいタブ', currentTab: '現在のタブ', toggleTitle: 'クリックで開き方を切り替え', openPost: 'ポストを開く', openMedia: 'メディア欄を開く', chooseQuality: '画質を選択', best: '最高', ask: '毎回確認', loading: 'ダウンロード中', processing: '処理中', packing: 'ZIP 待ち', done: '完了', failed: '失敗', noTasks: 'ダウンロードはありません', noHistory: '履歴はありません', media: 'メディア', photo: '写真', video: '動画', gif: 'GIF', downloadedAt: 'ダウンロード日時', otherNames: '他のユーザー名', loadMore: 'さらに読み込む', list: 'ダウンロード一覧', history: '履歴', clearFinished: '終了分を消去', close: '閉じる', showList: 'ダウンロード一覧を表示', timePhoto: '写真に日時を書き込む', timeVideo: '動画に日時を書き込む（2026-12-01 以降）', infoPhoto: '写真にポスト情報を書き込む', infoVideo: '動画にポスト情報を書き込む', quality: '画質', openInNewTab: '新しいタブで開く', listHistory: 'ダウンロード一覧と履歴' }, download: 'ダウンロード', completed: 'ダウンロード完了', settings: '設定', dialog: { title: 'ダウンロード設定', save: '保存', save_history: 'ダウンロード履歴を保存する', clear_history: '(クリア)', clear_confirm: 'ダウンロード履歴を削除する？', show_sensitive: 'センシティブな内容を常に表示する', pattern: 'ファイル名パターン' }, enable_packaging: '複数ファイルを ZIP にパッケージ化する', original: '元のツイート', quote: '引用ツイート', cancel: 'キャンセル', choose: 'メディアを選択' },
+            'zh,zh-cn': { tags: { 'user-name': '显示昵称', 'user-id': '@ 后面的用户名', 'user-uid': '带 ID 前缀的用户绝对 ID', 'status-id': '帖子 ID', 'date-time': '发帖时间 (UTC)', 'date-time-local': '发帖时间 (本地)', 'date_time': '发帖时间 (UTC)，下划线格式', 'date_time_local': '发帖时间 (本地)，下划线格式', 'full-text': '帖子正文', 'file-type': 'photo / video / gif', 'file-name': '原始文件名', 'index': '媒体序号，从 1 开始', 'total': '帖子中的媒体总数' }, ui: { stats: '统计', filterUser: '只看该用户', posted: '发布', copyLink: '复制链接', searchHint: '搜索昵称、@用户名、正文、ID', downloadDate: '下载日期', postDate: '发布日期', allTypes: '全部类型', newest: '最新优先', oldest: '最早优先', selectAll: '全选结果', deleteSelected: '删除所选', exportCsv: '导出 CSV', reset: '重置', posts: '帖子', authors: '作者', today: '今天', days7: '近 7 天', days30: '近 30 天', last14: '近 14 天下载', topAuthors: '下载最多的作者', deleteConfirm: '删除 {n} 条记录？', resultCount: '共 {n} 条 · 已选 {s}', quoteTarget: '引用帖下载内容', onlyOriginal: '下载原帖', onlyQuoted: '下载引用帖', both: '两个都下载', markQuote: '仅下载引用帖时，原帖也标记完成', queued: '排队中', concurrency: '下载并发数', medium: '中', low: '低', exportData: '导出备份', importData: '导入备份', importMode: '选择导入方式', merge: '合并（跳过已有数据）', overwrite: '覆盖原有数据', importDone: '导入完成，页面即将刷新。', importFailed: '导入失败：不是有效的备份文件。', typeNames: '自定义 {file-type} 名称', downloadAll: '全部下载', noStream: '没有可下载的 MP4 视频流', linkUnsupported: '暂不支持带链接卡片的帖子。', noMedia: '未找到媒体', downloadFailed: '下载失败', zipFailed: 'ZIP 下载失败', proceed: '继续', appendL: '在本地时间后添加“L”', suffixWarning: '旧版本的脚本没有区分时间，为了更好的兼容之前下载的媒体文件不建议取消', theme: '主题', themeSystem: '跟随系统', themeDark: '深色模式', themeLight: '浅色模式', preview: '文件名预览', exportError: '导出历史失败，请查看控制台。', unavailable: '帖子不存在或无法访问', exportHistory: '导出下载历史 (Markdown)', newTab: '新窗口', currentTab: '当前页', toggleTitle: '点击切换打开方式', openPost: '打开帖子', openMedia: '打开该用户的媒体页', chooseQuality: '选择画质', best: '最高', ask: '每次询问', loading: '下载中', processing: '处理中', packing: '待打包', done: '完成', failed: '失败', noTasks: '暂无下载任务', noHistory: '暂无下载历史', media: '媒体', photo: '照片', video: '视频', gif: 'GIF', downloadedAt: '下载于', otherNames: '其他用户名', loadMore: '加载更多', list: '下载列表', history: '下载历史', clearFinished: '清除已结束', close: '关闭', showList: '点击查看下载列表', timePhoto: '写入照片时间', timeVideo: '写入视频时间(仅 2026-12-01 起的帖子)', infoPhoto: '写入推文信息到照片', infoVideo: '写入推文信息到视频', quality: '画质', openInNewTab: '跳转时打开新窗口', listHistory: '下载列表与历史' }, download: '下载', completed: '下载完成', settings: '设置', dialog: { title: '下载设置', save: '保存', save_history: '保存下载记录', clear_history: '(清除)', clear_confirm: '确认要清除下载记录？', show_sensitive: '自动显示敏感的内容', pattern: '文件名格式' }, enable_packaging: '多文件打包成 ZIP', original: '原始推文', quote: '引用推文', cancel: '取消', choose: '选择要下载的媒体' },
+            'zh-hant,zh-tw': { tags: { 'user-name': '顯示暱稱', 'user-id': '@ 後面的使用者名稱', 'user-uid': '帶 ID 前綴的使用者絕對 ID', 'status-id': '貼文 ID', 'date-time': '發文時間 (UTC)', 'date-time-local': '發文時間 (本地)', 'date_time': '發文時間 (UTC)，底線格式', 'date_time_local': '發文時間 (本地)，底線格式', 'full-text': '貼文內容', 'file-type': 'photo / video / gif', 'file-name': '原始檔名', 'index': '媒體序號，從 1 開始', 'total': '貼文中的媒體總數' }, ui: { stats: '統計', filterUser: '只看該使用者', posted: '發布', copyLink: '複製連結', searchHint: '搜尋暱稱、@使用者名稱、內文、ID', downloadDate: '下載日期', postDate: '發布日期', allTypes: '全部類型', newest: '最新優先', oldest: '最早優先', selectAll: '全選結果', deleteSelected: '刪除所選', exportCsv: '匯出 CSV', reset: '重設', posts: '貼文', authors: '作者', today: '今天', days7: '近 7 天', days30: '近 30 天', last14: '近 14 天下載', topAuthors: '下載最多的作者', deleteConfirm: '刪除 {n} 筆記錄？', resultCount: '共 {n} 筆 · 已選 {s}', quoteTarget: '引用貼文下載內容', onlyOriginal: '下載原貼文', onlyQuoted: '下載引用貼文', both: '兩個都下載', markQuote: '僅下載引用貼文時，原貼文也標記完成', queued: '排隊中', concurrency: '下載並行數', medium: '中', low: '低', exportData: '匯出備份', importData: '匯入備份', importMode: '選擇匯入方式', merge: '合併（略過已有資料）', overwrite: '覆蓋原有資料', importDone: '匯入完成，頁面即將重新整理。', importFailed: '匯入失敗：不是有效的備份檔案。', typeNames: '自訂 {file-type} 名稱', downloadAll: '全部下載', noStream: '沒有可下載的 MP4 影片串流', linkUnsupported: '暫不支援附連結卡片的貼文。', noMedia: '找不到媒體', downloadFailed: '下載失敗', zipFailed: 'ZIP 下載失敗', proceed: '繼續', appendL: '在本地時間後加上「L」', suffixWarning: '舊版本的腳本沒有區分時間，為了更好地相容之前下載的媒體檔案，不建議取消', theme: '主題', themeSystem: '跟隨系統', themeDark: '深色模式', themeLight: '淺色模式', preview: '檔名預覽', exportError: '匯出歷史失敗，請查看主控台。', unavailable: '貼文不存在或無法存取', exportHistory: '匯出下載歷史 (Markdown)', newTab: '新視窗', currentTab: '目前頁面', toggleTitle: '點擊切換開啟方式', openPost: '開啟貼文', openMedia: '開啟該使用者的媒體頁', chooseQuality: '選擇畫質', best: '最高', ask: '每次詢問', loading: '下載中', processing: '處理中', packing: '待打包', done: '完成', failed: '失敗', noTasks: '暫無下載任務', noHistory: '暫無下載記錄', media: '媒體', photo: '照片', video: '影片', gif: 'GIF', downloadedAt: '下載於', otherNames: '其他使用者名稱', loadMore: '載入更多', list: '下載列表', history: '下載歷史', clearFinished: '清除已結束', close: '關閉', showList: '點擊查看下載列表', timePhoto: '寫入照片時間', timeVideo: '寫入影片時間(僅 2026-12-01 起的貼文)', infoPhoto: '寫入推文資訊到照片', infoVideo: '寫入推文資訊到影片', quality: '畫質', openInNewTab: '跳轉時開啟新視窗', listHistory: '下載列表與歷史' }, download: '下載', completed: '下載完成', settings: '設置', dialog: { title: '下載設置', save: '保存', save_history: '保存下載記錄', clear_history: '(清除)', clear_confirm: '確認要清除下載記錄？', show_sensitive: '自動顯示敏感的内容', pattern: '文件名規則' }, enable_packaging: '多文件打包成 ZIP', original: '原始推文', quote: '引用推文', cancel: '取消', choose: '選擇要下載的媒體' }
         },
         css: `
 .tmd-down {margin-left: 12px; order: 99;}
@@ -1991,6 +2179,34 @@ html[data-tmd-theme="dark"] {--tmd-bg: #16202a; --tmd-fg: #e7e9ea; --tmd-sub: #8
 .tmd-body small {color: var(--tmd-sub);}
 .tmd-body a {color: #1DA1F2;}
 .tmd-text {display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;}
+.tmd-sheet.tmd-panel {height: 85vh; font-size: 13px; padding: 16px;}
+html[data-tmd-theme="dark"] .tmd-sheet {color-scheme: dark;}
+.tmd-panel .tmd-pill {padding: 6px 12px; border-width: 1px;}
+.tmd-bar {display: flex; flex-direction: column; gap: 6px;}
+.tmd-bar:empty {display: none;}
+.tmd-line {display: flex; flex-wrap: wrap; align-items: center; gap: 6px;}
+.tmd-bar input, .tmd-bar select {background: var(--tmd-bg); color: var(--tmd-fg); border: 1px solid var(--tmd-line); border-radius: 8px; padding: 5px 8px; font-size: 12px;}
+.tmd-count {margin-right: auto; color: var(--tmd-sub); font-size: 12px;}
+.tmd-chip {border: 1px solid var(--tmd-line); border-radius: 99px; background: transparent; color: var(--tmd-fg); padding: 3px 10px; font-size: 12px; cursor: pointer;}
+.tmd-chip:hover {border-color: #1DA1F2; color: #1DA1F2;}
+.tmd-name {overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;}
+.tmd-task {font-size: 11px;}
+.tmd-task small {color: var(--tmd-sub);}
+.tmd-task small.tmd-error {color: #f33;}
+.tmd-task progress {display: block; height: 4px; margin: 4px 0; accent-color: #1DA1F2;}
+.tmd-item {align-items: flex-start; font-size: 12px;}
+.tmd-item .tmd-body {flex: 1;}
+.tmd-item .tmd-avatar {width: 32px; height: 32px;}
+.tmd-item b {cursor: pointer;}
+.tmd-item .tmd-text {-webkit-line-clamp: 2;}
+.tmd-actions {display: flex; align-self: flex-end; gap: 4px;}
+.tmd-actions a, .tmd-actions button {border: none; background: transparent; color: var(--tmd-sub); padding: 2px 4px; cursor: pointer; text-decoration: none; font-size: 14px;}
+.tmd-actions .tmd-del {color: #f33;}
+.tmd-cards {display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;}
+.tmd-card {display: flex; flex-direction: column; align-items: center; border: 1px solid var(--tmd-line); border-radius: 12px; padding: 10px;}
+.tmd-card b {font-size: 20px; color: #1DA1F2;}
+.tmd-stat {display: grid; grid-template-columns: 110px 1fr 36px; align-items: center; gap: 8px; padding: 2px 0; font-size: 12px; cursor: pointer;}
+.tmd-stat i {display: block; height: 8px; border-radius: 99px; background: #1DA1F2;}
 `,
         css_ss: `
 /* show sensitive in media tab */

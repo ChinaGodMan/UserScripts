@@ -2,7 +2,7 @@
 
 ## 脚本待解决
 
-- [ ] 修复 `相片區的"Always show sensitive content (始終顯示敏感內容)"功能會失效` GreasyFork [#345706](https://greasyfork.org/zh-CN/scripts/529453/discussions/345706)
+- [ ] 修复 `相片區的"Always show sensitive content (始終顯示敏感內容)"功能會失效` GreasyFork [#345706](https://greasyfork.org/zh-CN/scripts/529453/discussions/345706) 我的账号敏感内容都是直接显示的，无法复现这个BUG👀
 - [x] 修复 `在回复的推文详情页下载其他关联推文会错误下载本详情的图片` GitHub [#301](https://github.com/ChinaGodMan/UserScripts/issues/301) 新版本[2026.12.2]于[#391](https://github.com/ChinaGodMan/UserScripts/pull/391)解决问题
 - [x] 修复 `进度条下载失败任务会造成在等待和失败两个状态同时更新，还会显示成负数` 新版本[2026.12.2]于[#391](https://github.com/ChinaGodMan/UserScripts/pull/391)解决问题
 
@@ -24,7 +24,7 @@
   - [x] [跳转]快速跳转帖子详情 [媒体]快速打开该用户的媒体页面 [用户名]用于显示
   - [x] 搜索时在每个媒体全部添加 `https://x.com/search?q=&src=typed_query&f=media`
   - [x] 在个人资料页的媒体页面只显示`跳转` 按钮
-  - [x] 在设置里增加跳转方式 [当前页面/新窗口]  
+  - [x] 在设置里增加跳转方式 [当前页面/新窗口]
 ![ResizedImage_2026-12-16_02-44-02_5126.jpg](https://files.seeusercontent.com/2026/12/15/wEo9/ResizedImage_2026-12-16_02-44-02.jpg)
 
 - [x]新功能 UI 适配移动端
@@ -34,3 +34,5 @@
   - [x] 本地进行以键保存uid，键值以数组存放用户的`screen_name`,每次下载时写入
     - [x] 浏览用户界面时，显示出该用户记录过的历史`screen_name`，如果就一个且相同就不显示,方便对本地已经用`screen_name`创建的目录进行`screen_name`映射
     - [x] 以后分类照片就用长id创建目录，不用`screen_name`创建
+
+- [ ] 新功能 `GIF` 下载为视频时，直接进行转换

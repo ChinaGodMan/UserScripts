@@ -64,6 +64,30 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Cập nhật bản ghi</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter tải xuống phương tiện Nhật ký thay đổi</strong></h1>
+<h3><strong>📅 2026.12.29.1</strong></h3>
+<h4>Mới</h4>
+<ul>
+<li>Mục cài đặt“Nội dung tải bài trích dẫn”：Hỏi mọi lúc（mặc định）、Tải bài viết gốc、Tải xuống báo giá、Tải xuống cả hai。Nó chỉ có hiệu lực khi cả bài đăng gốc và bài đăng được tham chiếu đều có phương tiện.。</li>
+<li>Các mục cấu hình <code>use_first_screen_name</code>（Tắt theo mặc định，Không hiển thị trong giao diện cài đặt）：Sau khi mở，trong tên tệp tải xuống <code>{user-id}</code> Sử dụng tên người dùng được ghi lại lâu đời nhất cho người dùng này。</li>
+<li>Tìm kiếm lịch sử tải xuống：biệt danh、<code>@người dùng名</code>（Chứa tên trước đó）、chữ、Bưu kiện ID、用户 ID。</li>
+<li>按下载日期或发布日期lọc，báo chí hình ảnh / băng hình / GIF 筛选，Phân loại mới và cũ。</li>
+<li>Xóa một bản ghi、Xóa các bản ghi đã chọn theo lô，Xác nhận trước khi xóa。Khi xóa bản ghi bài tham khảo，Đồng thời xóa bản ghi bài gốc chỉ vì nó đã được đánh dấu。</li>
+<li>Xuất kết quả lọc dưới dạng CSV，Sao chép liên kết bài đăng，Bấm vào tên người dùng để chỉ xem người dùng đó。</li>
+<li>Trang thống kê：Bưu kiện、phương tiện truyền thông、Tổng số tác giả，今bầu trời / 7 天 / 30 Số lượt tải xuống mỗi ngày，đóng 14 biểu đồ ngày，Được tải xuống nhiều nhất 10 tác giả。</li>
+<li>Tải bản ghi tiết kiệm thời gian đăng bài <code>posted_at</code>。</li>
+</ul>
+<h4>thay đổi</h4>
+<ul>
+<li>Khi nhấp vào nút lưu cho một hình ảnh，Bài viết theo liên kết hình ảnh ID Nguồn phán quyết，Tải xuống trực tiếp，Hộp chọn bài đăng không còn bật lên。</li>
+<li>Làm lại kiểu bảng tải xuống：Cắt bớt dòng danh sách tập tin dài，Kích thước phông chữ và thanh tiến trình giảm。</li>
+<li>Hỗ trợ văn bản giao diện mới en、ja、zh-CN、zh-TW，Các ngôn ngữ khác hiển thị tiếng Anh。</li>
+<li><code>quote_target</code> Và <code>use_first_screen_name</code> Tích hợp sao lưu và phục hồi。</li>
+</ul>
+<h4>khả năng tương thích</h4>
+<ul>
+<li>Không có hồ sơ cũ <code>posted_at</code> giờ，từ bài viết ID Thời gian phát hành dự kiến，Không cần di chuyển dữ liệu。</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.28.1</strong></h3>
 <h4>tính năng mới</h4>
 <p><strong>tải về</strong></p>
@@ -75,7 +99,8 @@
 <li>Lịch sử tải xuống：Hiển thị hình đại diện、tên người dùng、chữ、Số lượng phương tiện truyền thông、Thời gian tải xuống và đăng liên kết</li>
 <li>Bấm vào số đếm ở góc dưới bên trái để mở tiến trình tải xuống；Mở lịch sử tải xuống trực tiếp từ menu Oil Monkey</li>
 <li>Sau khi hoàn thành tất cả các nhiệm vụ, số đếm ở góc dưới bên trái sẽ tự động bị ẩn.（Giữ lại khi có nhiệm vụ thất bại）</li>
-<li>Bài viết gốc không có phương tiện truyền thông、Chỉ khi tải bài viết được trích dẫn，Bài đăng gốc cũng có thể được đánh dấu là tải xuống hoàn tất（Được bật theo mặc định，Cần phải bật cùng lúc「Lưu lịch sử tải xuống」）</li>
+<li>Bài đăng gốc và bài đăng lại có chứa phương tiện truyền thông，Nếu bạn chọn tải xuống phương tiện được đăng lại，Bài viết gốc sẽ không được đánh dấu để tải xuống <a href="https://x.com/xinzoruo/status/1978055635028607325">Địa chỉ kiểm tra</a></li>
+<li>Bài viết gốc không có phương tiện truyền thông、Chỉ khi tải bài viết được trích dẫn，Bài đăng gốc cũng có thể được đánh dấu là tải xuống hoàn tất（Được bật theo mặc định，Cần phải bật cùng lúc「Lưu lịch sử tải xuống」）<a href="https://x.com/PankajT04765688/status/2108783103108124756">Địa chỉ kiểm tra</a></li>
 <li>Biểu tượng xong có mũi tên tham chiếu ở góc dưới bên phải，Phân biệt với tải trực tiếp，Giữ lại sau khi làm mới trang</li>
 <li>Bản ghi bài đăng gốc không có trong lịch sử tải xuống và Markdown Thể hiện trong xuất khẩu</li>
 </ul>
@@ -121,7 +146,7 @@
 <h4>Sửa chữa</h4>
 <ul>
 <li>Nút tải xuống có thể được chèn vào dải điều khiển trình phát video、Vấn đề che nút phát</li>
-<li>Link nguồn video có thể bị nhầm với bài viết hiện tại ở trang chi tiết ID câu hỏi</li>
+<li>Link nguồn video có thể bị nhầm với bài viết hiện tại trên trang chi tiết ID câu hỏi</li>
 <li>Nút bài đăng chính trong trang chi tiết có thể lấy các bài viết được trích dẫn ID，Kết quả là không thể tải xuống phương tiện bài đăng chính.、Vấn đề với hộp lựa chọn không bật lên</li>
 <li>Những hình ảnh trong thẻ trích dẫn có thể dựa trên bài viết chính ID Sự cố khi thêm nút tải xuống</li>
 </ul>
