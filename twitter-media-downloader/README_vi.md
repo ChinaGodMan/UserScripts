@@ -64,16 +64,53 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Cập nhật bản ghi</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter tải xuống phương tiện Nhật ký thay đổi</strong></h1>
+<h3><strong>📅 2026.12.29.2</strong></h3>
+<h4>Tải xuống thu thập thông tin hàng loạt</h4>
+<ul>
+<li>Trang hỗ trợ thu thập dữ liệu hàng loạt và tải xuống hàng loạt</li>
+<li>Hiển thị bản xem trước bài đăng trong lịch sử tải xuống</li>
+</ul>
+<h4>phân tích hành vi、Bản ghi lỗi và cập nhật giao diện</h4>
+<ul>
+<li>Đã thêm bản đồ nhiệt vào trang thống kê、xu hướng hàng tháng、Phân bố loại và năm、Xếp hạng tỷ lệ sử dụng phòng và tính đầy đủ của dữ liệu</li>
+<li>Đã thêm phân tích hành vi：Đọc tác giả thường xuyên、Thời gian tải xuống、Tuần、loại và sự rõ ràng</li>
+<li>Tải xuống bản ghi văn bản rõ ràng <code>quality</code></li>
+<li>Ghi tải xuống không thành công <code>download_failed</code>，Hỗ trợ thử lại、Xóa và sao lưu</li>
+<li>Bảng tải xuống đã thay đổi gần hơn X phong cách，Thích ứng với toàn màn hình điện thoại di động</li>
+</ul>
+<h4>Chỉ hiển thị và hoàn thành ID lịch sử</h4>
+<ul>
+<li>Danh sách lịch sử hiển thị không meta hồ sơ cũ và ngày xuất bản của họ</li>
+<li>Sau khi mục nhập đi vào vùng hiển thị, giới hạn tốc độ một luồng được sử dụng để kiểm tra và ghi meta</li>
+<li>Tạm dừng theo tiêu đề phản hồi giới hạn hiện tại，Mọi 15 Kiểm tra bắt kịp tối đa trong vài phút 50 dải</li>
+<li>Kích thước tệp ước tính dựa trên chất lượng cao nhất，Tách số liệu thống kê khỏi kích thước tải xuống thực tế</li>
+<li>Bài viết không thể được đánh dấu，7 Nữ hoàng thử lại</li>
+</ul>
+<h4>Ghi lại kích thước tải xuống và nâng cao trang thống kê</h4>
+<ul>
+<li>Tải về bản ghi tổng kích thước và hình ảnh、băng hình、GIF Kích thước mặt hàng</li>
+<li>Trang thống kê và nút lịch sử tải xuống GB/MB/KB kích thước hiển thị，Bản ghi cũ không được hiển thị</li>
+<li>Thẻ thống kê、Có thể nhấp vào thanh hàng ngày và hàng tác giả để chuyển sang bộ lọc</li>
+<li>Những bổ sung mới trong lịch sử được sắp xếp theo số lượng</li>
+<li>Hiển thị tác giả đã thay đổi thành hình đại diện、tên với @tên người dùng</li>
+</ul>
+<h4>Sửa lỗi hiển thị thanh tiến trình và cải thiện tương tác tải xuống</h4>
+<ul>
+<li>Thay thế bản gốc bằng thanh tiến trình tự vẽ <code>progress</code>，Tải xuống khác biệt、trạng thái hoàn thành và thất bại</li>
+<li>Lịch sử tải xuống tự động tải khi cuộn xuống phía dưới，Di dời"tải thêm"cái nút</li>
+<li>Đã vượt qua khi tải xuống không thành công <code>showToast</code> Hiển thị thông báo lỗi（Đầu ra sau khi thoát）</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.29.1</strong></h3>
 <h4>Mới</h4>
 <ul>
 <li>Mục cài đặt“Nội dung tải bài trích dẫn”：Hỏi mọi lúc（mặc định）、Tải bài viết gốc、Tải xuống báo giá、Tải xuống cả hai。Nó chỉ có hiệu lực khi cả bài đăng gốc và bài đăng được tham chiếu đều có phương tiện.。</li>
 <li>Các mục cấu hình <code>use_first_screen_name</code>（Tắt theo mặc định，Không hiển thị trong giao diện cài đặt）：Sau khi mở，trong tên tệp tải xuống <code>{user-id}</code> Sử dụng tên người dùng được ghi lại lâu đời nhất cho người dùng này。</li>
-<li>Tìm kiếm lịch sử tải xuống：biệt danh、<code>@người dùngtên</code>（Chứa tên trước đó）、chữ、Bưu kiện ID、người dùng ID。</li>
-<li>Theo ngày tải xuống hoặc ngày phát hànhlọc，báo chí hình ảnh / băng hình / GIF lọc，Phân loại mới và cũ。</li>
-<li>Xóa một bản ghi、Xóa các bản ghi đã chọn theo lô，Xác nhận trước khi xóa。Khi xóa bản ghi bài tham khảo，Đồng thời xóa bản ghi bài gốc chỉ vì nó đã được đánh dấu。</li>
-<li>Xuất kết quả lọc dưới dạng CSV，Sao chép liên kết bài đăng，Bấm vào tên người dùng để chỉ xem người dùng đó。</li>
-<li>Trang thống kê：Bưu kiện、phương tiện truyền thông、Tổng số tác giả，Hiện naybầu trời / 7 bầu trời / 30 Số lượt tải xuống mỗi ngày，đóng 14 biểu đồ ngày，Được tải xuống nhiều nhất 10 tác giả。</li>
+<li>Tìm kiếm lịch sử tải xuống：biệt danh、<code>@người dùng名</code>（Chứa tên trước đó）、chữ、Bưu kiện ID、用户 ID。</li>
+<li>按下载日期或发布日期lọc，báo chí hình ảnh / băng hình / GIF 筛选，Phân loại mới và cũ。</li>
+<li>Xóa một bản ghi、Xóa các bản ghi đã chọn theo lô，Xác nhận trước khi xóa。Khi xóa hồ sơ bài viết tham khảo，Đồng thời xóa bản ghi bài gốc chỉ vì nó đã được đánh dấu。</li>
+<li>Xuất kết quả lọc dưới dạng CSV，Sao chép liên kết bài viết，Bấm vào tên người dùng để chỉ xem người dùng đó。</li>
+<li>Trang thống kê：Bưu kiện、phương tiện truyền thông、Tổng số tác giả，今bầu trời / 7 天 / 30 Số lượt tải xuống mỗi ngày，đóng 14 biểu đồ ngày，Được tải xuống nhiều nhất 10 tác giả。</li>
 <li>Tải bản ghi tiết kiệm thời gian đăng bài <code>posted_at</code>。</li>
 </ul>
 <h4>thay đổi</h4>
@@ -104,7 +141,7 @@
 <li>Biểu tượng xong có mũi tên tham chiếu ở góc dưới bên phải，Phân biệt với tải trực tiếp，Giữ lại sau khi làm mới trang</li>
 <li>Bản ghi bài đăng gốc không có trong lịch sử tải xuống và Markdown Thể hiện trong xuất khẩu</li>
 </ul>
-<p><strong>Siêu dữ liệu</strong></p>
+<p><strong>siêu dữ liệu</strong></p>
 <ul>
 <li>JPEG viết EXIF Và XMP（chữ、tác giả、Liên kết nguồn、đánh dấu phương tiện truyền thông、Thời gian đăng bài và múi giờ）</li>
 <li>MP4 viết XMP；chỉ giờ địa phương 2026-12-01 Bài viết được viết từ lúc tạo video</li>
@@ -152,7 +189,7 @@
 </ul>
 <h3>Lưu ý khi nâng cấp</h3>
 <ul>
-<li>Số sê-ri của tập tin bắt đầu từ <code>0</code> bắt đầuThay đổi từ <code>1</code> bắt đầu，Tên file mới tải về không trùng với phiên bản cũ</li>
+<li>Số sê-ri của tập tin bắt đầu từ <code>0</code> bắt đầu改为从 <code>1</code> 开始，Tên file mới tải về không trùng với phiên bản cũ</li>
 <li>Bài viết gốc chỉ được tải xuống từ bài đăng được trích dẫn sẽ không được tự động đánh dấu.，Cần click lại để tải về</li>
 </ul>
 <hr />
