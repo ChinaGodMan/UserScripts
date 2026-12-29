@@ -1,257 +1,257 @@
 // ==UserScript==
-// @name              Twitter/X Media Downloader
-// @name:af           Twitter Media Download
-// @name:am           ትዊተር ሚዲያ አውርድ
-// @name:ar           تنزيل Media Twitter
-// @name:az           Twitter Media Yükləmə
-// @name:be           Загрузка Twitter Media
-// @name:bem          Ukukongama kwa pa muulu
-// @name:bg           Изтегляне на медии в Twitter
-// @name:bn           টুইটার মিডিয়া ডাউনলোড
-// @name:bo           Twitter Media Download
-// @name:bs           Preuzimanje Twitter Media
-// @name:ca           Descàrrega de Twitter Media
-// @name:ceb          Download sa Twitter Media
-// @name:ckb          داگرتنی میدیای تویتەر
-// @name:cs           Stahování médií Twitter
-// @name:cy           Lawrlwytho Cyfryngau Twitter
-// @name:da           Twitter Media Download
-// @name:de           Download von Twitter Media
-// @name:dv           ޓްވިޓަރ މީޑިއާ ޑައުންލޯޑް
-// @name:dz           Twitter Medownload
-// @name:el           Download Media Twitter
-// @name:en           Twitter Media Downloader
-// @name:en-GB        Twitter Media Downloader
-// @name:eo           Elŝuti Twitter Media
-// @name:es           Descarga de medios de Twitter
-// @name:et           Twitteri meedia allalaadimine
-// @name:eu           Twitter Media download
-// @name:fa           دانلود رسانه توییتر
-// @name:fi           Twitter Media Download
-// @name:fo           Twitter Media Download
-// @name:fr           Twitter Media Download
-// @name:fr-CA        Twitter Media Download
-// @name:gd           Luchdaich sìos meadhanan Twitter
-// @name:gl           Twitter Media Download
-// @name:gu           ટ્વિટર મીડિયા ડાઉનલોડ
-// @name:haw          Kāleʻa Twitter
-// @name:he           הורדת מדיה בטוויטר
-// @name:hi           ट्विटर मीडिया डाउनलोड
-// @name:hr           Twitter Media preuzimanje
-// @name:ht           Twitter Media Download
-// @name:hu           A Twitter Media letöltése
-// @name:hy           Twitter Media Download
-// @name:id           Unduh Media Twitter
-// @name:is           Twitter Media Download
-// @name:it           Download di Twitter Media
-// @name:ja           Twitterメディアダウンロード
-// @name:ka           Twitter Media Download
-// @name:kk           Twitter Media Download
-// @name:km           ការទាញយកប្រព័ន្ធផ្សព្វផ្សាយ Twitter
-// @name:kn           ಟ್ವಿಟರ್ ಮಾಧ್ಯಮ ಡೌನ್‌ಲೋಡ್
-// @name:ko           트위터 미디어 다운로드
-// @name:ku           Twitter Media Download
-// @name:ky           Twitter Media Download
-// @name:la           Twitter Media Download
-// @name:lb           Twitter Medien eroflueden
-// @name:lo           Twitter media ດາວໂຫລດ
-// @name:lt           „Twitter Media“ atsisiuntimas
-// @name:lv           Twitter multivides lejupielāde
-// @name:mg           Twitter Media Download
-// @name:mi           Twitter Media Tango
-// @name:mk           Преземање на медиуми на Твитер
-// @name:ml           ട്വിറ്റർ മീഡിയ ഡൗൺലോഡ്
-// @name:mn           Twitter Media татаж авах
-// @name:ms           Twitter Media Muat turun
-// @name:mt           Twitter Media Download
-// @name:my           Twitter Media Download
-// @name:ne           ट्विटर मिडिया डाउनलोड
-// @name:nl           Twitter Media Download
-// @name:no           Twitter Media nedlasting
-// @name:ny           Twitter Media Download
-// @name:pa           ਟਵਿੱਟਰ ਮੀਡੀਆ ਡਾਊਨਲੋਡ
-// @name:pap          Medida di Twitter Descarga
-// @name:pl           Pobieranie mediów na Twitterze
-// @name:ps           د ټویټر میډیا ډاونلوډ
-// @name:pt           Download de mídia do Twitter
-// @name:pt-BR        Download de mídia do Twitter
-// @name:ro           Descărcare media Twitter
-// @name:ru           Скачать Twitter Media
-// @name:rw           Twitter Gukuramo
-// @name:sg           Twitter media Télécharger
-// @name:si           ට්විටර් මාධ්‍ය බාගත කිරීම
-// @name:sk           Stiahnutie médií na Twitteri
-// @name:sl           Prenos medijev na Twitterju
-// @name:sm           Twitter Media Download
-// @name:sn           Twitter Media Download
-// @name:so           Twitter Media Download
-// @name:sr           Преузимање Твиттер Медиа
-// @name:sv           Twitter media nedladdning
-// @name:sw           Upakuaji wa media ya Twitter
-// @name:ta           ட்விட்டர் மீடியா பதிவிறக்கம்
-// @name:te           ట్విట్టర్ మీడియా డౌన్‌లోడ్
-// @name:tg           Twitter Media Download
-// @name:th           ดาวน์โหลดสื่อ Twitter
-// @name:ti           ትዊተር ሚድያ ዳውንሎድ
-// @name:tk           Twitter Media göçürip almak
-// @name:tn           Bobegakgang jwa Twitter Latalo
-// @name:to           Twitter Mītia Download
-// @name:tpi          Twitter Midia Daonlodem
-// @name:tr           Twitter Medya İndir
-// @name:uk           Завантажити медіа Twitter
-// @name:ur           ٹویٹر میڈیا ڈاؤن لوڈ
-// @name:uz           Twitter Media Download
-// @name:vi           Tải xuống phương tiện truyền thông Twitter
-// @name:xh           I-Twitter Demiedia Eendaba
-// @name:yi           טוויטטער מעדיע אראפקאפיע
-// @name:zh           Twitter 媒体下载
-// @name:zh-CN        Twitter 媒体下载
-// @name:zh-HK        Twitter 媒體下載
-// @name:zh-MO        Twitter 媒體下載
-// @name:zh-MY        Twitter 媒体下载
-// @name:zh-SG        Twitter 媒体下载
-// @name:zh-TW        Twitter 媒體下載
-// @name:zu           I-Twitter Media Download
-// @description       Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts.
-// @description:af    Laai video’s/prente met een klik af. ZIP-verpakking, gehaltekeuse, aflaaigeskiedenis, EXIF/XMP-metadata, eie lêernaam en aangehaalde plasings.
-// @description:am    ቪዲዮዎችንና ስዕሎችን በአንድ ጠቅታ ያውርዱ። ዚፕ ማሸግ፣ የጥራት ምርጫ፣ የማውረድ ታሪክ፣ EXIF/XMP ሜታዳታ፣ ብጁ የፋይል ስም እና የተጠቀሱ ልጥፎች።
-// @description:ar    تنزيل الفيديوهات والصور بنقرة واحدة. حزم ZIP، اختيار الجودة، سجل التنزيل، بيانات EXIF/XMP، أسماء ملفات مخصصة، ودعم المنشورات المقتبسة.
-// @description:az    Videoları və şəkilləri bir kliklə yükləyin. ZIP paketləmə, keyfiyyət seçimi, yükləmə tarixçəsi, EXIF/XMP metadata, fərdi fayl adları və sitat paylaşımlar.
-// @description:be    Спампоўка відэа і малюнкаў адным пстрычкай. ZIP-архівы, выбар якасці, гісторыя, метаданыя EXIF/XMP, свае назвы файлаў і цытаваныя допісы.
-// @description:bem   Kopololeni amavidyo ne fikope ne ku tinikisha kamo. ZIP, ukusala ubusuma, ilyashi lya fyo mwakopolola, EXIF/XMP, amashina ya mafailo na ifyalembwa fyayambulwa.
-// @description:bg    Изтегляне на видео и снимки с едно щракване. ZIP пакетиране, избор на качество, история, EXIF/XMP метаданни, собствени имена на файлове и цитирани публикации.
-// @description:bn    এক ক্লিকে ভিডিও ও ছবি ডাউনলোড। ZIP প্যাকেজিং, মান নির্বাচন, ডাউনলোড ইতিহাস, EXIF/XMP মেটাডেটা, কাস্টম ফাইলনাম এবং উদ্ধৃত পোস্ট।
-// @description:bo    བརྙན་འཕྲིན་དང་པར་རིས་སྣུན་གཅིག་གིས་ཕབ་ལེན། ZIP ཐུམ་སྒྲིལ། སྤུས་ཚད་འདེམས་པ། ཕབ་ལེན་ལོ་རྒྱུས། EXIF/XMP། ཡིག་ཆའི་མིང་རང་བཟོ། ལུང་འདྲེན་འཕྲིན་ཡིག
-// @description:bs    Preuzmite videozapise i slike jednim klikom. ZIP pakovanje, izbor kvaliteta, historija preuzimanja, EXIF/XMP metapodaci, vlastita imena datoteka i citirane objave.
-// @description:ca    Descarrega vídeos i imatges amb un clic. Paquets ZIP, selecció de qualitat, historial, metadades EXIF/XMP, noms de fitxer personalitzats i publicacions citades.
-// @description:ceb   I-download ang video ug litrato sa usa ka pag-klik. ZIP, pagpili sa kalidad, kasaysayan sa download, EXIF/XMP metadata, kaugalingong ngalan sa file ug gikutlo nga post.
-// @description:ckb   ڤیدیۆ و وێنە بە یەک کلیک دابەزێنە. پاکێجی ZIP، هەڵبژاردنی کوالێتی، مێژووی داگرتن، مێتاداتای EXIF/XMP، ناوی فایلی تایبەت و پۆستی وەرگیراو.
-// @description:cs    Stahujte videa a obrázky jedním kliknutím. Balení do ZIP, volba kvality, historie stahování, metadata EXIF/XMP, vlastní názvy souborů a citované příspěvky.
-// @description:cy    Lawrlwythwch fideos a lluniau ag un clic. Pecynnu ZIP, dewis ansawdd, hanes lawrlwytho, metadata EXIF/XMP, enwau ffeil personol a phostiadau a ddyfynnwyd.
-// @description:da    Download videoer og billeder med ét klik. ZIP-pakning, valg af kvalitet, downloadhistorik, EXIF/XMP-metadata, egne filnavne og citerede opslag.
-// @description:de    Videos und Bilder mit einem Klick herunterladen. ZIP-Paket, Qualitätswahl, Downloadverlauf, EXIF/XMP-Metadaten, eigene Dateinamen und zitierte Posts.
-// @description:dv    އެއް ކްލިކުން ވީޑިއޯ އާއި ފޮޓޯ ޑައުންލޯޑް ކުރޭ. ZIP، ކޮލިޓީ ހޮވުން، ޑައުންލޯޑް ހިސްޓްރީ، EXIF/XMP، ފައިލް ނަން ބަދަލުކުރުން އަދި ކޯޓް ޕޯސްޓް.
-// @description:dz    ཨེབ་གཏང་གཅིག་གིས་ བརྙན་འཕྲིན་དང་པར་རིས་ཕབ་ལེན། ZIP ཐུམ་སྒྲིལ། སྤུས་ཚད་གདམ་ཁ། ཕབ་ལེན་སྤྱོད་ཤུལ། EXIF/XMP། ཡིག་སྣོད་མིང་རང་བཟོ། ལུང་དྲངས་པོསིཊི།
-// @description:el    Λήψη βίντεο και εικόνων με ένα κλικ. Συσκευασία ZIP, επιλογή ποιότητας, ιστορικό λήψεων, μεταδεδομένα EXIF/XMP, προσαρμοσμένα ονόματα και παρατιθέμενες αναρτήσεις.
-// @description:en    Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts.
-// @description:en-GB Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts.
-// @description:eo    Elŝutu filmetojn kaj bildojn per unu klako. ZIP-pakado, elekto de kvalito, elŝuta historio, EXIF/XMP-metadatenoj, propraj dosiernomoj kaj cititaj afiŝoj.
-// @description:es    Descarga vídeos e imágenes con un clic. Empaquetado ZIP, selección de calidad, historial, metadatos EXIF/XMP, nombres de archivo personalizados y publicaciones citadas.
-// @description:et    Laadige videod ja pildid alla ühe klõpsuga. ZIP-pakkimine, kvaliteedi valik, ajalugu, EXIF/XMP metaandmed, oma failinimed ja tsiteeritud postitused.
-// @description:eu    Deskargatu bideoak eta irudiak klik batez. ZIP paketatzea, kalitate-aukera, deskarga-historia, EXIF/XMP metadatuak, fitxategi-izen pertsonalizatuak eta aipatutako argitalpenak.
-// @description:fa    دانلود ویدیو و تصویر با یک کلیک. بسته‌بندی ZIP، انتخاب کیفیت، تاریخچه دانلود، فراداده EXIF/XMP، نام فایل دلخواه و پست‌های نقل‌قول‌شده.
-// @description:fi    Lataa videot ja kuvat yhdellä napsautuksella. ZIP-pakkaus, laadun valinta, lataushistoria, EXIF/XMP-metatiedot, omat tiedostonimet ja lainatut julkaisut.
-// @description:fo    Tak video og myndir niður við einum klikki. ZIP-pakking, val av góðsku, søga, EXIF/XMP metadátur, egin fílunøvn og siteraðir postar.
-// @description:fr    Téléchargez vidéos et images en un clic. Archive ZIP, choix de la qualité, historique, métadonnées EXIF/XMP, noms de fichiers personnalisés et posts cités.
-// @description:fr-CA Téléchargez vidéos et images en un clic. Archive ZIP, choix de la qualité, historique, métadonnées EXIF/XMP, noms de fichiers personnalisés et publications citées.
-// @description:gd    Luchdaich sìos bhideothan is dealbhan le aon bhriogadh. Pasgan ZIP, taghadh càileachd, eachdraidh, meata-dàta EXIF/XMP, ainmean fhaidhlichean agad fhèin agus puist às-aithriste.
-// @description:gl    Descarga vídeos e imaxes cun clic. Paquetes ZIP, selección de calidade, historial, metadatos EXIF/XMP, nomes de ficheiro personalizados e publicacións citadas.
-// @description:gu    એક ક્લિકમાં વિડિઓ અને ચિત્રો ડાઉનલોડ કરો. ZIP પેકેજિંગ, ગુણવત્તા પસંદગી, ડાઉનલોડ ઇતિહાસ, EXIF/XMP મેટાડેટા, કસ્ટમ ફાઇલનામ અને ક્વોટ પોસ્ટ.
-// @description:haw   Hoʻoiho i nā wikiō a me nā kiʻi me hoʻokahi kaomi. ʻOpihi ZIP, koho ʻano, mōʻaukala hoʻoiho, EXIF/XMP, inoa faila ponoʻī a me nā pou i haʻi ʻia.
-// @description:he    הורדת סרטונים ותמונות בלחיצה אחת. אריזת ZIP, בחירת איכות, היסטוריית הורדות, מטא-נתוני EXIF/XMP, שמות קבצים מותאמים ופוסטים מצוטטים.
-// @description:hi    एक क्लिक में वीडियो और चित्र डाउनलोड करें। ZIP पैकेजिंग, गुणवत्ता चयन, डाउनलोड इतिहास, EXIF/XMP मेटाडेटा, कस्टम फ़ाइल नाम और उद्धृत पोस्ट।
-// @description:hr    Preuzmite videozapise i slike jednim klikom. ZIP pakiranje, odabir kvalitete, povijest preuzimanja, EXIF/XMP metapodaci, vlastiti nazivi datoteka i citirane objave.
-// @description:ht    Telechaje videyo ak foto ak yon sèl klik. Pake ZIP, chwa kalite, istwa telechajman, metadone EXIF/XMP, non fichye pèsonalize ak pòs yo site.
-// @description:hu    Videók és képek letöltése egy kattintással. ZIP-csomagolás, minőségválasztás, előzmények, EXIF/XMP metaadatok, egyéni fájlnevek és idézett bejegyzések.
-// @description:hy    Ներբեռնեք տեսանյութեր և նկարներ մեկ կտտոցով։ ZIP փաթեթավորում, որակի ընտրություն, պատմություն, EXIF/XMP մետատվյալներ, ֆայլերի անուններ և մեջբերված գրառումներ։
-// @description:id    Unduh video dan gambar dengan satu klik. Kemasan ZIP, pilihan kualitas, riwayat unduhan, metadata EXIF/XMP, nama file kustom, dan postingan kutipan.
-// @description:is    Sæktu myndbönd og myndir með einum smelli. ZIP-pökkun, val á gæðum, niðurhalssaga, EXIF/XMP lýsigögn, eigin skráanöfn og tilvitnaðar færslur.
-// @description:it    Scarica video e immagini con un clic. Archivi ZIP, scelta della qualità, cronologia, metadati EXIF/XMP, nomi file personalizzati e post citati.
-// @description:ja    動画・画像をワンクリックで保存。ZIP 一括保存、画質選択、ダウンロード履歴、EXIF/XMP メタデータ、ファイル名カスタマイズ、引用ポストに対応。
-// @description:ka    ჩამოტვირთეთ ვიდეო და სურათები ერთი დაწკაპუნებით. ZIP შეფუთვა, ხარისხის არჩევა, ისტორია, EXIF/XMP მეტამონაცემები, ფაილის სახელები და ციტირებული პოსტები.
-// @description:kk    Бейнелер мен суреттерді бір басумен жүктеңіз. ZIP буу, сапа таңдау, жүктеу тарихы, EXIF/XMP метадеректері, өз файл атаулары және дәйексөз жазбалар.
-// @description:km    ទាញយកវីដេអូ និងរូបភាពដោយចុចម្តង។ ខ្ចប់ ZIP ជ្រើសគុណភាព ប្រវត្តិទាញយក ទិន្នន័យ EXIF/XMP ឈ្មោះឯកសារផ្ទាល់ខ្លួន និងប្រកាសដកស្រង់។
-// @description:kn    ಒಂದು ಕ್ಲಿಕ್‌ನಲ್ಲಿ ವೀಡಿಯೊ ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ZIP, ಗುಣಮಟ್ಟ ಆಯ್ಕೆ, ಡೌನ್‌ಲೋಡ್ ಇತಿಹಾಸ, EXIF/XMP ಮೆಟಾಡೇಟಾ, ಕಸ್ಟಮ್ ಫೈಲ್ ಹೆಸರು ಮತ್ತು ಉಲ್ಲೇಖಿತ ಪೋಸ್ಟ್.
-// @description:ko    클릭 한 번으로 동영상과 사진 다운로드. ZIP 압축, 화질 선택, 다운로드 기록, EXIF/XMP 메타데이터, 사용자 지정 파일명, 인용 게시물 지원.
-// @description:ku    Vîdyo û wêneyan bi klîkekê daxin. Pakêta ZIP, hilbijartina kalîteyê, dîroka daxistinê, metadata EXIF/XMP, navên pelan ên taybet û şandiyên veguhaztî.
-// @description:ky    Видео жана сүрөттөрдү бир чыкылдатуу менен жүктөңүз. ZIP, сапат тандоо, жүктөө тарыхы, EXIF/XMP метадайындары, өз файл аттары жана цитаталанган посттор.
-// @description:la    Pelliculas et imagines uno ictu depone. Fasciculi ZIP, electio qualitatis, historia, metadata EXIF/XMP, nomina propria et nuntii citati.
-// @description:lb    Videoen a Biller mat engem Klick eroflueden. ZIP-Pak, Qualitéitswiel, Verlaf, EXIF/XMP-Metadaten, eege Dateinimm an zitéiert Bäiträg.
-// @description:lo    ດາວໂຫລດວິດີໂອ ແລະຮູບພາບດ້ວຍຄລິກດຽວ. ຫໍ່ ZIP, ເລືອກຄຸນນະພາບ, ປະຫວັດການດາວໂຫລດ, ຂໍ້ມູນ EXIF/XMP, ຊື່ໄຟລ໌ກຳນົດເອງ ແລະໂພສອ້າງອີງ.
-// @description:lt    Atsisiųskite vaizdo įrašus ir paveikslėlius vienu paspaudimu. ZIP, kokybės pasirinkimas, istorija, EXIF/XMP metaduomenys, savi failų vardai ir cituojami įrašai.
-// @description:lv    Lejupielādējiet video un attēlus ar vienu klikšķi. ZIP, kvalitātes izvēle, vēsture, EXIF/XMP metadati, pielāgoti failu nosaukumi un citētas ziņas.
-// @description:mg    Sintony amin’ny tsindry iray ny video sy sary. Fonosana ZIP, safidy kalitao, tantaran’ny fisintonana, EXIF/XMP, anaran-drakitra manokana ary lahatsoratra notsongaina.
-// @description:mi    Tikiake ataata me ngā whakaahua ki te pāwhiri kotahi. Mōkihi ZIP, kōwhiri kounga, hītori tikiake, raraunga EXIF/XMP, ingoa kōnae whaiaro me ngā pānui kōrero.
-// @description:mk    Преземете видеа и слики со еден клик. ZIP пакување, избор на квалитет, историја, EXIF/XMP метаподатоци, сопствени имиња на датотеки и цитирани објави.
-// @description:ml    വീഡിയോകളും ചിത്രങ്ങളും ഒറ്റ ക്ലിക്കിൽ ഡൗൺലോഡ് ചെയ്യുക. ZIP, ഗുണനിലവാരം തിരഞ്ഞെടുക്കൽ, ഡൗൺലോഡ് ചരിത്രം, EXIF/XMP, ഇഷ്ടമുള്ള ഫയൽ പേര്, ഉദ്ധരിച്ച പോസ്റ്റുകൾ.
-// @description:mn    Видео, зургийг нэг товшилтоор татна. ZIP багц, чанар сонгох, татсан түүх, EXIF/XMP мета өгөгдөл, өөрийн файлын нэр, эшлэсэн нийтлэл.
-// @description:ms    Muat turun video dan gambar dengan satu klik. Pakej ZIP, pilihan kualiti, sejarah muat turun, metadata EXIF/XMP, nama fail tersuai dan siaran petikan.
-// @description:mt    Niżżel vidjows u stampi bi klikk waħda. Pakkett ZIP, għażla tal-kwalità, storja, metadata EXIF/XMP, ismijiet ta’ fajls personalizzati u posts ikkwotati.
-// @description:my    ဗီဒီယိုနှင့်ပုံများကို တစ်ချက်နှိပ်ရုံဖြင့် ဒေါင်းလုဒ်လုပ်ပါ။ ZIP၊ အရည်အသွေးရွေးချယ်မှု၊ မှတ်တမ်း၊ EXIF/XMP၊ ဖိုင်အမည်စိတ်ကြိုက်နှင့် ကိုးကားပို့စ်များ။
-// @description:ne    एक क्लिकमा भिडियो र चित्र डाउनलोड गर्नुहोस्। ZIP प्याकेजिङ, गुणस्तर छनोट, डाउनलोड इतिहास, EXIF/XMP मेटाडाटा, आफ्नै फाइल नाम र उद्धृत पोस्ट।
-// @description:nl    Download video’s en foto’s met één klik. ZIP-pakket, kwaliteitskeuze, downloadgeschiedenis, EXIF/XMP-metadata, eigen bestandsnamen en geciteerde posts.
-// @description:no    Last ned videoer og bilder med ett klikk. ZIP-pakking, valg av kvalitet, nedlastingshistorikk, EXIF/XMP-metadata, egne filnavn og siterte innlegg.
-// @description:ny    Tsitsani makanema ndi zithunzi ndi dinani kamodzi. ZIP, kusankha khalidwe, mbiri yotsitsa, EXIF/XMP, mayina a mafayilo anu ndi zolemba zogwidwa mawu.
-// @description:pa    ਇੱਕ ਕਲਿੱਕ ਨਾਲ ਵੀਡੀਓ ਅਤੇ ਤਸਵੀਰਾਂ ਡਾਊਨਲੋਡ ਕਰੋ। ZIP ਪੈਕਿੰਗ, ਗੁਣਵੱਤਾ ਚੋਣ, ਇਤਿਹਾਸ, EXIF/XMP ਮੈਟਾਡਾਟਾ, ਕਸਟਮ ਫ਼ਾਈਲ ਨਾਮ ਅਤੇ ਹਵਾਲਾ ਪੋਸਟਾਂ।
-// @description:pap   Download video i potrèt ku un klik. Paketenan ZIP, skohe kalidat, historia di download, metadata EXIF/XMP, nòmber di archivo personalisá i post sitá.
-// @description:pl    Pobieraj filmy i zdjęcia jednym kliknięciem. Paczki ZIP, wybór jakości, historia pobierania, metadane EXIF/XMP, własne nazwy plików i cytowane posty.
-// @description:ps    ویډیوګانې او انځورونه په یو کلیک ډاونلوډ کړئ. ZIP بنډل، د کیفیت ټاکنه، د ډاونلوډ تاریخ، EXIF/XMP میټاډاټا، خپل د فایل نومونه او نقل شوي پوسټونه.
-// @description:pt    Transfira vídeos e imagens com um clique. Pacotes ZIP, escolha de qualidade, histórico, metadados EXIF/XMP, nomes de ficheiro personalizados e publicações citadas.
-// @description:pt-BR Baixe vídeos e imagens com um clique. Pacotes ZIP, escolha de qualidade, histórico, metadados EXIF/XMP, nomes de arquivo personalizados e posts citados.
-// @description:ro    Descărcați videoclipuri și imagini cu un clic. Arhive ZIP, alegerea calității, istoric, metadate EXIF/XMP, nume de fișiere personalizate și postări citate.
-// @description:ru    Скачивание видео и картинок в один клик. ZIP-архивы, выбор качества, история загрузок, метаданные EXIF/XMP, свои имена файлов и цитируемые посты.
-// @description:rw    Kuramo videwo n’amafoto ukanze rimwe. Gupakira ZIP, guhitamo ubwiza, amateka, EXIF/XMP, amazina y’amadosiye wihitiyemo n’ubutumwa bwavuzwe.
-// @description:sg    Téléchargé avidéo na afoto na clic oko. ZIP, soro ti nzoni ni, historique, EXIF/XMP, iri ti fichier ti mo mveni na amessage so a cité.
-// @description:si    වීඩියෝ සහ පින්තූර එක් ක්ලික් කිරීමකින් බාගන්න. ZIP ඇසුරුම්, ගුණත්ව තේරීම, ඉතිහාසය, EXIF/XMP පාරදත්ත, අභිරුචි ගොනු නම් සහ උපුටා දැක්වූ පළ කිරීම්.
-// @description:sk    Sťahujte videá a obrázky jedným kliknutím. Balenie do ZIP, výber kvality, história, metadáta EXIF/XMP, vlastné názvy súborov a citované príspevky.
-// @description:sl    Prenesite videoposnetke in slike z enim klikom. Pakiranje ZIP, izbira kakovosti, zgodovina, metapodatki EXIF/XMP, lastna imena datotek in citirane objave.
-// @description:sm    La’u mai vitiō ma ata i le kiliki e tasi. Afifi ZIP, filifiliga o le lelei, tala’aga, EXIF/XMP, igoa faila patino ma pou ua sii mai.
-// @description:sn    Dhawunirodha mavhidhiyo nemifananidzo nekudzvanya kamwe. ZIP, kusarudza mhando, nhoroondo, EXIF/XMP, mazita emafaira ako uye zvinyorwa zvakatorwa mashoko.
-// @description:so    Soo deji fiidiyowyo iyo sawirro hal guji. Xirmo ZIP, doorashada tayada, taariikhda, xogta EXIF/XMP, magacyo fayl gaar ah iyo qoraallo la soo xigtay.
-// @description:sr    Преузмите видео записе и слике једним кликом. ZIP паковање, избор квалитета, историја, EXIF/XMP метаподаци, сопствена имена датотека и цитиране објаве.
-// @description:sv    Ladda ner videor och bilder med ett klick. ZIP-paket, kvalitetsval, nedladdningshistorik, EXIF/XMP-metadata, egna filnamn och citerade inlägg.
-// @description:sw    Pakua video na picha kwa mbofyo mmoja. Ufungaji wa ZIP, chaguo la ubora, historia, metadata ya EXIF/XMP, majina maalum ya faili na machapisho yaliyonukuliwa.
-// @description:ta    வீடியோக்கள், படங்களை ஒரே கிளிக்கில் பதிவிறக்கவும். ZIP, தரத் தேர்வு, பதிவிறக்க வரலாறு, EXIF/XMP மெட்டாடேட்டா, தனிப்பயன் கோப்புப் பெயர், மேற்கோள் பதிவுகள்.
-// @description:te    వీడియోలు, చిత్రాలను ఒకే క్లిక్‌తో డౌన్‌లోడ్ చేయండి. ZIP, నాణ్యత ఎంపిక, డౌన్‌లోడ్ చరిత్ర, EXIF/XMP మెటాడేటా, అనుకూల ఫైల్ పేర్లు, కోట్ పోస్ట్‌లు.
-// @description:tg    Видео ва расмҳоро бо як клик боргирӣ кунед. Бастаи ZIP, интихоби сифат, таърих, метамаълумоти EXIF/XMP, номҳои файли худӣ ва паёмҳои иқтибосшуда.
-// @description:th    ดาวน์โหลดวิดีโอและรูปภาพในคลิกเดียว รวมไฟล์ ZIP เลือกคุณภาพ ประวัติการดาวน์โหลด เมทาดาทา EXIF/XMP ตั้งชื่อไฟล์เอง และรองรับโพสต์อ้างอิง
-// @description:ti    ቪድዮታትን ስእልታትን ብሓደ ጠውቂ ኣውርድ። ዚፕ ምዕሻግ፣ ምምራጽ ጽሬት፣ ታሪኽ ምውራድ፣ EXIF/XMP፣ ናይ ውልቂ ስም ፋይልን ዝተጠቕሱ ፖስታትን።
-// @description:tk    Wideolary we suratlary bir basyşda göçürip alyň. ZIP gaplama, hil saýlamak, taryh, EXIF/XMP metamaglumat, öz faýl atlary we sitata ýazgylar.
-// @description:tn    Laisolola dibidio le ditshwantsho ka go tobetsa gangwe. Phuthelo ya ZIP, tlhopho ya boleng, hisitori, EXIF/XMP, maina a difaele le diposo tse di nopotsweng.
-// @description:to    Download e vitiō mo e fakatātā ’aki ha kiliki ’e taha. Kofukofu ZIP, fili tu’unga, hisitōlia, EXIF/XMP, hingoa faile pē ’a’au mo e ngaahi post kuo lave ki ai.
-// @description:tpi   Daonlodem ol vidio mo pikja wetem wan klik. ZIP, jusum kwaliti, histri blong daonlod, EXIF/XMP, nem blong fael yu yet mo ol post oli kotem.
-// @description:tr    Video ve resimleri tek tıkla indirin. ZIP paketleme, kalite seçimi, indirme geçmişi, EXIF/XMP meta verisi, özel dosya adları ve alıntı gönderiler.
-// @description:uk    Завантажуйте відео та зображення одним клацанням. ZIP-архіви, вибір якості, історія, метадані EXIF/XMP, власні назви файлів і цитовані дописи.
-// @description:ur    ایک کلک میں ویڈیوز اور تصاویر ڈاؤن لوڈ کریں۔ ZIP پیکیجنگ، معیار کا انتخاب، ڈاؤن لوڈ کی تاریخ، EXIF/XMP میٹا ڈیٹا، اپنی مرضی کے فائل نام اور اقتباس پوسٹس۔
-// @description:uz    Video va rasmlarni bir bosishda yuklab oling. ZIP, sifat tanlash, yuklash tarixi, EXIF/XMP metamaʼlumot, maxsus fayl nomlari va iqtibos postlar.
-// @description:vi    Tải video và hình ảnh chỉ với một cú nhấp. Đóng gói ZIP, chọn chất lượng, lịch sử tải, siêu dữ liệu EXIF/XMP, tên tệp tùy chỉnh và bài trích dẫn.
-// @description:xh    Khuphela iividiyo nemifanekiso ngocofa olunye. Ukupakisha kwe-ZIP, ukukhetha umgangatho, imbali, i-EXIF/XMP, amagama eefayile akho neposti ezicatshuliweyo.
-// @description:yi    אראפקאפיע ווידיאס און בילדער מיט איין קליק. ZIP פעקל, קוואַליטעט ברירה, היסטאָריע, EXIF/XMP, אייגענע טעקע־נעמען און ציטירטע פּאָסטן.
-// @description:zh    一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
-// @description:zh-CN 一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
-// @description:zh-HK 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
-// @description:zh-MO 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
-// @description:zh-MY 一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
-// @description:zh-SG 一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
-// @description:zh-TW 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
-// @description:zu    Landa amavidiyo nezithombe ngokuchofoza okukodwa. Ukupakisha kwe-ZIP, ukukhetha ikhwalithi, umlando, i-EXIF/XMP, amagama amafayela akho namaphosti acashuniwe.
-// @author            goemon2017,天音,Tiande,人民的勤务员 <china.qinwuyuan@gmail.com>
-// @namespace         https://github.com/ChinaGodMan/UserScripts
-// @supportURL        https://github.com/ChinaGodMan/UserScripts/issues
-// @homepage          https://github.com/ChinaGodMan/UserScripts
-// @homepageURL       https://github.com/ChinaGodMan/UserScripts
-// @license           MIT
-// @icon              https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/x.svg
-// @compatible        chrome
-// @compatible        firefox
-// @compatible        edge
-// @compatible        opera
-// @compatible        safari
-// @compatible        kiwi
-// @compatible        qq
-// @compatible        via
-// @compatible        brave
-// @grant             GM_registerMenuCommand
-// @grant             GM_setValue
-// @grant             GM_getValue
-// @grant             GM_download
-// @match             https://x.com/*
-// @match             https://twitter.com/*
-// @version           2026.12.28.1
-// @require           https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js
-// @require           https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js
-// @downloadURL       https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
-// @updateURL         https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
+// @name               Twitter/X Media Downloader
+// @name:af            Twitter Media Download
+// @name:am            ትዊተር ሚዲያ አውርድ
+// @name:ar            تنزيل Media Twitter
+// @name:az            Twitter Media Yükləmə
+// @name:be            Загрузка Twitter Media
+// @name:bem           Ukukongama kwa pa muulu
+// @name:bg            Изтегляне на медии в Twitter
+// @name:bn            টুইটার মিডিয়া ডাউনলোড
+// @name:bo            Twitter Media Download
+// @name:bs            Preuzimanje Twitter Media
+// @name:ca            Descàrrega de Twitter Media
+// @name:ceb           Download sa Twitter Media
+// @name:ckb           داگرتنی میدیای تویتەر
+// @name:cs            Stahování médií Twitter
+// @name:cy            Lawrlwytho Cyfryngau Twitter
+// @name:da            Twitter Media Download
+// @name:de            Download von Twitter Media
+// @name:dv            ޓްވިޓަރ މީޑިއާ ޑައުންލޯޑް
+// @name:dz            Twitter Medownload
+// @name:el            Download Media Twitter
+// @name:en            Twitter Media Downloader
+// @name:en-GB         Twitter Media Downloader
+// @name:eo            Elŝuti Twitter Media
+// @name:es            Descarga de medios de Twitter
+// @name:et            Twitteri meedia allalaadimine
+// @name:eu            Twitter Media download
+// @name:fa            دانلود رسانه توییتر
+// @name:fi            Twitter Media Download
+// @name:fo            Twitter Media Download
+// @name:fr            Twitter Media Download
+// @name:fr-CA         Twitter Media Download
+// @name:gd            Luchdaich sìos meadhanan Twitter
+// @name:gl            Twitter Media Download
+// @name:gu            ટ્વિટર મીડિયા ડાઉનલોડ
+// @name:haw           Kāleʻa Twitter
+// @name:he            הורדת מדיה בטוויטר
+// @name:hi            ट्विटर मीडिया डाउनलोड
+// @name:hr            Twitter Media preuzimanje
+// @name:ht            Twitter Media Download
+// @name:hu            A Twitter Media letöltése
+// @name:hy            Twitter Media Download
+// @name:id            Unduh Media Twitter
+// @name:is            Twitter Media Download
+// @name:it            Download di Twitter Media
+// @name:ja            Twitterメディアダウンロード
+// @name:ka            Twitter Media Download
+// @name:kk            Twitter Media Download
+// @name:km            ការទាញយកប្រព័ន្ធផ្សព្វផ្សាយ Twitter
+// @name:kn            ಟ್ವಿಟರ್ ಮಾಧ್ಯಮ ಡೌನ್‌ಲೋಡ್
+// @name:ko            트위터 미디어 다운로드
+// @name:ku            Twitter Media Download
+// @name:ky            Twitter Media Download
+// @name:la            Twitter Media Download
+// @name:lb            Twitter Medien eroflueden
+// @name:lo            Twitter media ດາວໂຫລດ
+// @name:lt            „Twitter Media“ atsisiuntimas
+// @name:lv            Twitter multivides lejupielāde
+// @name:mg            Twitter Media Download
+// @name:mi            Twitter Media Tango
+// @name:mk            Преземање на медиуми на Твитер
+// @name:ml            ട്വിറ്റർ മീഡിയ ഡൗൺലോഡ്
+// @name:mn            Twitter Media татаж авах
+// @name:ms            Twitter Media Muat turun
+// @name:mt            Twitter Media Download
+// @name:my            Twitter Media Download
+// @name:ne            ट्विटर मिडिया डाउनलोड
+// @name:nl            Twitter Media Download
+// @name:no            Twitter Media nedlasting
+// @name:ny            Twitter Media Download
+// @name:pa            ਟਵਿੱਟਰ ਮੀਡੀਆ ਡਾਊਨਲੋਡ
+// @name:pap           Medida di Twitter Descarga
+// @name:pl            Pobieranie mediów na Twitterze
+// @name:ps            د ټویټر میډیا ډاونلوډ
+// @name:pt            Download de mídia do Twitter
+// @name:pt-BR         Download de mídia do Twitter
+// @name:ro            Descărcare media Twitter
+// @name:ru            Скачать Twitter Media
+// @name:rw            Twitter Gukuramo
+// @name:sg            Twitter media Télécharger
+// @name:si            ට්විටර් මාධ්‍ය බාගත කිරීම
+// @name:sk            Stiahnutie médií na Twitteri
+// @name:sl            Prenos medijev na Twitterju
+// @name:sm            Twitter Media Download
+// @name:sn            Twitter Media Download
+// @name:so            Twitter Media Download
+// @name:sr            Преузимање Твиттер Медиа
+// @name:sv            Twitter media nedladdning
+// @name:sw            Upakuaji wa media ya Twitter
+// @name:ta            ட்விட்டர் மீடியா பதிவிறக்கம்
+// @name:te            ట్విట్టర్ మీడియా డౌన్‌లోడ్
+// @name:tg            Twitter Media Download
+// @name:th            ดาวน์โหลดสื่อ Twitter
+// @name:ti            ትዊተር ሚድያ ዳውንሎድ
+// @name:tk            Twitter Media göçürip almak
+// @name:tn            Bobegakgang jwa Twitter Latalo
+// @name:to            Twitter Mītia Download
+// @name:tpi           Twitter Midia Daonlodem
+// @name:tr            Twitter Medya İndir
+// @name:uk            Завантажити медіа Twitter
+// @name:ur            ٹویٹر میڈیا ڈاؤن لوڈ
+// @name:uz            Twitter Media Download
+// @name:vi            Tải xuống phương tiện truyền thông Twitter
+// @name:xh            I-Twitter Demiedia Eendaba
+// @name:yi            טוויטטער מעדיע אראפקאפיע
+// @name:zh            Twitter 媒体下载
+// @name:zh-CN         Twitter 媒体下载
+// @name:zh-HK         Twitter 媒體下載
+// @name:zh-MO         Twitter 媒體下載
+// @name:zh-MY         Twitter 媒体下载
+// @name:zh-SG         Twitter 媒体下载
+// @name:zh-TW         Twitter 媒體下載
+// @name:zu            I-Twitter Media Download
+// @description        Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts.
+// @description:af     Laai video’s/prente met een klik af. ZIP-verpakking, gehaltekeuse, aflaaigeskiedenis, EXIF/XMP-metadata, eie lêernaam en aangehaalde plasings.
+// @description:am     ቪዲዮዎችንና ስዕሎችን በአንድ ጠቅታ ያውርዱ። ዚፕ ማሸግ፣ የጥራት ምርጫ፣ የማውረድ ታሪክ፣ EXIF/XMP ሜታዳታ፣ ብጁ የፋይል ስም እና የተጠቀሱ ልጥፎች።
+// @description:ar     تنزيل الفيديوهات والصور بنقرة واحدة. حزم ZIP، اختيار الجودة، سجل التنزيل، بيانات EXIF/XMP، أسماء ملفات مخصصة، ودعم المنشورات المقتبسة.
+// @description:az     Videoları və şəkilləri bir kliklə yükləyin. ZIP paketləmə, keyfiyyət seçimi, yükləmə tarixçəsi, EXIF/XMP metadata, fərdi fayl adları və sitat paylaşımlar.
+// @description:be     Спампоўка відэа і малюнкаў адным пстрычкай. ZIP-архівы, выбар якасці, гісторыя, метаданыя EXIF/XMP, свае назвы файлаў і цытаваныя допісы.
+// @description:bem    Kopololeni amavidyo ne fikope ne ku tinikisha kamo. ZIP, ukusala ubusuma, ilyashi lya fyo mwakopolola, EXIF/XMP, amashina ya mafailo na ifyalembwa fyayambulwa.
+// @description:bg     Изтегляне на видео и снимки с едно щракване. ZIP пакетиране, избор на качество, история, EXIF/XMP метаданни, собствени имена на файлове и цитирани публикации.
+// @description:bn     এক ক্লিকে ভিডিও ও ছবি ডাউনলোড। ZIP প্যাকেজিং, মান নির্বাচন, ডাউনলোড ইতিহাস, EXIF/XMP মেটাডেটা, কাস্টম ফাইলনাম এবং উদ্ধৃত পোস্ট।
+// @description:bo     བརྙན་འཕྲིན་དང་པར་རིས་སྣུན་གཅིག་གིས་ཕབ་ལེན། ZIP ཐུམ་སྒྲིལ། སྤུས་ཚད་འདེམས་པ། ཕབ་ལེན་ལོ་རྒྱུས། EXIF/XMP། ཡིག་ཆའི་མིང་རང་བཟོ། ལུང་འདྲེན་འཕྲིན་ཡིག
+// @description:bs     Preuzmite videozapise i slike jednim klikom. ZIP pakovanje, izbor kvaliteta, historija preuzimanja, EXIF/XMP metapodaci, vlastita imena datoteka i citirane objave.
+// @description:ca     Descarrega vídeos i imatges amb un clic. Paquets ZIP, selecció de qualitat, historial, metadades EXIF/XMP, noms de fitxer personalitzats i publicacions citades.
+// @description:ceb    I-download ang video ug litrato sa usa ka pag-klik. ZIP, pagpili sa kalidad, kasaysayan sa download, EXIF/XMP metadata, kaugalingong ngalan sa file ug gikutlo nga post.
+// @description:ckb    ڤیدیۆ و وێنە بە یەک کلیک دابەزێنە. پاکێجی ZIP، هەڵبژاردنی کوالێتی، مێژووی داگرتن، مێتاداتای EXIF/XMP، ناوی فایلی تایبەت و پۆستی وەرگیراو.
+// @description:cs     Stahujte videa a obrázky jedním kliknutím. Balení do ZIP, volba kvality, historie stahování, metadata EXIF/XMP, vlastní názvy souborů a citované příspěvky.
+// @description:cy     Lawrlwythwch fideos a lluniau ag un clic. Pecynnu ZIP, dewis ansawdd, hanes lawrlwytho, metadata EXIF/XMP, enwau ffeil personol a phostiadau a ddyfynnwyd.
+// @description:da     Download videoer og billeder med ét klik. ZIP-pakning, valg af kvalitet, downloadhistorik, EXIF/XMP-metadata, egne filnavne og citerede opslag.
+// @description:de     Videos und Bilder mit einem Klick herunterladen. ZIP-Paket, Qualitätswahl, Downloadverlauf, EXIF/XMP-Metadaten, eigene Dateinamen und zitierte Posts.
+// @description:dv     އެއް ކްލިކުން ވީޑިއޯ އާއި ފޮޓޯ ޑައުންލޯޑް ކުރޭ. ZIP، ކޮލިޓީ ހޮވުން، ޑައުންލޯޑް ހިސްޓްރީ، EXIF/XMP، ފައިލް ނަން ބަދަލުކުރުން އަދި ކޯޓް ޕޯސްޓް.
+// @description:dz     ཨེབ་གཏང་གཅིག་གིས་ བརྙན་འཕྲིན་དང་པར་རིས་ཕབ་ལེན། ZIP ཐུམ་སྒྲིལ། སྤུས་ཚད་གདམ་ཁ། ཕབ་ལེན་སྤྱོད་ཤུལ། EXIF/XMP། ཡིག་སྣོད་མིང་རང་བཟོ། ལུང་དྲངས་པོསིཊི།
+// @description:el     Λήψη βίντεο και εικόνων με ένα κλικ. Συσκευασία ZIP, επιλογή ποιότητας, ιστορικό λήψεων, μεταδεδομένα EXIF/XMP, προσαρμοσμένα ονόματα και παρατιθέμενες αναρτήσεις.
+// @description:en     Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts.
+// @description:en-GB  Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts.
+// @description:eo     Elŝutu filmetojn kaj bildojn per unu klako. ZIP-pakado, elekto de kvalito, elŝuta historio, EXIF/XMP-metadatenoj, propraj dosiernomoj kaj cititaj afiŝoj.
+// @description:es     Descarga vídeos e imágenes con un clic. Empaquetado ZIP, selección de calidad, historial, metadatos EXIF/XMP, nombres de archivo personalizados y publicaciones citadas.
+// @description:et     Laadige videod ja pildid alla ühe klõpsuga. ZIP-pakkimine, kvaliteedi valik, ajalugu, EXIF/XMP metaandmed, oma failinimed ja tsiteeritud postitused.
+// @description:eu     Deskargatu bideoak eta irudiak klik batez. ZIP paketatzea, kalitate-aukera, deskarga-historia, EXIF/XMP metadatuak, fitxategi-izen pertsonalizatuak eta aipatutako argitalpenak.
+// @description:fa     دانلود ویدیو و تصویر با یک کلیک. بسته‌بندی ZIP، انتخاب کیفیت، تاریخچه دانلود، فراداده EXIF/XMP، نام فایل دلخواه و پست‌های نقل‌قول‌شده.
+// @description:fi     Lataa videot ja kuvat yhdellä napsautuksella. ZIP-pakkaus, laadun valinta, lataushistoria, EXIF/XMP-metatiedot, omat tiedostonimet ja lainatut julkaisut.
+// @description:fo     Tak video og myndir niður við einum klikki. ZIP-pakking, val av góðsku, søga, EXIF/XMP metadátur, egin fílunøvn og siteraðir postar.
+// @description:fr     Téléchargez vidéos et images en un clic. Archive ZIP, choix de la qualité, historique, métadonnées EXIF/XMP, noms de fichiers personnalisés et posts cités.
+// @description:fr-CA  Téléchargez vidéos et images en un clic. Archive ZIP, choix de la qualité, historique, métadonnées EXIF/XMP, noms de fichiers personnalisés et publications citées.
+// @description:gd     Luchdaich sìos bhideothan is dealbhan le aon bhriogadh. Pasgan ZIP, taghadh càileachd, eachdraidh, meata-dàta EXIF/XMP, ainmean fhaidhlichean agad fhèin agus puist às-aithriste.
+// @description:gl     Descarga vídeos e imaxes cun clic. Paquetes ZIP, selección de calidade, historial, metadatos EXIF/XMP, nomes de ficheiro personalizados e publicacións citadas.
+// @description:gu     એક ક્લિકમાં વિડિઓ અને ચિત્રો ડાઉનલોડ કરો. ZIP પેકેજિંગ, ગુણવત્તા પસંદગી, ડાઉનલોડ ઇતિહાસ, EXIF/XMP મેટાડેટા, કસ્ટમ ફાઇલનામ અને ક્વોટ પોસ્ટ.
+// @description:haw    Hoʻoiho i nā wikiō a me nā kiʻi me hoʻokahi kaomi. ʻOpihi ZIP, koho ʻano, mōʻaukala hoʻoiho, EXIF/XMP, inoa faila ponoʻī a me nā pou i haʻi ʻia.
+// @description:he     הורדת סרטונים ותמונות בלחיצה אחת. אריזת ZIP, בחירת איכות, היסטוריית הורדות, מטא-נתוני EXIF/XMP, שמות קבצים מותאמים ופוסטים מצוטטים.
+// @description:hi     एक क्लिक में वीडियो और चित्र डाउनलोड करें। ZIP पैकेजिंग, गुणवत्ता चयन, डाउनलोड इतिहास, EXIF/XMP मेटाडेटा, कस्टम फ़ाइल नाम और उद्धृत पोस्ट।
+// @description:hr     Preuzmite videozapise i slike jednim klikom. ZIP pakiranje, odabir kvalitete, povijest preuzimanja, EXIF/XMP metapodaci, vlastiti nazivi datoteka i citirane objave.
+// @description:ht     Telechaje videyo ak foto ak yon sèl klik. Pake ZIP, chwa kalite, istwa telechajman, metadone EXIF/XMP, non fichye pèsonalize ak pòs yo site.
+// @description:hu     Videók és képek letöltése egy kattintással. ZIP-csomagolás, minőségválasztás, előzmények, EXIF/XMP metaadatok, egyéni fájlnevek és idézett bejegyzések.
+// @description:hy     Ներբեռնեք տեսանյութեր և նկարներ մեկ կտտոցով։ ZIP փաթեթավորում, որակի ընտրություն, պատմություն, EXIF/XMP մետատվյալներ, ֆայլերի անուններ և մեջբերված գրառումներ։
+// @description:id     Unduh video dan gambar dengan satu klik. Kemasan ZIP, pilihan kualitas, riwayat unduhan, metadata EXIF/XMP, nama file kustom, dan postingan kutipan.
+// @description:is     Sæktu myndbönd og myndir með einum smelli. ZIP-pökkun, val á gæðum, niðurhalssaga, EXIF/XMP lýsigögn, eigin skráanöfn og tilvitnaðar færslur.
+// @description:it     Scarica video e immagini con un clic. Archivi ZIP, scelta della qualità, cronologia, metadati EXIF/XMP, nomi file personalizzati e post citati.
+// @description:ja     動画・画像をワンクリックで保存。ZIP 一括保存、画質選択、ダウンロード履歴、EXIF/XMP メタデータ、ファイル名カスタマイズ、引用ポストに対応。
+// @description:ka     ჩამოტვირთეთ ვიდეო და სურათები ერთი დაწკაპუნებით. ZIP შეფუთვა, ხარისხის არჩევა, ისტორია, EXIF/XMP მეტამონაცემები, ფაილის სახელები და ციტირებული პოსტები.
+// @description:kk     Бейнелер мен суреттерді бір басумен жүктеңіз. ZIP буу, сапа таңдау, жүктеу тарихы, EXIF/XMP метадеректері, өз файл атаулары және дәйексөз жазбалар.
+// @description:km     ទាញយកវីដេអូ និងរូបភាពដោយចុចម្តង។ ខ្ចប់ ZIP ជ្រើសគុណភាព ប្រវត្តិទាញយក ទិន្នន័យ EXIF/XMP ឈ្មោះឯកសារផ្ទាល់ខ្លួន និងប្រកាសដកស្រង់។
+// @description:kn     ಒಂದು ಕ್ಲಿಕ್‌ನಲ್ಲಿ ವೀಡಿಯೊ ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ZIP, ಗುಣಮಟ್ಟ ಆಯ್ಕೆ, ಡೌನ್‌ಲೋಡ್ ಇತಿಹಾಸ, EXIF/XMP ಮೆಟಾಡೇಟಾ, ಕಸ್ಟಮ್ ಫೈಲ್ ಹೆಸರು ಮತ್ತು ಉಲ್ಲೇಖಿತ ಪೋಸ್ಟ್.
+// @description:ko     클릭 한 번으로 동영상과 사진 다운로드. ZIP 압축, 화질 선택, 다운로드 기록, EXIF/XMP 메타데이터, 사용자 지정 파일명, 인용 게시물 지원.
+// @description:ku     Vîdyo û wêneyan bi klîkekê daxin. Pakêta ZIP, hilbijartina kalîteyê, dîroka daxistinê, metadata EXIF/XMP, navên pelan ên taybet û şandiyên veguhaztî.
+// @description:ky     Видео жана сүрөттөрдү бир чыкылдатуу менен жүктөңүз. ZIP, сапат тандоо, жүктөө тарыхы, EXIF/XMP метадайындары, өз файл аттары жана цитаталанган посттор.
+// @description:la     Pelliculas et imagines uno ictu depone. Fasciculi ZIP, electio qualitatis, historia, metadata EXIF/XMP, nomina propria et nuntii citati.
+// @description:lb     Videoen a Biller mat engem Klick eroflueden. ZIP-Pak, Qualitéitswiel, Verlaf, EXIF/XMP-Metadaten, eege Dateinimm an zitéiert Bäiträg.
+// @description:lo     ດາວໂຫລດວິດີໂອ ແລະຮູບພາບດ້ວຍຄລິກດຽວ. ຫໍ່ ZIP, ເລືອກຄຸນນະພາບ, ປະຫວັດການດາວໂຫລດ, ຂໍ້ມູນ EXIF/XMP, ຊື່ໄຟລ໌ກຳນົດເອງ ແລະໂພສອ້າງອີງ.
+// @description:lt     Atsisiųskite vaizdo įrašus ir paveikslėlius vienu paspaudimu. ZIP, kokybės pasirinkimas, istorija, EXIF/XMP metaduomenys, savi failų vardai ir cituojami įrašai.
+// @description:lv     Lejupielādējiet video un attēlus ar vienu klikšķi. ZIP, kvalitātes izvēle, vēsture, EXIF/XMP metadati, pielāgoti failu nosaukumi un citētas ziņas.
+// @description:mg     Sintony amin’ny tsindry iray ny video sy sary. Fonosana ZIP, safidy kalitao, tantaran’ny fisintonana, EXIF/XMP, anaran-drakitra manokana ary lahatsoratra notsongaina.
+// @description:mi     Tikiake ataata me ngā whakaahua ki te pāwhiri kotahi. Mōkihi ZIP, kōwhiri kounga, hītori tikiake, raraunga EXIF/XMP, ingoa kōnae whaiaro me ngā pānui kōrero.
+// @description:mk     Преземете видеа и слики со еден клик. ZIP пакување, избор на квалитет, историја, EXIF/XMP метаподатоци, сопствени имиња на датотеки и цитирани објави.
+// @description:ml     വീഡിയോകളും ചിത്രങ്ങളും ഒറ്റ ക്ലിക്കിൽ ഡൗൺലോഡ് ചെയ്യുക. ZIP, ഗുണനിലവാരം തിരഞ്ഞെടുക്കൽ, ഡൗൺലോഡ് ചരിത്രം, EXIF/XMP, ഇഷ്ടമുള്ള ഫയൽ പേര്, ഉദ്ധരിച്ച പോസ്റ്റുകൾ.
+// @description:mn     Видео, зургийг нэг товшилтоор татна. ZIP багц, чанар сонгох, татсан түүх, EXIF/XMP мета өгөгдөл, өөрийн файлын нэр, эшлэсэн нийтлэл.
+// @description:ms     Muat turun video dan gambar dengan satu klik. Pakej ZIP, pilihan kualiti, sejarah muat turun, metadata EXIF/XMP, nama fail tersuai dan siaran petikan.
+// @description:mt     Niżżel vidjows u stampi bi klikk waħda. Pakkett ZIP, għażla tal-kwalità, storja, metadata EXIF/XMP, ismijiet ta’ fajls personalizzati u posts ikkwotati.
+// @description:my     ဗီဒီယိုနှင့်ပုံများကို တစ်ချက်နှိပ်ရုံဖြင့် ဒေါင်းလုဒ်လုပ်ပါ။ ZIP၊ အရည်အသွေးရွေးချယ်မှု၊ မှတ်တမ်း၊ EXIF/XMP၊ ဖိုင်အမည်စိတ်ကြိုက်နှင့် ကိုးကားပို့စ်များ။
+// @description:ne     एक क्लिकमा भिडियो र चित्र डाउनलोड गर्नुहोस्। ZIP प्याकेजिङ, गुणस्तर छनोट, डाउनलोड इतिहास, EXIF/XMP मेटाडाटा, आफ्नै फाइल नाम र उद्धृत पोस्ट।
+// @description:nl     Download video’s en foto’s met één klik. ZIP-pakket, kwaliteitskeuze, downloadgeschiedenis, EXIF/XMP-metadata, eigen bestandsnamen en geciteerde posts.
+// @description:no     Last ned videoer og bilder med ett klikk. ZIP-pakking, valg av kvalitet, nedlastingshistorikk, EXIF/XMP-metadata, egne filnavn og siterte innlegg.
+// @description:ny     Tsitsani makanema ndi zithunzi ndi dinani kamodzi. ZIP, kusankha khalidwe, mbiri yotsitsa, EXIF/XMP, mayina a mafayilo anu ndi zolemba zogwidwa mawu.
+// @description:pa     ਇੱਕ ਕਲਿੱਕ ਨਾਲ ਵੀਡੀਓ ਅਤੇ ਤਸਵੀਰਾਂ ਡਾਊਨਲੋਡ ਕਰੋ। ZIP ਪੈਕਿੰਗ, ਗੁਣਵੱਤਾ ਚੋਣ, ਇਤਿਹਾਸ, EXIF/XMP ਮੈਟਾਡਾਟਾ, ਕਸਟਮ ਫ਼ਾਈਲ ਨਾਮ ਅਤੇ ਹਵਾਲਾ ਪੋਸਟਾਂ।
+// @description:pap    Download video i potrèt ku un klik. Paketenan ZIP, skohe kalidat, historia di download, metadata EXIF/XMP, nòmber di archivo personalisá i post sitá.
+// @description:pl     Pobieraj filmy i zdjęcia jednym kliknięciem. Paczki ZIP, wybór jakości, historia pobierania, metadane EXIF/XMP, własne nazwy plików i cytowane posty.
+// @description:ps     ویډیوګانې او انځورونه په یو کلیک ډاونلوډ کړئ. ZIP بنډل، د کیفیت ټاکنه، د ډاونلوډ تاریخ، EXIF/XMP میټاډاټا، خپل د فایل نومونه او نقل شوي پوسټونه.
+// @description:pt     Transfira vídeos e imagens com um clique. Pacotes ZIP, escolha de qualidade, histórico, metadados EXIF/XMP, nomes de ficheiro personalizados e publicações citadas.
+// @description:pt-BR  Baixe vídeos e imagens com um clique. Pacotes ZIP, escolha de qualidade, histórico, metadados EXIF/XMP, nomes de arquivo personalizados e posts citados.
+// @description:ro     Descărcați videoclipuri și imagini cu un clic. Arhive ZIP, alegerea calității, istoric, metadate EXIF/XMP, nume de fișiere personalizate și postări citate.
+// @description:ru     Скачивание видео и картинок в один клик. ZIP-архивы, выбор качества, история загрузок, метаданные EXIF/XMP, свои имена файлов и цитируемые посты.
+// @description:rw     Kuramo videwo n’amafoto ukanze rimwe. Gupakira ZIP, guhitamo ubwiza, amateka, EXIF/XMP, amazina y’amadosiye wihitiyemo n’ubutumwa bwavuzwe.
+// @description:sg     Téléchargé avidéo na afoto na clic oko. ZIP, soro ti nzoni ni, historique, EXIF/XMP, iri ti fichier ti mo mveni na amessage so a cité.
+// @description:si     වීඩියෝ සහ පින්තූර එක් ක්ලික් කිරීමකින් බාගන්න. ZIP ඇසුරුම්, ගුණත්ව තේරීම, ඉතිහාසය, EXIF/XMP පාරදත්ත, අභිරුචි ගොනු නම් සහ උපුටා දැක්වූ පළ කිරීම්.
+// @description:sk     Sťahujte videá a obrázky jedným kliknutím. Balenie do ZIP, výber kvality, história, metadáta EXIF/XMP, vlastné názvy súborov a citované príspevky.
+// @description:sl     Prenesite videoposnetke in slike z enim klikom. Pakiranje ZIP, izbira kakovosti, zgodovina, metapodatki EXIF/XMP, lastna imena datotek in citirane objave.
+// @description:sm     La’u mai vitiō ma ata i le kiliki e tasi. Afifi ZIP, filifiliga o le lelei, tala’aga, EXIF/XMP, igoa faila patino ma pou ua sii mai.
+// @description:sn     Dhawunirodha mavhidhiyo nemifananidzo nekudzvanya kamwe. ZIP, kusarudza mhando, nhoroondo, EXIF/XMP, mazita emafaira ako uye zvinyorwa zvakatorwa mashoko.
+// @description:so     Soo deji fiidiyowyo iyo sawirro hal guji. Xirmo ZIP, doorashada tayada, taariikhda, xogta EXIF/XMP, magacyo fayl gaar ah iyo qoraallo la soo xigtay.
+// @description:sr     Преузмите видео записе и слике једним кликом. ZIP паковање, избор квалитета, историја, EXIF/XMP метаподаци, сопствена имена датотека и цитиране објаве.
+// @description:sv     Ladda ner videor och bilder med ett klick. ZIP-paket, kvalitetsval, nedladdningshistorik, EXIF/XMP-metadata, egna filnamn och citerade inlägg.
+// @description:sw     Pakua video na picha kwa mbofyo mmoja. Ufungaji wa ZIP, chaguo la ubora, historia, metadata ya EXIF/XMP, majina maalum ya faili na machapisho yaliyonukuliwa.
+// @description:ta     வீடியோக்கள், படங்களை ஒரே கிளிக்கில் பதிவிறக்கவும். ZIP, தரத் தேர்வு, பதிவிறக்க வரலாறு, EXIF/XMP மெட்டாடேட்டா, தனிப்பயன் கோப்புப் பெயர், மேற்கோள் பதிவுகள்.
+// @description:te     వీడియోలు, చిత్రాలను ఒకే క్లిక్‌తో డౌన్‌లోడ్ చేయండి. ZIP, నాణ్యత ఎంపిక, డౌన్‌లోడ్ చరిత్ర, EXIF/XMP మెటాడేటా, అనుకూల ఫైల్ పేర్లు, కోట్ పోస్ట్‌లు.
+// @description:tg     Видео ва расмҳоро бо як клик боргирӣ кунед. Бастаи ZIP, интихоби сифат, таърих, метамаълумоти EXIF/XMP, номҳои файли худӣ ва паёмҳои иқтибосшуда.
+// @description:th     ดาวน์โหลดวิดีโอและรูปภาพในคลิกเดียว รวมไฟล์ ZIP เลือกคุณภาพ ประวัติการดาวน์โหลด เมทาดาทา EXIF/XMP ตั้งชื่อไฟล์เอง และรองรับโพสต์อ้างอิง
+// @description:ti     ቪድዮታትን ስእልታትን ብሓደ ጠውቂ ኣውርድ። ዚፕ ምዕሻግ፣ ምምራጽ ጽሬት፣ ታሪኽ ምውራድ፣ EXIF/XMP፣ ናይ ውልቂ ስም ፋይልን ዝተጠቕሱ ፖስታትን።
+// @description:tk     Wideolary we suratlary bir basyşda göçürip alyň. ZIP gaplama, hil saýlamak, taryh, EXIF/XMP metamaglumat, öz faýl atlary we sitata ýazgylar.
+// @description:tn     Laisolola dibidio le ditshwantsho ka go tobetsa gangwe. Phuthelo ya ZIP, tlhopho ya boleng, hisitori, EXIF/XMP, maina a difaele le diposo tse di nopotsweng.
+// @description:to     Download e vitiō mo e fakatātā ’aki ha kiliki ’e taha. Kofukofu ZIP, fili tu’unga, hisitōlia, EXIF/XMP, hingoa faile pē ’a’au mo e ngaahi post kuo lave ki ai.
+// @description:tpi    Daonlodem ol vidio mo pikja wetem wan klik. ZIP, jusum kwaliti, histri blong daonlod, EXIF/XMP, nem blong fael yu yet mo ol post oli kotem.
+// @description:tr     Video ve resimleri tek tıkla indirin. ZIP paketleme, kalite seçimi, indirme geçmişi, EXIF/XMP meta verisi, özel dosya adları ve alıntı gönderiler.
+// @description:uk     Завантажуйте відео та зображення одним клацанням. ZIP-архіви, вибір якості, історія, метадані EXIF/XMP, власні назви файлів і цитовані дописи.
+// @description:ur     ایک کلک میں ویڈیوز اور تصاویر ڈاؤن لوڈ کریں۔ ZIP پیکیجنگ، معیار کا انتخاب، ڈاؤن لوڈ کی تاریخ، EXIF/XMP میٹا ڈیٹا، اپنی مرضی کے فائل نام اور اقتباس پوسٹس۔
+// @description:uz     Video va rasmlarni bir bosishda yuklab oling. ZIP, sifat tanlash, yuklash tarixi, EXIF/XMP metamaʼlumot, maxsus fayl nomlari va iqtibos postlar.
+// @description:vi     Tải video và hình ảnh chỉ với một cú nhấp. Đóng gói ZIP, chọn chất lượng, lịch sử tải, siêu dữ liệu EXIF/XMP, tên tệp tùy chỉnh và bài trích dẫn.
+// @description:xh     Khuphela iividiyo nemifanekiso ngocofa olunye. Ukupakisha kwe-ZIP, ukukhetha umgangatho, imbali, i-EXIF/XMP, amagama eefayile akho neposti ezicatshuliweyo.
+// @description:yi     אראפקאפיע ווידיאס און בילדער מיט איין קליק. ZIP פעקל, קוואַליטעט ברירה, היסטאָריע, EXIF/XMP, אייגענע טעקע־נעמען און ציטירטע פּאָסטן.
+// @description:zh     一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
+// @description:zh-CN  一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
+// @description:zh-HK  一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
+// @description:zh-MO  一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
+// @description:zh-MY  一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
+// @description:zh-SG  一键下载视频/图片。支持打包 ZIP、画质选择、下载历史、写入 EXIF/XMP 元数据、自定义文件名、引用帖下载。
+// @description:zh-TW  一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。
+// @description:zu     Landa amavidiyo nezithombe ngokuchofoza okukodwa. Ukupakisha kwe-ZIP, ukukhetha ikhwalithi, umlando, i-EXIF/XMP, amagama amafayela akho namaphosti acashuniwe.
+// @author             goemon2017,天音,Tiande,人民的勤务员 <china.qinwuyuan@gmail.com>
+// @namespace          https://github.com/ChinaGodMan/UserScripts
+// @supportURL         https://github.com/ChinaGodMan/UserScripts/issues
+// @homepage           https://github.com/ChinaGodMan/UserScripts
+// @homepageURL        https://github.com/ChinaGodMan/UserScripts
+// @license            MIT
+// @icon               https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/scriptsIcon/x.svg
+// @compatible         chrome
+// @compatible         firefox
+// @compatible         edge
+// @compatible         opera
+// @compatible         safari
+// @compatible         kiwi
+// @compatible         qq
+// @compatible         via
+// @compatible         brave
+// @grant              GM_registerMenuCommand
+// @grant              GM_setValue
+// @grant              GM_getValue
+// @grant              GM_download
+// @match              https://x.com/*
+// @match              https://twitter.com/*
+// @version            2026.12.29.1
+// @require            https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js
+// @require            https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js
+// @downloadURL        https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
+// @updateURL          https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
 // ==/UserScript==
 
 /**
