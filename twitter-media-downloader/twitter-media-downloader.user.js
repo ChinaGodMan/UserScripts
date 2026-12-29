@@ -634,6 +634,83 @@ const TMDBackup = (function () {
     return { exportData, parse, importData }
 })()
 
+/**
+ * 在页面上显示一个临时提示框，6 秒后自动淡出移除
+ * @param {string} text  要显示的文本（支持 HTML）
+ * @param {'error'|'info'|'default'} [type='default'] 提示类型，决定配色
+ */
+function showToast(text, type = 'default') {
+    // 1. 确保容器 #wrap 存在
+    let wrapDiv = document.getElementById('wrap');
+    if (!wrapDiv) {
+        wrapDiv = document.createElement('div');
+        wrapDiv.id = 'wrap';
+        wrapDiv.setAttribute('style', '' +
+            'position:fixed!important;' +
+            'right:10px!important;' +
+            'top:10px!important;' +
+            'z-index:2147483647!important;' +
+            'pointer-events:none!important;' +
+            '');
+        document.body.appendChild(wrapDiv);
+    }
+
+    // 2. 按类型选择配色
+    const themes = {
+        error:   { bg: 'rgba(255,99,71,0.5)',  color: '#fff' }, // 红底白字
+        info:    { bg: 'rgba(8,46,84,0.6)',    color: '#fff' }, // 深蓝底白字
+        default: { bg: 'rgba(255,255,255,0.7)', color: '#000' } // 白底黑字
+    };
+    const theme = themes[type] || themes.default;
+
+    // 3. 创建提示元素
+    const div = document.createElement('div');
+    div.setAttribute('style', '' +
+        'left:0px;' +
+        'top:0px;' +
+        'margin-left:auto;' +
+        'font-size:13px!important;' +
+        'overflow:auto!important;' +
+        `background-color:${theme.bg}!important;` +
+        'font-family:sans-serif,Arial!important;' +
+        'font-weight:normal!important;' +
+        'text-align:left!important;' +
+        `color:${theme.color}!important;` +
+        'border-radius:3px!important;' +
+        'border:1px solid rgb(10 10 10 / 10%)!important;' +
+        'max-height:1216px!important;' +
+        'z-index:2147483647!important;' +
+        'display:table!important;' +
+        '');
+    div.innerHTML = text;
+
+    // 4. 插入到容器最前面
+    const fc = wrapDiv.firstElementChild;
+    if (fc) {
+        wrapDiv.insertBefore(div, fc);
+    } else {
+        wrapDiv.appendChild(div);
+    }
+
+    // 5. 6 秒后淡出并移除
+    setTimeout(() => fadeOut(div), 6000);
+
+    function fadeOut(el) {
+        el.style.opacity = 1;
+        (function fade() {
+            if ((el.style.opacity -= 0.1) < 0) {
+                el.style.display = 'none';
+                if (el.parentNode) el.parentNode.removeChild(el);
+            } else {
+                requestAnimationFrame(fade);
+            }
+        })();
+    }
+}
+
+// 错误内容可能来自接口返回,显示前转义
+const toastError = (message) => showToast(`[TMD] ${String(message).replace(/&/g, '&amp;').replace(/</g, '&lt;')}`, 'error')
+
 const TMD = (function () {
     let lang, host, history, show_sensitive, is_tweetdeck
     const quoteIds = new Set()
@@ -1254,10 +1331,9 @@ const TMD = (function () {
                     const row = el(list, 'div', 'tmd-row tmd-task')
                     el(row, 'div', 'tmd-name', r.name).title = r.name
                     const percent = r.state === 'done' ? 100 : r.total ? Math.min(100, Math.round(r.loaded / r.total * 100)) : null
-                    const bar = el(row, 'progress')
-                    bar.max = 100
-                    if (r.state === 'failed') bar.value = 0
-                    else if (percent !== null) bar.value = percent
+                    const width = r.state === 'failed' ? 100 : percent
+                    const bar = el(row, 'div', `tmd-progress ${r.state}${width === null ? ' unknown' : ''}`)
+                    el(bar, 'i').style.width = `${width ?? 30}%`
                     el(row, 'small', r.state === 'failed' ? 'tmd-error' : '', `${lang.ui[r.state]} · ${(r.loaded / 1048576).toFixed(1)} MB${percent === null ? '' : ` · ${percent}%`}${r.error ? ` · ${r.error}` : ''}`)
                 })
             }
@@ -1315,12 +1391,15 @@ const TMD = (function () {
                 const rows = shown.map(({ id, m }) => [id, m.user_name, m.screen_name, m.downloaded_at ? new Date(m.downloaded_at).toLocaleString() : '', m.media_count, `https://x.com/i/web/status/${id}`, m.full_text].map(cell).join(','))
                 triggerBlobDownload(new Blob(['\ufeff' + ['id,name,username,downloaded,media,url,text', ...rows].join('\r\n')], { type: 'text/csv' }), `twitter_history_(${rows.length}).csv`)
             }
-            const renderHistory = (list) => {
-                list.textContent = ''
-                shown = search()
+            // start > 0 时只追加下一批,不重建已有行
+            const renderHistory = (list, start = 0) => {
+                if (!start) {
+                    list.textContent = ''
+                    shown = search()
+                }
                 panel.querySelector('.tmd-count').textContent = lang.ui.resultCount.replace('{n}', shown.length).replace('{s}', selected.size)
                 if (!shown.length) el(list, 'div', 'tmd-empty', lang.ui.noHistory)
-                shown.slice(0, limit).forEach(({ id, m, names, posted }) => {
+                shown.slice(start, limit).forEach(({ id, m, names, posted }) => {
                     const row = el(list, 'div', 'tmd-row tmd-item')
                     const check = el(row, 'input')
                     check.type = 'checkbox'
@@ -1359,12 +1438,6 @@ const TMD = (function () {
                     del.innerHTML = trash
                     del.onclick = () => confirmRemove([id])
                 })
-                if (shown.length > limit) {
-                    el(list, 'button', 'tmd-pill', lang.ui.loadMore).onclick = () => {
-                        limit += 50
-                        renderHistory(list)
-                    }
-                }
             }
             const buildBar = (bar, list) => {
                 const update = () => {
@@ -1519,6 +1592,13 @@ const TMD = (function () {
                         if (['done', 'failed'].includes(records[i].state)) records.splice(i, 1)
                     }
                     render()
+                }
+                const list = panel.querySelector('.tmd-list')
+                list.onscroll = () => {
+                    if (tab !== 'history' || limit >= shown.length || list.scrollTop + list.clientHeight < list.scrollHeight - 200) return
+                    const start = limit
+                    limit += 50
+                    renderHistory(list, start)
                 }
                 document.body.appendChild(panel)
                 render()
@@ -1786,6 +1866,7 @@ const TMD = (function () {
                         btn.classList.add(css)
                     }
                     if (title) btn.title = title
+                    if (css === 'failed') toastError(title || lang.ui.downloadFailed)
                     if (style) btn.style.cssText = style
                 },
                 storage: async function (value) {
@@ -1832,6 +1913,7 @@ const TMD = (function () {
                 btn.classList.add(css)
             }
             if (title) btn.title = title
+            if (css === 'failed') toastError(title || lang.ui.downloadFailed)
             if (style) btn.style.cssText = style
         },
         settings: async function () {
@@ -2193,7 +2275,12 @@ html[data-tmd-theme="dark"] .tmd-sheet {color-scheme: dark;}
 .tmd-task {font-size: 11px;}
 .tmd-task small {color: var(--tmd-sub);}
 .tmd-task small.tmd-error {color: #f33;}
-.tmd-task progress {display: block; height: 4px; margin: 4px 0; accent-color: #1DA1F2;}
+.tmd-progress {height: 4px; margin: 4px 0; border-radius: 99px; overflow: hidden; background: var(--tmd-line);}
+.tmd-progress i {display: block; height: 100%; background: #1DA1F2; transition: width 0.2s;}
+.tmd-progress.done i {background: #00ba7c;}
+.tmd-progress.failed i {background: #f33;}
+.tmd-progress.unknown i {animation: tmd-slide 1s linear infinite;}
+@keyframes tmd-slide {from {transform: translateX(-100%);} to {transform: translateX(340%);}}
 .tmd-item {align-items: flex-start; font-size: 12px;}
 .tmd-item .tmd-body {flex: 1;}
 .tmd-item .tmd-avatar {width: 32px; height: 32px;}
