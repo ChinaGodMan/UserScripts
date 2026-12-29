@@ -283,6 +283,7 @@ const DEFAULT_CONFIG = Object.freeze({
     max_concurrency: 5, // 同时下载的文件数上限 (1-10)
     media_quality: 'orig', // ask / orig / medium / low
     quote_target: 'ask', // ask / original / quoted / all
+    use_first_screen_name: false, // true = 下载时文件名使用最早记录的用户名 (不在设置界面显示)
     theme: 'light', // system / dark / light
     write_time_photo: false,
     write_time_video: false,
@@ -595,7 +596,7 @@ const TMDBackup = (function () {
         download_history_meta: isObject,
         user_screen_names: v => isObject(v) && Object.values(v).every(Array.isArray)
     }
-    for (const key of ['save_history', 'mark_quote_source', 'show_sensitive', 'enable_packaging', 'write_metadata', 'write_time_photo', 'write_time_video', 'write_info_photo', 'write_info_video', 'append_local_suffix', 'x_plus_open_mode']) {
+    for (const key of ['save_history', 'mark_quote_source', 'show_sensitive', 'enable_packaging', 'write_metadata', 'write_time_photo', 'write_time_video', 'write_info_photo', 'write_info_video', 'append_local_suffix', 'x_plus_open_mode', 'use_first_screen_name']) {
         KEYS[key] = v => typeof v === 'boolean'
     }
     const exportData = async () => {
@@ -1135,6 +1136,10 @@ const TMD = (function () {
                     photoInfo: getConfig('write_info_photo'),
                     videoInfo: getConfig('write_info_video')
                 }
+                // 需手动开启,任何页面下载都生效
+                const firstNames = getConfig('use_first_screen_name')
+                    ? await GM_getValue('user_screen_names', {})
+                    : {}
                 const entries = []
                 for (const result of targets) {
                     let medias = getMediasFromResult(result)
@@ -1165,7 +1170,7 @@ const TMD = (function () {
                         quality,
                         'status-id': statusId,
                         'user-name': sanitizeText(user.name, true),
-                        'user-id': user.screen_name,
+                        'user-id': firstNames[userResult?.rest_id]?.[0] || user.screen_name,
                         'user-uid': userResult?.rest_id ? `ID${userResult.rest_id}` : '',
                         'full-text': sanitizeText(stripMentions(fullText), false),
                         ...this.dateTokens(out, tweet.created_at, appendL)
@@ -1253,6 +1258,19 @@ const TMD = (function () {
                     el(row, 'small', '', `${lang.ui[r.state]} · ${mb} MB${percent === null ? '' : ` · ${percent}%`}${r.error ? ` · ${r.error}` : ''}`)
                 })
             }
+            // 删除单条记录:下载记录和元数据一起删,只为它标记的原帖也一并删除
+            const removeHistory = async (id) => {
+                const cache = await GM_getValue('download_history_meta', {})
+                const ids = [id, ...Object.keys(cache).filter(key => cache[key].quote_only && cache[key].quoted_id === id)]
+                ids.forEach(key => {
+                    delete cache[key]
+                    quoteIds.delete(key)
+                })
+                history = history.filter(key => !ids.includes(key))
+                const saved = await GM_getValue('download_history', [])
+                await GM_setValue('download_history', saved.filter(key => !ids.includes(key)))
+                await GM_setValue('download_history_meta', cache)
+            }
             // 只显示记录里实际存在的字段,旧记录缺什么就不显示什么
             const renderHistory = async (list) => {
                 const cache = await GM_getValue('download_history_meta', {})
@@ -1277,6 +1295,13 @@ const TMD = (function () {
                     const link = el(body, 'a', '', lang.ui.openPost)
                     link.href = `https://x.com/i/web/status/${id}`
                     link.target = '_blank'
+                    const del = el(row, 'button', 'tmd-del')
+                    del.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>'
+                    del.onclick = async () => {
+                        del.disabled = true
+                        await removeHistory(id)
+                        row.remove()
+                    }
                 })
                 if (entries.length > limit) {
                     el(list, 'button', 'tmd-pill', lang.ui.loadMore).onclick = () => {
@@ -1998,6 +2023,9 @@ html[data-tmd-theme="dark"] {--tmd-bg: #16202a; --tmd-fg: #e7e9ea; --tmd-sub: #8
 .tmd-body {display: flex; flex-direction: column; gap: 2px; min-width: 0;}
 .tmd-body small {color: var(--tmd-sub);}
 .tmd-body a {color: #1DA1F2;}
+.tmd-item {position: relative;}
+.tmd-item .tmd-body {flex: 1; padding-right: 28px;}
+.tmd-del {position: absolute; right: 0; bottom: 6px; padding: 2px; border: none; background: transparent; color: #f33; cursor: pointer;}
 .tmd-text {display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;}
 `,
         css_ss: `
