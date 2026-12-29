@@ -64,6 +64,30 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h3><strong>📅 2026.12.29.1</strong></h3>
+<h4>新增</h4>
+<ul>
+<li>设置项“引用帖下载内容”：每次询问（默认）、下载原帖、下载引用帖、两个都下载。仅当原帖和引用帖都有媒体时生效。</li>
+<li>配置项 <code>use_first_screen_name</code>（默认关闭，不在设置界面显示）：开启后，下载文件名中的 <code>{user-id}</code> 使用该用户最早记录的用户名。</li>
+<li>下载历史搜索：昵称、<code>@用户名</code>（含曾用名）、正文、帖子 ID、用户 ID。</li>
+<li>按下载日期或发布日期筛选，按图片 / 视频 / GIF 筛选，新旧排序。</li>
+<li>删除单条记录、批量删除所选记录，删除前确认。删除引用帖记录时，一并删除仅因它标记的原帖记录。</li>
+<li>将筛选结果导出为 CSV，复制帖子链接，点击用户名只看该用户。</li>
+<li>统计页：帖子、媒体、作者总数，今天 / 7 天 / 30 天下载量，近 14 天图表，下载最多的 10 位作者。</li>
+<li>下载记录保存发帖时间 <code>posted_at</code>。</li>
+</ul>
+<h4>变更</h4>
+<ul>
+<li>点击单张图片的保存按钮时，按图片链接中的帖子 ID 判断来源，直接下载，不再弹出贴文选择框。</li>
+<li>重做下载面板样式：长文件名单行截断，字号和进度条缩小。</li>
+<li>新增的界面文本支持 en、ja、zh-CN、zh-TW，其他语言显示英文。</li>
+<li><code>quote_target</code> 和 <code>use_first_screen_name</code> 纳入备份与恢复。</li>
+</ul>
+<h4>兼容性</h4>
+<ul>
+<li>旧记录没有 <code>posted_at</code> 时，从帖子 ID 推算发布时间，无需迁移数据。</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.28.1</strong></h3>
 <h4>新功能</h4>
 <p><strong>下载</strong></p>
@@ -75,7 +99,8 @@
 <li>下载历史：显示头像、用户名、正文、媒体数量、下载时间和帖子链接</li>
 <li>点击左下角计数打开下载进度；油猴菜单直接打开下载历史</li>
 <li>任务全部完成后自动隐藏左下角计数（有失败任务时保留）</li>
-<li>原帖没有媒体、只下载引用帖时，原帖也可标记为下载完成（默认开启，需同时开启「保存下载记录」）</li>
+<li>原帖和转发贴中含有媒体，如果选择下载转发贴媒体时，原帖不会被标记下载 <a href="https://x.com/xinzoruo/status/1978055635028607325">测试地址</a></li>
+<li>原帖没有媒体、只下载引用帖时，原帖也可标记为下载完成（默认开启，需同时开启「保存下载记录」）<a href="https://x.com/PankajT04765688/status/2108783103108124756">测试地址</a></li>
 <li>完成图标右下角带引用箭头，与直接下载区分，刷新页面后保留</li>
 <li>原帖记录不在下载历史和 Markdown 导出中显示</li>
 </ul>

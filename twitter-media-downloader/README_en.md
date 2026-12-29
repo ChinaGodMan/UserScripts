@@ -64,6 +64,30 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter media download Change log</strong></h1>
+<h3><strong>📅 2026.12.29.1</strong></h3>
+<h4>New</h4>
+<ul>
+<li>Setting items“Quotation post download content”：Ask every time（default）、Download original post、Download quote、Download both。It only takes effect when both the original post and the referenced post have media.。</li>
+<li>Configuration items <code>use_first_screen_name</code>（Off by default，Not displayed in the settings interface）：After opening，in the download file name <code>{user-id}</code> Use the oldest recorded username for this user。</li>
+<li>Download history search：Nick name、<code>@user名</code>（Contains previous names）、text、Post ID、用户 ID。</li>
+<li>按下载日期或发布日期filter，press picture / video / GIF 筛选，New and old sorting。</li>
+<li>Delete a single record、Delete selected records in batches，Confirm before deletion。When deleting reference post records，Also delete the original post record just because it was marked。</li>
+<li>Export filter results as CSV，Copy post link，Click on the user name to see only that user。</li>
+<li>Statistics page：Post、media、Total number of authors，今sky / 7 天 / 30 Downloads per day，close 14 day chart，Most downloaded 10 authors。</li>
+<li>Download record save posting time <code>posted_at</code>。</li>
+</ul>
+<h4>change</h4>
+<ul>
+<li>When clicking the save button for a single image，Posts by image link ID Judgment source，Direct download，Post selection box no longer pops up。</li>
+<li>Redo download panel style：Long file list line truncation，Font size and progress bar reduced。</li>
+<li>New interface text support en、ja、zh-CN、zh-TW，Other languages ​​show English。</li>
+<li><code>quote_target</code> and <code>use_first_screen_name</code> Incorporate backup and recovery。</li>
+</ul>
+<h4>compatibility</h4>
+<ul>
+<li>No old records <code>posted_at</code> hour，from post ID Estimated release time，No need to migrate data。</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.28.1</strong></h3>
 <h4>new features</h4>
 <p><strong>download</strong></p>
@@ -75,7 +99,8 @@
 <li>Download history：Show avatar、username、text、Number of media、Download time and post link</li>
 <li>Click the count in the lower left corner to open the download progress；Open the download history directly from the Oil Monkey menu</li>
 <li>After all tasks are completed, the count in the lower left corner will be automatically hidden.（Keep when there are failed tasks）</li>
-<li>Original post has no media、Only when downloading cited posts，The original post can also be marked as download complete（Enabled by default，Need to be turned on at the same time「Save download history」）</li>
+<li>The original post and repost contain media，If you choose to download reposted media，The original post will not be marked for download <a href="https://x.com/xinzoruo/status/1978055635028607325">Test address</a></li>
+<li>Original post has no media、Only when downloading cited posts，The original post can also be marked as download complete（Enabled by default，Need to be turned on at the same time「Save download history」）<a href="https://x.com/PankajT04765688/status/2108783103108124756">Test address</a></li>
 <li>Done icon with reference arrow in the lower right corner，Differentiate from direct download，Keep after refreshing the page</li>
 <li>The original post record is not in the download history and Markdown Shown in export</li>
 </ul>
@@ -121,7 +146,7 @@
 <h4>repair</h4>
 <ul>
 <li>Download button may be inserted into video player control strip、Problem covering play button</li>
-<li>The video source link may be mistaken for the current post in the details page ID question</li>
+<li>The video source link may be mistaken for the current post on the details page ID question</li>
 <li>The main post button in the details page may fetch quoted posts ID，As a result, the main post media cannot be downloaded.、Problem with selection box not popping up</li>
 <li>The pictures in the quoted card may be based on the main post ID Problem adding download button</li>
 </ul>
