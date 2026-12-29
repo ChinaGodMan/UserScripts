@@ -64,6 +64,43 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h3><strong>📅 2026.12.29.2</strong></h3>
+<h4>批量抓取下载</h4>
+<ul>
+<li>页面支持批量抓取与批量下载</li>
+<li>下载历史中显示帖子预览图</li>
+</ul>
+<h4>行为分析、失败记录与界面更新</h4>
+<ul>
+<li>统计页新增热力图、月度趋势、类型与年份分布、占用排行和数据完整度</li>
+<li>新增行为分析：常看作者、下载时段、星期、类型和清晰度</li>
+<li>下载记录写入清晰度 <code>quality</code></li>
+<li>失败下载写入 <code>download_failed</code>，支持重试、删除和备份</li>
+<li>下载面板改为贴近 X 的样式，适配手机全屏</li>
+</ul>
+<h4>显示并补全仅有 ID 的历史记录</h4>
+<ul>
+<li>历史列表显示没有 meta 的旧记录及其发布日期</li>
+<li>条目进入可视区域后单线程限速补查并写入 meta</li>
+<li>按限流响应头暂停，每 15 分钟最多补查 50 条</li>
+<li>按最高画质估算文件大小，与实际下载大小分开统计</li>
+<li>不可用帖子打标记，7 天后重试</li>
+</ul>
+<h4>记录下载大小并增强统计页</h4>
+<ul>
+<li>下载记录写入总大小及图片、视频、GIF 分项大小</li>
+<li>统计页与下载历史按 GB/MB/KB 显示大小，旧记录不显示</li>
+<li>统计卡片、每日柱条和作者行可点击跳转筛选</li>
+<li>历史新增按体积排序</li>
+<li>作者展示改为头像、名称与 @用户名</li>
+</ul>
+<h4>修复进度条显示并完善下载交互</h4>
+<ul>
+<li>用自绘进度条替换原生 <code>progress</code>，区分下载中、完成和失败状态</li>
+<li>下载历史滚动到底部时自动加载，移除"加载更多"按钮</li>
+<li>下载失败时通过 <code>showToast</code> 显示错误信息（转义后输出）</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.29.1</strong></h3>
 <h4>新增</h4>
 <ul>

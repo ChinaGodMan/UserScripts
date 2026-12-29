@@ -56,7 +56,7 @@
 <!--HISTORY-->
 <center><div align="center">
     <h1>Twitter 媒體下載</h1>
-    <p>「 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 原始材質、自訂檔名、引用貼文下載。 」</p>
+    <p>「 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 原始材料、自訂檔名、引用貼文下載。 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
     <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=%E4%BD%BF%E7%94%A8%E8%80%85%E6%95%B8%E9%87%8F">
@@ -64,13 +64,50 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新記錄</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒體下載 更新日誌</strong></h1>
+<h3><strong>📅 2026.12.29.2</strong></h3>
+<h4>批次抓取下載</h4>
+<ul>
+<li>頁面支援批量抓取與批量下載</li>
+<li>下載歷史中顯示貼文預覽圖</li>
+</ul>
+<h4>行為分析、失敗記錄與介面更新</h4>
+<ul>
+<li>統計頁新增熱力圖、每月趨勢、類型與年份分佈、佔用排行和資料完整度</li>
+<li>新增行為分析：常看作者、下載時段、星期、類型和清晰度</li>
+<li>下載記錄寫入清晰度 <code>quality</code></li>
+<li>失敗下載寫入 <code>download_failed</code>，支援重試、刪除和備份</li>
+<li>下載面板改為貼近 X 的樣式，適配手機全螢幕</li>
+</ul>
+<h4>顯示並補全僅有 ID 的歷史記錄</h4>
+<ul>
+<li>歷史列表顯示沒有 meta 的旧记录及其发布日期</li>
+<li>條目進入可視區域後單線程限速補查並寫入 meta</li>
+<li>按限流響應頭暫停，每 15 分鐘最多補查 50 條</li>
+<li>依最高畫質估算檔案大小，與實際下載大小分開統計</li>
+<li>不可用貼文打標記，7 天后重試</li>
+</ul>
+<h4>記錄下載大小並增強統計頁</h4>
+<ul>
+<li>下載記錄寫入總大小及圖片、影片、GIF 分項大小</li>
+<li>統計頁與下載歷史按 GB/MB/KB 顯示大小，舊記錄不顯示</li>
+<li>統計卡片、每日柱条和作者行可点击跳转筛选</li>
+<li>歷史新增按體積排序</li>
+<li>作者展示改為頭像、名稱與 @使用者名稱</li>
+</ul>
+<h4>修復進度條顯示並完善下載交互</h4>
+<ul>
+<li>用自繪進度條取代原生 <code>progress</code>，區分下載中、完成和失敗狀態</li>
+<li>下載歷史滾動到底部時自動加載，移除"加載更多"按鈕</li>
+<li>下載失敗時透過 <code>showToast</code> 顯示錯誤訊息（轉義後輸出）</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.29.1</strong></h3>
 <h4>新增</h4>
 <ul>
 <li>設定項“引用帖下載內容”：每次詢問（預設）、下載原帖、下載引用帖、兩個都下載。僅當原帖和引用帖都有媒體時生效。</li>
 <li>配置項 <code>use_first_screen_name</code>（預設關閉，不在設定介面顯示）：開啟後，下載檔案名稱中的 <code>{user-id}</code> 使用該用戶最早記錄的用戶名。</li>
-<li>下載歷史搜尋：暱稱、<code>@使用者名稱</code>（含曾用名）、正文、貼文 ID、使用者 ID。</li>
-<li>按下载日期或发布日期篩選，按圖片 / 影片 / GIF 篩選，新舊排序。</li>
+<li>下載歷史搜尋：暱稱、<code>@使用者名</code>（含曾用名）、正文、貼文 ID、用户 ID。</li>
+<li>按下载日期或发布日期篩選，按圖片 / 影片 / GIF 筛选，新舊排序。</li>
 <li>刪除單一記錄、大量刪除所選記錄，刪除前確認。刪除引用貼文記錄時，一併刪除僅因它標記的原帖記錄。</li>
 <li>將篩選結果匯出為 CSV，複製貼文連結，點擊用戶名只看該用戶。</li>
 <li>統計頁：貼文、媒體、作者總數，今天 / 7 天 / 30 天下載量，近 14 天圖表，下載最多的 10 位作者。</li>
@@ -78,9 +115,9 @@
 </ul>
 <h4>變更</h4>
 <ul>
-<li>點選單張圖片的儲存按鈕時，按圖片連結中的帖子 ID 判斷來源，直接下載，不再彈出貼文選擇框。</li>
+<li>點選單張圖片的儲存按鈕時，按圖片連結中的帖子 ID 判斷來源，直接下載，不再弹出贴文选择框。</li>
 <li>重做下載面板樣式：長文件名單行截斷，字號和進度條縮小。</li>
-<li>新增的界面文字支持 en、ja、zh-CN、zh-TW，其他語言顯示英文。</li>
+<li>新增的介面文字支持 en、ja、zh-CN、zh-TW，其他語言顯示英文。</li>
 <li><code>quote_target</code> 和 <code>use_first_screen_name</code> 納入備份與復原。</li>
 </ul>
 <h4>相容性</h4>
@@ -93,11 +130,11 @@
 <p><strong>下載</strong></p>
 <ul>
 <li>下載時選擇媒體畫質：每次詢問（預設）/ 最高 / 中 / 低（#381）</li>
-<li>原文貼文與引用貼文都包含媒體時，支援「全部下載」</li>
+<li>原帖与引用帖都包含媒体时，支援「全部下載」</li>
 <li>下載並發數可設定（1–10，預設 5）</li>
 <li>下載進度列表：顯示每個文件的大小、百分比和狀態</li>
 <li>下載歷史：顯示頭像、使用者名稱、正文、媒體數量、下載時間和帖子鏈接</li>
-<li>點擊左下角計數開啟下載進度；油猴菜單直接打開下載歷史</li>
+<li>点击左下角计数打开下载进度；油猴菜單直接打開下載歷史</li>
 <li>任務全部完成後自動隱藏左下角計數（有失敗任務時保留）</li>
 <li>原文貼文及轉發貼含媒體，如果選擇下載轉送貼媒體時，原帖不會被標記下載 <a href="https://x.com/xinzoruo/status/1978055635028607325">測試地址</a></li>
 <li>原文貼文沒有媒體、只下載引用帖時，原帖也可標示為下載完成（預設開啟，需同時開啟「儲存下載記錄」）<a href="https://x.com/PankajT04765688/status/2108783103108124756">測試地址</a></li>
@@ -108,7 +145,7 @@
 <ul>
 <li>JPEG 寫入 EXIF 和 XMP（正文、作者、來源連結、媒體標記、發文時間和時區）</li>
 <li>MP4 寫入 XMP；僅對本地時間 2026-12-01 起的帖子寫入視頻創建時間</li>
-<li>照片時間、視訊時間、照片推文訊息、視訊推文資訊可分別開關</li>
+<li>照片時間、視訊時間、照片推文訊息、视频推文信息可分别开关</li>
 </ul>
 <p><strong>檔案名稱</strong></p>
 <ul>
@@ -123,13 +160,13 @@
 <p><strong>介面</strong></p>
 <ul>
 <li>主題：跟隨系統 / 深色 / 淺色（預設）</li>
-<li>設定介面自適應螢幕，彈跳窗樣式統一，打開時背景不滾動</li>
+<li>设置界面自适应屏幕，彈跳窗樣式統一，打開時背景不滾動</li>
 <li>媒體頁增加「開啟貼文」按鈕，搜尋媒體頁另有「打開用戶媒體頁」按鈕和使用者名稱標籤</li>
 <li>目前頁 / 新視窗快捷切換按鈕：僅在媒體頁顯示，支援拖曳貼邊</li>
 </ul>
 <p><strong>國際化</strong></p>
 <ul>
-<li>新增的介面文字支援英語、日本人、简体中文、繁體中文</li>
+<li>新增的介面文字支援英語、日語、简体中文、繁體中文</li>
 <li>一組翻譯可符合多個語言程式碼</li>
 </ul>
 <h4>資料儲存</h4>
@@ -145,14 +182,14 @@
 </ul>
 <h4>修復</h4>
 <ul>
-<li>下載按鈕可能插入到視訊播放器控制條、覆蓋播放按鈕的問題</li>
+<li>下载按钮可能插入到视频播放器控制条、覆蓋播放按鈕的問題</li>
 <li>詳情頁中可能會把影片來源連結誤認為當前帖子 ID 的問題</li>
-<li>詳情頁中主帖按鈕可能會取到引用帖 ID，導致無法下載主貼媒體、不彈出選擇框的問題</li>
+<li>詳情頁中主帖按鈕可能會取到引用帖 ID，導致無法下載主貼媒體、不弹出选择框的问题</li>
 <li>引用卡片內的圖片可能按主帖 ID 新增下載按鈕的問題</li>
 </ul>
 <h3>升級注意</h3>
 <ul>
-<li>文件序號從 <code>0</code> 開始改为从 <code>1</code> 開始，新下載的檔案名稱與舊版不一致</li>
+<li>文件序號從 <code>0</code> 開始改为从 <code>1</code> 开始，新下載的檔案名稱與舊版不一致</li>
 <li>先前只下載過引用貼文的原帖不會自動補標記，需再點一次下載</li>
 </ul>
 <hr />
@@ -165,7 +202,7 @@
 </ul>
 <h3>2. 修復多項隱藏 Bug</h3>
 <ul>
-<li><strong>匯出 Markdown 歷史</strong>：將 <code>invalid_chars</code> 提升為模組內共享變數，修復 <code>generateMarkdown</code> 中報 <code>ReferenceError: invalid_chars is not defined</code> 的問題；下載完成時順手快取推文摘要（<code>download_history_meta</code>，清空歷史記錄時同步清除），導出時優先讀取本機緩存，舊記錄按 3 平行線 + 150ms 間隔分批拉取，單條已刪/受限推文自動降級為純鏈接，避免觸發 <code>429</code> 或中斷整次導出。</li>
+<li><strong>匯出 Markdown 歷史</strong>：將 <code>invalid_chars</code> 提升為模組內共享變數，修復 <code>generateMarkdown</code> 中報 <code>ReferenceError: invalid_chars is not defined</code> 的問題；下載完成時順手快取推文摘要（<code>download_history_meta</code>，清空歷史記錄時同步清除），導出時優先讀取本機緩存，舊記錄按 3 並行 + 150ms 間隔分批拉取，單條已刪/受限推文自動降級為純鏈接，避免觸發 <code>429</code> 或中斷整次導出。</li>
 <li><strong>引用推文與卡片推文</strong>：</li>
 <li>引用推文增加 <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）解包。</li>
 <li>僅當原推文和引用推文<strong>同時</strong>含媒體時才彈窗二選一；若只有引用推文含媒體則直接下載引用推文（並使用引用推文的 <code>rest_id</code>）。</li>
@@ -193,7 +230,7 @@
 <strong>截圖</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
 <hr />
 <h3><strong>📅 2025.04.28.1503</strong></h3>
-<p><strong>修復</strong>: 2025.04.28,修復了<code>Api</code>失效後後無法正常下載媒體的問題<br>
+<p><strong>修復</strong>: 2025.04.28,修復了<code>Api</code>在失效后后无法正常下载媒体的问题<br>
 <strong>修復</strong>: 修復代碼來自 GreasyFork 使用者<a href="https://greasyfork.org/users/1462596">goemon2017</a>發布的<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
 <hr />
 <h3><strong>📅 2025.03.13.0544</strong></h3>
@@ -206,7 +243,7 @@
 <strong>測試地址</strong>: <a href="https://x.com/elonmusk/status/1899865564773859555">Elon Musk</a> <br>
 <strong>測試截圖</strong>: <img alt="el.png" src="https://s2.loli.net/2025/03/13/L5gcNm7XvAGxsnw.png" /> <br>
 <strong>新增</strong>: 對於含有連結的帖子中顯示的預覽截圖不予下載,並添加提示 <br> <img alt="link.png" src="https://s2.loli.net/2025/03/13/e4EsrYtjHXRzMTh.png" /> <br>
-<strong>新增</strong>: 對於媒體檔案提取為空時,直接報錯.<br></p>
+<strong>新增</strong>: 对于媒体文件提取为空时,直接報錯.<br></p>
 <hr />
 <h3><strong>📅 2025.03.11.0811</strong></h3>
 <p><strong>新增</strong>: • 大量下載時,打包為一個 zip 文件</p>

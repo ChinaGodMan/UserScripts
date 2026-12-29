@@ -64,16 +64,53 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter media download Change log</strong></h1>
+<h3><strong>📅 2026.12.29.2</strong></h3>
+<h4>Batch crawl download</h4>
+<ul>
+<li>The page supports batch crawling and batch downloading</li>
+<li>Show post preview in download history</li>
+</ul>
+<h4>behavioral analysis、Failure records and interface updates</h4>
+<ul>
+<li>Added heat map to statistics page、monthly trends、Type and year distribution、Occupancy ranking and data completeness</li>
+<li>Added behavioral analysis：Read the author often、Download period、Week、type and clarity</li>
+<li>Download record writing clarity <code>quality</code></li>
+<li>Failed download write <code>download_failed</code>，Support retry、Delete and backup</li>
+<li>Download panel changed to closer X style，Adapt to mobile phone full screen</li>
+</ul>
+<h4>Show and complete only ID history</h4>
+<ul>
+<li>The history list shows no meta old records of and their publication dates</li>
+<li>After the entry enters the visible area, the single-thread speed limit is used to check and write meta</li>
+<li>Pause by current limiting response header，Every 15 Maximum catch-up check in minutes 50 strip</li>
+<li>Estimated file size based on highest quality，Separate statistics from actual download size</li>
+<li>Posts cannot be marked，7 Queen tries again</li>
+</ul>
+<h4>Record download size and enhance statistics page</h4>
+<ul>
+<li>Download record written total size and pictures、video、GIF Item size</li>
+<li>Statistics page and download history button GB/MB/KB display size，Old records are not displayed</li>
+<li>Statistics cards、Daily bars and author rows can be clicked to jump to filter</li>
+<li>Historical new additions sorted by volume</li>
+<li>Author display changed to avatar、name with @username</li>
+</ul>
+<h4>Fix progress bar display and improve download interaction</h4>
+<ul>
+<li>Replace native with self-drawn progress bar <code>progress</code>，Differentiated downloading、completion and failure status</li>
+<li>Download history automatically loads when scrolling to the bottom，Remove"load more"button</li>
+<li>Passed when download failed <code>showToast</code> Show error message（Output after escaping）</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.29.1</strong></h3>
 <h4>New</h4>
 <ul>
 <li>Setting items“Quotation post download content”：Ask every time（default）、Download original post、Download quote、Download both。It only takes effect when both the original post and the referenced post have media.。</li>
 <li>Configuration items <code>use_first_screen_name</code>（Off by default，Not displayed in the settings interface）：After opening，in the download file name <code>{user-id}</code> Use the oldest recorded username for this user。</li>
-<li>Download history search：Nick name、<code>@username</code>（Contains previous names）、text、Post ID、user ID。</li>
-<li>By download date or release datefilter，press picture / video / GIF filter，New and old sorting。</li>
+<li>Download history search：Nick name、<code>@user名</code>（Contains previous names）、text、Post ID、用户 ID。</li>
+<li>按下载日期或发布日期filter，press picture / video / GIF 筛选，New and old sorting。</li>
 <li>Delete a single record、Delete selected records in batches，Confirm before deletion。When deleting reference post records，Also delete the original post record just because it was marked。</li>
 <li>Export filter results as CSV，Copy post link，Click on the user name to see only that user。</li>
-<li>Statistics page：Post、media、Total number of authors，nowsky / 7 sky / 30 Downloads per day，close 14 day chart，Most downloaded 10 authors。</li>
+<li>Statistics page：Post、media、Total number of authors，今sky / 7 天 / 30 Downloads per day，close 14 day chart，Most downloaded 10 authors。</li>
 <li>Download record save posting time <code>posted_at</code>。</li>
 </ul>
 <h4>change</h4>
@@ -104,7 +141,7 @@
 <li>Done icon with reference arrow in the lower right corner，Differentiate from direct download，Keep after refreshing the page</li>
 <li>The original post record is not in the download history and Markdown Shown in export</li>
 </ul>
-<p><strong>Metadata</strong></p>
+<p><strong>metadata</strong></p>
 <ul>
 <li>JPEG write EXIF and XMP（text、author、Source link、media markup、Posting time and time zone）</li>
 <li>MP4 write XMP；local time only 2026-12-01 Post written since video creation time</li>
@@ -152,7 +189,7 @@
 </ul>
 <h3>Note on upgrade</h3>
 <ul>
-<li>The file serial number starts from <code>0</code> startChange from <code>1</code> start，The newly downloaded file name is inconsistent with the old version</li>
+<li>The file serial number starts from <code>0</code> start改为从 <code>1</code> 开始，The newly downloaded file name is inconsistent with the old version</li>
 <li>The original post that has only been downloaded from the quoted post will not be automatically marked.，Need to click again to download</li>
 </ul>
 <hr />
