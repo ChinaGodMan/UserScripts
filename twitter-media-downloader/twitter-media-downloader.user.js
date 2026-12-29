@@ -1883,7 +1883,8 @@ const TMD = (function () {
             }
             const showTime = (time) => time ? TMD.displayDate(time, getConfig('date_format')) : ''
             // 按天统计的标签去掉时间部分
-            const showDay = (time) => TMD.displayDate(time, (getConfig('date_format') || DEFAULT_CONFIG.date_format).replace(/[\sT]*(HH?|hh?).*$/, ''))
+            // eslint-disable-next-line regexp/optimal-quantifier-concatenation
+            const showDay = (time) => TMD.displayDate(time, (getConfig('date_format') || DEFAULT_CONFIG.date_format).replace(/[\sT]*(H{1,2}|h{1,2}).*$/, ''))
             const search = () => {
                 const words = query.q.toLowerCase().split(/\s+/).filter(Boolean)
                 const time = item => (query.basis === 'post' ? item.posted : item.m.downloaded_at) || 0
