@@ -64,6 +64,66 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h3><strong>📅 2026.12.30.1</strong></h3>
+<h4>新增</h4>
+<p><strong>导出</strong></p>
+<ul>
+<li>下载历史的“导出 CSV”升级为“导出数据”，支持 TXT、JSON、Markdown、CSV。</li>
+<li>面板导出：有勾选时只导出勾选的记录，没勾选时导出当前筛选结果。</li>
+<li>油猴菜单导出：固定导出全部记录，格式从仅 Markdown 扩展为四种。</li>
+<li>新增设置“导出格式”：详细（默认）或简洁（原格式）。</li>
+<li>详细格式包含作者、曾用名、正文、时间、媒体数量与大小、清晰度、可用状态、缩略图和头像链接等；没有值的字段不写出。</li>
+<li>详细 Markdown 采用新版式：序号标题链接、引用正文、缩略图和头像链接、分行字段。</li>
+<li>新增设置“导出时通过接口补查缺失信息”（默认关闭），只补缺失字段。</li>
+</ul>
+<p><strong>下载历史</strong></p>
+<ul>
+<li>每条记录新增同步按钮（↻），可单独补全信息。</li>
+<li>补查中的记录显示加载动画。</li>
+<li>自动补全范围扩大：有缩略图但缺作者、时间、头像、媒体数或大小等信息的记录也会补全，每条成功请求一次后不再重复。</li>
+<li>有下载记录的条目也能补全缺失的作者、正文等字段。</li>
+<li>统计页“待补全”数量按新条件计算。</li>
+</ul>
+<p><strong>设置项</strong></p>
+<ul>
+<li>搜索页面显示用户名（默认开启）。</li>
+<li>历史自动补全的时间窗口和最大请求条数可自定义（默认 15 分钟 50 条）。</li>
+<li>文件名使用最早记录的用户名（原为隐藏配置，现开放到设置界面）。</li>
+<li>可分别开关：跳转贴文按钮、跳转媒体页按钮、打开方式快捷切换按钮、批量下载悬浮按钮。</li>
+<li>移动端选择弹窗位置：底部或中央。</li>
+</ul>
+<h4>改进</h4>
+<p><strong>界面</strong></p>
+<ul>
+<li>设置页重新设计，分为下载与行为、元数据写入、外观与显示、文件名与类型、数据与备份五组，带分类导航。</li>
+<li>批量下载面板分为“参数配置”和“任务控制”两张卡片。</li>
+<li>批量下载按钮改为侧边悬浮图标，位置跟随打开方式切换按钮。</li>
+<li>整体样式更新，包括弹窗、下载面板、历史记录卡片和悬浮控件。</li>
+</ul>
+<p><strong>历史与统计</strong></p>
+<ul>
+<li>筛选栏重新排版，下拉筛选和日期范围分行显示。</li>
+<li>发布时间和下载时间单独成行；总大小与单一类型大小相同时不重复显示。</li>
+<li>统计页改为卡片式布局。</li>
+<li>没有实际大小的记录改用估算大小参与统计，作者和帖子排行中以“≈”标注。</li>
+</ul>
+<p><strong>媒体页</strong></p>
+<ul>
+<li>图片和视频上的下载按钮改为透明背景，用图标阴影保证清晰度。</li>
+<li>跳转按钮悬停时不再显示蓝色背景。</li>
+<li>搜索媒体页的用户名标签缩小。</li>
+</ul>
+<p><strong>多语言</strong></p>
+<ul>
+<li>设置页、批量下载面板、同步和导出相关文字支持英文、日文、简体中文、繁体中文。</li>
+</ul>
+<h4>修复</h4>
+<ul>
+<li>重新下载帖子时保留原有元数据，不再整条覆盖。</li>
+<li>历史记录补查不再覆盖已有的大小、估算大小等字段。</li>
+<li>菜单导出时的联网补查不再覆盖已有元数据。</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.29.2</strong></h3>
 <h4>批量抓取下载</h4>
 <ul>

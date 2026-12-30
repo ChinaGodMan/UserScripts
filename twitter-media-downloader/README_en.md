@@ -64,6 +64,66 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter media download Change log</strong></h1>
+<h3><strong>📅 2026.12.30.1</strong></h3>
+<h4>New</h4>
+<p><strong>Export</strong></p>
+<ul>
+<li>Download history“Export CSV”upgraded to“Export data”，support TXT、JSON、Markdown、CSV。</li>
+<li>Panel export：When checked, only the checked records will be exported.，Export current filter results when unchecked。</li>
+<li>Oil monkey menu export：Fixed export of all records，Format from only Markdown expanded to four。</li>
+<li>Add new settings“Export format”：detailed（default）or concise（Original format）。</li>
+<li>Detailed format includes author、Former name、text、time、Media quantity and size、clarity、Available status、Thumbnails and avatar links, etc.；Fields without values ​​are not written out。</li>
+<li>detailed Markdown Adopt new layout：Serial number title link、Quote text、Thumbnails and avatar links、branch field。</li>
+<li>Add new settings“Check for missing information through the interface when exporting”（Off by default），Only fill in missing fields。</li>
+</ul>
+<p><strong>Download history</strong></p>
+<ul>
+<li>Add synchronization button for each record（↻），Information can be completed individually。</li>
+<li>Records being rechecked show loading animation。</li>
+<li>Auto-completion range expanded：There is a thumbnail but no author、time、avatar、Records of information such as the number or size of media will also be completed.，Each successful request will not be repeated again.。</li>
+<li>Entries with download records can also complete missing authors.、Text and other fields。</li>
+<li>Statistics page“To be completed”Quantity is calculated based on new conditions。</li>
+</ul>
+<p><strong>Setting items</strong></p>
+<ul>
+<li>Search page displays username（Enabled by default）。</li>
+<li>历史自动补全的时间窗口和最大请求strip数可自定义（default 15 minute 50 条）。</li>
+<li>The filename uses the oldest recorded username（Originally a hidden configuration，Now open to the settings interface）。</li>
+<li>Can be switched separately：Jump post button、Jump to media page button、Open with shortcut switch button、Batch download floating button。</li>
+<li>Select pop-up window location on mobile terminal：bottom or center。</li>
+</ul>
+<h4>improve</h4>
+<p><strong>interface</strong></p>
+<ul>
+<li>Settings page redesign，Divided into downloads and actions、Metadata writing、Appearance and display、File name and type、Data and backup five groups，Navigation with categories。</li>
+<li>The batch download panel is divided into“Parameter configuration”and“mission control”two cards。</li>
+<li>The batch download button is changed to a side floating icon，Location follow opening mode toggle button。</li>
+<li>Overall style update，Includes pop-ups、Download panel、History cards and floating controls。</li>
+</ul>
+<p><strong>History and Statistics</strong></p>
+<ul>
+<li>Filter bar rearrangement，Drop-down filtering and date range display in separate rows。</li>
+<li>Publish time and download time are in separate lines；Do not display repeatedly when the total size is the same as the size of a single type。</li>
+<li>Statistics page changed to card layout。</li>
+<li>Records without actual size will use estimated size to participate in statistics.，Authors and posts ranked with“≈”mark。</li>
+</ul>
+<p><strong>media page</strong></p>
+<ul>
+<li>Download buttons on images and videos changed to transparent background，Use icon shadows for clarity。</li>
+<li>Jump buttons no longer display a blue background when hovered。</li>
+<li>Search media page username tag narrowing。</li>
+</ul>
+<p><strong>multilingual</strong></p>
+<ul>
+<li>settings page、Batch download panel、Synchronization and export of related text supports English、Japanese、简体中文、Traditional Chinese。</li>
+</ul>
+<h4>repair</h4>
+<ul>
+<li>Keep original metadata when redownloading posts，No longer covering the entire strip。</li>
+<li>History catch-up no longer overwrites existing size、Fields such as estimated size。</li>
+<li>The online supplementary check when exporting the menu no longer overwrites the existing metadata.。</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.29.2</strong></h3>
 <h4>Batch crawl download</h4>
 <ul>
@@ -141,7 +201,7 @@
 <li>Done icon with reference arrow in the lower right corner，Differentiate from direct download，Keep after refreshing the page</li>
 <li>The original post record is not in the download history and Markdown Shown in export</li>
 </ul>
-<p><strong>metadata</strong></p>
+<p><strong>Metadata</strong></p>
 <ul>
 <li>JPEG write EXIF and XMP（text、author、Source link、media markup、Posting time and time zone）</li>
 <li>MP4 write XMP；local time only 2026-12-01 Post written since video creation time</li>

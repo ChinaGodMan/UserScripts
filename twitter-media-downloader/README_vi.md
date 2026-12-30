@@ -64,6 +64,66 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Cập nhật bản ghi</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter tải xuống phương tiện Nhật ký thay đổi</strong></h1>
+<h3><strong>📅 2026.12.30.1</strong></h3>
+<h4>Mới</h4>
+<p><strong>Xuất khẩu</strong></p>
+<ul>
+<li>Lịch sử tải xuống“Xuất khẩu CSV”nâng cấp lên“Xuất dữ liệu”，ủng hộ TXT、JSON、Markdown、CSV。</li>
+<li>Xuất bảng điều khiển：Khi được chọn, chỉ những bản ghi đã được kiểm tra mới được xuất.，Xuất kết quả bộ lọc hiện tại khi không được chọn。</li>
+<li>Thực đơn khỉ dầu xuất khẩu：Đã sửa lỗi xuất tất cả hồ sơ，Chỉ định dạng từ Markdown mở rộng thành bốn。</li>
+<li>Thêm cài đặt mới“Định dạng xuất”：chi tiết（mặc định）hoặc ngắn gọn（Định dạng gốc）。</li>
+<li>Định dạng chi tiết bao gồm tác giả、Tên cũ、chữ、thời gian、Số lượng và kích thước phương tiện truyền thông、sự rõ ràng、Trạng thái sẵn có、Hình thu nhỏ và liên kết hình đại diện, v.v.；Các trường không có giá trị sẽ không được viết ra。</li>
+<li>chi tiết Markdown Áp dụng bố cục mới：Liên kết tiêu đề số sê-ri、Trích dẫn văn bản、Hình thu nhỏ và liên kết hình đại diện、lĩnh vực chi nhánh。</li>
+<li>Thêm cài đặt mới“Kiểm tra thông tin còn thiếu qua giao diện khi xuất”（Tắt theo mặc định），Chỉ điền vào các trường còn thiếu。</li>
+</ul>
+<p><strong>Lịch sử tải xuống</strong></p>
+<ul>
+<li>Thêm nút đồng bộ cho từng bản ghi（↻），Thông tin có thể được hoàn thành riêng lẻ。</li>
+<li>Các bản ghi đang được kiểm tra lại sẽ hiển thị hoạt ảnh đang tải。</li>
+<li>Phạm vi tự động hoàn thành được mở rộng：Có hình thu nhỏ nhưng không có tác giả、thời gian、hình đại diện、Hồ sơ thông tin như số lượng hoặc kích thước của phương tiện cũng sẽ được hoàn thành.，Mỗi yêu cầu thành công sẽ không được lặp lại nữa.。</li>
+<li>Các mục có bản ghi tải xuống cũng có thể điền vào các tác giả còn thiếu.、Văn bản và các trường khác。</li>
+<li>Trang thống kê“Sẽ được hoàn thành”Số lượng được tính toán dựa trên điều kiện mới。</li>
+</ul>
+<p><strong>Mục cài đặt</strong></p>
+<ul>
+<li>Trang tìm kiếm hiển thị tên người dùng（Được bật theo mặc định）。</li>
+<li>历史自动补全的时间窗口和最大请求dải数可自定义（mặc định 15 phút 50 条）。</li>
+<li>Tên tệp sử dụng tên người dùng được ghi lại lâu đời nhất（Ban đầu là một cấu hình ẩn，Bây giờ mở tới giao diện cài đặt）。</li>
+<li>Có thể chuyển đổi riêng：Nút chuyển bài、Nút chuyển đến trang phương tiện、Mở bằng nút chuyển đổi phím tắt、Nút nổi tải xuống hàng loạt。</li>
+<li>Chọn vị trí cửa sổ bật lên trên thiết bị đầu cuối di động：dưới cùng hoặc trung tâm。</li>
+</ul>
+<h4>cải thiện </h4>
+<p><strong>giao diện</strong></p>
+<ul>
+<li>Thiết kế lại trang cài đặt，Chia thành tải xuống và hành động、Viết siêu dữ liệu、Ngoại hình và hiển thị、Tên và loại tệp、Dữ liệu và sao lưu 5 nhóm，Điều hướng với các danh mục。</li>
+<li>Bảng tải xuống hàng loạt được chia thành“Cấu hình tham số”Và“điều khiển sứ mệnh”hai thẻ。</li>
+<li>Nút tải hàng loạt được đổi thành biểu tượng nổi bên cạnh，Vị trí theo nút chuyển đổi chế độ mở。</li>
+<li>Cập nhật phong cách tổng thể，Bao gồm cửa sổ bật lên、Bảng tải xuống、Thẻ lịch sử và điều khiển nổi。</li>
+</ul>
+<p><strong>Lịch sử và Thống kê</strong></p>
+<ul>
+<li>Sắp xếp lại thanh bộ lọc，Lọc thả xuống và hiển thị phạm vi ngày trong các hàng riêng biệt。</li>
+<li>Thời gian xuất bản và thời gian tải xuống nằm ở dòng riêng biệt；Không hiển thị lặp lại khi kích thước tổng bằng kích thước của một loại。</li>
+<li>Trang thống kê đã thay đổi thành bố cục thẻ。</li>
+<li>Các bản ghi không có kích thước thực tế sẽ sử dụng kích thước ước tính để tham gia thống kê.，Tác giả và bài viết được xếp hạng với“≈”đánh dấu。</li>
+</ul>
+<p><strong>trang truyền thông</strong></p>
+<ul>
+<li>Nút tải xuống trên hình ảnh và video được thay đổi thành nền trong suốt，Sử dụng bóng biểu tượng để rõ ràng。</li>
+<li>Nút nhảy không còn hiển thị nền màu xanh khi di chuột。</li>
+<li>Thu hẹp thẻ tên người dùng của trang phương tiện tìm kiếm。</li>
+</ul>
+<p><strong>đa ngôn ngữ</strong></p>
+<ul>
+<li>trang cài đặt、Bảng tải xuống hàng loạt、Đồng bộ hóa và xuất văn bản liên quan hỗ trợ tiếng Anh、tiếng Nhật、简体中文、Tiếng Trung phồn thể。</li>
+</ul>
+<h4>Sửa chữa</h4>
+<ul>
+<li>Giữ siêu dữ liệu gốc khi tải lại bài viết，Không còn bao phủ toàn bộ dải。</li>
+<li>Việc cập nhật lịch sử không còn ghi đè lên kích thước hiện có、Các trường như kích thước ước tính。</li>
+<li>Kiểm tra bổ sung trực tuyến khi xuất menu không còn ghi đè lên siêu dữ liệu hiện có.。</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.29.2</strong></h3>
 <h4>Tải xuống thu thập thông tin hàng loạt</h4>
 <ul>
@@ -108,8 +168,8 @@
 <li>Các mục cấu hình <code>use_first_screen_name</code>（Tắt theo mặc định，Không hiển thị trong giao diện cài đặt）：Sau khi mở，trong tên tệp tải xuống <code>{user-id}</code> Sử dụng tên người dùng được ghi lại lâu đời nhất cho người dùng này。</li>
 <li>Tìm kiếm lịch sử tải xuống：biệt danh、<code>@người dùng名</code>（Chứa tên trước đó）、chữ、Bưu kiện ID、用户 ID。</li>
 <li>按下载日期或发布日期lọc，báo chí hình ảnh / băng hình / GIF 筛选，Phân loại mới và cũ。</li>
-<li>Xóa một bản ghi、Xóa các bản ghi đã chọn theo lô，Xác nhận trước khi xóa。Khi xóa hồ sơ bài viết tham khảo，Đồng thời xóa bản ghi bài gốc chỉ vì nó đã được đánh dấu。</li>
-<li>Xuất kết quả lọc dưới dạng CSV，Sao chép liên kết bài viết，Bấm vào tên người dùng để chỉ xem người dùng đó。</li>
+<li>Xóa một bản ghi、Xóa các bản ghi đã chọn theo lô，Xác nhận trước khi xóa。Khi xóa bản ghi bài tham khảo，Đồng thời xóa bản ghi bài gốc chỉ vì nó đã được đánh dấu。</li>
+<li>Xuất kết quả lọc dưới dạng CSV，Sao chép liên kết bài đăng，Bấm vào tên người dùng để chỉ xem người dùng đó。</li>
 <li>Trang thống kê：Bưu kiện、phương tiện truyền thông、Tổng số tác giả，今bầu trời / 7 天 / 30 Số lượt tải xuống mỗi ngày，đóng 14 biểu đồ ngày，Được tải xuống nhiều nhất 10 tác giả。</li>
 <li>Tải bản ghi tiết kiệm thời gian đăng bài <code>posted_at</code>。</li>
 </ul>
@@ -141,7 +201,7 @@
 <li>Biểu tượng xong có mũi tên tham chiếu ở góc dưới bên phải，Phân biệt với tải trực tiếp，Giữ lại sau khi làm mới trang</li>
 <li>Bản ghi bài đăng gốc không có trong lịch sử tải xuống và Markdown Thể hiện trong xuất khẩu</li>
 </ul>
-<p><strong>siêu dữ liệu</strong></p>
+<p><strong>Siêu dữ liệu</strong></p>
 <ul>
 <li>JPEG viết EXIF Và XMP（chữ、tác giả、Liên kết nguồn、đánh dấu phương tiện truyền thông、Thời gian đăng bài và múi giờ）</li>
 <li>MP4 viết XMP；chỉ giờ địa phương 2026-12-01 Bài viết được viết từ lúc tạo video</li>
