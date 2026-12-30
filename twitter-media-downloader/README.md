@@ -64,17 +64,82 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h3><strong>📅 2026.12.31.1</strong></h3>
+<h4>Added</h4>
+<ul>
+<li>
+<p><strong>存储并发串行化 (<code>withStore</code>)</strong>：引入 Web Locks（Firefox 除外）与本地 Promise 队列，防止多标签页或并发读写覆盖历史、元数据与备份状态。</p>
+</li>
+<li>
+<p><strong>备份与恢复增强 (<code>TMDBackup</code>)</strong>：</p>
+</li>
+<li>新增备份文件导出下载（<code>download</code>）与定期备份提醒（<code>remind</code>），支持 <code>backup_remind_days</code> 配置。</li>
+<li>
+<p>备份导入支持 <code>withStore</code> 串行化写入，并新增 <code>zip_on_error</code> 校验。</p>
+</li>
+<li>
+<p><strong>批量下载队列持久化与恢复 (<code>TMDBatch</code>)</strong>：</p>
+</li>
+<li>支持队列持久化到 <code>batch_queue</code>、多标签页心跳检测（<code>tabId</code> / <code>otherTabBusy</code>）及刷新/切页后恢复或合并/丢弃未完成任务。</li>
+<li>进度 Toast 升级为支持 HTML 富文本展示，显示当前下载中的 <code>@screen</code> 与媒体数量徽章。</li>
+<li>
+<p>批量下载 <code>download</code> 支持 <code>tmdOnMeta</code> 回报 <code>media_count</code>，停止操作增加 <code>stopping</code> 提示。</p>
+</li>
+<li>
+<p><strong>历史记录与统计页增强 (<code>TMD.downloader</code>)</strong>：</p>
+</li>
+<li>新增单条手动同步（<code>syncItem</code>）、同步加载指示器（<code>setBackfillLoading</code>）及按最高画质 <code>HEAD</code> 估算媒体体积（<code>estimateSize</code>）。</li>
+<li>新增失效/已查标记清理与取消（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）及筛选状态 <code>unavailable</code>。</li>
+<li>统计面板新增分片让出主线程（<code>ticket</code> 取消机制）、空间占用覆盖率展示、作者/帖子空间排行、热门话题标签提取（<code>hotTags</code>）及数据完整度卡片。</li>
+<li>历史导出支持 <code>pickMissing</code> 增量补全且不覆盖已有字段。</li>
+<li><strong>配置项扩展</strong>：新增 <code>zip_on_error</code>（默认 <code>'skip'</code>）与 <code>backup_remind_days</code>（默认 <code>30</code>）。</li>
+</ul>
+<h4>Changed</h4>
+<ul>
+<li><strong>正文提取与清理</strong>：<code>getFullTextFromResult</code> 移除末尾 <code>https://t.co/...</code> 短链并 <code>trimEnd()</code>。</li>
+<li><strong>初始化流程</strong>：<code>TMD.init</code> 中接入 <code>TMDBackup.remind</code> 备份提醒。</li>
+<li><strong>Toast 更新能力</strong>：<code>showToast</code> 返回的 <code>update(value, isHtml)</code> 支持 HTML 更新。</li>
+<li><strong>失败记录清空联动</strong>：<code>renderFailed</code> 在失败列表为空时同步重置左下角失败计数与通知器状态。</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li><strong>ZIP 打包容错与状态标记</strong>：支持 <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），缺文件时标记为部分失败而不误标为已下载。</li>
+<li><strong>元数据写入与历史合并</strong>：<code>storageMeta</code> 清理过期的 <code>unavailable_at</code> / <code>backfilled_at</code> 与残留体积字段，避免并发写入覆盖。</li>
+</ul>
+<hr />
+<h3><strong>📅 2026.12.30.3</strong></h3>
+<h4>新增</h4>
+<ul>
+<li>进度页顶部显示总进度、完成文件数、已下载大小和当前速度。</li>
+<li>批量下载时常驻显示当前进度和剩余数量，点击可重新打开批量面板。</li>
+<li>批量下载悬浮按钮支持拖动并记住位置，默认跟随打开方式切换按钮。</li>
+<li>新增脚本内部配置 float_button_style 和 batch_button_position。</li>
+</ul>
+<h4>改进</h4>
+<ul>
+<li>“跳过已下载”勾选后，从批量列表隐藏已下载项，数量中扣除并显示跳过数。</li>
+<li>开始批量下载后自动收起面板，结束时提示成功和失败数量。</li>
+<li>两个悬浮按钮默认使用透明样式，可改回闲置后半透明的原样式。</li>
+<li>showToast 支持常驻、原地更新和点击操作。</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.30.2</strong></h3>
-<p>【新增】
-- 下载进度显示已下载大小/总大小和剩余时间。
-- 回退到 GM_download 直接下载时，同样显示下载进度。</p>
-<p>【改进】
-- 下载完成后用本次数据强制覆盖元数据；未取到的空值保留原内容。</p>
-<p>【修复】
-- 修复进度刷新时，等待中的进度条动画不断从头开始。
-- 修复重新下载后仍残留旧的大小、估算大小、不可用和引用标记。
-  - 清理引用标记:开启“标记引用来源”时，下载引用帖会给原帖 A 写入引用标记、给被引帖 B 写入完整记录；若某帖之后自身媒体被实际下载，则清除其引用标记，使它正常显示在下载历史中。
-  - 此情况很少，除非帖子重新编辑</p>
+<h4>新增</h4>
+<ul>
+<li>下载进度显示已下载大小/总大小和剩余时间。</li>
+<li>回退到 GM_download 直接下载时，同样显示下载进度。</li>
+</ul>
+<h4>改进</h4>
+<ul>
+<li>下载完成后用本次数据强制覆盖元数据；未取到的空值保留原内容。</li>
+</ul>
+<h4>修复</h4>
+<ul>
+<li>修复进度刷新时，等待中的进度条动画不断从头开始。</li>
+<li>修复重新下载后仍残留旧的大小、估算大小、不可用和引用标记。</li>
+<li>清理引用标记:开启“标记引用来源”时，下载引用帖会给原帖 A 写入引用标记、给被引帖 B 写入完整记录；若某帖之后自身媒体被实际下载，则清除其引用标记，使它正常显示在下载历史中。</li>
+<li>此情况很少，除非帖子重新编辑</li>
+</ul>
 <hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
 <h4>新增</h4>

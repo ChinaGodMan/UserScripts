@@ -64,17 +64,82 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Cập nhật bản ghi</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter tải xuống phương tiện Nhật ký thay đổi</strong></h1>
+<h3><strong>📅 2026.12.31.1</strong></h3>
+<h4>Added</h4>
+<ul>
+<li>
+<p><strong>tuần tự hóa đồng thời lưu trữ (<code>withStore</code>)</strong>：giới thiệu Web Locks（Firefox ngoại trừ）với địa phương Promise xếp hàng，Ngăn chặn nhiều tab hoặc đọc và ghi đồng thời từ lịch sử ghi đè、Siêu dữ liệu và trạng thái sao lưu。</p>
+</li>
+<li>
+<p><strong>Cải tiến sao lưu và phục hồi (<code>TMDBackup</code>)</strong>：</p>
+</li>
+<li>Đã thêm xuất và tải xuống tệp sao lưu（<code>download</code>）Lời nhắc với bản sao lưu thường xuyên（<code>remind</code>），ủng hộ <code>backup_remind_days</code> Cấu hình。</li>
+<li>
+<p>Hỗ trợ nhập dự phòng <code>withStore</code> viết tuần tự，và thêm <code>zip_on_error</code> kiểm tra。</p>
+</li>
+<li>
+<p><strong>Kiên trì và phục hồi hàng đợi tải xuống hàng loạt (<code>TMDBatch</code>)</strong>：</p>
+</li>
+<li>Hỗ trợ kiên trì hàng đợi để <code>batch_queue</code>、Phát hiện nhịp tim nhiều tab（<code>tabId</code> / <code>otherTabBusy</code>）và làm mới/Khôi phục hoặc hợp nhất sau khi cắt trang/Loại bỏ những nhiệm vụ chưa hoàn thành。</li>
+<li>lịch trình Toast Nâng cấp để được hỗ trợ HTML Hiển thị văn bản phong phú，Hiển thị hiện đang tải xuống <code>@screen</code> Huy hiệu có số phương tiện。</li>
+<li>
+<p>Tải xuống hàng loạt <code>download</code> ủng hộ <code>tmdOnMeta</code> trở lại <code>media_count</code>，ngừng hoạt động tăng <code>stopping</code> gợi ý。</p>
+</li>
+<li>
+<p><strong>Cải tiến trang lịch sử và thống kê (<code>TMD.downloader</code>)</strong>：</p>
+</li>
+<li>Đã thêm đồng bộ hóa thủ công duy nhất（<code>syncItem</code>）、Chỉ báo tải đồng bộ（<code>setBackfillLoading</code>）và nhấp vào chất lượng cao nhất <code>HEAD</code> Ước tính khối lượng phương tiện truyền thông（<code>estimateSize</code>）。</li>
+<li>Vô hiệu mới/Làm sạch và hủy bỏ dấu kiểm（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）và trạng thái lọc <code>unavailable</code>。</li>
+<li>Thêm phân đoạn mới vào bảng thống kê để nhường chỗ cho chủ đề chính（<code>ticket</code> Cơ chế hủy）、Hiển thị phạm vi chiếm đóng không gian、tác giả/Xếp hạng không gian bài đăng、Trích xuất thẻ chủ đề phổ biến（<code>hotTags</code>）và thẻ toàn vẹn dữ liệu。</li>
+<li>Hỗ trợ xuất lịch sử <code>pickMissing</code> Hoàn thành tăng dần mà không ghi đè các trường hiện có。</li>
+<li><strong>Phần mở rộng mục cấu hình</strong>：Mới <code>zip_on_error</code>（mặc định <code>'skip'</code>）Và <code>backup_remind_days</code>（mặc định <code>30</code>）。</li>
+</ul>
+<h4>Changed</h4>
+<ul>
+<li><strong>Trích xuất và làm sạch văn bản</strong>：<code>getFullTextFromResult</code> loại bỏ phần cuối <code>https://t.co/...</code> chuỗi ngắn <code>trimEnd()</code>。</li>
+<li><strong>Quá trình khởi tạo</strong>：<code>TMD.init</code> truy cập trung gian <code>TMDBackup.remind</code> Lời nhắc sao lưu。</li>
+<li><strong>Toast gia hạn能力</strong>：<code>showToast</code> trả lại <code>update(value, isHtml)</code> ủng hộ HTML 更新。</li>
+<li><strong>Liên kết xóa hồ sơ thất bại</strong>：<code>renderFailed</code> Đặt lại đồng bộ số lần lỗi và trạng thái thông báo ở góc dưới bên trái khi danh sách lỗi trống.。</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li><strong>ZIP Lỗi đóng gói và cờ trạng thái</strong>：ủng hộ <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），Khi thiếu một tệp, tệp đó sẽ được đánh dấu là lỗi một phần thay vì bị đánh dấu nhầm là đã tải xuống.。</li>
+<li><strong>Viết siêu dữ liệu và hợp nhất lịch sử</strong>：<code>storageMeta</code> Dọn dẹp hết hạn <code>unavailable_at</code> / <code>backfilled_at</code> với trường thể tích dư，Tránh ghi đè đồng thời。</li>
+</ul>
+<hr />
+<h3><strong>📅 2026.12.30.3</strong></h3>
+<h4>Mới</h4>
+<ul>
+<li>Tổng tiến trình được hiển thị ở đầu trang tiến trình、Tập tin đã hoàn thành、Kích thước tải xuống và tốc độ hiện tại。</li>
+<li>Trong quá trình tải xuống hàng loạt, tiến độ hiện tại và số lượng còn lại sẽ được hiển thị vĩnh viễn.，Nhấp để mở lại bảng điều khiển hàng loạt。</li>
+<li>Nút nổi tải hàng loạt hỗ trợ kéo và ghi nhớ vị trí，Thực hiện theo nút chuyển đổi chế độ mở theo mặc định。</li>
+<li>Đã thêm cấu hình nội bộ tập lệnh float_button_style Và batch_button_position。</li>
+</ul>
+<h4>cải thiện </h4>
+<ul>
+<li>“Bỏ qua tải xuống”Sau khi kiểm tra，Ẩn các mục đã tải xuống khỏi danh sách hàng loạt，Trừ số từ số lượng và hiển thị số bỏ qua。</li>
+<li>Tự động đóng bảng điều khiển sau khi bắt đầu tải xuống hàng loạt，Nhắc số lần thành công và thất bại ở cuối。</li>
+<li>Hai nút nổi mặc định sử dụng kiểu trong suốt，Có thể thay đổi lại kiểu bán trong suốt ban đầu khi không hoạt động。</li>
+<li>showToast Hỗ trợ cư dân、Cập nhật tại chỗ và thao tác nhấp chuột。</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.30.2</strong></h3>
-<p>【Mới】
-- Tiến trình tải xuống hiển thị kích thước đã tải xuống/Tổng kích thước và thời gian còn lại。
-- Dự phòng cho GM_download Khi tải trực tiếp，Cũng hiển thị tiến trình tải xuống。</p>
-<p>【cải thiện 】
-- Sau khi quá trình tải xuống hoàn tất, siêu dữ liệu sẽ bị ghi đè bằng dữ liệu này.；Giá trị null không được truy xuất vẫn giữ nguyên nội dung gốc.。</p>
-<p>【Sửa chữa】
-- Khi tiến độ sửa chữa được làm mới，Hoạt ảnh của thanh tiến trình chờ tiếp tục bắt đầu lại từ đầu。
-- Đã khắc phục sự cố vẫn giữ nguyên kích thước cũ sau khi tải xuống lại、Ước tính kích thước、Thẻ tham chiếu và không có sẵn。
-  - Làm sạch các thẻ tham chiếu:bật lên“Đánh dấu nguồn trích dẫn”giờ，Tải bài trích dẫn sẽ ra bài gốc A Viết dấu tham chiếu、Đưa ra bài viết được trích dẫn B Viết hồ sơ đầy đủ；Nếu phương tiện truyền thông riêng thực sự được tải xuống sau một bài đăng，sau đó xóa dấu tham chiếu của nó，Làm cho nó hiển thị đúng trong lịch sử tải xuống。
-  - Điều này hiếm khi xảy ra，Trừ khi bài viết được chỉnh sửa lại</p>
+<h4>Mới</h4>
+<ul>
+<li>Tiến trình tải xuống hiển thị kích thước đã tải xuống/Tổng kích thước và thời gian còn lại。</li>
+<li>Dự phòng cho GM_download Khi tải trực tiếp，Cũng hiển thị tiến trình tải xuống。</li>
+</ul>
+<h4>cải thiện </h4>
+<ul>
+<li>Sau khi quá trình tải xuống hoàn tất, siêu dữ liệu sẽ bị ghi đè bằng dữ liệu này.；Các giá trị null không được truy xuất vẫn giữ nguyên nội dung gốc.。</li>
+</ul>
+<h4>Sửa chữa</h4>
+<ul>
+<li>Khi tiến độ sửa chữa được làm mới，Hoạt ảnh của thanh tiến trình chờ tiếp tục bắt đầu lại từ đầu。</li>
+<li>Đã khắc phục sự cố vẫn giữ nguyên kích thước cũ sau khi tải xuống lại、Ước tính kích thước、Thẻ tham chiếu và không có sẵn。</li>
+<li>Làm sạch các thẻ tham chiếu:bật lên“Đánh dấu nguồn trích dẫn”giờ，Tải bài trích dẫn sẽ ra bài gốc A Viết dấu tham chiếu、Đưa ra bài viết được trích dẫn B Viết hồ sơ đầy đủ；Nếu phương tiện truyền thông riêng thực sự được tải xuống sau một bài đăng，sau đó xóa dấu tham chiếu của nó，Làm cho nó hiển thị đúng trong lịch sử tải xuống。</li>
+<li>Điều này hiếm khi xảy ra，Trừ khi bài viết được chỉnh sửa lại</li>
+</ul>
 <hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
 <h4>Mới</h4>
@@ -107,7 +172,7 @@
 <h4>cải thiện </h4>
 <p><strong>giao diện</strong></p>
 <ul>
-<li>Thiết kế lại trang cài đặt，Chia thành tải xuống và hành động、Viết siêu dữ liệu、Ngoại hình và hiển thị、Tên và loại tệp、Dữ liệu và sao lưu 5 nhóm，Điều hướng với các danh mục。</li>
+<li>Thiết kế lại trang cài đặt，Chia thành lượt tải xuống và hành vi、Viết siêu dữ liệu、Ngoại hình và hiển thị、Tên và loại tệp、Dữ liệu và sao lưu 5 nhóm，Điều hướng với các danh mục。</li>
 <li>Bảng tải xuống hàng loạt được chia thành“Cấu hình tham số”Và“điều khiển sứ mệnh”hai thẻ。</li>
 <li>Nút tải hàng loạt được đổi thành biểu tượng nổi bên cạnh，Vị trí theo nút chuyển đổi chế độ mở。</li>
 <li>Cập nhật phong cách tổng thể，Bao gồm cửa sổ bật lên、Bảng tải xuống、Thẻ lịch sử và điều khiển nổi。</li>
@@ -139,12 +204,12 @@
 <h3><strong>📅 2026.12.29.2</strong></h3>
 <h4>Tải xuống thu thập thông tin hàng loạt</h4>
 <ul>
-<li>Trang hỗ trợ thu thập dữ liệu hàng loạt và tải xuống hàng loạt</li>
+<li>Trang hỗ trợ thu thập thông tin hàng loạt và tải xuống hàng loạt</li>
 <li>Hiển thị bản xem trước bài đăng trong lịch sử tải xuống</li>
 </ul>
 <h4>phân tích hành vi、Bản ghi lỗi và cập nhật giao diện</h4>
 <ul>
-<li>Đã thêm bản đồ nhiệt vào trang thống kê、xu hướng hàng tháng、Phân bố loại và năm、Xếp hạng tỷ lệ sử dụng phòng và tính đầy đủ của dữ liệu</li>
+<li>Đã thêm bản đồ nhiệt vào trang thống kê、xu hướng hàng tháng、Loại và phân bố năm、Xếp hạng tỷ lệ sử dụng phòng và tính đầy đủ của dữ liệu</li>
 <li>Đã thêm phân tích hành vi：Đọc tác giả thường xuyên、Thời gian tải xuống、Tuần、loại và sự rõ ràng</li>
 <li>Tải xuống bản ghi văn bản rõ ràng <code>quality</code></li>
 <li>Ghi tải xuống không thành công <code>download_failed</code>，Hỗ trợ thử lại、Xóa và sao lưu</li>
@@ -255,7 +320,7 @@
 <h4>Sửa chữa</h4>
 <ul>
 <li>Nút tải xuống có thể được chèn vào dải điều khiển trình phát video、Vấn đề che nút phát</li>
-<li>Link nguồn video có thể bị nhầm với bài viết hiện tại trên trang chi tiết ID câu hỏi</li>
+<li>Link nguồn video có thể bị nhầm với bài viết hiện tại ở trang chi tiết ID câu hỏi</li>
 <li>Nút bài đăng chính trong trang chi tiết có thể lấy các bài viết được trích dẫn ID，Kết quả là không thể tải xuống phương tiện bài đăng chính.、Vấn đề với hộp lựa chọn không bật lên</li>
 <li>Những hình ảnh trong thẻ trích dẫn có thể dựa trên bài viết chính ID Sự cố khi thêm nút tải xuống</li>
 </ul>

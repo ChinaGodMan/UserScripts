@@ -64,17 +64,82 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">기록 업데이트</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 미디어 다운로드 변경 로그</strong></h1>
+<h3><strong>📅 2026.12.31.1</strong></h3>
+<h4>Added</h4>
+<ul>
+<li>
+<p><strong>스토리지 동시성 직렬화 (<code>withStore</code>)</strong>：소개하다 Web Locks（Firefox 제외하고）현지와 함께 Promise 대기줄，여러 탭 또는 동시 읽기 및 쓰기 기록 덮어쓰기 방지、메타데이터 및 백업 상태。</p>
+</li>
+<li>
+<p><strong>백업 및 복구 개선 사항 (<code>TMDBackup</code>)</strong>：</p>
+</li>
+<li>백업 파일 내보내기 및 다운로드 추가（<code>download</code>）정기적인 백업을 통한 알림（<code>remind</code>），지원하다 <code>backup_remind_days</code> 구성。</li>
+<li>
+<p>백업 가져오기 지원 <code>withStore</code> 직렬화된 쓰기，그리고 추가하세요 <code>zip_on_error</code> 확인하다。</p>
+</li>
+<li>
+<p><strong>일괄 다운로드 대기열 지속성 및 복구 (<code>TMDBatch</code>)</strong>：</p>
+</li>
+<li>대기열 지속성을 지원합니다. <code>batch_queue</code>、다중 탭 하트비트 감지（<code>tabId</code> / <code>otherTabBusy</code>）그리고 새로고침/페이지 잘라낸 후 복원 또는 병합/완료되지 않은 작업 폐기。</li>
+<li>일정 Toast 지원으로 업그레이드 HTML 리치 텍스트 표시，현재 다운로드 중 표시 <code>@screen</code> 미디어 번호가 있는 배지。</li>
+<li>
+<p>일괄 다운로드 <code>download</code> 지원하다 <code>tmdOnMeta</code> 반품 <code>media_count</code>，가동 중지 증가 <code>stopping</code> 힌트。</p>
+</li>
+<li>
+<p><strong>기록 및 통계 페이지 개선 (<code>TMD.downloader</code>)</strong>：</p>
+</li>
+<li>단일 수동 동기화 추가（<code>syncItem</code>）、동기화 로딩 표시기（<code>setBackfillLoading</code>）그리고 최고화질을 눌러주세요 <code>HEAD</code> 미디어 볼륨 추정（<code>estimateSize</code>）。</li>
+<li>새로운 무효화/체크 표시 청소 및 취소（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）및 필터 상태 <code>unavailable</code>。</li>
+<li>메인 스레드를 위한 공간을 마련하기 위해 통계 패널에 새 샤드를 추가하세요.（<code>ticket</code> 취소 메커니즘）、우주 점유 범위 표시、작가/게시물 공간 순위、인기 주제 태그 추출（<code>hotTags</code>）및 데이터 무결성 카드。</li>
+<li>기록 내보내기 지원 <code>pickMissing</code> 기존 필드를 덮어쓰지 않고 증분 완성。</li>
+<li><strong>구성 항목 확장</strong>：새로운 <code>zip_on_error</code>（기본 <code>'skip'</code>）그리고 <code>backup_remind_days</code>（기본 <code>30</code>）。</li>
+</ul>
+<h4>Changed</h4>
+<ul>
+<li><strong>텍스트 추출 및 정리</strong>：<code>getFullTextFromResult</code> 끝을 제거하다 <code>https://t.co/...</code> 짧은 사슬 <code>trimEnd()</code>。</li>
+<li><strong>초기화 과정</strong>：<code>TMD.init</code> 중간 접근 <code>TMDBackup.remind</code> 백업 알림。</li>
+<li><strong>Toast 고쳐 쓰다能力</strong>：<code>showToast</code> 반환 <code>update(value, isHtml)</code> 지원하다 HTML 更新。</li>
+<li><strong>장애기록 삭제 연동</strong>：<code>renderFailed</code> 실패 목록이 비어 있으면 왼쪽 하단에서 실패 횟수와 알림 상태를 동기적으로 재설정합니다.。</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li><strong>ZIP 패키징 오류 및 상태 플래그</strong>：지원하다 <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），파일이 누락된 경우 실수로 다운로드된 것으로 표시되지 않고 부분적인 실패로 표시됩니다.。</li>
+<li><strong>메타데이터 작성 및 기록 병합</strong>：<code>storageMeta</code> 정리 만료됨 <code>unavailable_at</code> / <code>backfilled_at</code> 잔여량 필드 포함，동시 쓰기 덮어쓰기 방지。</li>
+</ul>
+<hr />
+<h3><strong>📅 2026.12.30.3</strong></h3>
+<h4>새로운</h4>
+<ul>
+<li>전체 진행 상황은 진행 페이지 상단에 표시됩니다.、완료된 파일、다운로드된 크기 및 현재 속도。</li>
+<li>일괄 다운로드 중에는 현재 진행 상황과 남은 수량이 영구적으로 표시됩니다.，대량 패널을 다시 열려면 클릭하세요.。</li>
+<li>일괄 다운로드 플로팅 버튼은 위치 드래그 및 기억을 지원합니다.，기본적으로 개방형 모드 전환 버튼을 따르십시오.。</li>
+<li>스크립트 내부 구성 추가 float_button_style 그리고 batch_button_position。</li>
+</ul>
+<h4>개선하다</h4>
+<ul>
+<li>“다운로드 건너뛰기”확인 후，다운로드한 항목을 대량 목록에서 숨기기，수량에서 해당 숫자를 차감하고 건너뛰기 숫자를 표시합니다.。</li>
+<li>일괄 다운로드 시작 후 자동으로 패널 닫기，마지막에 성공 및 실패 횟수를 묻는 메시지 표시。</li>
+<li>두 개의 부동 버튼은 기본적으로 투명 스타일을 사용합니다.，유휴 상태일 때 원래의 반투명 스타일로 다시 변경할 수 있습니다.。</li>
+<li>showToast 지원 주민、내부 업데이트 및 클릭 작업。</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.30.2</strong></h3>
-<p>【새로운】
-- 다운로드 진행률에 다운로드된 크기가 표시됩니다./전체 크기 및 남은 시간。
-- 대체 대상 GM_download 직접 다운로드하는 경우，다운로드 진행률도 표시됩니다.。</p>
-<p>【개선하다】
-- 다운로드가 완료된 후 이 데이터로 메타데이터를 강제로 덮어씁니다.；검색되지 않은 null 값은 원래 내용을 유지합니다.。</p>
-<p>【수리하다】
-- 수리 진행이 새로 고쳐지면，대기 진행률 표시줄 애니메이션이 처음부터 계속 시작됩니다.。
-- 재다운로드 후에도 이전 크기가 남아있는 문제를 수정했습니다.、추정 사이즈、사용할 수 없는 태그 및 참조 태그。
-  - 참조 태그 정리:켜다“인용 출처 표시”시간，인용된 게시물을 다운로드하면 원본 게시물이 제공됩니다. A 레퍼런스 마크 쓰기、인용된 게시물을 제공하세요. B 전체 기록 작성；게시물 이후 실제로 자신의 미디어를 다운로드한 경우，그런 다음 참조 표시를 지웁니다.，다운로드 기록에 제대로 표시되도록 설정。
-  - 이런 경우는 거의 없습니다，게시물을 다시 수정하지 않는 이상</p>
+<h4>새로운</h4>
+<ul>
+<li>다운로드 진행률에 다운로드된 크기가 표시됩니다./전체 크기 및 남은 시간。</li>
+<li>대체 대상 GM_download 직접 다운로드하는 경우，다운로드 진행률도 표시됩니다.。</li>
+</ul>
+<h4>개선하다</h4>
+<ul>
+<li>다운로드가 완료된 후 이 데이터로 메타데이터를 강제로 덮어씁니다.；검색되지 않은 null 값은 원래 내용을 유지합니다.。</li>
+</ul>
+<h4>수리하다</h4>
+<ul>
+<li>수리 진행이 새로 고쳐지면，대기 진행률 표시줄 애니메이션이 처음부터 계속 시작됩니다.。</li>
+<li>재다운로드 후에도 이전 크기가 남아있는 문제를 수정했습니다.、추정 사이즈、사용할 수 없는 태그 및 참조 태그。</li>
+<li>참조 태그 정리:켜다“인용 출처 표시”시간，인용된 게시물을 다운로드하면 원본 게시물이 제공됩니다. A 레퍼런스 마크 쓰기、인용된 게시물을 제공하세요. B 전체 기록 작성；게시물 이후 실제로 자신의 미디어를 다운로드한 경우，그런 다음 참조 표시를 지웁니다.，다운로드 기록에 제대로 표시되도록 설정。</li>
+<li>이런 경우는 거의 없습니다，게시물을 다시 수정하지 않는 이상</li>
+</ul>
 <hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
 <h4>새로운</h4>
@@ -107,7 +172,7 @@
 <h4>개선하다</h4>
 <p><strong>인터페이스</strong></p>
 <ul>
-<li>설정 페이지 디자인 변경，다운로드와 액션으로 구분、메타데이터 쓰기、외관 및 디스플레이、파일 이름 및 유형、데이터 및 백업 5개 그룹，카테고리 탐색。</li>
+<li>설정 페이지 디자인 변경，다운로드와 행위로 구분、메타데이터 쓰기、외관 및 디스플레이、파일 이름 및 유형、데이터 및 백업 5개 그룹，카테고리 탐색。</li>
 <li>일괄 다운로드 패널은 다음과 같이 나뉩니다.“매개변수 구성”그리고“미션 컨트롤”카드 두 장。</li>
 <li>일괄 다운로드 버튼이 측면 플로팅 아이콘으로 변경되었습니다.，위치 팔로우 열기 모드 토글 버튼。</li>
 <li>전반적인 스타일 업데이트，팝업 포함、패널 다운로드、기록 카드 및 플로팅 컨트롤。</li>
@@ -255,11 +320,11 @@
 <h4>수리하다</h4>
 <ul>
 <li>다운로드 버튼을 비디오 플레이어 컨트롤 스트립에 삽입할 수 있습니다.、재생 버튼을 가리는 문제</li>
-<li>상세페이지에 영상 출처 링크가 현재 게시글로 착각될 수 있습니다 ID 질문</li>
+<li>상세페이지에서 영상 출처 링크가 현재 게시글로 착각될 수 있습니다. ID 질문</li>
 <li>세부정보 페이지의 기본 게시물 버튼을 사용하면 인용된 게시물을 가져올 수 있습니다. ID，이로 인해 메인 포스트 미디어를 다운로드할 수 없습니다.、선택창이 뜨지 않는 문제</li>
 <li>인용된 카드의 사진은 메인 게시물을 기반으로 할 수 있습니다. ID 다운로드 버튼 추가 문제</li>
 </ul>
-<h3>업그레이드 참고 사항</h3>
+<h3>업그레이드 참고사항</h3>
 <ul>
 <li>파일 일련 번호는 다음에서 시작됩니다. <code>0</code> 시작改为从 <code>1</code> 开始，새로 다운로드한 파일 이름이 이전 버전과 일치하지 않습니다.</li>
 <li>인용된 게시물에서만 다운로드한 원본 게시물은 자동으로 표시되지 않습니다.，다운로드하려면 다시 클릭해야 합니다.</li>
@@ -267,7 +332,7 @@
 <hr />
 <h3><strong>📅 2026.12.21.2</strong></h3>
 <h3>콘텐츠 수정</h3>
-<h3>1. 단일 파일 다운로드 시 파일명이 실패하여 랜덤해지는 문제를 수정하였습니다. UUID 질문（협회 #365）</h3>
+<h3>1. 단일 파일 다운로드 시 파일명이 실패하여 랜덤해지는 현상을 수정하였습니다. UUID 질문（협회 #365）</h3>
 <ul>
 <li><strong>이유</strong>：다중 파일 패키징 ZIP 아프리카에서 Firefox 브라우저에서 사용 <code>fetch</code> + 상동성 <code>Blob</code> + <code>&lt;a download&gt;</code> 다운로드，파일 이름은 항상 정상입니다；그리고 단일 파일（패키지된 여러 파일을 닫습니다.）직접 전화하다 <code>GM_download</code>，부분 그리스 몽키 다운로드 모드에서 / 브라우저 환경에서 쉽게 잃음 <code>name</code> 매개변수를 사용하고 내부로 돌아갑니다. <code>blob:</code> URL 무작위의 UUID（좋다 <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
 <li><strong>수리하다</strong>：아니요 Firefox 브라우저 아래，단일 파일을 사용하고 여러 파일을 패키지하지 말고 대신 ZIP 일관된 <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> 다운로드 방법；좋다 <code>fetch</code> 예외는 자동으로 다음으로 대체됩니다. <code>GM_download</code>（Firefox 원본을 유지하세요 <code>GM_download</code> 논리），동시에, <code>URL.revokeObjectURL</code> 출시 지연이 다음으로 연장되었습니다. 60s 대용량 파일 다운로드 시 중단 방지。</li>
@@ -285,7 +350,7 @@
 <li><strong>파일명은 와 같습니다 ZIP 명명 최적화</strong>：</li>
 <li>호환 가능 X 새 버전 <code>user_results.result.core</code> 사용자 이름 필드는 다음과 같습니다. <code>note_tweet</code> 긴 트윗 텍스트，다시 채우다 <code>&lt;</code> <code>&gt;</code> 및 제어 문자 필터링。</li>
 <li>여러 파일 ZIP 첫 번째 파일의 이름을 제거하십시오. <code>-0.jpg</code> 중복 접미사（다음과 같은 유형 <code>..._photo.zip</code>，혼합 매체 <code>..._media.zip</code>）。</li>
-<li>매우 긴 파일 이름의 경우 UTF-8 바이트 수준의 안전한 자르기（한계 240 바이트 이내、자르지 않음 Emoji 에이전트 쌍、압축 우선순위 <code>{full-text}</code> 접미사를 유지합니다. <code>status-id</code>），또한 파일 이름이 다음으로 끝나지 않도록 하십시오. <code>.</code> 숨겨진 파일로 시작。</li>
+<li>매우 긴 파일 이름의 경우 UTF-8 바이트 수준의 안전한 자르기（한계 240 바이트 이내、자르지 마세요 Emoji 에이전트 쌍、압축 우선순위 <code>{full-text}</code> 접미사를 유지합니다. <code>status-id</code>），또한 파일 이름이 다음으로 끝나지 않도록 하십시오. <code>.</code> 숨겨진 파일로 시작。</li>
 </ul>
 <h2>확인 상태</h2>
 <ul>

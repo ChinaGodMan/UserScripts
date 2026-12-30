@@ -64,17 +64,82 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter media download Change log</strong></h1>
+<h3><strong>📅 2026.12.31.1</strong></h3>
+<h4>Added</h4>
+<ul>
+<li>
+<p><strong>storage concurrency serialization (<code>withStore</code>)</strong>：introduce Web Locks（Firefox except）with local Promise queue，Prevent multiple tabs or concurrent reading and writing from overwriting history、Metadata and backup status。</p>
+</li>
+<li>
+<p><strong>Backup and recovery enhancements (<code>TMDBackup</code>)</strong>：</p>
+</li>
+<li>Added backup file export and download（<code>download</code>）Reminders with regular backups（<code>remind</code>），support <code>backup_remind_days</code> Configuration。</li>
+<li>
+<p>Backup import support <code>withStore</code> serialized write，and add <code>zip_on_error</code> check。</p>
+</li>
+<li>
+<p><strong>Batch download queue persistence and recovery (<code>TMDBatch</code>)</strong>：</p>
+</li>
+<li>Support queue persistence to <code>batch_queue</code>、Multi-tab heartbeat detection（<code>tabId</code> / <code>otherTabBusy</code>）and refresh/Restore or merge after page cut/Discard unfinished tasks。</li>
+<li>schedule Toast Upgrade to support HTML Rich text display，Show currently downloading <code>@screen</code> Badge with media number。</li>
+<li>
+<p>Batch download <code>download</code> support <code>tmdOnMeta</code> return <code>media_count</code>，stop operation increase <code>stopping</code> hint。</p>
+</li>
+<li>
+<p><strong>History and statistics page enhancements (<code>TMD.downloader</code>)</strong>：</p>
+</li>
+<li>Added single manual synchronization（<code>syncItem</code>）、Sync loading indicator（<code>setBackfillLoading</code>）and click the highest quality <code>HEAD</code> Estimate media volume（<code>estimateSize</code>）。</li>
+<li>New invalidation/Cleaning and canceling checked marks（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）and filter status <code>unavailable</code>。</li>
+<li>Add new shards to the statistics panel to make way for the main thread（<code>ticket</code> Cancellation mechanism）、Space occupation coverage display、author/Post space ranking、Popular topic tag extraction（<code>hotTags</code>）and data integrity cards。</li>
+<li>History export support <code>pickMissing</code> Incremental completion without overwriting existing fields。</li>
+<li><strong>Configuration item extension</strong>：New <code>zip_on_error</code>（default <code>'skip'</code>）and <code>backup_remind_days</code>（default <code>30</code>）。</li>
+</ul>
+<h4>Changed</h4>
+<ul>
+<li><strong>Text extraction and cleaning</strong>：<code>getFullTextFromResult</code> remove end <code>https://t.co/...</code> short chain <code>trimEnd()</code>。</li>
+<li><strong>Initialization process</strong>：<code>TMD.init</code> middle access <code>TMDBackup.remind</code> Backup reminder。</li>
+<li><strong>Toast renew能力</strong>：<code>showToast</code> returned <code>update(value, isHtml)</code> support HTML 更新。</li>
+<li><strong>Failure record clearing linkage</strong>：<code>renderFailed</code> Synchronously reset the failure count and notifier status in the lower left corner when the failure list is empty.。</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li><strong>ZIP Packaging errors and status flags</strong>：support <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），When a file is missing, it is marked as a partial failure rather than mistakenly marked as downloaded.。</li>
+<li><strong>Metadata writing and history merging</strong>：<code>storageMeta</code> Clean up expired <code>unavailable_at</code> / <code>backfilled_at</code> with the residual volume field，Avoid concurrent write overwrites。</li>
+</ul>
+<hr />
+<h3><strong>📅 2026.12.30.3</strong></h3>
+<h4>New</h4>
+<ul>
+<li>The total progress is displayed at the top of the progress page、Completed files、Downloaded size and current speed。</li>
+<li>During batch downloading, the current progress and remaining quantity are permanently displayed.，Click to reopen the bulk panel。</li>
+<li>The batch download floating button supports dragging and remembering the location，Follow the open mode switch button by default。</li>
+<li>Added script internal configuration float_button_style and batch_button_position。</li>
+</ul>
+<h4>improve</h4>
+<ul>
+<li>“Skip downloaded”After checking，Hide downloaded items from bulk list，Deduct the number from the quantity and display the skip number。</li>
+<li>Automatically close the panel after starting batch downloading，Prompt the number of successes and failures at the end。</li>
+<li>The two floating buttons use transparent style by default，Can be changed back to the original semi-transparent style when idle。</li>
+<li>showToast Support resident、In-place updates and click operations。</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.30.2</strong></h3>
-<p>【New】
-- The download progress shows the downloaded size/Total size and remaining time。
-- Fallback to GM_download When downloading directly，Also shows download progress。</p>
-<p>【improve】
-- After the download is completed, the metadata is forcibly overwritten with this data.；Unretrieved null values ​​retain the original content.。</p>
-<p>【repair】
-- When the repair progress is refreshed，The waiting progress bar animation keeps starting from the beginning。
-- Fixed the issue where the old size still remains after re-downloading、Estimate size、Unavailable and reference tags。
-  - Clean up reference tags:turn on“Mark citation sources”hour，Downloading the quoted post will give you the original post A Write reference mark、Give the cited post B Write complete record；If the own media is actually downloaded after a post，then clear its reference mark，Make it show up properly in download history。
-  - This is rarely the case，Unless the post is re-edited</p>
+<h4>New</h4>
+<ul>
+<li>The download progress shows the downloaded size/Total size and remaining time。</li>
+<li>Fallback to GM_download When downloading directly，Also shows download progress。</li>
+</ul>
+<h4>improve</h4>
+<ul>
+<li>After the download is completed, the metadata is forcibly overwritten with this data.；Unretrieved null values ​​retain the original content.。</li>
+</ul>
+<h4>repair</h4>
+<ul>
+<li>When the repair progress is refreshed，The waiting progress bar animation keeps starting from the beginning。</li>
+<li>Fixed the issue where the old size still remains after re-downloading、Estimate size、Unavailable and reference tags。</li>
+<li>Clean up reference tags:turn on“Mark citation sources”hour，Downloading the quoted post will give you the original post A Write reference mark、Give the cited post B Write complete record；If the own media is actually downloaded after a post，then clear its reference mark，Make it show up properly in download history。</li>
+<li>This is rarely the case，Unless the post is re-edited</li>
+</ul>
 <hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
 <h4>New</h4>
@@ -107,7 +172,7 @@
 <h4>improve</h4>
 <p><strong>interface</strong></p>
 <ul>
-<li>Settings page redesign，Divided into downloads and actions、Metadata writing、Appearance and display、File name and type、Data and backup five groups，Navigation with categories。</li>
+<li>Settings page redesign，Divided into downloads and behaviors、Metadata writing、Appearance and display、File name and type、Data and backup five groups，Navigation with categories。</li>
 <li>The batch download panel is divided into“Parameter configuration”and“mission control”two cards。</li>
 <li>The batch download button is changed to a side floating icon，Location follow opening mode toggle button。</li>
 <li>Overall style update，Includes pop-ups、Download panel、History cards and floating controls。</li>
@@ -255,7 +320,7 @@
 <h4>repair</h4>
 <ul>
 <li>Download button may be inserted into video player control strip、Problem covering play button</li>
-<li>The video source link may be mistaken for the current post on the details page ID question</li>
+<li>The video source link may be mistaken for the current post in the details page ID question</li>
 <li>The main post button in the details page may fetch quoted posts ID，As a result, the main post media cannot be downloaded.、Problem with selection box not popping up</li>
 <li>The pictures in the quoted card may be based on the main post ID Problem adding download button</li>
 </ul>

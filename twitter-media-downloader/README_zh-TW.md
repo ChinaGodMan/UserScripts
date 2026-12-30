@@ -64,24 +64,89 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新記錄</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒體下載 更新日誌</strong></h1>
+<h3><strong>📅 2026.12.31.1</strong></h3>
+<h4>Added</h4>
+<ul>
+<li>
+<p><strong>儲存並發串行化 (<code>withStore</code>)</strong>：引入 Web Locks（Firefox 除外）與本地 Promise 佇列，防止多標籤頁或並發讀寫覆蓋歷史、元資料與備份狀態。</p>
+</li>
+<li>
+<p><strong>備份與恢復增強 (<code>TMDBackup</code>)</strong>：</p>
+</li>
+<li>新增備份檔案匯出下載（<code>download</code>）與定期備份提醒（<code>remind</code>），支援 <code>backup_remind_days</code> 配置。</li>
+<li>
+<p>備份導入支持 <code>withStore</code> 串行化写入，並新增 <code>zip_on_error</code> 校驗。</p>
+</li>
+<li>
+<p><strong>批次下載隊列持久化與恢復 (<code>TMDBatch</code>)</strong>：</p>
+</li>
+<li>支援隊列持久化到 <code>batch_queue</code>、多標籤頁心跳檢測（<code>tabId</code> / <code>otherTabBusy</code>）及重新整理/切頁後恢復或合併/丟棄未完成任務。</li>
+<li>進度 Toast 升級為支援 HTML 富文本展示，顯示目前下載中的 <code>@screen</code> 與媒體數量徽章。</li>
+<li>
+<p>大量下載 <code>download</code> 支援 <code>tmdOnMeta</code> 回報 <code>media_count</code>，停止操作增加 <code>stopping</code> 提示。</p>
+</li>
+<li>
+<p><strong>歷史記錄與統計頁增強 (<code>TMD.downloader</code>)</strong>：</p>
+</li>
+<li>新增單一手動同步（<code>syncItem</code>）、同步載入指示器（<code>setBackfillLoading</code>）及按最高畫質 <code>HEAD</code> 估算媒體體積（<code>estimateSize</code>）。</li>
+<li>新增失效/已查標記清理與取消（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）及篩選狀態 <code>unavailable</code>。</li>
+<li>統計面板新增分片讓出主線程（<code>ticket</code> 取消機制）、空間佔用覆蓋率展示、作者/貼文空間排行、熱門話題標籤擷取（<code>hotTags</code>）及數據完整度卡片。</li>
+<li>歷史導出支持 <code>pickMissing</code> 增量補全且不覆蓋已有字段。</li>
+<li><strong>配置項擴充</strong>：新增 <code>zip_on_error</code>（預設 <code>'skip'</code>）與 <code>backup_remind_days</code>（預設 <code>30</code>）。</li>
+</ul>
+<h4>Changed</h4>
+<ul>
+<li><strong>正文擷取與清理</strong>：<code>getFullTextFromResult</code> 移除末尾 <code>https://t.co/...</code> 短链并 <code>trimEnd()</code>。</li>
+<li><strong>初始化流程</strong>：<code>TMD.init</code> 中接 <code>TMDBackup.remind</code> 備份提醒。</li>
+<li><strong>Toast 更新能力</strong>：<code>showToast</code> 返回的 <code>update(value, isHtml)</code> 支援 HTML 更新。</li>
+<li><strong>失敗記錄清空連動</strong>：<code>renderFailed</code> 在失敗清單為空時同步重置左下角失敗計數與通知器狀態。</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li><strong>ZIP 打包容錯與狀態標記</strong>：支援 <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），缺少檔案時標記為部分失敗而不誤標為已下載。</li>
+<li><strong>元資料寫入與歷史合併</strong>：<code>storageMeta</code> 清理過期的 <code>unavailable_at</code> / <code>backfilled_at</code> 與殘留體積字段，避免並發寫入覆蓋。</li>
+</ul>
+<hr />
+<h3><strong>📅 2026.12.30.3</strong></h3>
+<h4>新增</h4>
+<ul>
+<li>進度頁頂部顯示總進度、完成文件數、已下載大小和目前速度。</li>
+<li>批量下载时常驻显示当前进度和剩余数量，點擊可重新開啟批次面板。</li>
+<li>批次下載懸浮按鈕支援拖曳並記住位置，預設跟隨開啟方式切換按鈕。</li>
+<li>新增腳本內部配置 float_button_style 和 batch_button_position。</li>
+</ul>
+<h4>改進</h4>
+<ul>
+<li>“跳過已下載”勾選後，從批次清單隱藏已下載項，數量中扣除並顯示跳過數。</li>
+<li>開始批量下載後自動收起面板，結束時提示成功和失敗數量。</li>
+<li>兩個懸浮按鈕預設使用透明樣式，可改回閒置後半透明的原樣式。</li>
+<li>showToast 支援常駐、原地更新點擊操作。</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.30.2</strong></h3>
-<p>【新增】
-- 下載進度顯示已下載大小/總大小和剩餘時間。
-- 回退到 GM_download 直接下載時，同樣顯示下載進度。</p>
-<p>【改進】
-- 下載完成後用本次數據強制覆蓋元數據；未取到的空值保留原內容。</p>
-<p>【修復】
-- 修復進度刷新時，等待中的進度條動畫不斷從頭開始。
-- 修復重新下載後仍殘留舊的大小、估算大小、不可用和引用標記。
-  - 清理引用標記:開啟“標記引用來源”時，下載引用帖會給原帖 A 寫入引用標記、給被引帖 B 寫入完整記錄；若某帖後自身媒體實際下載，則清除其引用標記，使它正常顯示在下載歷史中。
-  - 此情況很少，除非帖子重新編輯</p>
+<h4>新增</h4>
+<ul>
+<li>下載進度顯示已下載大小/總大小和剩餘時間。</li>
+<li>回退到 GM_download 直接下載時，同樣顯示下載進度。</li>
+</ul>
+<h4>改進</h4>
+<ul>
+<li>下載完成後用本次數據強制覆蓋元數據；未取到的空值保留原內容。</li>
+</ul>
+<h4>修復</h4>
+<ul>
+<li>修復進度刷新時，等待中的進度條動畫不斷從頭開始。</li>
+<li>修復重新下載後仍殘留舊的大小、估算大小、不可用和引用標記。</li>
+<li>清理引用標記:開啟“標記引用來源”時，下載引用帖會給原帖 A 寫入引用標記、給被引帖 B 寫入完整記錄；若某帖後自身媒體實際下載，則清除其引用標記，使它正常顯示在下載歷史中。</li>
+<li>此情況很少，除非帖子重新編輯</li>
+</ul>
 <hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
 <h4>新增</h4>
 <p><strong>匯出</strong></p>
 <ul>
 <li>下載歷史的“匯出 CSV”升級為“匯出數據”，支援 TXT、JSON、Markdown、CSV。</li>
-<li>面板導出：有勾選時只匯出勾選的紀錄，沒勾選時匯出目前篩選結果。</li>
+<li>面板導出：有勾選時只匯出勾選的記錄，沒勾選時匯出目前篩選結果。</li>
 <li>油猴菜單匯出：固定匯出全部記錄，格式從僅 Markdown 擴展為四種。</li>
 <li>新增設定“導出格式”：詳細（預設）或簡潔（原格式）。</li>
 <li>詳細格式包含作者、曾用名、正文、時間、媒體數量與大小、清晰度、可用狀態、縮圖和頭像連結等；沒有值的欄位不寫出。</li>
@@ -92,7 +157,7 @@
 <ul>
 <li>每筆記錄新增同步按鈕（↻），可單獨補全訊息。</li>
 <li>補查中的記錄顯示載入動畫。</li>
-<li>自動補全範圍擴大：有縮圖但缺作者、時間、頭像、媒體數或大小等資訊的記錄也會補全，每條成功請求一次後不再重複。</li>
+<li>自动补全范围扩大：有缩略图但缺作者、時間、頭像、媒體數或大小等資訊的記錄也會補全，每條成功請求一次後不再重複。</li>
 <li>有下載記錄的條目也能補全缺失的作者、正文等字段。</li>
 <li>統計頁“待補全”數量以新條件計算。</li>
 </ul>
@@ -110,7 +175,7 @@
 <li>設定頁重新設計，分為下載與行為、元資料寫入、外觀與顯示、檔案名稱與類型、資料與備份五組，帶分類導航。</li>
 <li>批量下載面板分為“參數配置”和“任務控制”兩張卡片。</li>
 <li>批量下載按鈕改為側邊懸浮圖標，位置跟隨開啟方式切換按鈕。</li>
-<li>整體樣式更新，包括彈跳窗、下載面板、歷史記錄卡片和懸浮控件。</li>
+<li>整體樣式更新，包括彈跳窗、下载面板、歷史記錄卡片和懸浮控件。</li>
 </ul>
 <p><strong>歷史與統計</strong></p>
 <ul>
@@ -121,7 +186,7 @@
 </ul>
 <p><strong>媒體頁</strong></p>
 <ul>
-<li>圖片和影片上的下載按鈕改為透明背景，以圖示陰影保證清晰度。</li>
+<li>图片和视频上的下载按钮改为透明背景，以圖示陰影保證清晰度。</li>
 <li>跳轉按鈕懸停時不再顯示藍色背景。</li>
 <li>搜尋媒體頁的使用者名稱標籤縮小。</li>
 </ul>
@@ -145,7 +210,7 @@
 <h4>行為分析、失敗記錄與介面更新</h4>
 <ul>
 <li>統計頁新增熱力圖、每月趨勢、類型與年份分佈、佔用排行和資料完整度</li>
-<li>新增行為分析：常看作者、下載時段、星期、類型和清晰度</li>
+<li>新增行為分析：常看作者、下载时段、星期、類型和清晰度</li>
 <li>下載記錄寫入清晰度 <code>quality</code></li>
 <li>失敗下載寫入 <code>download_failed</code>，支援重試、刪除和備份</li>
 <li>下載面板改為貼近 X 的樣式，適配手機全螢幕</li>
@@ -170,7 +235,7 @@
 <ul>
 <li>用自繪進度條取代原生 <code>progress</code>，區分下載中、完成和失敗狀態</li>
 <li>下載歷史滾動到底部時自動加載，移除"加載更多"按鈕</li>
-<li>下載失敗時透過 <code>showToast</code> 顯示錯誤訊息（轉義後輸出）</li>
+<li>下载失败时通过 <code>showToast</code> 显示错误信息（轉義後輸出）</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.29.1</strong></h3>
@@ -225,7 +290,7 @@
 <li><code>{file-type}</code> 的顯示名稱可自訂（如 <code>photo</code> → <code>img</code>）</li>
 <li>貼文只有一個媒體時，<code>{index}</code> 及其分隔符號自動省略</li>
 <li>底線時間格式為 <code>20230109_184238</code></li>
-<li>本地時間預設追加 <code>L</code>，可在設定中關閉</li>
+<li>本地時間預設追加 <code>L</code>，可在设置中关闭</li>
 <li><code>{full-text}</code> 自動過濾 <code>@使用者名稱</code></li>
 <li>設定介面即時預覽檔名</li>
 </ul>
@@ -261,8 +326,8 @@
 </ul>
 <h3>升級注意</h3>
 <ul>
-<li>文件序號從 <code>0</code> 開始改为从 <code>1</code> 开始，新下載的檔案名稱與舊版不一致</li>
-<li>先前只下載過引用貼文的原帖不會自動補標記，需再點一次下載</li>
+<li>文件序号从 <code>0</code> 開始改为从 <code>1</code> 开始，新下載的檔案名稱與舊版不一致</li>
+<li>此前只下载过引用帖的原帖不会自动补标记，需再點一次下載</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.21.2</strong></h3>
@@ -284,14 +349,14 @@
 <li>修復 <code>TODO.md</code> 中記錄的進度條失敗計數問題（ZIP 拉取失敗補上 <code>thread--</code>，等待數改為 <code>Math.max(0, tasks.length - thread)</code>，不再出現負數）。</li>
 <li><strong>檔案名稱與 ZIP 命名優化</strong>：</li>
 <li>相容 X 新版 <code>user_results.result.core</code> 用戶名字段與 <code>note_tweet</code> 長推文正文，補充 <code>&lt;</code> <code>&gt;</code> 及控製字元過濾。</li>
-<li>多文件 ZIP 命名去除首個檔案的 <code>-0.jpg</code> 冗餘後綴（同類型如 <code>..._photo.zip</code>，混合媒體為 <code>..._media.zip</code>）。</li>
+<li>多文件 ZIP 命名去除首個檔案的 <code>-0.jpg</code> 冗余后缀（同类型如 <code>..._photo.zip</code>，混合媒體為 <code>..._media.zip</code>）。</li>
 <li>對超長檔名做 UTF-8 位元組級安全截斷（限制 240 位元組內、不截斷 Emoji 代理對、優先壓縮 <code>{full-text}</code> 並保留後綴與 <code>status-id</code>），同時防止檔案名稱以 <code>.</code> 開頭變成隱藏文件。</li>
 </ul>
 <h2>驗證情況</h2>
 <ul>
 <li>已在 X 頁面實測單視頻/單圖/多文件 ZIP 下載，檔案名稱均恢復正常。</li>
 <li>已通過倉庫 <code>npm run lint</code>（ESLint）及末期換行符檢查。</li>
-<li>已通過單一文件、引用推文、卡片推文、<code>429</code> 例外恢復、混合 ZIP 命名、長中文截斷與 Markdown 歷史匯出模擬測試。</li>
+<li>已通过单文件、引用推文、卡片推文、<code>429</code> 例外恢復、混合 ZIP 命名、長中文截斷與 Markdown 歷史匯出模擬測試。</li>
 </ul>
 <hr />
 <h2><strong>📅 2026.11.30.1</strong></h2>
