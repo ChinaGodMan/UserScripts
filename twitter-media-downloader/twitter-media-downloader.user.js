@@ -247,7 +247,7 @@
 // @grant              GM_download
 // @match              https://x.com/*
 // @match              https://twitter.com/*
-// @version            2026.12.29.2
+// @version            2026.12.30.1
 // @require            https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js
 // @require            https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js
 // @downloadURL        https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
@@ -285,7 +285,7 @@ const DEFAULT_CONFIG = Object.freeze({
     quote_target: 'ask', // ask / original / quoted / all
     batch_size: 2, // 批量下载同时下载的帖子数
     batch_delay: 5, // 每组下载完后等待的秒数
-    use_first_screen_name: false, // true = 下载时文件名使用最早记录的用户名 (不在设置界面显示)
+    use_first_screen_name: false, // true = 下载时文件名使用最早记录的用户名
     date_format: 'yy-M-dd', // 界面时间格式: yyyy yy M MM d dd H HH h hh m mm s ss a
     theme: 'light', // system / dark / light
     write_time_photo: false,
@@ -296,7 +296,16 @@ const DEFAULT_CONFIG = Object.freeze({
     file_type_names: {}, // 例如 { photo: 'img', video: 'mov', gif: 'dt', media: 'mix' }
     x_plus_open_mode: false, // true = 新窗口打开
     toggle_position: { side: 'right', y: 0.5 },
-    show_batch_button: false //在页面强制显示批量下载按钮 仅自用
+    show_batch_button: true, //在页面强制显示批量下载按钮
+    show_jump_post: true, // 媒体页显示跳转贴文按钮
+    show_jump_media: true, // 搜索媒体页显示跳转媒体页按钮
+    show_open_mode_toggle: true, // 媒体页显示快捷切换网页打开方式悬浮按钮
+    mobile_picker_position: 'bottom', // 移动端选择弹窗位置: bottom / center
+    export_style: 'detailed', // detailed = 完整字段 / simple = 原简洁格式
+    export_backfill: true, // 导出前通过接口补查缺失信息
+    show_user_tag: true, // 搜索媒体页缩略图上显示用户名
+    backfill_window: 15, // 下载历史自动补全:时间窗口(分钟)
+    backfill_limit: 100 // 下载历史自动补全:窗口内最多请求条数
 })
 const getConfig = (key) => {
     let fallback = DEFAULT_CONFIG[key]
@@ -357,20 +366,23 @@ const TMDNav = (function () {
         toggle.style.left = pos.side === 'left' ? '0' : 'auto'
         toggle.style.right = pos.side === 'left' ? 'auto' : '0'
         toggle.dataset.side = pos.side
+        TMDBatch.placeButton?.(pos)
     }
     const setNewTab = (value) => {
         GM_setValue(KEY, value)
         render()
     }
-    // 只在用户媒体页和搜索的媒体页显示
+    // 只在用户媒体页和搜索的媒体页显示（并受设置项控制）
     const update = () => {
         if (!toggle) return
         const path = location.pathname
-        const show = /^\/[^/]+\/media\/?$/.test(path) || (path.startsWith('/search') && new URLSearchParams(location.search).get('f') === 'media')
+        const show = getConfig('show_open_mode_toggle') && (/^\/[^/]+\/media\/?$/.test(path) || (path.startsWith('/search') && new URLSearchParams(location.search).get('f') === 'media'))
         const display = show ? 'flex' : 'none'
-        if (toggle.style.display === display) return
-        toggle.style.display = display
-        if (show) wake()
+        if (toggle.style.display !== display) {
+            toggle.style.display = display
+            if (show) wake()
+        }
+        place(getConfig('toggle_position'))
     }
     const spaNavigate = (url) => {
         try {
@@ -592,6 +604,7 @@ const TMDBackup = (function () {
         filename: v => typeof v === 'string',
         max_concurrency: v => Number.isInteger(Number(v)) && v >= 1 && v <= 10,
         media_quality: v => ['ask', 'orig', 'medium', 'low'].includes(v),
+        mobile_picker_position: v => ['bottom', 'center'].includes(v),
         quote_target: v => ['ask', 'original', 'quoted', 'all'].includes(v),
         theme: v => ['system', 'dark', 'light'].includes(v),
         batch_size: v => Number.isInteger(v) && v >= 1 && v <= 10,
@@ -604,9 +617,12 @@ const TMDBackup = (function () {
         user_screen_names: v => isObject(v) && Object.values(v).every(Array.isArray),
         download_failed: isObject
     }
-    for (const key of ['save_history', 'mark_quote_source', 'show_sensitive', 'enable_packaging', 'write_metadata', 'write_time_photo', 'write_time_video', 'write_info_photo', 'write_info_video', 'append_local_suffix', 'x_plus_open_mode', 'use_first_screen_name']) {
+    for (const key of ['save_history', 'mark_quote_source', 'show_sensitive', 'enable_packaging', 'write_metadata', 'write_time_photo', 'write_time_video', 'write_info_photo', 'write_info_video', 'append_local_suffix', 'x_plus_open_mode', 'use_first_screen_name', 'export_backfill', 'show_user_tag']) {
         KEYS[key] = v => typeof v === 'boolean'
     }
+    KEYS.backfill_window = v => Number.isInteger(v) && v >= 1 && v <= 1440
+    KEYS.backfill_limit = v => Number.isInteger(v) && v >= 1 && v <= 500
+    KEYS.export_style = v => v === 'detailed' || v === 'simple'
     const exportData = async () => {
         const data = {}
         for (const key of Object.keys(KEYS)) {
@@ -946,7 +962,10 @@ const TMDBatch = (function () {
         overlay = el(document.body, 'div', 'tmd-overlay')
         const sheet = el(overlay, 'div', 'tmd-sheet tmd-panel')
         el(sheet, 'h3', '', lang.ui.batch)
-        const bar = el(sheet, 'div', 'tmd-line')
+        const batchGrid = el(sheet, 'div', 'tmd-batch-grid')
+        const configCard = el(batchGrid, 'div', 'tmd-batch-card')
+        el(configCard, 'h4', '', lang.ui.configTitle)
+        const bar = el(configCard, 'div', 'tmd-line')
         const config = (key, fallback) => getConfig(key) === 'ask' ? fallback : getConfig(key)
         options.quality = config('media_quality', 'orig')
         options.quote_target = config('quote_target', 'original')
@@ -998,7 +1017,9 @@ const TMDBatch = (function () {
             remember = value
             save()
         })
-        const tools = el(sheet, 'div', 'tmd-line')
+        const ctrlCard = el(batchGrid, 'div', 'tmd-batch-card')
+        el(ctrlCard, 'h4', '', lang.ui.controlTitle)
+        const tools = el(ctrlCard, 'div', 'tmd-line')
         const action = (name, text, run) => {
             const node = el(tools, 'button', 'tmd-chip', text)
             node.dataset.act = name
@@ -1043,10 +1064,32 @@ const TMDBatch = (function () {
             lang = value
             window.addEventListener('popstate', checkUrl)
             setInterval(checkUrl, 1000)
-            if (getConfig('show_batch_button')) {
-              button = el(document.body, 'button', 'tmd-batch', lang.ui.batch)
-              button.onclick = open
+            const placeBatch = (pos = getConfig('toggle_position')) => {
+                if (!button) return
+                const side = pos?.side === 'left' ? 'left' : 'right'
+                const y = Math.min(0.92, Math.max(0.08, pos?.y ?? 0.5))
+                button.style.top = `calc(${y * 100}% + 48px)`
+                button.style.left = side === 'left' ? '0' : 'auto'
+                button.style.right = side === 'left' ? 'auto' : '0'
+                button.dataset.side = side
             }
+            const syncBatch = () => {
+                const show = getConfig('show_batch_button')
+                if (show && !button) {
+                    button = el(document.body, 'button', 'tmd-batch tmd-toggle-like')
+                    button.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>'
+                    button.title = lang.ui.batch
+                    button.setAttribute('aria-label', lang.ui.batch)
+                    button.onclick = open
+                }
+                if (button) {
+                    button.style.display = show ? 'flex' : 'none'
+                    if (show) placeBatch()
+                }
+            }
+            TMDBatch.syncButton = syncBatch
+            TMDBatch.placeButton = placeBatch
+            syncBatch()
         }
     }
 })()
@@ -1148,88 +1191,17 @@ const TMD = (function () {
         isDownloaded: (id) => history.includes(id),
         exportHistory: async function () {
             try {
-                const hist = await GM_getValue('download_history', [])
-                if (!hist || !Array.isArray(hist) || hist.length === 0) {
-                    return
-                }
-                let metaCache = await GM_getValue('download_history_meta', {})
-                if (!metaCache || typeof metaCache !== 'object' || Array.isArray(metaCache)) metaCache = {}
-                let cacheUpdated = false
-                const results = new Array(hist.length)
-                const missingIndices = []
-                for (let i = 0; i < hist.length; i++) {
-                    const id = hist[i]
-                    if (metaCache[id]?.quote_only) {
-                        results[i] = ''
-                    } else if (metaCache[id]?.screen_name) {
-                        results[i] = this.formatMarkdownEntry(id, metaCache[id])
-                    } else {
-                        missingIndices.push(i)
-                    }
-                }
-                // 对没有本地缓存的旧记录限制并发拉取，避免触发 X API 429 限流，单条失败不影响整体导出
-                const concurrency = 3
-                let cursor = 0
-                const worker = async () => {
-                    while (cursor < missingIndices.length) {
-                        const idx = missingIndices[cursor++]
-                        const id = hist[idx]
-                        try {
-                            const meta = await this.fetchTweetMeta(id)
-                            metaCache[id] = meta
-                            cacheUpdated = true
-                            results[idx] = this.formatMarkdownEntry(id, meta)
-                        } catch (err) {
-                            console.warn(`[TMD] Failed to fetch history tweet ${id}:`, err)
-                            results[idx] = `[Tweet] - ${id} (https://x.com/i/web/status/${id})\n`
-                        }
-                        if (cursor < missingIndices.length) {
-                            await new Promise(r => setTimeout(r, 150))
-                        }
-                    }
-                }
-                if (missingIndices.length > 0) {
-                    await Promise.all(Array.from({ length: Math.min(concurrency, missingIndices.length) }, worker))
-                }
-                if (cacheUpdated) {
-                    await GM_setValue('download_history_meta', metaCache)
-                }
-                const markdownContent = '# Twitter/X Media Downloader history\n\n' + results.filter(Boolean).join('\n')
-                const blob = new Blob([markdownContent], { type: 'text/markdown;charset=utf-8' })
-                const url = URL.createObjectURL(blob)
-                const link = document.createElement('a')
-                link.href = url
-                link.download = `twitter_download_history_(${results.filter(Boolean).length}).md`
-                link.style.display = 'none'
-                document.body.appendChild(link)
-                link.click()
-                setTimeout(() => {
-                    if (link.parentNode) document.body.removeChild(link)
-                }, 100)
-                setTimeout(() => URL.revokeObjectURL(url), 60000)
+                // 菜单导出始终是全部记录,不受面板勾选和筛选影响
+                await this.downloader.exportAll()
             } catch (error) {
-                console.error('An error occurred while exporting Markdown history:', error)
+                console.error('[TMD] Export history failed:', error)
                 alert(lang.ui.exportError)
-            }
-        },
-        fetchTweetMeta: async function (tweet_id) {
-            let json = await this.fetchJson(tweet_id)
-            let user = getUserFromResult(json)
-            return {
-                user_name: user.name,
-                screen_name: user.screen_name,
-                full_text: getFullTextFromResult(json)
             }
         },
         formatMarkdownEntry: function (tweet_id, meta) {
             let user_name = sanitizeText(meta.user_name, true)
             let full_text = sanitizeText(meta.full_text, false)
             return `[${user_name} (@${meta.screen_name || ''})](https://x.com/i/web/status/${tweet_id})\n>  ${full_text}\n`
-        },
-        generateMarkdown: async function (tweet_id, fetch = true) {
-            if (!fetch) return `[Tweet] - ${tweet_id} (https://x.com/i/web/status/${tweet_id})`
-            const meta = await this.fetchTweetMeta(tweet_id)
-            return this.formatMarkdownEntry(tweet_id, meta)
         },
         detect: function (node) {
             if (node.nodeType !== 1) return
@@ -1397,10 +1369,12 @@ const TMD = (function () {
                 }
                 li.appendChild(button)
             }
-            addButton(TMDIcons.post, lang.ui.openPost, '4px', `${location.origin}/${userId}/status/${status_id}`)
+            const showPost = getConfig('show_jump_post')
+            if (showPost) addButton(TMDIcons.post, lang.ui.openPost, '4px', `${location.origin}/${userId}/status/${status_id}`)
             // 个人媒体页只显示跳转;搜索页再加相册按钮和用户名
             if (!location.pathname.startsWith('/search')) return
-            addButton(TMDIcons.media, lang.ui.openMedia, '36px', `${location.origin}/${userId}/media`)
+            if (getConfig('show_jump_media')) addButton(TMDIcons.media, lang.ui.openMedia, showPost ? '36px' : '4px', `${location.origin}/${userId}/media`)
+            if (!getConfig('show_user_tag')) return
             const tag = document.createElement('span')
             tag.textContent = userId
             tag.classList.add('tmd-user-tag')
@@ -1410,7 +1384,8 @@ const TMD = (function () {
         dialog: function (titleText, items) {
             return new Promise(resolve => {
                 const overlay = document.createElement('div')
-                overlay.className = 'tmd-overlay tmd-top'
+                const pickerPos = getConfig('mobile_picker_position') === 'center' ? 'center' : 'bottom'
+                overlay.className = `tmd-overlay tmd-top tmd-picker-${pickerPos}`
                 const sheet = document.createElement('div')
                 sheet.className = 'tmd-sheet'
                 const title = document.createElement('h3')
@@ -1699,7 +1674,8 @@ const TMD = (function () {
             let wanted = [], working = false, observer, resumeTimer, pausedUntil = 0
             const dwell = new Map()
             const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
-            const needsBackfill = ({ m }) => !m.thumb && !m.thumb_checked && !(Date.now() - m.unavailable_at < 7 * 86400000)
+            // 缺任何信息都补;每条记录只自动请求一次 (api_checked),避免接口本身没有的字段被反复请求
+            const needsBackfill = item => !item.m.api_checked && lacksInfo(item) && !(Date.now() - item.m.unavailable_at < 7 * 86400000)
             const resetBackfill = () => {
                 observer?.disconnect()
                 dwell.forEach(clearTimeout)
@@ -1723,9 +1699,105 @@ const TMD = (function () {
                 }
                 return total
             }
+            const isNonEmpty = (v) => v !== undefined && v !== null && String(v).trim() !== ''
+            const pickMissing = (current, candidate) => {
+                const patch = {}
+                for (const [key, val] of Object.entries(candidate)) {
+                    if (key === 'estimated_size') {
+                        if (!current.size && !current.estimated_size && Number(val) > 0) patch[key] = Number(val)
+                        continue
+                    }
+                    if (key === 'posted_at') {
+                        if (!current.posted_at && Number(val) > 0) patch[key] = Number(val)
+                        continue
+                    }
+                    if (key.endsWith('_count')) {
+                        if (!(Number(current[key]) > 0) && Number(val) > 0) patch[key] = Number(val)
+                        continue
+                    }
+                    if (!isNonEmpty(current[key]) && isNonEmpty(val)) {
+                        patch[key] = val
+                    }
+                }
+                return patch
+            }
+            const setBackfillLoading = (id, loading) => {
+                const row = panel?.querySelector(`.tmd-item[data-id="${id}"]`)
+                const anchor = row?.querySelector('.tmd-sync') || row?.querySelector('.tmd-actions a')
+                if (!row || !anchor) return
+                let spinner = row.querySelector('.tmd-api-spinner')
+                if (loading) {
+                    if (!spinner) {
+                        spinner = document.createElement('span')
+                        spinner.className = 'tmd-api-spinner'
+                        spinner.title = lang.ui.loading
+                        spinner.setAttribute('aria-label', lang.ui.loading)
+                        anchor.parentNode.insertBefore(spinner, anchor)
+                    }
+                } else {
+                    spinner?.remove()
+                }
+            }
+            const syncItem = async (item, btn) => {
+                if (btn?.dataset.syncing === '1') return
+                if (btn) {
+                    btn.dataset.syncing = '1'
+                    btn.disabled = true
+                }
+                setBackfillLoading(item.id, true)
+                try {
+                    const json = await TMD.fetchJson(item.id)
+                    if (!json) return
+                    const user = getUserFromResult(json)
+                    const userResult = json.core?.user_results?.result
+                    const medias = getMediasFromResult(json) || getMediasFromResult(unwrapTweet(json.quoted_status_result?.result)) || []
+                    const count = type => medias.filter(media => media.type === type).length
+                    const thumb = medias[0]?.media_url_https || ''
+                    const avatarUrl = userResult?.avatar?.image_url || userResult?.legacy?.profile_image_url_https || ''
+                    const fullText = getFullTextFromResult(json)
+                    const postedAt = json.legacy?.created_at ? (new Date(json.legacy.created_at).getTime() || 0) : 0
+
+                    const cache = await GM_getValue('download_history_meta', {})
+                    const current = cache[item.id] || item.m || {}
+                    const estimatedSize = (!current.size && !current.estimated_size && medias.length)
+                        ? await estimateSize(medias)
+                        : 0
+
+                    const patch = pickMissing(current, {
+                        thumb,
+                        avatar: avatarUrl,
+                        user_name: user.name,
+                        screen_name: user.screen_name,
+                        full_text: fullText,
+                        user_id: userResult?.rest_id || '',
+                        posted_at: postedAt,
+                        media_count: medias.length,
+                        photo_count: count('photo'),
+                        video_count: count('video'),
+                        gif_count: count('animated_gif'),
+                        estimated_size: estimatedSize
+                    })
+                    if (thumb && !current.thumb_checked) patch.thumb_checked = true
+                    if (!Object.keys(patch).length) return
+
+                    cache[item.id] = item.m = { ...current, ...patch }
+                    await GM_setValue('download_history_meta', cache)
+                    const old = panel?.querySelector(`.tmd-item[data-id="${item.id}"]`)
+                    if (old) old.replaceWith(addRow(old.parentNode, item))
+                } catch (err) {
+                    console.warn(`[TMD] sync ${item.id} failed:`, err)
+                } finally {
+                    setBackfillLoading(item.id, false)
+                    if (btn) {
+                        delete btn.dataset.syncing
+                        btn.disabled = false
+                    }
+                }
+            }
             // 返回需要暂停到的时间,0 表示可以继续
             const backfill = async (item) => {
                 let until = 0, ok = false, patch
+                setBackfillLoading(item.id, true)
                 try {
                     const json = await TMD.fetchJson(item.id, response => {
                         ok = response.ok
@@ -1739,10 +1811,14 @@ const TMD = (function () {
                     const count = type => medias.filter(media => media.type === type).length
                     const thumb = medias[0]?.media_url_https || ''
                     const avatarUrl = userResult?.avatar?.image_url || userResult?.legacy?.profile_image_url_https || ''
-                    // 有下载记录的只补缩略图和头像,不改动原有数据
-                    patch = item.m.downloaded_at ? { thumb, thumb_checked: true, avatar: item.m.avatar || avatarUrl } : {
+                    const currentCache = (await GM_getValue('download_history_meta', {}))[item.id] || {}
+                    const base = { ...item.m, ...currentCache }
+                    const estimatedSize = (!base.size && !base.estimated_size && medias.length)
+                        ? await estimateSize(medias)
+                        : 0
+                    // 只补缺失字段,已有的值一律不改
+                    patch = pickMissing(base, {
                         thumb,
-                        thumb_checked: true,
                         user_name: user.name,
                         screen_name: user.screen_name,
                         full_text: getFullTextFromResult(json),
@@ -1753,9 +1829,13 @@ const TMD = (function () {
                         photo_count: count('photo'),
                         video_count: count('video'),
                         gif_count: count('animated_gif'),
-                        estimated_size: await estimateSize(medias),
-                        backfilled_at: Date.now()
-                    }
+                        estimated_size: estimatedSize
+                    })
+                    // 已有媒体总数时不补分类数量,避免和实际下载的内容对不上
+                    if (base.media_count > 0) ['photo_count', 'video_count', 'gif_count'].forEach(key => delete patch[key])
+                    patch.thumb_checked = true
+                    patch.api_checked = true
+                    if (!base.downloaded_at) patch.backfilled_at = Date.now()
                 } catch (err) {
                     console.warn(`[TMD] backfill ${item.id} failed:`, err)
                     // 接口正常但没有内容才视为不可用;其他错误暂停 5 分钟
@@ -1773,6 +1853,7 @@ const TMD = (function () {
                         if (old) old.replaceWith(addRow(old.parentNode, item))
                     }
                 }
+                setBackfillLoading(item.id, false)
                 return until
             }
             const runBackfill = async () => {
@@ -1781,9 +1862,11 @@ const TMD = (function () {
                 while (wanted.length && panel && tab === 'history') {
                     const state = await GM_getValue('backfill_state', {})
                     const now = Date.now()
-                    const stamps = (state.stamps || []).filter(time => now - time < 900000)
-                    // 自定上限:每 15 分钟最多 50 条
-                    const until = Math.max(state.until || 0, stamps.length >= 50 ? stamps[0] + 900000 : 0)
+                    const windowMs = getConfig('backfill_window') * 60000
+                    const limit = getConfig('backfill_limit')
+                    const stamps = (state.stamps || []).filter(time => now - time < windowMs)
+                    // 自定上限:可在设置里调整
+                    const until = Math.max(state.until || 0, stamps.length >= limit ? stamps[stamps.length - limit] + windowMs : 0)
                     if (until > now) {
                         pausedUntil = until
                         showCount()
@@ -1820,6 +1903,7 @@ const TMD = (function () {
                     }
                 }), { threshold: 0.5 })
                 row.tmdItem = item
+                if (working && wanted.includes(item)) setBackfillLoading(item.id, true)
                 observer.observe(row)
             }
             const showCount = () => {
@@ -1865,10 +1949,13 @@ const TMD = (function () {
                 render(false)
             }
             const load = async () => {
+                data = await readRecords()
+            }
+            const readRecords = async () => {
                 const cache = await GM_getValue('download_history_meta', {})
                 const users = await GM_getValue('user_screen_names', {})
                 const saved = await GM_getValue('download_history', [])
-                data = [...new Set([...Object.keys(cache), ...saved])].map(id => [id, cache[id] || {}]).filter(([, m]) => !m.quote_only).map(([id, m]) => ({
+                return [...new Set([...Object.keys(cache), ...saved])].map(id => [id, cache[id] || {}]).filter(([, m]) => !m.quote_only).map(([id, m]) => ({
                     id,
                     m,
                     names: users[m.user_id] || [],
@@ -1885,9 +1972,10 @@ const TMD = (function () {
             // 按天统计的标签去掉时间部分
             // eslint-disable-next-line regexp/optimal-quantifier-concatenation
             const showDay = (time) => TMD.displayDate(time, (getConfig('date_format') || DEFAULT_CONFIG.date_format).replace(/[\sT]*(H{1,2}|h{1,2}).*$/, ''))
+            const sortTime = item => (query.basis === 'post' ? item.posted : item.m.downloaded_at) || 0
+            const compare = (a, b) => query.order === 'size' ? (b.m.size || b.m.estimated_size || 0) - (a.m.size || a.m.estimated_size || 0) : (sortTime(b) - sortTime(a)) * (query.order === 'new' ? 1 : -1)
             const search = () => {
                 const words = query.q.toLowerCase().split(/\s+/).filter(Boolean)
-                const time = item => (query.basis === 'post' ? item.posted : item.m.downloaded_at) || 0
                 return data.filter(item => {
                     const { m } = item
                     const haystack = [item.id, m.user_name, m.screen_name, m.user_id, m.full_text, ...item.names].join(' ').toLowerCase()
@@ -1895,15 +1983,209 @@ const TMD = (function () {
                     if (!words.every(w => w.startsWith('@') ? [m.screen_name, ...item.names].some(n => n?.toLowerCase().includes(w.slice(1))) : haystack.includes(w))) return false
                     if (query.flag && !query.flag(item)) return false
                     if (query.type && !(m[`${query.type}_count`] > 0)) return false
-                    const date = day(time(item))
+                    const date = day(sortTime(item))
                     return (!query.from || date >= query.from) && (!query.to || (date && date <= query.to))
-                }).sort((a, b) => query.order === 'size' ? (b.m.size || b.m.estimated_size || 0) - (a.m.size || a.m.estimated_size || 0) : (time(b) - time(a)) * (query.order === 'new' ? 1 : -1))
+                }).sort(compare)
             }
-            const exportCsv = () => {
-                const cell = v => `"${String(v ?? '').replace(/^[=+\-@]/, '\'$&').replace(/"/g, '""')}"`
-                const rows = shown.map(({ id, m }) => [id, m.user_name, m.screen_name, m.downloaded_at ? new Date(m.downloaded_at).toLocaleString() : '', m.media_count, `https://x.com/i/web/status/${id}`, m.full_text].map(cell).join(','))
-                triggerBlobDownload(new Blob(['\ufeff' + ['id,name,username,downloaded,media,url,text', ...rows].join('\r\n')], { type: 'text/csv' }), `twitter_history_(${rows.length}).csv`)
+            // 四种格式共用同一份字段和取值:[键名, 显示名称, 值]
+            const exportFields = ({ id, m, names, posted }) => [
+                ['id', 'ID', id],
+                ['url', lang.ui.fUrl, `https://x.com/i/web/status/${id}`],
+                ['user_name', lang.ui.fName, m.user_name || ''],
+                ['screen_name', lang.ui.fScreen, m.screen_name || ''],
+                ['user_id', lang.ui.fUserId, m.user_id || ''],
+                ['other_names', lang.ui.otherNames, names.filter(n => n !== m.screen_name).join(', ')],
+                ['full_text', lang.ui.fText, m.full_text || ''],
+                ['posted_at', lang.ui.posted, showTime(posted)],
+                ['downloaded_at', lang.ui.downloadedAt, showTime(m.downloaded_at)],
+                ['media_count', lang.ui.fMediaCount, m.media_count || 0],
+                ['photo_count', lang.ui.fPhotoCount, m.photo_count || 0],
+                ['photo_size', lang.ui.fPhotoSize, formatSize(m.photo_size)],
+                ['video_count', lang.ui.fVideoCount, m.video_count || 0],
+                ['video_size', lang.ui.fVideoSize, formatSize(m.video_size)],
+                ['gif_count', lang.ui.fGifCount, m.gif_count || 0],
+                ['gif_size', lang.ui.fGifSize, formatSize(m.gif_size)],
+                ['size', lang.ui.totalSize, formatSize(m.size)],
+                ['estimated_size', lang.ui.estimatedSize, formatSize(m.estimated_size)],
+                ['quality', lang.ui.quality, m.quality ? lang.ui[m.quality === 'orig' ? 'best' : m.quality] || m.quality : ''],
+                ['unavailable', lang.ui.unavailableCount, m.unavailable_at ? lang.ui.yes : lang.ui.no],
+                ['thumbnail', lang.ui.fThumb, m.thumb || ''],
+                ['avatar', lang.ui.fAvatar, m.avatar || '']
+            ]
+            // 没取到的值(空字符串、数量 0)不写进任何格式
+            const hasValue = ([, , value]) => value !== '' && value !== 0
+            // md 的版式:每个数组是一行里的字段
+            const detailRows = [
+                ['other_names'],
+                ['posted_at', 'downloaded_at'],
+                ['media_count', 'photo_count', 'photo_size'],
+                ['video_count', 'video_size'],
+                ['gif_count', 'gif_size'],
+                ['size', 'estimated_size'],
+                ['quality', 'unavailable'],
+                ['id', 'user_id']
+            ]
+            const layout = (fields) => {
+                const map = new Map(fields.filter(hasValue).map(([key, label, value]) => [key, { label, value: String(value) }]))
+                const { user_name, screen_name, id } = Object.fromEntries(fields.map(([key, , value]) => [key, value]))
+                return {
+                    map,
+                    title: screen_name ? `${user_name || screen_name} (@${screen_name})` : (user_name || `ID ${id}`),
+                    links: ['thumbnail', 'avatar'].map(key => map.get(key)).filter(Boolean),
+                    rows: detailRows.map(keys => keys.map(key => map.get(key)).filter(Boolean)).filter(row => row.length)
+                }
             }
+            const serialize = {
+                json: rows => JSON.stringify(rows.map(fields => Object.fromEntries(fields.filter(hasValue).map(([key, , value]) => [key, value]))), null, 2),
+                csv: rows => {
+                    // 以 = + - @ 开头的内容加 ' 前缀,防止被表格软件当成公式执行
+                    const cell = v => `"${String(v).replace(/^[=+\-@\t\r]/, '\'$&').replace(/"/g, '""')}"`
+                    // 所有记录都没有值的列整列去掉
+                    const columns = rows[0].map((_, i) => i).filter(i => rows.some(fields => hasValue(fields[i])))
+                    const header = columns.map(i => cell(rows[0][i][1]))
+                    const body = rows.map(fields => columns.map(i => cell(hasValue(fields[i]) ? fields[i][2] : '')))
+                    return '\ufeff' + [header, ...body].map(line => line.join(',')).join('\r\n')
+                },
+                txt: rows => rows.map(fields => fields.filter(hasValue).map(([, label, value]) => `${label}: ${String(value).replace(/\r?\n/g, '\n    ')}`).join('\n')).join('\n\n----------\n\n'),
+                md: rows => `# ${lang.ui.historyTitle}\n\n` + rows.map((fields, i) => {
+                    const { map, title, links, rows: details } = layout(fields)
+                    const escape = v => v.replace(/[\\`*<>[\]]/g, '\\$&').replace(/^(\s*)([-+=#])/gm, '$1\\$2')
+                    const blocks = [`## ${i + 1}. [${escape(title.replace(/\r?\n/g, ' '))}](${map.get('url').value})`]
+                    const text = map.get('full_text')
+                    // 行尾两个空格是 Markdown 的换行
+                    if (text) blocks[0] += `\n> **${text.label}**: ${escape(text.value).split(/\r?\n/).join('  \n> ')}`
+                    if (links.length) blocks.push(links.map(({ label, value }) => `[${label}](${value})`).join('  \n'))
+                    const item = ({ label, value }) => `**${label}**: ${escape(value)}`
+                    if (details.length) blocks.push(details.map(row => `> ${row.map(item).join(' ')}`).join('  \n'))
+                    return blocks.join('\n\n')
+                }).join('\n\n') + '\n'
+            }
+            // 原简洁格式
+            const serializeSimple = {
+                csv: items => {
+                    const cell = v => `"${String(v ?? '').replace(/^[=+\-@]/, '\'$&').replace(/"/g, '""')}"`
+                    const rows = items.map(({ id, m }) => [id, m.user_name, m.screen_name, m.downloaded_at ? new Date(m.downloaded_at).toLocaleString() : '', m.media_count, `https://x.com/i/web/status/${id}`, m.full_text].map(cell).join(','))
+                    return '\ufeff' + ['id,name,username,downloaded,media,url,text', ...rows].join('\r\n')
+                },
+                json: items => JSON.stringify(items.map(({ id, m }) => ({
+                    id,
+                    user_name: m.user_name || '',
+                    screen_name: m.screen_name || '',
+                    downloaded_at: m.downloaded_at || 0,
+                    posted_at: m.posted_at || 0,
+                    media_count: m.media_count || 0,
+                    size: m.size || 0,
+                    estimated_size: m.estimated_size || 0,
+                    url: `https://x.com/i/web/status/${id}`,
+                    full_text: m.full_text || ''
+                })), null, 2),
+                md: items => '# Twitter/X Media Downloader history\n\n' + items.map(({ id, m }) => TMD.formatMarkdownEntry(id, m)).join('\n'),
+                txt: items => items.map(({ id, m }) => {
+                    const author = m.screen_name ? `${m.user_name || m.screen_name} (@${m.screen_name})` : (m.user_name || id)
+                    const time = m.downloaded_at ? new Date(m.downloaded_at).toLocaleString() : ''
+                    const text = (m.full_text || '').replace(/\r?\n/g, ' ')
+                    return [author, time, `https://x.com/i/web/status/${id}`, text].filter(Boolean).join('\n')
+                }).join('\n\n')
+            }
+            const mimeTypes = { txt: 'text/plain', json: 'application/json', md: 'text/markdown', csv: 'text/csv' }
+            // 面板导出:有勾选只导出勾选的,否则导出当前筛选结果
+            const exportTargets = async () => {
+                if (!selected.size) return shown.map(item => item.id)
+                return (await readRecords()).filter(item => selected.has(item.id)).sort(compare).map(item => item.id)
+            }
+            const lacksInfo = ({ m }) => ['user_name', 'screen_name', 'user_id', 'posted_at', 'avatar', 'thumb', 'media_count'].some(key => !m[key]) || (!m.size && !m.estimated_size)
+            // 导出前补查:只写入缺失字段,已有的值一律不改
+            const fillMissing = async (ids) => {
+                const wantedIds = new Set(ids)
+                const todo = (await readRecords()).filter(item => wantedIds.has(item.id) && lacksInfo(item) && !(Date.now() - item.m.unavailable_at < 7 * 86400000))
+                if (!todo.length) return
+                showToast(`[TMD] ${lang.ui.fetching.replace('{n}', todo.length)}`, 'info')
+                let done = 0, errors = 0
+                for (const { id } of todo) {
+                    // 接口额度不足或连续出错时停止,用现有数据导出
+                    if (TMDRate.waitUntil() || errors >= 3) break
+                    let ok = false
+                    try {
+                        const json = await TMD.fetchJson(id, response => { ok = response.ok })
+                        const user = getUserFromResult(json)
+                        const userResult = json.core?.user_results?.result
+                        const medias = getMediasFromResult(json) || getMediasFromResult(unwrapTweet(json.quoted_status_result?.result)) || []
+                        const count = type => medias.filter(media => media.type === type).length
+                        const before = (await GM_getValue('download_history_meta', {}))[id] || {}
+                        const estimated = (!before.size && !before.estimated_size && medias.length) ? await estimateSize(medias) : 0
+                        const found = {
+                            thumb: medias[0]?.media_url_https || '',
+                            avatar: userResult?.avatar?.image_url || userResult?.legacy?.profile_image_url_https || '',
+                            user_name: user.name,
+                            screen_name: user.screen_name,
+                            full_text: getFullTextFromResult(json),
+                            user_id: userResult?.rest_id || '',
+                            posted_at: new Date(json.legacy.created_at).getTime() || 0,
+                            media_count: medias.length,
+                            photo_count: count('photo'),
+                            video_count: count('video'),
+                            gif_count: count('animated_gif'),
+                            estimated_size: estimated
+                        }
+                        // 写入前重新读取,避免覆盖期间新写入的数据
+                        const cache = await GM_getValue('download_history_meta', {})
+                        const current = cache[id] || {}
+                        const patch = pickMissing(current, found)
+                        // 已有媒体总数时不补分类数量,避免和实际下载的内容对不上
+                        if (current.media_count > 0) ['photo_count', 'video_count', 'gif_count'].forEach(key => delete patch[key])
+                        if (Object.keys(patch).length && (cache[id] || (await GM_getValue('download_history', [])).includes(id))) {
+                            cache[id] = { ...current, ...patch }
+                            await GM_setValue('download_history_meta', cache)
+                        }
+                        errors = 0
+                    } catch (err) {
+                        console.warn(`[TMD] fetch ${id} failed:`, err)
+                        if (ok) {
+                            const cache = await GM_getValue('download_history_meta', {})
+                            if (cache[id] && !cache[id].unavailable_at) {
+                                cache[id].unavailable_at = Date.now()
+                                await GM_setValue('download_history_meta', cache)
+                            }
+                            errors = 0
+                        } else errors++
+                    }
+                    done++
+                    await sleep(300)
+                }
+                if (done < todo.length) showToast(`[TMD] ${lang.ui.fetchStopped.replace('{n}', todo.length - done)}`, 'error')
+                if (panel && tab === 'history') {
+                    data = await readRecords()
+                    render(false)
+                }
+            }
+            const chooseFormat = (count) => TMD.dialog(lang.ui.exportCount.replace('{n}', count), [
+                ['txt', 'TXT (.txt)'],
+                ['json', 'JSON (.json)'],
+                ['md', 'Markdown (.md)'],
+                ['csv', 'CSV (.csv)']
+            ])
+            let exporting = false
+            const exportRecords = async (ids) => {
+                if (exporting || !ids.length) return
+                exporting = true
+                try {
+                    const format = await chooseFormat(ids.length)
+                    if (!format) return
+                    if (getConfig('export_backfill')) await fillMissing(ids)
+                    const byId = new Map((await readRecords()).map(item => [item.id, item]))
+                    const items = ids.map(id => byId.get(id)).filter(Boolean)
+                    if (!items.length) return
+                    const content = getConfig('export_style') === 'simple' ? serializeSimple[format](items) : serialize[format](items.map(exportFields))
+                    triggerBlobDownload(new Blob([content], { type: `${mimeTypes[format]};charset=utf-8` }), `twitter_history_(${items.length}).${format}`)
+                } finally {
+                    exporting = false
+                }
+            }
+            const exportAll = async () => {
+                const records = await readRecords()
+                await exportRecords(records.sort((a, b) => (b.m.downloaded_at || 0) - (a.m.downloaded_at || 0)).map(item => item.id))
+            }
+            const exportResults = async () => await exportRecords(await exportTargets())
             // start > 0 时只追加下一批,不重建已有行
             const renderHistory = (list, start = 0) => {
                 if (!start) {
@@ -1946,12 +2228,20 @@ const TMD = (function () {
                     thumb.onerror = () => thumb.remove()
                     thumb.src = `${m.thumb}:small`
                 }
-                const counts = [[lang.ui.photo, m.photo_count, m.photo_size], [lang.ui.video, m.video_count, m.video_size], [lang.ui.gif, m.gif_count, m.gif_size]]
-                    .filter(([, n]) => n > 0).map(([label, n, size]) => `${label} ${n}${size ? ` (${formatSize(size)})` : ''}`)
-                el(body, 'small', '', [...counts, m.size && `${lang.ui.totalSize} ${formatSize(m.size)}`, m.estimated_size && `≈ ${formatSize(m.estimated_size)}`, m.unavailable_at && lang.ui.unavailable, posted && `${lang.ui.posted} ${showTime(posted)}`, m.downloaded_at && `${lang.ui.downloadedAt} ${showTime(m.downloaded_at)}`].filter(Boolean).join(' · '))
+                const typeItems = [[lang.ui.photo, m.photo_count, m.photo_size], [lang.ui.video, m.video_count, m.video_size], [lang.ui.gif, m.gif_count, m.gif_size]]
+                    .filter(([, n]) => n > 0)
+                const counts = typeItems.map(([label, n, size]) => `${label} ${n}${size ? ` (${formatSize(size)})` : ''}`)
+                const showTotalSize = m.size && !(typeItems.length === 1 && typeItems[0][2] === m.size)
+                const metaLine = [...counts, showTotalSize && `${lang.ui.totalSize} ${formatSize(m.size)}`, m.estimated_size && `≈ ${formatSize(m.estimated_size)}`, m.unavailable_at && lang.ui.unavailable].filter(Boolean).join(' · ')
+                if (metaLine) el(body, 'small', '', metaLine)
+                const timeLine = [posted && `${lang.ui.posted} ${showTime(posted)}`, m.downloaded_at && `${lang.ui.downloadedAt} ${showTime(m.downloaded_at)}`].filter(Boolean).join(' · ')
+                if (timeLine) el(body, 'small', '', timeLine)
                 const others = names.filter(n => n !== m.screen_name)
                 if (others.length) el(body, 'small', '', `${lang.ui.otherNames}: ${others.map(n => '@' + n).join(', ')}`)
                 const actions = el(body, 'div', 'tmd-actions')
+                const sync = el(actions, 'button', 'tmd-sync', '↻')
+                sync.title = lang.ui.sync
+                sync.onclick = () => syncItem(item, sync)
                 const link = el(actions, 'a', '', '↗')
                 link.title = lang.ui.openPost
                 link.href = `https://x.com/i/web/status/${id}`
@@ -1986,20 +2276,21 @@ const TMD = (function () {
                 const searchInput = field(bar, 'input', 'q', 'search')
                 searchInput.placeholder = lang.ui.searchHint
                 searchInput.value = query.q
-                const dates = el(bar, 'div', 'tmd-line')
+                const selectsRow = el(bar, 'div', 'tmd-line tmd-bar-selects')
                 const select = (key, items) => {
-                    const input = field(dates, 'select', key)
+                    const input = field(selectsRow, 'select', key)
                     items.forEach(([value, text]) => { el(input, 'option', '', text).value = value })
                     input.value = query[key]
                 }
                 select('basis', [['download', lang.ui.downloadDate], ['post', lang.ui.postDate]])
-                const from = field(dates, 'input', 'from', 'date')
-                from.value = query.from
-                el(dates, 'span', '', '–')
-                const to = field(dates, 'input', 'to', 'date')
-                to.value = query.to
                 select('type', [['', lang.ui.allTypes], ['photo', lang.ui.photo], ['video', lang.ui.video], ['gif', lang.ui.gif]])
                 select('order', [['new', lang.ui.newest], ['old', lang.ui.oldest], ['size', lang.ui.largest]])
+                const dates = el(bar, 'div', 'tmd-line tmd-bar-dates')
+                const from = field(dates, 'input', 'from', 'date')
+                from.value = query.from
+                el(dates, 'span', 'tmd-date-sep', '–')
+                const to = field(dates, 'input', 'to', 'date')
+                to.value = query.to
                 const tools = el(bar, 'div', 'tmd-line')
                 el(tools, 'span', 'tmd-count')
                 const button = (text, action) => { el(tools, 'button', 'tmd-chip', text).onclick = action }
@@ -2009,7 +2300,7 @@ const TMD = (function () {
                     renderHistory(list)
                 })
                 button(lang.ui.deleteSelected, () => confirmRemove([...selected]))
-                button(lang.ui.exportCsv, exportCsv)
+                button(lang.ui.exportResults, exportResults)
                 button(lang.ui.reset, () => {
                     Object.assign(query, { q: '', from: '', to: '', type: '', flag: null, basis: 'download', order: 'new' })
                     selected.clear()
@@ -2022,6 +2313,8 @@ const TMD = (function () {
                 const next = () => new Promise(resolve => setTimeout(() => resolve(current === ticket)))
                 const real = data.filter(item => item.m.downloaded_at)
                 const sum = (items, key) => items.reduce((n, item) => n + (item.m[key] || 0), 0)
+                const effSize = m => m.size || m.estimated_size || 0
+                const sumEff = items => items.reduce((n, item) => n + effSize(item.m), 0)
                 const group = (items, keyOf) => items.reduce((map, item) => {
                     const key = keyOf(item)
                     if (key === undefined || key === '') return map
@@ -2035,9 +2328,10 @@ const TMD = (function () {
                     const ids = new Set(items.map(item => item.id))
                     jumpTo({ flag: item => ids.has(item.id) })
                 }
-                const section = (title, className = '') => {
-                    el(list, 'h4', '', title)
-                    return el(list, 'div', className)
+                const section = (title, className = '', wide = false) => {
+                    const card = el(list, 'div', `tmd-bento-card${wide ? ' tmd-bento-wide' : ''}`)
+                    el(card, 'h4', '', title)
+                    return el(card, 'div', className)
                 }
                 const tiles = (parent, items) => items.forEach(([label, value, action, extra]) => {
                     const node = el(parent, 'button', 'tmd-card')
@@ -2061,7 +2355,7 @@ const TMD = (function () {
                     const sorted = [...items].sort((a, b) => (b.m.downloaded_at || 0) - (a.m.downloaded_at || 0))
                     const times = sorted.map(item => item.m.downloaded_at).filter(Boolean)
                     const latest = key => sorted.find(item => item.m[key])?.m[key] || ''
-                    return { items, name: latest('user_name'), screen: latest('screen_name'), avatar: latest('avatar'), size: sum(items, 'size'), first: showTime(times[times.length - 1]), last: showTime(times[0]) }
+                    return { items, name: latest('user_name'), screen: latest('screen_name'), avatar: latest('avatar'), size: sum(items, 'size'), effSize: sumEff(items), first: showTime(times[times.length - 1]), last: showTime(times[0]) }
                 })
                 const ranking = [...authors].sort((a, b) => b.items.length - a.items.length)
                 const authorRows = (parent, items, bySize) => {
@@ -2070,11 +2364,13 @@ const TMD = (function () {
                         const row = el(parent, 'div', 'tmd-author')
                         avatar(row, author.avatar, author.name)
                         const who = el(row, 'div', 'tmd-who')
-                        el(who, 'b', 'tmd-name', author.name || author.screen)
-                        el(who, 'small', 'tmd-name', `@${author.screen}`)
+                        const titleLine = el(who, 'div', 'tmd-author-title')
+                        el(titleLine, 'b', 'tmd-name', author.name || author.screen)
+                        if (author.screen) el(titleLine, 'small', 'tmd-name', `@${author.screen}`)
                         const mix = [['photo', lang.ui.photo], ['video', lang.ui.video], ['gif', lang.ui.gif]].map(([type, label]) => [label, sum(author.items, `${type}_count`)]).filter(([, n]) => n).map(([label, n]) => `${label} ${n}`)
-                        el(who, 'small', 'tmd-name', [...mix, author.first && `${author.first} ~ ${author.last}`].filter(Boolean).join(' · '))
-                        el(row, 'span', '', bySize ? formatSize(author.size) : String(author.items.length))
+                        if (mix.length) el(who, 'small', 'tmd-name', mix.join(' · '))
+                        if (author.first) el(who, 'small', 'tmd-name', `${author.first} ~ ${author.last}`)
+                        el(row, 'span', '', bySize ? `${author.size ? '' : '≈ '}${formatSize(author.effSize)}` : String(author.items.length))
                         row.onclick = () => jumpTo({ q: `@${author.screen}` })
                     })
                 }
@@ -2132,7 +2428,7 @@ const TMD = (function () {
                 const recent = [...months.keys()].sort().reverse().slice(0, 12)
                 bars(monthly, recent.map(month => {
                     const items = months.get(month)
-                    return [month, items.length, [items.length, formatSize(sum(items, 'size'))].filter(Boolean).join(' · '), () => only(items)]
+                    return [month, items.length, [items.length, formatSize(sumEff(items))].filter(Boolean).join(' · '), () => only(items)]
                 }))
 
                 bars(section(lang.ui.typeShare), types.map(t => {
@@ -2155,15 +2451,18 @@ const TMD = (function () {
                 }
 
                 if (!await next()) return
-                const sized = real.filter(item => item.m.size)
+                const sized = real.filter(item => effSize(item.m))
                 const coverage = `(${sized.length}/${data.length})`
-                authorRows(section(`${lang.ui.spaceAuthors} ${coverage}`), authors.filter(a => a.size).sort((a, b) => b.size - a.size).slice(0, 10), true)
-                const posts = [...sized].sort((a, b) => b.m.size - a.m.size).slice(0, 10)
-                bars(section(`${lang.ui.spacePosts} ${coverage}`), posts.map(item => [`@${item.m.screen_name || item.id}`, item.m.size, formatSize(item.m.size), () => jumpTo({ q: item.id })]))
+                authorRows(section(`${lang.ui.spaceAuthors} ${coverage}`), authors.filter(a => a.effSize).sort((a, b) => b.effSize - a.effSize).slice(0, 10), true)
+                const posts = [...sized].sort((a, b) => effSize(b.m) - effSize(a.m)).slice(0, 10)
+                bars(section(`${lang.ui.spacePosts} ${coverage}`), posts.map(item => {
+                    const s = effSize(item.m)
+                    return [`@${item.m.screen_name || item.id}`, s, `${item.m.size ? '' : '≈ '}${formatSize(s)}`, () => jumpTo({ q: item.id })]
+                }))
 
                 const todo = data.filter(needsBackfill)
                 const gone = data.filter(item => item.m.unavailable_at)
-                const unsized = real.filter(item => !item.m.size)
+                const unsized = real.filter(item => !effSize(item.m))
                 tiles(section(lang.ui.completeness, 'tmd-cards'), [
                     [lang.ui.toBackfill, todo.length, () => only(todo)],
                     [lang.ui.unavailableCount, gone.length, () => only(gone)],
@@ -2268,7 +2567,7 @@ const TMD = (function () {
                 panel = document.createElement('div')
                 panel.className = 'tmd-overlay'
                 panel.dataset.tmd = 'panel'
-                panel.innerHTML = '<div class="tmd-sheet tmd-panel"><div class="tmd-tabs"><button class="tmd-pill" data-tab="list"></button><button class="tmd-pill" data-tab="history"></button><button class="tmd-pill" data-tab="stats"></button><button class="tmd-pill" data-tab="failed"></button></div><div class="tmd-bar"></div><div class="tmd-list"></div><button class="tmd-pill" data-act="clear"></button><button class="tmd-link" data-act="close"></button></div>'
+                panel.innerHTML = '<div class="tmd-sheet tmd-panel"><div class="tmd-tabs"><button class="tmd-pill" data-tab="list"></button><button class="tmd-pill" data-tab="history"></button><button class="tmd-pill" data-tab="stats"></button><button class="tmd-pill" data-tab="failed"></button></div><div class="tmd-bar"></div><div class="tmd-list"></div><div class="tmd-panel-footer"><button class="tmd-pill" data-act="clear"></button><button class="tmd-link" data-act="close"></button></div></div>'
                 const setText = (selector, value) => { panel.querySelector(selector).textContent = value }
                 setText('[data-tab="list"]', lang.ui.list)
                 setText('[data-tab="history"]', lang.ui.history)
@@ -2376,6 +2675,7 @@ const TMD = (function () {
             }
             return {
                 togglePanel,
+                exportAll,
                 downloadOne: function (task, onComplete, onError) {
                     const fallbackGMDownload = (url = task.url, finished = () => {}) => {
                         GM_download({
@@ -2570,7 +2870,7 @@ const TMD = (function () {
                     let cache = await GM_getValue('download_history_meta', {})
                     if (!cache || typeof cache !== 'object' || Array.isArray(cache)) cache = {}
                     const downloaded_at = Date.now()
-                    for (const { id, meta } of records) cache[id] = { ...meta, downloaded_at }
+                    for (const { id, meta } of records) cache[id] = { ...(cache[id] || {}), ...meta, downloaded_at }
                     await GM_setValue('download_history_meta', cache)
                 },
                 status: function (btn, css, title, style) {
@@ -2643,73 +2943,179 @@ const TMD = (function () {
                 if (downOnOverlay && e.target === overlay) overlay.remove()
             }
             const dialog = $element(overlay, 'div', 'tmd-sheet tmd-settings')
-            $element(dialog, 'h3', '', lang.dialog.title)
-            const options = $element(dialog, 'div', 'tmd-box')
-            const checkbox = async (key, text) => {
-                const label = $element(options, 'label', 'tmd-option')
+            const header = $element(dialog, 'div', 'tmd-settings-header')
+            $element(header, 'h3', '', lang.dialog.title)
+            const closeTop = $element(header, 'button', 'tmd-link', lang.ui.close)
+            closeTop.onclick = () => overlay.remove()
+
+            const body = $element(dialog, 'div', 'tmd-settings-body')
+            const nav = $element(body, 'nav', 'tmd-settings-nav')
+            const content = $element(body, 'div', 'tmd-settings-content')
+
+            const navIcons = {
+                general: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+                meta: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>',
+                theme: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>',
+                pattern: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+                data: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>'
+            }
+            const createCard = (id, title) => {
+                const card = $element(content, 'section', 'tmd-box')
+                card.id = `tmd-sec-${id}`
+                $element(card, 'div', 'tmd-box-title', title)
+                const navBtn = $element(nav, 'button', 'tmd-nav-btn')
+                navBtn.title = title
+                navBtn.setAttribute('aria-label', title)
+                if (navIcons[id]) navBtn.innerHTML = `<span class="tmd-nav-icon">${navIcons[id]}</span><span class="tmd-nav-label">${title}</span>`
+                else navBtn.textContent = title
+                navBtn.onclick = () => {
+                    nav.querySelectorAll('.tmd-nav-btn').forEach(b => b.classList.remove('active'))
+                    navBtn.classList.add('active')
+                    card.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+                return card
+            }
+
+            const checkbox = async (parent, key, text) => {
+                const label = $element(parent, 'label', 'tmd-option')
+                $element(label, 'span', '', text)
                 const input = $element(label, 'input')
                 input.type = 'checkbox'
                 input.checked = getConfig(key)
-                $element(label, 'span', '', text)
                 input.onchange = () => GM_setValue(key, input.checked)
                 return input
             }
-            const select = async (key, text, items) => {
-                const label = $element(options, 'label', 'tmd-option', text)
+            const number = async (parent, key, text, min, max) => {
+                const label = $element(parent, 'label', 'tmd-option')
+                $element(label, 'span', '', text)
+                const input = $element(label, 'input')
+                input.type = 'number'
+                input.min = min
+                input.max = max
+                input.value = getConfig(key)
+                input.onchange = () => {
+                    // 超出范围时收到边界内,空值或非数字恢复默认
+                    const value = Math.round(Number(input.value))
+                    input.value = input.value && Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : DEFAULT_CONFIG[key]
+                    GM_setValue(key, Number(input.value))
+                }
+            }
+            const select = async (parent, key, text, items) => {
+                const label = $element(parent, 'label', 'tmd-option')
+                $element(label, 'span', '', text)
                 const input = $element(label, 'select')
                 items.forEach(([value, name]) => { $element(input, 'option', '', name).value = value })
                 input.value = getConfig(key)
                 input.onchange = () => GM_setValue(key, input.value)
                 return input
             }
-            await checkbox('save_history', lang.dialog.save_history)
-            const clear = $element(options, 'button', 'tmd-link', lang.dialog.clear_history)
-            clear.onclick = async () => {
-                if (!await TMD.dialog(lang.dialog.clear_confirm, [[true, lang.ui.proceed]])) return
-                history = []
-                quoteIds.clear()
-                GM_setValue('download_history', [])
-                GM_setValue('download_history_meta', {})
-            }
-            const sensitive = await checkbox('show_sensitive', lang.dialog.show_sensitive)
+
+            // 分组 1：下载与行为
+            const cardGeneral = createCard('general', lang.ui.secDownload)
+            await checkbox(cardGeneral, 'save_history', lang.dialog.save_history)
+            const sensitive = await checkbox(cardGeneral, 'show_sensitive', lang.dialog.show_sensitive)
             sensitive.addEventListener('change', () => { show_sensitive = sensitive.checked })
-            await checkbox('mark_quote_source', lang.ui.markQuote)
-            await checkbox('enable_packaging', lang.enable_packaging)
-            await select('max_concurrency', lang.ui.concurrency, Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)]))
-            await checkbox('write_time_photo', lang.ui.timePhoto)
-            await checkbox('write_time_video', lang.ui.timeVideo)
-            await checkbox('write_info_photo', lang.ui.infoPhoto)
-            await checkbox('write_info_video', lang.ui.infoVideo)
-            const suffix = await checkbox('append_local_suffix', lang.ui.appendL)
-            await select('media_quality', lang.ui.quality, [['ask', lang.ui.ask], ['orig', lang.ui.best], ['medium', lang.ui.medium], ['low', lang.ui.low]])
-            await select('quote_target', lang.ui.quoteTarget, [['ask', lang.ui.ask], ['original', lang.ui.onlyOriginal], ['quoted', lang.ui.onlyQuoted], ['all', lang.ui.both]])
-            const theme = await select('theme', lang.ui.theme, [['system', lang.ui.themeSystem], ['dark', lang.ui.themeDark], ['light', lang.ui.themeLight]])
+            await checkbox(cardGeneral, 'mark_quote_source', lang.ui.markQuote)
+            await checkbox(cardGeneral, 'enable_packaging', lang.enable_packaging)
+            await select(cardGeneral, 'max_concurrency', lang.ui.concurrency, Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)]))
+            await select(cardGeneral, 'media_quality', lang.ui.quality, [['ask', lang.ui.ask], ['orig', lang.ui.best], ['medium', lang.ui.medium], ['low', lang.ui.low]])
+            await select(cardGeneral, 'quote_target', lang.ui.quoteTarget, [['ask', lang.ui.ask], ['original', lang.ui.onlyOriginal], ['quoted', lang.ui.onlyQuoted], ['all', lang.ui.both]])
+            const jump = $element(cardGeneral, 'label', 'tmd-option')
+            $element(jump, 'span', '', lang.ui.openInNewTab)
+            const jumpInput = $element(jump, 'input')
+            jumpInput.type = 'checkbox'
+            jumpInput.checked = TMDNav.isNewTab()
+            jumpInput.onchange = () => TMDNav.setNewTab(jumpInput.checked)
+            await checkbox(cardGeneral, 'use_first_screen_name', lang.ui.firstName)
+            await checkbox(cardGeneral, 'show_user_tag', lang.ui.showUserTag)
+            await checkbox(cardGeneral, 'show_jump_post', lang.ui.showJumpPost)
+            await checkbox(cardGeneral, 'show_jump_media', lang.ui.showJumpMedia)
+            const openToggleCb = await checkbox(cardGeneral, 'show_open_mode_toggle', lang.ui.showOpenToggle)
+            openToggleCb.addEventListener('change', () => TMDNav.update())
+            const batchCb = await checkbox(cardGeneral, 'show_batch_button', lang.ui.showBatchButton)
+            batchCb.addEventListener('change', () => TMDBatch.syncButton?.())
+            await select(cardGeneral, 'mobile_picker_position', lang.ui.pickerPos, [['bottom', lang.ui.bottom], ['center', lang.ui.center]])
+
+            // 分组 2：元数据写入
+            const cardMeta = createCard('meta', lang.ui.secMeta)
+            await checkbox(cardMeta, 'write_time_photo', lang.ui.timePhoto)
+            await checkbox(cardMeta, 'write_time_video', lang.ui.timeVideo)
+            await checkbox(cardMeta, 'write_info_photo', lang.ui.infoPhoto)
+            await checkbox(cardMeta, 'write_info_video', lang.ui.infoVideo)
+            const suffix = await checkbox(cardMeta, 'append_local_suffix', lang.ui.appendL)
+
+            // 分组 3：外观与显示
+            const cardTheme = createCard('theme', lang.ui.secTheme)
+            const theme = await select(cardTheme, 'theme', lang.ui.theme, [['system', lang.ui.themeSystem], ['dark', lang.ui.themeDark], ['light', lang.ui.themeLight]])
             theme.addEventListener('change', () => { document.documentElement.dataset.tmdTheme = theme.value })
-            const dateLabel = $element(options, 'label', 'tmd-option', lang.ui.dateFormat)
+            const dateLabel = $element(cardTheme, 'label', 'tmd-option')
+            $element(dateLabel, 'span', '', lang.ui.dateFormat)
             const dateInput = $element(dateLabel, 'input')
             dateInput.value = getConfig('date_format')
             dateInput.placeholder = DEFAULT_CONFIG.date_format
-            const dateSample = $element(dateLabel, 'small')
+            const dateSample = $element(cardTheme, 'small', '')
+            dateSample.style.color = 'var(--tmd-sub)'
             const updateSample = () => { dateSample.textContent = TMD.displayDate(Date.now(), dateInput.value) }
             dateInput.oninput = () => {
                 GM_setValue('date_format', dateInput.value)
                 updateSample()
             }
             updateSample()
-            const jump = $element(options, 'label', 'tmd-option')
-            const jumpInput = $element(jump, 'input')
-            jumpInput.type = 'checkbox'
-            jumpInput.checked = TMDNav.isNewTab()
-            jumpInput.onchange = () => TMDNav.setNewTab(jumpInput.checked)
-            $element(jump, 'span', '', lang.ui.openInNewTab)
-            const historyButton = $element(options, 'button', 'tmd-pill', lang.ui.listHistory)
+
+            // 分组 4：文件名与类型
+            const cardPattern = createCard('pattern', lang.ui.secPattern)
+            $element(cardPattern, 'small', '', lang.dialog.pattern)
+            const pattern = $element(cardPattern, 'textarea')
+            pattern.value = getConfig('filename')
+            const tags = $element(cardPattern, 'div')
+            const names = ['user-name', 'user-id', 'user-uid', 'status-id', 'date-time', 'date-time-local', 'date_time', 'date_time_local', 'full-text', 'file-type', 'file-name', 'index', 'total']
+            $element(cardPattern, 'small', '', lang.ui.preview)
+            const preview = $element(cardPattern, 'pre', 'tmd-preview')
+            const updatePreview = () => { preview.textContent = TMD.preview(pattern.value, suffix.checked) }
+            names.forEach(name => {
+                const tag = $element(tags, 'span', 'tmd-tag', `{${name}}`)
+                tag.title = lang.tags[name]
+                tag.onclick = () => {
+                    pattern.setRangeText(tag.textContent, pattern.selectionStart, pattern.selectionEnd, 'end')
+                    pattern.focus()
+                    updatePreview()
+                }
+            })
+            pattern.oninput = updatePreview
+            suffix.onchange = async () => {
+                if (!suffix.checked && !await TMD.dialog(lang.ui.suffixWarning, [[true, lang.ui.proceed]])) suffix.checked = true
+                GM_setValue('append_local_suffix', suffix.checked)
+                updatePreview()
+            }
+            $element(cardPattern, 'small', '', lang.ui.typeNames)
+            const typeNames = { ...getConfig('file_type_names') }
+            for (const type of ['photo', 'video', 'gif', 'media']) {
+                const label = $element(cardPattern, 'label', 'tmd-option')
+                $element(label, 'span', 'tmd-type', type)
+                const input = $element(label, 'input')
+                input.value = typeNames[type] || ''
+                input.placeholder = type
+                input.oninput = () => {
+                    typeNames[type] = input.value
+                    GM_setValue('file_type_names', typeNames)
+                    updatePreview()
+                }
+            }
+            updatePreview()
+
+            // 分组 5：数据与备份
+            const cardData = createCard('data', lang.ui.secData)
+            await select(cardData, 'export_style', lang.ui.exportStyle, [['detailed', lang.ui.styleDetailed], ['simple', lang.ui.styleSimple]])
+            await checkbox(cardData, 'export_backfill', lang.ui.exportBackfill)
+            await number(cardData, 'backfill_window', lang.ui.backfillWindow, 1, 1440)
+            await number(cardData, 'backfill_limit', lang.ui.backfillLimit, 1, 500)
+            const dataRow = $element(cardData, 'div', 'tmd-line')
+            const historyButton = $element(dataRow, 'button', 'tmd-chip', lang.ui.listHistory)
             historyButton.onclick = () => {
                 overlay.remove()
                 TMD.downloader.togglePanel('history')
             }
-
-            const backup = $element(dialog, 'div', 'tmd-tabs')
-            $element(backup, 'button', 'tmd-pill', lang.ui.exportData).onclick = async () => {
+            $element(dataRow, 'button', 'tmd-chip', lang.ui.exportData).onclick = async () => {
                 const blob = new Blob([await TMDBackup.exportData()], { type: 'application/json' })
                 const link = document.createElement('a')
                 link.href = URL.createObjectURL(blob)
@@ -2719,7 +3125,7 @@ const TMD = (function () {
                 link.remove()
                 setTimeout(() => URL.revokeObjectURL(link.href), 60000)
             }
-            $element(backup, 'button', 'tmd-pill', lang.ui.importData).onclick = () => {
+            $element(dataRow, 'button', 'tmd-chip', lang.ui.importData).onclick = () => {
                 const file = document.createElement('input')
                 file.type = 'file'
                 file.accept = '.json,application/json'
@@ -2740,48 +3146,24 @@ const TMD = (function () {
                 }
                 file.click()
             }
-
-            const box = $element(dialog, 'div', 'tmd-box')
-            $element(box, 'div', '', lang.dialog.pattern)
-            const pattern = $element(box, 'textarea')
-            pattern.value = getConfig('filename')
-            const tags = $element(box, 'div')
-            const names = ['user-name', 'user-id', 'user-uid', 'status-id', 'date-time', 'date-time-local', 'date_time', 'date_time_local', 'full-text', 'file-type', 'file-name', 'index', 'total']
-            $element(box, 'small', '', lang.ui.preview)
-            const preview = $element(box, 'pre', 'tmd-preview')
-            const updatePreview = () => { preview.textContent = TMD.preview(pattern.value, suffix.checked) }
-            names.forEach(name => {
-                const tag = $element(tags, 'span', 'tmd-tag', `{${name}}`)
-                tag.title = lang.tags[name]
-                tag.onclick = () => {
-                    pattern.setRangeText(tag.textContent, pattern.selectionStart, pattern.selectionEnd, 'end')
-                    pattern.focus()
-                    updatePreview()
-                }
-            })
-            pattern.oninput = updatePreview
-            suffix.onchange = async () => {
-                if (!suffix.checked && !await TMD.dialog(lang.ui.suffixWarning, [[true, lang.ui.proceed]])) suffix.checked = true
-                GM_setValue('append_local_suffix', suffix.checked)
-                updatePreview()
+            const clear = $element(dataRow, 'button', 'tmd-chip', lang.dialog.clear_history)
+            clear.style.color = 'var(--tmd-red)'
+            clear.onclick = async () => {
+                if (!await TMD.dialog(lang.dialog.clear_confirm, [[true, lang.ui.proceed]])) return
+                history = []
+                quoteIds.clear()
+                GM_setValue('download_history', [])
+                GM_setValue('download_history_meta', {})
             }
-            $element(box, 'div', '', lang.ui.typeNames)
-            const typeNames = { ...getConfig('file_type_names') }
-            for (const type of ['photo', 'video', 'gif', 'media']) {
-                const label = $element(box, 'label', 'tmd-option')
-                $element(label, 'span', 'tmd-type', type)
-                const input = $element(label, 'input')
-                input.value = typeNames[type] || ''
-                input.placeholder = type
-                input.oninput = () => {
-                    typeNames[type] = input.value
-                    GM_setValue('file_type_names', typeNames)
-                    updatePreview()
-                }
-            }
-            updatePreview()
 
-            const save = $element(dialog, 'button', 'tmd-pill active', lang.dialog.save)
+            // 默认高亮第一个导航
+            const firstNav = nav.querySelector('.tmd-nav-btn')
+            if (firstNav) firstNav.classList.add('active')
+
+            const footer = $element(dialog, 'div', 'tmd-settings-footer')
+            const cancelBtn = $element(footer, 'button', 'tmd-link', lang.cancel)
+            cancelBtn.onclick = () => overlay.remove()
+            const save = $element(footer, 'button', 'tmd-pill active', lang.dialog.save)
             save.onclick = async () => {
                 await GM_setValue('filename', pattern.value)
                 overlay.remove()
@@ -2922,173 +3304,513 @@ const TMD = (function () {
             return found ? found[1] : this.language.en
         },
         language: {
-            'en': { tags: { 'user-name': 'Display name', 'user-id': 'Username after @', 'user-uid': 'Permanent user ID with ID prefix', 'status-id': 'Post ID', 'date-time': 'Post time (UTC)', 'date-time-local': 'Post time (local)', 'date_time': 'Post time (UTC), underscore format', 'date_time_local': 'Post time (local), underscore format', 'full-text': 'Post text', 'file-type': 'photo, video or gif', 'file-name': 'Original file name', 'index': 'Media number, starting at 1', 'total': 'Number of media in the post' }, ui: { batchSize: 'At once', batchDelay: 'Delay (s)', batch: 'Batch download', collectPage: 'Collect this page', autoScroll: 'Auto-scroll collect', startDownload: 'Start', pause: 'Pause', resume: 'Resume', stop: 'Stop', skipDone: 'Skip downloaded', remember: 'Save to settings', quota: 'API quota', collected: '{n} collected, {d} downloaded', dateFormat: 'Date format', calculating: 'Loading…', retry: 'Retry', retryAll: 'Retry all', clearAll: 'Clear all', noFailed: 'No failed downloads', heatmap: 'Activity', monthly: 'By month', typeShare: 'Media types', postYears: 'Post years', spaceAuthors: 'Space by author', spacePosts: 'Largest posts', behavior: 'Your habits', favAuthor: 'Favorite author', peakHour: 'Peak hour', favWeekday: 'Favorite weekday', favQuality: 'Favorite quality', favType: 'Favorite type', busiestDay: 'Busiest day', hourDist: 'Downloads by hour', completeness: 'Data completeness', toBackfill: 'To backfill', unavailableCount: 'Unavailable', noSize: 'Without size', estimatedSize: 'Estimated size', resumeAt: 'Backfill resumes at {t}', totalSize: 'Size', largest: 'Largest', stats: 'Stats', filterUser: 'Filter by this user', posted: 'Posted', copyLink: 'Copy link', searchHint: 'Search name, @user, text, ID', downloadDate: 'Download date', postDate: 'Post date', allTypes: 'All types', newest: 'Newest', oldest: 'Oldest', selectAll: 'Select all', deleteSelected: 'Delete selected', exportCsv: 'Export CSV', reset: 'Reset', posts: 'Posts', authors: 'Authors', today: 'Today', days7: '7 days', days30: '30 days', last14: 'Last 14 days', topAuthors: 'Top authors', deleteConfirm: 'Delete {n} records?', resultCount: '{n} results · {s} selected', quoteTarget: 'Quote posts', onlyOriginal: 'Original post', onlyQuoted: 'Quoted post', both: 'Both', markQuote: 'Mark the source post when only the quoted post is downloaded', queued: 'Queued', concurrency: 'Simultaneous downloads', medium: 'Medium', low: 'Low', exportData: 'Export backup', importData: 'Import backup', importMode: 'How should the backup be imported?', merge: 'Merge (keep existing data)', overwrite: 'Overwrite existing data', importDone: 'Import finished. The page will reload.', importFailed: 'Import failed: not a valid backup file.', typeNames: 'Custom {file-type} names', downloadAll: 'Download all', noStream: 'No downloadable MP4 stream found', linkUnsupported: 'This post contains a link card, which is not supported.', noMedia: 'No media found', downloadFailed: 'Download failed', zipFailed: 'ZIP download failed', proceed: 'Continue', appendL: 'Append "L" to local time', suffixWarning: 'Older versions did not distinguish time zones. To stay compatible with media you already downloaded, unchecking is not recommended.', theme: 'Theme', themeSystem: 'Follow system', themeDark: 'Dark', themeLight: 'Light', preview: 'Filename preview', exportError: 'Failed to export history. See the console for details.', unavailable: 'Post not found or unavailable', exportHistory: 'Export history (Markdown)', newTab: 'New tab', currentTab: 'Current tab', toggleTitle: 'Click to change how links open', openPost: 'Open post', openMedia: 'Open user media', chooseQuality: 'Choose quality', best: 'Best', ask: 'Ask every time', loading: 'Downloading', processing: 'Processing', packing: 'Waiting for ZIP', done: 'Done', failed: 'Failed', noTasks: 'No download tasks', noHistory: 'No download history', media: 'Media', photo: 'Photos', video: 'Videos', gif: 'GIF', downloadedAt: 'Downloaded', otherNames: 'Other usernames', loadMore: 'Load more', list: 'Downloads', history: 'History', clearFinished: 'Clear finished', close: 'Close', showList: 'Show downloads', timePhoto: 'Write photo time', timeVideo: 'Write video time (posts from 2026-12-01)', infoPhoto: 'Write post info to photos', infoVideo: 'Write post info to videos', quality: 'Quality', openInNewTab: 'Open links in a new tab', listHistory: 'Downloads and history' }, download: 'Download', completed: 'Download Completed', settings: 'Settings', dialog: { title: 'Download Settings', save: 'Save', save_history: 'Remember download history', clear_history: '(Clear)', clear_confirm: 'Clear download history?', show_sensitive: 'Always show sensitive content', pattern: 'File Name Pattern' }, enable_packaging: 'Package multiple files into a ZIP', original: 'Original Tweet', quote: 'Quoted Tweet', cancel: 'Cancel', choose: 'Select media to download' },
-            'ja': { tags: { 'user-name': '表示名', 'user-id': '@ の後のユーザー名', 'user-uid': 'ID 接頭辞付きの固定ユーザー ID', 'status-id': 'ポスト ID', 'date-time': '投稿日時 (UTC)', 'date-time-local': '投稿日時 (ローカル)', 'date_time': '投稿日時 (UTC)、アンダースコア形式', 'date_time_local': '投稿日時 (ローカル)、アンダースコア形式', 'full-text': 'ポスト本文', 'file-type': 'photo / video / gif', 'file-name': '元のファイル名', 'index': 'メディア番号 (1 から)', 'total': 'ポスト内のメディア数' }, ui: { batchSize: '同時数', batchDelay: '間隔（秒）', batch: '一括保存', collectPage: 'このページを収集', autoScroll: '自動スクロール収集', startDownload: '開始', pause: '一時停止', resume: '再開', stop: '停止', skipDone: '保存済みを除く', remember: '設定に保存', quota: 'API 残り', collected: '収集 {n} · 保存済み {d}', dateFormat: '日時の形式', calculating: '読み込み中…', retry: '再試行', retryAll: 'すべて再試行', clearAll: 'すべて削除', noFailed: '失敗はありません', heatmap: 'アクティビティ', monthly: '月別', typeShare: 'メディア種類', postYears: '投稿年', spaceAuthors: '作者別の容量', spacePosts: '容量の大きいポスト', behavior: '利用傾向', favAuthor: 'よく保存する作者', peakHour: 'よく使う時間帯', favWeekday: 'よく使う曜日', favQuality: 'よく使う画質', favType: 'よく保存する種類', busiestDay: '最多の日', hourDist: '時間帯別', completeness: 'データの充足度', toBackfill: '未補完', unavailableCount: '利用不可', noSize: 'サイズなし', estimatedSize: '推定サイズ', resumeAt: '{t} に補完を再開', totalSize: 'サイズ', largest: 'サイズ順', stats: '統計', filterUser: 'このユーザーで絞り込む', posted: '投稿', copyLink: 'リンクをコピー', searchHint: '名前・@ユーザー・本文・ID を検索', downloadDate: '保存日', postDate: '投稿日', allTypes: 'すべての種類', newest: '新しい順', oldest: '古い順', selectAll: 'すべて選択', deleteSelected: '選択を削除', exportCsv: 'CSV 出力', reset: 'リセット', posts: 'ポスト', authors: '作者', today: '今日', days7: '過去7日', days30: '過去30日', last14: '過去14日間', topAuthors: '保存数の多い作者', deleteConfirm: '{n} 件の記録を削除しますか？', resultCount: '{n} 件 · 選択 {s}', quoteTarget: '引用ポストの保存対象', onlyOriginal: '元のポスト', onlyQuoted: '引用されたポスト', both: '両方', markQuote: '引用元のみ保存した場合、元ポストにも印を付ける', queued: '待機中', concurrency: '同時ダウンロード数', medium: '中', low: '低', exportData: 'バックアップを書き出す', importData: 'バックアップを読み込む', importMode: '読み込み方法を選択', merge: '統合（既存データを残す）', overwrite: '上書きする', importDone: '読み込みが完了しました。ページを再読み込みします。', importFailed: '読み込みに失敗しました。有効なバックアップファイルではありません。', typeNames: '{file-type} の表示名', downloadAll: 'すべてダウンロード', noStream: 'ダウンロードできる MP4 がありません', linkUnsupported: 'リンクカードを含むポストには対応していません。', noMedia: 'メディアが見つかりません', downloadFailed: 'ダウンロードに失敗しました', zipFailed: 'ZIP の保存に失敗しました', proceed: '続行', appendL: 'ローカル時刻に「L」を付ける', suffixWarning: '旧バージョンは時刻の区別がありませんでした。保存済みファイルとの互換性のため、オフにすることはおすすめしません。', theme: 'テーマ', themeSystem: 'システムに合わせる', themeDark: 'ダーク', themeLight: 'ライト', preview: 'ファイル名プレビュー', exportError: '履歴の書き出しに失敗しました。コンソールを確認してください。', unavailable: 'ポストが見つからないか利用できません', exportHistory: '履歴を書き出す (Markdown)', newTab: '新しいタブ', currentTab: '現在のタブ', toggleTitle: 'クリックで開き方を切り替え', openPost: 'ポストを開く', openMedia: 'メディア欄を開く', chooseQuality: '画質を選択', best: '最高', ask: '毎回確認', loading: 'ダウンロード中', processing: '処理中', packing: 'ZIP 待ち', done: '完了', failed: '失敗', noTasks: 'ダウンロードはありません', noHistory: '履歴はありません', media: 'メディア', photo: '写真', video: '動画', gif: 'GIF', downloadedAt: 'ダウンロード日時', otherNames: '他のユーザー名', loadMore: 'さらに読み込む', list: 'ダウンロード一覧', history: '履歴', clearFinished: '終了分を消去', close: '閉じる', showList: 'ダウンロード一覧を表示', timePhoto: '写真に日時を書き込む', timeVideo: '動画に日時を書き込む（2026-12-01 以降）', infoPhoto: '写真にポスト情報を書き込む', infoVideo: '動画にポスト情報を書き込む', quality: '画質', openInNewTab: '新しいタブで開く', listHistory: 'ダウンロード一覧と履歴' }, download: 'ダウンロード', completed: 'ダウンロード完了', settings: '設定', dialog: { title: 'ダウンロード設定', save: '保存', save_history: 'ダウンロード履歴を保存する', clear_history: '(クリア)', clear_confirm: 'ダウンロード履歴を削除する？', show_sensitive: 'センシティブな内容を常に表示する', pattern: 'ファイル名パターン' }, enable_packaging: '複数ファイルを ZIP にパッケージ化する', original: '元のツイート', quote: '引用ツイート', cancel: 'キャンセル', choose: 'メディアを選択' },
-            'zh,zh-cn': { tags: { 'user-name': '显示昵称', 'user-id': '@ 后面的用户名', 'user-uid': '带 ID 前缀的用户绝对 ID', 'status-id': '帖子 ID', 'date-time': '发帖时间 (UTC)', 'date-time-local': '发帖时间 (本地)', 'date_time': '发帖时间 (UTC)，下划线格式', 'date_time_local': '发帖时间 (本地)，下划线格式', 'full-text': '帖子正文', 'file-type': 'photo / video / gif', 'file-name': '原始文件名', 'index': '媒体序号，从 1 开始', 'total': '帖子中的媒体总数' }, ui: { batchSize: '同时下载', batchDelay: '间隔秒数', batch: '批量下载', collectPage: '收集当前页面', autoScroll: '自动滚动收集', startDownload: '开始下载', pause: '暂停', resume: '继续', stop: '停止', skipDone: '跳过已下载', remember: '记录到设置', quota: '接口剩余', collected: '已收集 {n}，已下载 {d}', dateFormat: '时间格式', calculating: '加载中…', retry: '重试', retryAll: '全部重试', clearAll: '全部清除', noFailed: '没有失败记录', heatmap: '下载热力图', monthly: '按月趋势', typeShare: '类型占比', postYears: '发帖年份', spaceAuthors: '作者占用空间', spacePosts: '最大的帖子', behavior: '行为分析', favAuthor: '最喜欢的作者', peakHour: '最常下载时段', favWeekday: '最常下载星期', favQuality: '最常用清晰度', favType: '最喜欢的类型', busiestDay: '下载最多的一天', hourDist: '时段分布', completeness: '数据完整度', toBackfill: '待补全', unavailableCount: '不可用', noSize: '缺少大小', estimatedSize: '估算大小', resumeAt: '{t} 后继续补全', totalSize: '总大小', largest: '体积最大', stats: '统计', filterUser: '只看该用户', posted: '发布', copyLink: '复制链接', searchHint: '搜索昵称、@用户名、正文、ID', downloadDate: '下载日期', postDate: '发布日期', allTypes: '全部类型', newest: '最新优先', oldest: '最早优先', selectAll: '全选结果', deleteSelected: '删除所选', exportCsv: '导出 CSV', reset: '重置', posts: '帖子', authors: '作者', today: '今天', days7: '近 7 天', days30: '近 30 天', last14: '近 14 天下载', topAuthors: '下载最多的作者', deleteConfirm: '删除 {n} 条记录？', resultCount: '共 {n} 条 · 已选 {s}', quoteTarget: '引用帖下载内容', onlyOriginal: '下载原帖', onlyQuoted: '下载引用帖', both: '两个都下载', markQuote: '仅下载引用帖时，原帖也标记完成', queued: '排队中', concurrency: '下载并发数', medium: '中', low: '低', exportData: '导出备份', importData: '导入备份', importMode: '选择导入方式', merge: '合并（跳过已有数据）', overwrite: '覆盖原有数据', importDone: '导入完成，页面即将刷新。', importFailed: '导入失败：不是有效的备份文件。', typeNames: '自定义 {file-type} 名称', downloadAll: '全部下载', noStream: '没有可下载的 MP4 视频流', linkUnsupported: '暂不支持带链接卡片的帖子。', noMedia: '未找到媒体', downloadFailed: '下载失败', zipFailed: 'ZIP 下载失败', proceed: '继续', appendL: '在本地时间后添加“L”', suffixWarning: '旧版本的脚本没有区分时间，为了更好的兼容之前下载的媒体文件不建议取消', theme: '主题', themeSystem: '跟随系统', themeDark: '深色模式', themeLight: '浅色模式', preview: '文件名预览', exportError: '导出历史失败，请查看控制台。', unavailable: '帖子不存在或无法访问', exportHistory: '导出下载历史 (Markdown)', newTab: '新窗口', currentTab: '当前页', toggleTitle: '点击切换打开方式', openPost: '打开帖子', openMedia: '打开该用户的媒体页', chooseQuality: '选择画质', best: '最高', ask: '每次询问', loading: '下载中', processing: '处理中', packing: '待打包', done: '完成', failed: '失败', noTasks: '暂无下载任务', noHistory: '暂无下载历史', media: '媒体', photo: '照片', video: '视频', gif: 'GIF', downloadedAt: '下载于', otherNames: '其他用户名', loadMore: '加载更多', list: '下载列表', history: '下载历史', clearFinished: '清除已结束', close: '关闭', showList: '点击查看下载列表', timePhoto: '写入照片时间', timeVideo: '写入视频时间(仅 2026-12-01 起的帖子)', infoPhoto: '写入推文信息到照片', infoVideo: '写入推文信息到视频', quality: '画质', openInNewTab: '跳转时打开新窗口', listHistory: '下载列表与历史' }, download: '下载', completed: '下载完成', settings: '设置', dialog: { title: '下载设置', save: '保存', save_history: '保存下载记录', clear_history: '(清除)', clear_confirm: '确认要清除下载记录？', show_sensitive: '自动显示敏感的内容', pattern: '文件名格式' }, enable_packaging: '多文件打包成 ZIP', original: '原始推文', quote: '引用推文', cancel: '取消', choose: '选择要下载的媒体' },
-            'zh-hant,zh-tw': { tags: { 'user-name': '顯示暱稱', 'user-id': '@ 後面的使用者名稱', 'user-uid': '帶 ID 前綴的使用者絕對 ID', 'status-id': '貼文 ID', 'date-time': '發文時間 (UTC)', 'date-time-local': '發文時間 (本地)', 'date_time': '發文時間 (UTC)，底線格式', 'date_time_local': '發文時間 (本地)，底線格式', 'full-text': '貼文內容', 'file-type': 'photo / video / gif', 'file-name': '原始檔名', 'index': '媒體序號，從 1 開始', 'total': '貼文中的媒體總數' }, ui: { batchSize: '同時下載', batchDelay: '間隔秒數', batch: '批量下載', collectPage: '收集目前頁面', autoScroll: '自動捲動收集', startDownload: '開始下載', pause: '暫停', resume: '繼續', stop: '停止', skipDone: '略過已下載', remember: '記錄到設定', quota: '介面剩餘', collected: '已收集 {n}，已下載 {d}', dateFormat: '時間格式', calculating: '載入中…', retry: '重試', retryAll: '全部重試', clearAll: '全部清除', noFailed: '沒有失敗記錄', heatmap: '下載熱力圖', monthly: '按月趨勢', typeShare: '類型占比', postYears: '發文年份', spaceAuthors: '作者占用空間', spacePosts: '最大的貼文', behavior: '行為分析', favAuthor: '最喜歡的作者', peakHour: '最常下載時段', favWeekday: '最常下載星期', favQuality: '最常用畫質', favType: '最喜歡的類型', busiestDay: '下載最多的一天', hourDist: '時段分布', completeness: '資料完整度', toBackfill: '待補齊', unavailableCount: '不可用', noSize: '缺少大小', estimatedSize: '估算大小', resumeAt: '{t} 後繼續補齊', totalSize: '總大小', largest: '體積最大', stats: '統計', filterUser: '只看該使用者', posted: '發布', copyLink: '複製連結', searchHint: '搜尋暱稱、@使用者名稱、內文、ID', downloadDate: '下載日期', postDate: '發布日期', allTypes: '全部類型', newest: '最新優先', oldest: '最早優先', selectAll: '全選結果', deleteSelected: '刪除所選', exportCsv: '匯出 CSV', reset: '重設', posts: '貼文', authors: '作者', today: '今天', days7: '近 7 天', days30: '近 30 天', last14: '近 14 天下載', topAuthors: '下載最多的作者', deleteConfirm: '刪除 {n} 筆記錄？', resultCount: '共 {n} 筆 · 已選 {s}', quoteTarget: '引用貼文下載內容', onlyOriginal: '下載原貼文', onlyQuoted: '下載引用貼文', both: '兩個都下載', markQuote: '僅下載引用貼文時，原貼文也標記完成', queued: '排隊中', concurrency: '下載並行數', medium: '中', low: '低', exportData: '匯出備份', importData: '匯入備份', importMode: '選擇匯入方式', merge: '合併（略過已有資料）', overwrite: '覆蓋原有資料', importDone: '匯入完成，頁面即將重新整理。', importFailed: '匯入失敗：不是有效的備份檔案。', typeNames: '自訂 {file-type} 名稱', downloadAll: '全部下載', noStream: '沒有可下載的 MP4 影片串流', linkUnsupported: '暫不支援附連結卡片的貼文。', noMedia: '找不到媒體', downloadFailed: '下載失敗', zipFailed: 'ZIP 下載失敗', proceed: '繼續', appendL: '在本地時間後加上「L」', suffixWarning: '舊版本的腳本沒有區分時間，為了更好地相容之前下載的媒體檔案，不建議取消', theme: '主題', themeSystem: '跟隨系統', themeDark: '深色模式', themeLight: '淺色模式', preview: '檔名預覽', exportError: '匯出歷史失敗，請查看主控台。', unavailable: '貼文不存在或無法存取', exportHistory: '匯出下載歷史 (Markdown)', newTab: '新視窗', currentTab: '目前頁面', toggleTitle: '點擊切換開啟方式', openPost: '開啟貼文', openMedia: '開啟該使用者的媒體頁', chooseQuality: '選擇畫質', best: '最高', ask: '每次詢問', loading: '下載中', processing: '處理中', packing: '待打包', done: '完成', failed: '失敗', noTasks: '暫無下載任務', noHistory: '暫無下載記錄', media: '媒體', photo: '照片', video: '影片', gif: 'GIF', downloadedAt: '下載於', otherNames: '其他使用者名稱', loadMore: '載入更多', list: '下載列表', history: '下載歷史', clearFinished: '清除已結束', close: '關閉', showList: '點擊查看下載列表', timePhoto: '寫入照片時間', timeVideo: '寫入影片時間(僅 2026-12-01 起的貼文)', infoPhoto: '寫入推文資訊到照片', infoVideo: '寫入推文資訊到影片', quality: '畫質', openInNewTab: '跳轉時開啟新視窗', listHistory: '下載列表與歷史' }, download: '下載', completed: '下載完成', settings: '設置', dialog: { title: '下載設置', save: '保存', save_history: '保存下載記錄', clear_history: '(清除)', clear_confirm: '確認要清除下載記錄？', show_sensitive: '自動顯示敏感的内容', pattern: '文件名規則' }, enable_packaging: '多文件打包成 ZIP', original: '原始推文', quote: '引用推文', cancel: '取消', choose: '選擇要下載的媒體' }
+            'en': { tags: { 'user-name': 'Display name', 'user-id': 'Username after @', 'user-uid': 'Permanent user ID with ID prefix', 'status-id': 'Post ID', 'date-time': 'Post time (UTC)', 'date-time-local': 'Post time (local)', 'date_time': 'Post time (UTC), underscore format', 'date_time_local': 'Post time (local), underscore format', 'full-text': 'Post text', 'file-type': 'photo, video or gif', 'file-name': 'Original file name', 'index': 'Media number, starting at 1', 'total': 'Number of media in the post' }, ui: { showUserTag: 'Show username on search page', backfillWindow: 'History auto-fill: time window (minutes)', backfillLimit: 'History auto-fill: max requests per window', firstName: 'Use the earliest recorded username in filenames', exportStyle: 'Export format', styleDetailed: 'Detailed', styleSimple: 'Simple (original)', exportBackfill: 'Fetch missing info from the API when exporting', fetching: 'Fetching info for {n} posts before export…', fetchStopped: 'Fetching stopped early, {n} posts not checked. Exporting existing data.', configTitle: 'Options', controlTitle: 'Task control', secDownload: 'Downloads & behavior', secMeta: 'Metadata writing', secTheme: 'Appearance', secPattern: 'Filename & types', secData: 'Data & backup', showJumpPost: 'Show jump-to-post button on media pages', showJumpMedia: 'Show jump-to-media button on search media pages', showOpenToggle: 'Show link-opening toggle on media pages', showBatchButton: 'Show floating batch download button', pickerPos: 'Picker position on mobile', bottom: 'Bottom', center: 'Center', sync: 'Sync', exportCount: 'Export {n} records', historyTitle: 'Twitter/X Media Downloader history', fUrl: 'Link', fName: 'Display name', fScreen: 'Username', fUserId: 'User ID', fText: 'Text', fMediaCount: 'Media count', fPhotoCount: 'Photo count', fPhotoSize: 'Photo size', fVideoCount: 'Video count', fVideoSize: 'Video size', fGifCount: 'GIF count', fGifSize: 'GIF size', fThumb: 'Thumbnail', fAvatar: 'Avatar', yes: 'Yes', no: 'No', batchSize: 'At once', batchDelay: 'Delay (s)', batch: 'Batch download', collectPage: 'Collect this page', autoScroll: 'Auto-scroll collect', startDownload: 'Start', pause: 'Pause', resume: 'Resume', stop: 'Stop', skipDone: 'Skip downloaded', remember: 'Save to settings', quota: 'API quota', collected: '{n} collected, {d} downloaded', dateFormat: 'Date format', calculating: 'Loading…', retry: 'Retry', retryAll: 'Retry all', clearAll: 'Clear all', noFailed: 'No failed downloads', heatmap: 'Activity', monthly: 'By month', typeShare: 'Media types', postYears: 'Post years', spaceAuthors: 'Space by author', spacePosts: 'Largest posts', behavior: 'Your habits', favAuthor: 'Favorite author', peakHour: 'Peak hour', favWeekday: 'Favorite weekday', favQuality: 'Favorite quality', favType: 'Favorite type', busiestDay: 'Busiest day', hourDist: 'Downloads by hour', completeness: 'Data completeness', toBackfill: 'To backfill', unavailableCount: 'Unavailable', noSize: 'Without size', estimatedSize: 'Estimated size', resumeAt: 'Backfill resumes at {t}', totalSize: 'Size', largest: 'Largest', stats: 'Stats', filterUser: 'Filter by this user', posted: 'Posted', copyLink: 'Copy link', searchHint: 'Search name, @user, text, ID', downloadDate: 'Download date', postDate: 'Post date', allTypes: 'All types', newest: 'Newest', oldest: 'Oldest', selectAll: 'Select all', deleteSelected: 'Delete selected', exportResults: 'Export data', reset: 'Reset', posts: 'Posts', authors: 'Authors', today: 'Today', days7: '7 days', days30: '30 days', last14: 'Last 14 days', topAuthors: 'Top authors', deleteConfirm: 'Delete {n} records?', resultCount: '{n} results · {s} selected', quoteTarget: 'Quote posts', onlyOriginal: 'Original post', onlyQuoted: 'Quoted post', both: 'Both', markQuote: 'Mark the source post when only the quoted post is downloaded', queued: 'Queued', concurrency: 'Simultaneous downloads', medium: 'Medium', low: 'Low', exportData: 'Export backup', importData: 'Import backup', importMode: 'How should the backup be imported?', merge: 'Merge (keep existing data)', overwrite: 'Overwrite existing data', importDone: 'Import finished. The page will reload.', importFailed: 'Import failed: not a valid backup file.', typeNames: 'Custom {file-type} names', downloadAll: 'Download all', noStream: 'No downloadable MP4 stream found', linkUnsupported: 'This post contains a link card, which is not supported.', noMedia: 'No media found', downloadFailed: 'Download failed', zipFailed: 'ZIP download failed', proceed: 'Continue', appendL: 'Append "L" to local time', suffixWarning: 'Older versions did not distinguish time zones. To stay compatible with media you already downloaded, unchecking is not recommended.', theme: 'Theme', themeSystem: 'Follow system', themeDark: 'Dark', themeLight: 'Light', preview: 'Filename preview', exportError: 'Failed to export history. See the console for details.', unavailable: 'Post not found or unavailable', exportHistory: 'Export history', newTab: 'New tab', currentTab: 'Current tab', toggleTitle: 'Click to change how links open', openPost: 'Open post', openMedia: 'Open user media', chooseQuality: 'Choose quality', best: 'Best', ask: 'Ask every time', loading: 'Downloading', processing: 'Processing', packing: 'Waiting for ZIP', done: 'Done', failed: 'Failed', noTasks: 'No download tasks', noHistory: 'No download history', media: 'Media', photo: 'Photos', video: 'Videos', gif: 'GIF', downloadedAt: 'Downloaded', otherNames: 'Other usernames', loadMore: 'Load more', list: 'Downloads', history: 'History', clearFinished: 'Clear finished', close: 'Close', showList: 'Show downloads', timePhoto: 'Write photo time', timeVideo: 'Write video time (posts from 2026-12-01)', infoPhoto: 'Write post info to photos', infoVideo: 'Write post info to videos', quality: 'Quality', openInNewTab: 'Open links in a new tab', listHistory: 'Downloads and history' }, download: 'Download', completed: 'Download Completed', settings: 'Settings', dialog: { title: 'Download Settings', save: 'Save', save_history: 'Remember download history', clear_history: '(Clear)', clear_confirm: 'Clear download history?', show_sensitive: 'Always show sensitive content', pattern: 'File Name Pattern' }, enable_packaging: 'Package multiple files into a ZIP', original: 'Original Tweet', quote: 'Quoted Tweet', cancel: 'Cancel', choose: 'Select media to download' },
+            'ja': { tags: { 'user-name': '表示名', 'user-id': '@ の後のユーザー名', 'user-uid': 'ID 接頭辞付きの固定ユーザー ID', 'status-id': 'ポスト ID', 'date-time': '投稿日時 (UTC)', 'date-time-local': '投稿日時 (ローカル)', 'date_time': '投稿日時 (UTC)、アンダースコア形式', 'date_time_local': '投稿日時 (ローカル)、アンダースコア形式', 'full-text': 'ポスト本文', 'file-type': 'photo / video / gif', 'file-name': '元のファイル名', 'index': 'メディア番号 (1 から)', 'total': 'ポスト内のメディア数' }, ui: { showUserTag: '検索ページにユーザー名を表示', backfillWindow: '履歴の自動補完：時間枠（分）', backfillLimit: '履歴の自動補完：時間枠内の最大リクエスト数', firstName: 'ファイル名に最初に記録したユーザー名を使う', exportStyle: 'エクスポート形式', styleDetailed: '詳細', styleSimple: '簡易（従来）', exportBackfill: 'エクスポート時に不足情報を API で取得', fetching: 'エクスポート前に {n} 件の情報を取得中…', fetchStopped: '取得を中断しました（未確認 {n} 件）。現在のデータを書き出します。', configTitle: '設定項目', controlTitle: 'タスク操作', secDownload: 'ダウンロードと動作', secMeta: 'メタデータ書き込み', secTheme: '外観と表示', secPattern: 'ファイル名と種類', secData: 'データとバックアップ', showJumpPost: 'メディアページに投稿へのボタンを表示', showJumpMedia: '検索のメディアページにユーザーメディアへのボタンを表示', showOpenToggle: 'メディアページに開き方の切り替えボタンを表示', showBatchButton: '一括ダウンロードのフローティングボタンを表示', pickerPos: 'モバイルの選択画面の位置', bottom: '下部', center: '中央', sync: '同期', exportCount: '{n} 件をエクスポート', historyTitle: 'Twitter/X Media Downloader 履歴', fUrl: 'リンク', fName: '表示名', fScreen: 'ユーザー名', fUserId: 'ユーザー ID', fText: '本文', fMediaCount: 'メディア数', fPhotoCount: '画像数', fPhotoSize: '画像サイズ', fVideoCount: '動画数', fVideoSize: '動画サイズ', fGifCount: 'GIF 数', fGifSize: 'GIF サイズ', fThumb: 'サムネイル', fAvatar: 'アイコン', yes: 'はい', no: 'いいえ', batchSize: '同時数', batchDelay: '間隔（秒）', batch: '一括保存', collectPage: 'このページを収集', autoScroll: '自動スクロール収集', startDownload: '開始', pause: '一時停止', resume: '再開', stop: '停止', skipDone: '保存済みを除く', remember: '設定に保存', quota: 'API 残り', collected: '収集 {n} · 保存済み {d}', dateFormat: '日時の形式', calculating: '読み込み中…', retry: '再試行', retryAll: 'すべて再試行', clearAll: 'すべて削除', noFailed: '失敗はありません', heatmap: 'アクティビティ', monthly: '月別', typeShare: 'メディア種類', postYears: '投稿年', spaceAuthors: '作者別の容量', spacePosts: '容量の大きいポスト', behavior: '利用傾向', favAuthor: 'よく保存する作者', peakHour: 'よく使う時間帯', favWeekday: 'よく使う曜日', favQuality: 'よく使う画質', favType: 'よく保存する種類', busiestDay: '最多の日', hourDist: '時間帯別', completeness: 'データの充足度', toBackfill: '未補完', unavailableCount: '利用不可', noSize: 'サイズなし', estimatedSize: '推定サイズ', resumeAt: '{t} に補完を再開', totalSize: 'サイズ', largest: 'サイズ順', stats: '統計', filterUser: 'このユーザーで絞り込む', posted: '投稿', copyLink: 'リンクをコピー', searchHint: '名前・@ユーザー・本文・ID を検索', downloadDate: '保存日', postDate: '投稿日', allTypes: 'すべての種類', newest: '新しい順', oldest: '古い順', selectAll: 'すべて選択', deleteSelected: '選択を削除', exportResults: 'データを書き出す', reset: 'リセット', posts: 'ポスト', authors: '作者', today: '今日', days7: '過去7日', days30: '過去30日', last14: '過去14日間', topAuthors: '保存数の多い作者', deleteConfirm: '{n} 件の記録を削除しますか？', resultCount: '{n} 件 · 選択 {s}', quoteTarget: '引用ポストの保存対象', onlyOriginal: '元のポスト', onlyQuoted: '引用されたポスト', both: '両方', markQuote: '引用元のみ保存した場合、元ポストにも印を付ける', queued: '待機中', concurrency: '同時ダウンロード数', medium: '中', low: '低', exportData: 'バックアップを書き出す', importData: 'バックアップを読み込む', importMode: '読み込み方法を選択', merge: '統合（既存データを残す）', overwrite: '上書きする', importDone: '読み込みが完了しました。ページを再読み込みします。', importFailed: '読み込みに失敗しました。有効なバックアップファイルではありません。', typeNames: '{file-type} の表示名', downloadAll: 'すべてダウンロード', noStream: 'ダウンロードできる MP4 がありません', linkUnsupported: 'リンクカードを含むポストには対応していません。', noMedia: 'メディアが見つかりません', downloadFailed: 'ダウンロードに失敗しました', zipFailed: 'ZIP の保存に失敗しました', proceed: '続行', appendL: 'ローカル時刻に「L」を付ける', suffixWarning: '旧バージョンは時刻の区別がありませんでした。保存済みファイルとの互換性のため、オフにすることはおすすめしません。', theme: 'テーマ', themeSystem: 'システムに合わせる', themeDark: 'ダーク', themeLight: 'ライト', preview: 'ファイル名プレビュー', exportError: '履歴の書き出しに失敗しました。コンソールを確認してください。', unavailable: 'ポストが見つからないか利用できません', exportHistory: '履歴を書き出す', newTab: '新しいタブ', currentTab: '現在のタブ', toggleTitle: 'クリックで開き方を切り替え', openPost: 'ポストを開く', openMedia: 'メディア欄を開く', chooseQuality: '画質を選択', best: '最高', ask: '毎回確認', loading: 'ダウンロード中', processing: '処理中', packing: 'ZIP 待ち', done: '完了', failed: '失敗', noTasks: 'ダウンロードはありません', noHistory: '履歴はありません', media: 'メディア', photo: '写真', video: '動画', gif: 'GIF', downloadedAt: 'ダウンロード日時', otherNames: '他のユーザー名', loadMore: 'さらに読み込む', list: 'ダウンロード一覧', history: '履歴', clearFinished: '終了分を消去', close: '閉じる', showList: 'ダウンロード一覧を表示', timePhoto: '写真に日時を書き込む', timeVideo: '動画に日時を書き込む（2026-12-01 以降）', infoPhoto: '写真にポスト情報を書き込む', infoVideo: '動画にポスト情報を書き込む', quality: '画質', openInNewTab: '新しいタブで開く', listHistory: 'ダウンロード一覧と履歴' }, download: 'ダウンロード', completed: 'ダウンロード完了', settings: '設定', dialog: { title: 'ダウンロード設定', save: '保存', save_history: 'ダウンロード履歴を保存する', clear_history: '(クリア)', clear_confirm: 'ダウンロード履歴を削除する？', show_sensitive: 'センシティブな内容を常に表示する', pattern: 'ファイル名パターン' }, enable_packaging: '複数ファイルを ZIP にパッケージ化する', original: '元のツイート', quote: '引用ツイート', cancel: 'キャンセル', choose: 'メディアを選択' },
+            'zh,zh-cn': { tags: { 'user-name': '显示昵称', 'user-id': '@ 后面的用户名', 'user-uid': '带 ID 前缀的用户绝对 ID', 'status-id': '帖子 ID', 'date-time': '发帖时间 (UTC)', 'date-time-local': '发帖时间 (本地)', 'date_time': '发帖时间 (UTC)，下划线格式', 'date_time_local': '发帖时间 (本地)，下划线格式', 'full-text': '帖子正文', 'file-type': 'photo / video / gif', 'file-name': '原始文件名', 'index': '媒体序号，从 1 开始', 'total': '帖子中的媒体总数' }, ui: { showUserTag: '搜索页面显示用户名', backfillWindow: '历史补全：时间窗口（分钟）', backfillLimit: '历史补全：窗口内最多请求条数', firstName: '文件名使用最早记录的用户名', exportStyle: '导出格式', styleDetailed: '详细', styleSimple: '简洁（原格式）', exportBackfill: '导出时通过接口补查缺失信息', fetching: '正在补查 {n} 条帖子信息，完成后导出…', fetchStopped: '补查提前停止，还有 {n} 条未查，按现有数据导出。', configTitle: '参数配置', controlTitle: '任务控制', secDownload: '下载与行为', secMeta: '元数据写入', secTheme: '外观与显示', secPattern: '文件名与类型', secData: '数据与备份', showJumpPost: '媒体页显示跳转贴文按钮', showJumpMedia: '搜索媒体页显示跳转媒体页按钮', showOpenToggle: '媒体页显示快捷切换打开方式按钮', showBatchButton: '显示批量抓取悬浮按钮', pickerPos: '移动端选择弹窗位置', bottom: '底部', center: '中央', sync: '同步', exportCount: '导出 {n} 条记录', historyTitle: 'Twitter/X Media Downloader 下载历史', fUrl: '链接', fName: '昵称', fScreen: '用户名', fUserId: '用户 ID', fText: '正文', fMediaCount: '媒体数', fPhotoCount: '照片数', fPhotoSize: '照片大小', fVideoCount: '视频数', fVideoSize: '视频大小', fGifCount: 'GIF 数', fGifSize: 'GIF 大小', fThumb: '缩略图', fAvatar: '头像', yes: '是', no: '否', batchSize: '同时下载', batchDelay: '间隔秒数', batch: '批量下载', collectPage: '收集当前页面', autoScroll: '自动滚动收集', startDownload: '开始下载', pause: '暂停', resume: '继续', stop: '停止', skipDone: '跳过已下载', remember: '记录到设置', quota: '接口剩余', collected: '已收集 {n}，已下载 {d}', dateFormat: '时间格式', calculating: '加载中…', retry: '重试', retryAll: '全部重试', clearAll: '全部清除', noFailed: '没有失败记录', heatmap: '下载热力图', monthly: '按月趋势', typeShare: '类型占比', postYears: '发帖年份', spaceAuthors: '作者占用空间', spacePosts: '最大的帖子', behavior: '行为分析', favAuthor: '最喜欢的作者', peakHour: '最常下载时段', favWeekday: '最常下载星期', favQuality: '最常用清晰度', favType: '最喜欢的类型', busiestDay: '下载最多的一天', hourDist: '时段分布', completeness: '数据完整度', toBackfill: '待补全', unavailableCount: '不可用', noSize: '缺少大小', estimatedSize: '估算大小', resumeAt: '{t} 后继续补全', totalSize: '总大小', largest: '体积最大', stats: '统计', filterUser: '只看该用户', posted: '发布', copyLink: '复制链接', searchHint: '搜索昵称、@用户名、正文、ID', downloadDate: '下载日期', postDate: '发布日期', allTypes: '全部类型', newest: '最新优先', oldest: '最早优先', selectAll: '全选结果', deleteSelected: '删除所选', exportResults: '导出数据', reset: '重置', posts: '帖子', authors: '作者', today: '今天', days7: '近 7 天', days30: '近 30 天', last14: '近 14 天下载', topAuthors: '下载最多的作者', deleteConfirm: '删除 {n} 条记录？', resultCount: '共 {n} 条 · 已选 {s}', quoteTarget: '引用帖下载内容', onlyOriginal: '下载原帖', onlyQuoted: '下载引用帖', both: '两个都下载', markQuote: '仅下载引用帖时，原帖也标记完成', queued: '排队中', concurrency: '下载并发数', medium: '中', low: '低', exportData: '导出备份', importData: '导入备份', importMode: '选择导入方式', merge: '合并（跳过已有数据）', overwrite: '覆盖原有数据', importDone: '导入完成，页面即将刷新。', importFailed: '导入失败：不是有效的备份文件。', typeNames: '自定义 {file-type} 名称', downloadAll: '全部下载', noStream: '没有可下载的 MP4 视频流', linkUnsupported: '暂不支持带链接卡片的帖子。', noMedia: '未找到媒体', downloadFailed: '下载失败', zipFailed: 'ZIP 下载失败', proceed: '继续', appendL: '在本地时间后添加“L”', suffixWarning: '旧版本的脚本没有区分时间，为了更好的兼容之前下载的媒体文件不建议取消', theme: '主题', themeSystem: '跟随系统', themeDark: '深色模式', themeLight: '浅色模式', preview: '文件名预览', exportError: '导出历史失败，请查看控制台。', unavailable: '帖子不存在或无法访问', exportHistory: '导出下载历史', newTab: '新窗口', currentTab: '当前页', toggleTitle: '点击切换打开方式', openPost: '打开帖子', openMedia: '打开该用户的媒体页', chooseQuality: '选择画质', best: '最高', ask: '每次询问', loading: '下载中', processing: '处理中', packing: '待打包', done: '完成', failed: '失败', noTasks: '暂无下载任务', noHistory: '暂无下载历史', media: '媒体', photo: '照片', video: '视频', gif: 'GIF', downloadedAt: '下载于', otherNames: '其他用户名', loadMore: '加载更多', list: '下载列表', history: '下载历史', clearFinished: '清除已结束', close: '关闭', showList: '点击查看下载列表', timePhoto: '写入照片时间', timeVideo: '写入视频时间(仅 2026-12-01 起的帖子)', infoPhoto: '写入推文信息到照片', infoVideo: '写入推文信息到视频', quality: '画质', openInNewTab: '跳转时打开新窗口', listHistory: '下载列表与历史' }, download: '下载', completed: '下载完成', settings: '设置', dialog: { title: '下载设置', save: '保存', save_history: '保存下载记录', clear_history: '(清除)', clear_confirm: '确认要清除下载记录？', show_sensitive: '自动显示敏感的内容', pattern: '文件名格式' }, enable_packaging: '多文件打包成 ZIP', original: '原始推文', quote: '引用推文', cancel: '取消', choose: '选择要下载的媒体' },
+            'zh-hant,zh-tw': { tags: { 'user-name': '顯示暱稱', 'user-id': '@ 後面的使用者名稱', 'user-uid': '帶 ID 前綴的使用者絕對 ID', 'status-id': '貼文 ID', 'date-time': '發文時間 (UTC)', 'date-time-local': '發文時間 (本地)', 'date_time': '發文時間 (UTC)，底線格式', 'date_time_local': '發文時間 (本地)，底線格式', 'full-text': '貼文內容', 'file-type': 'photo / video / gif', 'file-name': '原始檔名', 'index': '媒體序號，從 1 開始', 'total': '貼文中的媒體總數' }, ui: { showUserTag: '搜尋頁面顯示使用者名稱', backfillWindow: '歷史補全：時間區間（分鐘）', backfillLimit: '歷史補全：區間內最多請求筆數', firstName: '檔名使用最早記錄的使用者名稱', exportStyle: '匯出格式', styleDetailed: '詳細', styleSimple: '簡潔（原格式）', exportBackfill: '匯出時透過介面補查缺少的資訊', fetching: '正在補查 {n} 則貼文資訊，完成後匯出…', fetchStopped: '補查提前停止，尚有 {n} 則未查，依現有資料匯出。', configTitle: '參數設定', controlTitle: '任務控制', secDownload: '下載與行為', secMeta: '中繼資料寫入', secTheme: '外觀與顯示', secPattern: '檔名與類型', secData: '資料與備份', showJumpPost: '媒體頁顯示跳轉貼文按鈕', showJumpMedia: '搜尋媒體頁顯示跳轉媒體頁按鈕', showOpenToggle: '媒體頁顯示快速切換開啟方式按鈕', showBatchButton: '顯示批次擷取懸浮按鈕', pickerPos: '行動版選擇彈窗位置', bottom: '底部', center: '中央', sync: '同步', exportCount: '匯出 {n} 筆記錄', historyTitle: 'Twitter/X Media Downloader 下載紀錄', fUrl: '連結', fName: '暱稱', fScreen: '使用者名稱', fUserId: '使用者 ID', fText: '內文', fMediaCount: '媒體數', fPhotoCount: '照片數', fPhotoSize: '照片大小', fVideoCount: '影片數', fVideoSize: '影片大小', fGifCount: 'GIF 數', fGifSize: 'GIF 大小', fThumb: '縮圖', fAvatar: '頭像', yes: '是', no: '否', batchSize: '同時下載', batchDelay: '間隔秒數', batch: '批量下載', collectPage: '收集目前頁面', autoScroll: '自動捲動收集', startDownload: '開始下載', pause: '暫停', resume: '繼續', stop: '停止', skipDone: '略過已下載', remember: '記錄到設定', quota: '介面剩餘', collected: '已收集 {n}，已下載 {d}', dateFormat: '時間格式', calculating: '載入中…', retry: '重試', retryAll: '全部重試', clearAll: '全部清除', noFailed: '沒有失敗記錄', heatmap: '下載熱力圖', monthly: '按月趨勢', typeShare: '類型占比', postYears: '發文年份', spaceAuthors: '作者占用空間', spacePosts: '最大的貼文', behavior: '行為分析', favAuthor: '最喜歡的作者', peakHour: '最常下載時段', favWeekday: '最常下載星期', favQuality: '最常用畫質', favType: '最喜歡的類型', busiestDay: '下載最多的一天', hourDist: '時段分布', completeness: '資料完整度', toBackfill: '待補齊', unavailableCount: '不可用', noSize: '缺少大小', estimatedSize: '估算大小', resumeAt: '{t} 後繼續補齊', totalSize: '總大小', largest: '體積最大', stats: '統計', filterUser: '只看該使用者', posted: '發布', copyLink: '複製連結', searchHint: '搜尋暱稱、@使用者名稱、內文、ID', downloadDate: '下載日期', postDate: '發布日期', allTypes: '全部類型', newest: '最新優先', oldest: '最早優先', selectAll: '全選結果', deleteSelected: '刪除所選', exportResults: '匯出資料', reset: '重設', posts: '貼文', authors: '作者', today: '今天', days7: '近 7 天', days30: '近 30 天', last14: '近 14 天下載', topAuthors: '下載最多的作者', deleteConfirm: '刪除 {n} 筆記錄？', resultCount: '共 {n} 筆 · 已選 {s}', quoteTarget: '引用貼文下載內容', onlyOriginal: '下載原貼文', onlyQuoted: '下載引用貼文', both: '兩個都下載', markQuote: '僅下載引用貼文時，原貼文也標記完成', queued: '排隊中', concurrency: '下載並行數', medium: '中', low: '低', exportData: '匯出備份', importData: '匯入備份', importMode: '選擇匯入方式', merge: '合併（略過已有資料）', overwrite: '覆蓋原有資料', importDone: '匯入完成，頁面即將重新整理。', importFailed: '匯入失敗：不是有效的備份檔案。', typeNames: '自訂 {file-type} 名稱', downloadAll: '全部下載', noStream: '沒有可下載的 MP4 影片串流', linkUnsupported: '暫不支援附連結卡片的貼文。', noMedia: '找不到媒體', downloadFailed: '下載失敗', zipFailed: 'ZIP 下載失敗', proceed: '繼續', appendL: '在本地時間後加上「L」', suffixWarning: '舊版本的腳本沒有區分時間，為了更好地相容之前下載的媒體檔案，不建議取消', theme: '主題', themeSystem: '跟隨系統', themeDark: '深色模式', themeLight: '淺色模式', preview: '檔名預覽', exportError: '匯出歷史失敗，請查看主控台。', unavailable: '貼文不存在或無法存取', exportHistory: '匯出下載歷史', newTab: '新視窗', currentTab: '目前頁面', toggleTitle: '點擊切換開啟方式', openPost: '開啟貼文', openMedia: '開啟該使用者的媒體頁', chooseQuality: '選擇畫質', best: '最高', ask: '每次詢問', loading: '下載中', processing: '處理中', packing: '待打包', done: '完成', failed: '失敗', noTasks: '暫無下載任務', noHistory: '暫無下載記錄', media: '媒體', photo: '照片', video: '影片', gif: 'GIF', downloadedAt: '下載於', otherNames: '其他使用者名稱', loadMore: '載入更多', list: '下載列表', history: '下載歷史', clearFinished: '清除已結束', close: '關閉', showList: '點擊查看下載列表', timePhoto: '寫入照片時間', timeVideo: '寫入影片時間(僅 2026-12-01 起的貼文)', infoPhoto: '寫入推文資訊到照片', infoVideo: '寫入推文資訊到影片', quality: '畫質', openInNewTab: '跳轉時開啟新視窗', listHistory: '下載列表與歷史' }, download: '下載', completed: '下載完成', settings: '設置', dialog: { title: '下載設置', save: '保存', save_history: '保存下載記錄', clear_history: '(清除)', clear_confirm: '確認要清除下載記錄？', show_sensitive: '自動顯示敏感的内容', pattern: '文件名規則' }, enable_packaging: '多文件打包成 ZIP', original: '原始推文', quote: '引用推文', cancel: '取消', choose: '選擇要下載的媒體' }
         },
         css: `
 .tmd-down {margin-left: 12px; order: 99;}
-.tmd-down:hover > div > div > div > div {color: rgba(29, 161, 242, 1.0);}
-.tmd-down:hover > div > div > div > div > div {background-color: rgba(29, 161, 242, 0.1);}
-.tmd-down:active > div > div > div > div > div {background-color: rgba(29, 161, 242, 0.2);}
-.tmd-down:hover svg {color: rgba(29, 161, 242, 1.0);}
-.tmd-down:hover div:first-child:not(:last-child) {background-color: rgba(29, 161, 242, 0.1);}
-.tmd-down:active div:first-child:not(:last-child) {background-color: rgba(29, 161, 242, 0.2);}
+.tmd-down:hover > div > div > div > div {color: #1d9bf0;}
+.tmd-down:hover > div > div > div > div > div {background-color: rgba(29, 155, 240, 0.1);}
+.tmd-down:active > div > div > div > div > div {background-color: rgba(29, 155, 240, 0.2);}
+.tmd-down:hover svg {color: #1d9bf0;}
+.tmd-down:hover div:first-child:not(:last-child) {background-color: rgba(29, 155, 240, 0.1);}
+.tmd-down:active div:first-child:not(:last-child) {background-color: rgba(29, 155, 240, 0.2);}
 .tmd-media-item {position: relative !important;}
-.tmd-down.tmd-media {position: absolute; right: 0; top: 0; z-index: 1;}
-.tmd-down.tmd-media > div {display: flex; border-radius: 99px; margin: 2px;}
+.tmd-down.tmd-media {position: absolute; right: 6px; top: 6px; z-index: 2;}
+.tmd-down.tmd-media > div {display: flex; border-radius: 999px; background: transparent;}
 .tmd-down.tmd-media > div > div {display: flex; margin: 6px; color: #fff;}
-.tmd-down.tmd-media:hover > div {background-color: rgba(255,255,255, 0.6);}
-.tmd-down.tmd-media:hover > div > div {color: rgba(29, 161, 242, 1.0);}
-.tmd-down.tmd-media:not(:hover) > div > div {filter: drop-shadow(0 0 1px #000);}
+.tmd-down.tmd-media:hover > div {background-color: #1d9bf0;}
+.tmd-down.tmd-media:hover > div > div {color: #fff;}
 .tmd-down g {display: none;}
-.tmd-down.download g.download, .tmd-down.completed g.completed, .tmd-down.loading g.loading,.tmd-down.failed g.failed {display: unset;}
+.tmd-down.download g.download, .tmd-down.completed g.completed, .tmd-down.loading g.loading, .tmd-down.failed g.failed {display: unset;}
 .tmd-down.completed.quote g.quote-mark {display: unset;}
-.tmd-down.loading svg {animation: spin 1s linear infinite;}
-@keyframes spin {0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);}}
-:root {--tmd-bg: #fff; --tmd-fg: #0f1419; --tmd-sub: #657786; --tmd-line: #e1e8ed;}
-html[data-tmd-theme="dark"] {--tmd-bg: #16202a; --tmd-fg: #e7e9ea; --tmd-sub: #8b98a5; --tmd-line: #38444d;}
-@media (prefers-color-scheme: dark) { html[data-tmd-theme="system"] {--tmd-bg: #16202a; --tmd-fg: #e7e9ea; --tmd-sub: #8b98a5; --tmd-line: #38444d;} }
-.tmd-tag {display: inline-block; color: #1DA1F2; padding: 0 10px; border-radius: 10px; border: 1px solid #1DA1F2; font-weight: bold; margin: 4px; cursor: pointer;}
-.tmd-tag:hover {background-color: rgba(29, 161, 242, 0.1);}
-.tmd-notifier {display: none; position: fixed; left: 16px; bottom: 80px; cursor: pointer; z-index: 9999; color: var(--tmd-fg); background: var(--tmd-bg); border: 2px solid #1DA1F2; border-radius: 99px; padding: 6px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);}
-.tmd-notifier.running {display: flex; align-items: center;}
-.tmd-notifier label {display: inline-flex; align-items: center; margin: 0 8px;}
-.tmd-notifier label:before {content: " "; width: 32px; height: 16px; background-position: center; background-repeat: no-repeat;}
-.tmd-notifier label:nth-child(1):before {background-image:url("data:image/svg+xml;charset=utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22><path d=%22M3,14 v5 q0,2 2,2 h14 q2,0 2,-2 v-5 M7,10 l4,4 q1,1 2,0 l4,-4 M12,3 v11%22 fill=%22none%22 stroke=%22%23666%22 stroke-width=%222%22 stroke-linecap=%22round%22 /></svg>");}
-.tmd-notifier label:nth-child(2):before {background-image:url("data:image/svg+xml;charset=utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22><path d=%22M12,2 a1,1 0 0 1 0,20 a1,1 0 0 1 0,-20 M12,5 v7 h6%22 fill=%22none%22 stroke=%22%23999%22 stroke-width=%222%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22 /></svg>");}
-.tmd-notifier label:nth-child(3):before {background-image:url("data:image/svg+xml;charset=utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22><path d=%22M12,0 a2,2 0 0 0 0,24 a2,2 0 0 0 0,-24%22 fill=%22%23f66%22 stroke=%22none%22 /><path d=%22M14.5,5 a1,1 0 0 0 -5,0 l0.5,9 a1,1 0 0 0 4,0 z M12,17 a2,2 0 0 0 0,5 a2,2 0 0 0 0,-5%22 fill=%22%23fff%22 stroke=%22none%22 /></svg>");}
-.tmd-down.tmd-img {position: absolute; right: 0; bottom: 0; display: none !important;}
-.tmd-down.tmd-img > div {display: flex; border-radius: 99px; margin: 2px; background-color: rgba(255,255,255, 0.6);}
-.tmd-down.tmd-img > div > div {display: flex; margin: 6px; color: #fff !important;}
-.tmd-down.tmd-img:not(:hover) > div > div {filter: drop-shadow(0 0 1px #000);}
-.tmd-down.tmd-img:hover > div > div {color: rgba(29, 161, 242, 1.0);}
-:hover > .tmd-down.tmd-img, .tmd-img.loading, .tmd-img.completed, .tmd-img.failed {display: block !important;}
-.tweet-detail-action-item {width: 20% !important;}
-.tmd-jump {position: absolute; left: 4px; z-index: 2; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: #1DA1F2; cursor: pointer; user-select: none;}
-.tmd-user-tag {position: absolute; right: 4px; bottom: 2px; z-index: 2; max-width: 90%; overflow: hidden; text-overflow: ellipsis; font: 600 10px/1.4 system-ui, sans-serif; color: #fff; background: rgba(0,186,124,0.85); padding: 0 4px; border-radius: 4px; pointer-events: none;}
-.tmd-toggle {position: fixed; z-index: 9999; width: 36px; height: 36px; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; color: #1DA1F2; background: var(--tmd-bg); border: 2px solid #1DA1F2; box-sizing: border-box; cursor: pointer; touch-action: none; user-select: none; transition: opacity 0.4s;}
-.tmd-toggle[data-side="right"] {border-radius: 99px 0 0 99px; border-right: none;}
-.tmd-toggle[data-side="left"] {border-radius: 0 99px 99px 0; border-left: none;}
-.tmd-overlay {position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.7); overscroll-behavior: contain;}
-.tmd-overlay.tmd-top {z-index: 10002;}
-.tmd-sheet {display: flex; flex-direction: column; gap: 10px; width: min(400px, 92vw); max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 20px; border-radius: 16px; background: var(--tmd-bg); color: var(--tmd-fg); font: 14px system-ui, sans-serif; box-shadow: 0 8px 32px rgba(0,0,0,0.3);}
-.tmd-sheet.tmd-panel {width: min(760px, 94vw); max-height: 85vh; overflow: hidden;}
-.tmd-sheet.tmd-settings {width: min(640px, 94vw);}
-.tmd-sheet > * {flex-shrink: 0;}
-.tmd-sheet h3 {margin: 0; text-align: center; color: var(--tmd-fg);}
-.tmd-tabs {display: flex; gap: 8px;}
-.tmd-tabs button {flex: 1;}
-.tmd-pill {padding: 10px 16px; border-radius: 99px; border: 2px solid #1DA1F2; background: var(--tmd-bg); color: #1DA1F2; font-weight: 600; cursor: pointer;}
-.tmd-pill.active {background: #1DA1F2; color: #fff;}
-.tmd-link {border: none; background: transparent; color: var(--tmd-sub); padding: 8px; cursor: pointer;}
-.tmd-box {display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--tmd-line); border-radius: 12px; padding: 12px;}
-.tmd-option {display: flex; align-items: center; gap: 8px;}
-.tmd-type {width: 48px;}
-.tmd-sheet input:not([type]), .tmd-sheet select, .tmd-sheet textarea, .tmd-preview {background: var(--tmd-bg); color: var(--tmd-fg); border: 1px solid var(--tmd-line); border-radius: 8px; padding: 6px;}
-.tmd-sheet textarea {width: 100%; box-sizing: border-box; min-height: 90px; resize: vertical;}
-.tmd-preview {margin: 0; white-space: pre-wrap; word-break: break-all;}
-.tmd-sheet .tmd-list {flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; min-height: 0;}
-.tmd-empty {padding: 24px; text-align: center; color: var(--tmd-sub);}
-.tmd-row {padding: 8px 0; border-top: 1px solid var(--tmd-line); word-break: break-all;}
-.tmd-row progress {width: 100%; height: 8px;}
-.tmd-item {display: flex; gap: 8px;}
-.tmd-avatar {width: 40px; height: 40px; border-radius: 50%; flex: none;}
-.tmd-body {display: flex; flex-direction: column; gap: 2px; min-width: 0;}
-.tmd-body small {color: var(--tmd-sub);}
-.tmd-body a {color: #1DA1F2;}
-.tmd-text {display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;}
-.tmd-sheet.tmd-panel {height: 85vh; font-size: 13px; padding: 16px;}
-html[data-tmd-theme="dark"] .tmd-sheet {color-scheme: dark;}
-.tmd-panel .tmd-pill {padding: 6px 12px; border-width: 1px;}
-.tmd-bar {display: flex; flex-direction: column; gap: 6px;}
-.tmd-bar:empty {display: none;}
-.tmd-line {display: flex; flex-wrap: wrap; align-items: center; gap: 6px;}
-.tmd-bar input, .tmd-bar select {background: var(--tmd-bg); color: var(--tmd-fg); border: 1px solid var(--tmd-line); border-radius: 8px; padding: 5px 8px; font-size: 12px;}
-.tmd-count {margin-right: auto; color: var(--tmd-sub); font-size: 12px;}
-.tmd-chip {border: 1px solid var(--tmd-line); border-radius: 99px; background: transparent; color: var(--tmd-fg); padding: 3px 10px; font-size: 12px; cursor: pointer;}
-.tmd-chip:hover {border-color: #1DA1F2; color: #1DA1F2;}
-.tmd-name {overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;}
-.tmd-task {font-size: 11px;}
-.tmd-task small {color: var(--tmd-sub);}
-.tmd-task small.tmd-error {color: #f33;}
-.tmd-progress {height: 4px; margin: 4px 0; border-radius: 99px; overflow: hidden; background: var(--tmd-line);}
-.tmd-progress i {display: block; height: 100%; background: #1DA1F2; transition: width 0.2s;}
-.tmd-progress.done i {background: #00ba7c;}
-.tmd-progress.failed i {background: #f33;}
-.tmd-progress.unknown i {animation: tmd-slide 1s linear infinite;}
+.tmd-down.loading svg {animation: tmd-spin 1s linear infinite;}
+@keyframes tmd-spin {0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);}}
 @keyframes tmd-slide {from {transform: translateX(-100%);} to {transform: translateX(340%);}}
-.tmd-item {align-items: flex-start; font-size: 12px;}
-.tmd-item .tmd-body {flex: 1;}
-.tmd-item .tmd-avatar {width: 32px; height: 32px;}
-.tmd-item b {cursor: pointer;}
-.tmd-item .tmd-text {-webkit-line-clamp: 2;}
-.tmd-actions {display: flex; align-self: flex-end; gap: 4px;}
-.tmd-actions a, .tmd-actions button {border: none; background: transparent; color: var(--tmd-sub); padding: 2px 4px; cursor: pointer; text-decoration: none; font-size: 14px;}
-.tmd-actions .tmd-del {color: #f33;}
-.tmd-cards {display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;}
-.tmd-card {display: flex; flex-direction: column; align-items: center; border: 1px solid var(--tmd-line); border-radius: 12px; padding: 10px;}
-.tmd-card b {font-size: 20px; color: #1DA1F2;}
-.tmd-stat {display: grid; grid-template-columns: 110px 1fr 36px; align-items: center; gap: 8px; padding: 2px 0; font-size: 12px; cursor: pointer;}
-.tmd-stat i {display: block; height: 8px; border-radius: 99px; background: #1DA1F2;}
-:root {--tmd-bg: #fff; --tmd-fg: #0f1419; --tmd-sub: #536471; --tmd-line: #eff3f4; --tmd-hover: rgba(15,20,25,0.05); --tmd-blue: #1d9bf0;}
-html[data-tmd-theme="dark"] {--tmd-bg: #000; --tmd-fg: #e7e9ea; --tmd-sub: #71767b; --tmd-line: #2f3336; --tmd-hover: rgba(231,233,234,0.08);}
-@media (prefers-color-scheme: dark) { html[data-tmd-theme="system"] {--tmd-bg: #000; --tmd-fg: #e7e9ea; --tmd-sub: #71767b; --tmd-line: #2f3336; --tmd-hover: rgba(231,233,234,0.08);} }
-.tmd-overlay {background: rgba(91,112,131,0.4);}
-.tmd-sheet {border-radius: 16px; font-family: TwitterChirp, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 0 15px rgba(101,119,134,0.2), 0 0 3px 1px rgba(101,119,134,0.15);}
-.tmd-sheet h3 {font-size: 20px; font-weight: 800;}
-.tmd-sheet h4 {margin: 20px 0 8px; font-size: 17px; font-weight: 800;}
-.tmd-pill {border: 1px solid var(--tmd-line); background: transparent; color: var(--tmd-fg); font-weight: 700; transition: background 0.2s;}
-.tmd-pill:hover {background: var(--tmd-hover);}
-.tmd-pill.active {background: var(--tmd-fg); border-color: var(--tmd-fg); color: var(--tmd-bg);}
-.tmd-panel .tmd-tabs {gap: 0; border-bottom: 1px solid var(--tmd-line);}
-.tmd-panel .tmd-tabs .tmd-pill {position: relative; border: none; border-radius: 0; background: transparent; color: var(--tmd-sub); padding: 12px 4px; font-size: 14px;}
-.tmd-panel .tmd-tabs .tmd-pill:hover {background: var(--tmd-hover);}
-.tmd-panel .tmd-tabs .tmd-pill.active {color: var(--tmd-fg);}
-.tmd-panel .tmd-tabs .tmd-pill.active::after {content: ""; position: absolute; bottom: 0; left: 30%; right: 30%; height: 4px; border-radius: 99px; background: var(--tmd-blue);}
-.tmd-bar input[type="search"] {border-radius: 99px; padding: 9px 16px; font-size: 14px;}
-.tmd-bar input:focus, .tmd-bar select:focus {outline: 1px solid var(--tmd-blue); border-color: var(--tmd-blue);}
-.tmd-chip {font-weight: 700; padding: 5px 12px;}
-.tmd-chip:hover {background: var(--tmd-hover);}
-.tmd-item:hover, .tmd-task:hover {background: var(--tmd-hover);}
-.tmd-card {align-items: flex-start; min-width: 0; border-radius: 16px; padding: 12px; text-align: left;}
-.tmd-card b {max-width: 100%; color: var(--tmd-fg); font-size: 20px; font-weight: 800;}
-.tmd-card small {color: var(--tmd-sub);}
-.tmd-item small.tmd-error {color: #f4212e;}
-.tmd-heat {display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 11px); grid-auto-columns: 11px; gap: 3px; overflow-x: auto; padding-bottom: 6px; flex: none;}
-.tmd-heat i {border-radius: 2px; background: var(--tmd-line); cursor: pointer;}
-.tmd-heat i.level-1 {background: rgba(29,155,240,0.3);}
-.tmd-heat i.level-2 {background: rgba(29,155,240,0.5);}
-.tmd-heat i.level-3 {background: rgba(29,155,240,0.75);}
-.tmd-heat i.level-4 {background: #1d9bf0;}
-.tmd-thumb {width: 56px; height: 56px; border-radius: 8px; object-fit: cover; flex: none;}
-.tmd-batch {position: fixed; right: 16px; bottom: 140px; z-index: 9999; border: none; border-radius: 99px; padding: 8px 14px; background: var(--tmd-blue); color: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.3);}
-.tmd-chip:disabled {opacity: 0.4; cursor: default;}
-.tmd-chip[data-state="completed"] {color: #00ba7c;}
-.tmd-chip[data-state="failed"] {color: #f4212e;}
-.tmd-tweet {gap: 12px; padding: 12px 4px; font-size: 14px;}
-.tmd-tweet .tmd-avatar, .tmd-item.tmd-tweet span.tmd-avatar {width: 40px; height: 40px;}
-.tmd-tweet .tmd-body {gap: 6px;}
-.tmd-tweet .tmd-who {flex-direction: row; align-items: baseline; gap: 4px;}
-.tmd-tweet .tmd-who b {flex-shrink: 0; max-width: 60%;}
-.tmd-tweet .tmd-who small {font-size: 14px;}
-.tmd-tweet .tmd-text {white-space: pre-wrap; -webkit-line-clamp: 4;}
-.tmd-tweet .tmd-thumb {width: 100%; max-width: 420px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; border: 1px solid var(--tmd-line);}
-.tmd-tweet .tmd-actions {align-self: stretch; justify-content: flex-end; gap: 16px;}
-.tmd-number {width: 56px;}
-.tmd-line input[type="number"], .tmd-line select {background: var(--tmd-bg); color: var(--tmd-fg); border: 1px solid var(--tmd-line); border-radius: 8px; padding: 4px 6px;}
-@media (max-width: 500px) { .tmd-sheet.tmd-panel {width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0;} .tmd-cards {grid-template-columns: repeat(2, 1fr);} }
-.tmd-card {background: transparent; color: var(--tmd-fg); cursor: pointer;}
-.tmd-card:hover, .tmd-author:hover, .tmd-stat:hover {background: rgba(29, 161, 242, 0.1);}
-.tmd-card .tmd-size {color: var(--tmd-sub);}
-.tmd-author {display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-top: 1px solid var(--tmd-line); cursor: pointer;}
-.tmd-author .tmd-who {flex: 1;}
-.tmd-who {display: flex; flex-direction: column; min-width: 0; cursor: pointer;}
-.tmd-who small {color: var(--tmd-sub); font-size: 11px;}
-.tmd-author .tmd-avatar {width: 32px; height: 32px;}
-span.tmd-avatar {display: flex; align-items: center; justify-content: center; background: var(--tmd-line); font-weight: 600;}
-.tmd-item span.tmd-avatar {width: 32px; height: 32px;}
+
+/* ---------- 主题变量：浅色 / 深色 / 跟随系统 ---------- */
+:root,
+html[data-tmd-theme="light"] {
+    --tmd-bg: #f1f5f9;
+    --tmd-surface: #ffffff;
+    --tmd-surface-2: #f8fafc;
+    --tmd-fg: #0f172a;
+    --tmd-sub: #64748b;
+    --tmd-line: #e2e8f0;
+    --tmd-hover: rgba(15, 23, 42, 0.04);
+    --tmd-blue: #1d9bf0;
+    --tmd-blue-soft: rgba(29, 155, 240, 0.12);
+    --tmd-green: #10b981;
+    --tmd-green-soft: rgba(16, 185, 129, 0.12);
+    --tmd-red: #ef4444;
+    --tmd-red-soft: rgba(239, 68, 68, 0.12);
+    --tmd-overlay: rgba(15, 23, 42, 0.45);
+    --tmd-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --tmd-shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.18), 0 4px 16px rgba(15, 23, 42, 0.06);
+    --tmd-radius: 16px;
+    --tmd-radius-lg: 24px;
+    color-scheme: light;
+}
+html[data-tmd-theme="dark"] {
+    --tmd-bg: #0b1120;
+    --tmd-surface: #151e2e;
+    --tmd-surface-2: #1c273b;
+    --tmd-fg: #f1f5f9;
+    --tmd-sub: #94a3b8;
+    --tmd-line: #273449;
+    --tmd-hover: rgba(241, 245, 249, 0.06);
+    --tmd-blue: #38bdf8;
+    --tmd-blue-soft: rgba(56, 189, 248, 0.16);
+    --tmd-green: #34d399;
+    --tmd-green-soft: rgba(52, 211, 153, 0.16);
+    --tmd-red: #f87171;
+    --tmd-red-soft: rgba(248, 113, 113, 0.16);
+    --tmd-overlay: rgba(2, 6, 23, 0.72);
+    --tmd-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+    --tmd-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+    html[data-tmd-theme="system"] {
+        --tmd-bg: #0b1120;
+        --tmd-surface: #151e2e;
+        --tmd-surface-2: #1c273b;
+        --tmd-fg: #f1f5f9;
+        --tmd-sub: #94a3b8;
+        --tmd-line: #273449;
+        --tmd-hover: rgba(241, 245, 249, 0.06);
+        --tmd-blue: #38bdf8;
+        --tmd-blue-soft: rgba(56, 189, 248, 0.16);
+        --tmd-green: #34d399;
+        --tmd-green-soft: rgba(52, 211, 153, 0.16);
+        --tmd-red: #f87171;
+        --tmd-red-soft: rgba(248, 113, 113, 0.16);
+        --tmd-overlay: rgba(2, 6, 23, 0.72);
+        --tmd-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+        --tmd-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+        color-scheme: dark;
+    }
+}
+
+/* ---------- 悬浮控件 ---------- */
+.tmd-notifier {display: none; position: fixed; left: 16px; bottom: 80px; cursor: pointer; z-index: 9999; color: var(--tmd-fg); background: var(--tmd-surface); border: 1px solid var(--tmd-line); border-radius: 999px; padding: 8px 14px; box-shadow: var(--tmd-shadow-lg); font: 600 13px system-ui, sans-serif; gap: 6px; backdrop-filter: blur(12px);}
+.tmd-notifier.running {display: flex; align-items: center;}
+.tmd-notifier label {display: inline-flex; align-items: center; margin: 0 6px;}
+.tmd-notifier label:before {content: " "; width: 20px; height: 16px; background-position: center; background-repeat: no-repeat; margin-right: 4px;}
+.tmd-notifier label:nth-child(1):before {background-image:url("data:image/svg+xml;charset=utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22><path d=%22M3,14 v5 q0,2 2,2 h14 q2,0 2,-2 v-5 M7,10 l4,4 q1,1 2,0 l4,-4 M12,3 v11%22 fill=%22none%22 stroke=%22%231d9bf0%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 /></svg>");}
+.tmd-notifier label:nth-child(2):before {background-image:url("data:image/svg+xml;charset=utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22><path d=%22M12,2 a1,1 0 0 1 0,20 a1,1 0 0 1 0,-20 M12,5 v7 h6%22 fill=%22none%22 stroke=%22%2394a3b8%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22 /></svg>");}
+.tmd-notifier label:nth-child(3):before {background-image:url("data:image/svg+xml;charset=utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22><path d=%22M12,0 a2,2 0 0 0 0,24 a2,2 0 0 0 0,-24%22 fill=%22%23ef4444%22 /><path d=%22M14.5,5 a1,1 0 0 0 -5,0 l0.5,9 a1,1 0 0 0 4,0 z M12,17 a2,2 0 0 0 0,5 a2,2 0 0 0 0,-5%22 fill=%22%23fff%22 /></svg>");}
+.tmd-down.tmd-img {position: absolute; right: 6px; bottom: 6px; display: none !important; z-index: 2;}
+.tmd-down.tmd-img > div {display: flex; border-radius: 999px; background-color: rgba(15, 23, 42, 0.5); backdrop-filter: blur(8px);}
+.tmd-down.tmd-img > div > div {display: flex; margin: 6px; color: #fff !important;}
+.tmd-down.tmd-img:hover > div {background-color: #1d9bf0;}
+:hover > .tmd-down.tmd-img, .tmd-img.loading, .tmd-img.completed, .tmd-img.failed {display: block !important;}
+/* 图片/视频上的按钮不要任何背景色,靠阴影保证图标看得清 */
+.tmd-down.tmd-media div, .tmd-down.tmd-img div {background: transparent !important; backdrop-filter: none !important;}
+.tmd-down.tmd-media svg, .tmd-down.tmd-img svg {filter: drop-shadow(0 0 2px rgba(0,0,0,0.9));}
+.tweet-detail-action-item {width: 20% !important;}
+.tmd-jump {position: absolute; left: 6px; z-index: 2; width: 30px; height: 30px; border-radius: 999px; background: transparent; display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer; user-select: none; transition: background 0.2s; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));}
+.tmd-jump:hover {opacity: 0.8;}
+.tmd-user-tag {position: absolute; right: 4px; bottom: 4px; z-index: 2; max-width: 60%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 500 9px/1.3 system-ui, sans-serif; color: #fff; background: rgba(16, 185, 129, 0.85); padding: 0 4px; border-radius: 4px; pointer-events: none;}
+.tmd-toggle {position: fixed; z-index: 9999; width: 40px; height: 40px; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; color: var(--tmd-blue); background: var(--tmd-surface); border: 1px solid var(--tmd-line); box-shadow: var(--tmd-shadow-lg); box-sizing: border-box; cursor: pointer; touch-action: none; user-select: none; transition: opacity 0.3s, transform 0.2s;}
+.tmd-toggle[data-side="right"] {border-radius: 999px 0 0 999px; border-right: none;}
+.tmd-toggle[data-side="left"] {border-radius: 0 999px 999px 0; border-left: none;}
+.tmd-batch {position: fixed; z-index: 9999; width: 40px; height: 40px; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; padding: 0; color: var(--tmd-blue); background: var(--tmd-surface); border: 1px solid var(--tmd-line); box-shadow: var(--tmd-shadow-lg); box-sizing: border-box; cursor: pointer; touch-action: none; user-select: none; transition: opacity 0.3s, background 0.2s;}
+.tmd-batch[data-side="right"] {border-radius: 999px 0 0 999px; border-right: none;}
+.tmd-batch[data-side="left"] {border-radius: 0 999px 999px 0; border-left: none;}
+.tmd-batch:hover {background: var(--tmd-blue-soft);}
+
+/* ---------- 遮罩与弹窗基础 ---------- */
+.tmd-overlay {position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; background: var(--tmd-overlay); backdrop-filter: blur(8px); overscroll-behavior: contain;}
+.tmd-overlay.tmd-top {z-index: 10002;}
+.tmd-sheet {display: flex; flex-direction: column; gap: 14px; width: min(440px, 100%); max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 24px; border-radius: var(--tmd-radius-lg); background: var(--tmd-bg); color: var(--tmd-fg); font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: var(--tmd-shadow-lg); border: 1px solid var(--tmd-line);}
+.tmd-sheet > * {flex-shrink: 0;}
+.tmd-sheet h3 {margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--tmd-fg); text-align: left;}
+.tmd-sheet h4 {margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--tmd-fg);}
+
+/* ---------- 按钮与控件 ---------- */
+.tmd-pill {display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; min-height: 40px; border-radius: 12px; border: 1px solid var(--tmd-line); background: var(--tmd-surface); color: var(--tmd-fg); font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.18s ease; box-sizing: border-box;}
+.tmd-pill:hover {background: var(--tmd-hover); border-color: var(--tmd-blue);}
+.tmd-pill.active {background: var(--tmd-blue); border-color: var(--tmd-blue); color: #fff; box-shadow: 0 4px 14px rgba(29, 155, 240, 0.28);}
+.tmd-link {display: inline-flex; align-items: center; justify-content: center; border: none; background: transparent; color: var(--tmd-sub); padding: 10px 14px; min-height: 40px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: background 0.18s, color 0.18s;}
+.tmd-link:hover {background: var(--tmd-hover); color: var(--tmd-fg);}
+.tmd-chip {display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--tmd-line); border-radius: 10px; background: var(--tmd-surface); color: var(--tmd-fg); padding: 7px 14px; min-height: 36px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.18s ease;}
+.tmd-chip:hover:not(:disabled) {border-color: var(--tmd-blue); color: var(--tmd-blue); background: var(--tmd-blue-soft);}
+.tmd-chip:disabled {opacity: 0.45; cursor: default;}
+.tmd-chip[data-state="completed"] {color: var(--tmd-green); border-color: var(--tmd-green); background: var(--tmd-green-soft);}
+.tmd-chip[data-state="failed"] {color: var(--tmd-red); border-color: var(--tmd-red); background: var(--tmd-red-soft);}
+.tmd-tag {display: inline-flex; align-items: center; color: var(--tmd-blue); background: var(--tmd-blue-soft); padding: 5px 12px; border-radius: 999px; border: 1px solid transparent; font-weight: 600; font-size: 12px; margin: 3px; cursor: pointer; transition: all 0.15s;}
+.tmd-tag:hover {border-color: var(--tmd-blue); transform: translateY(-1px);}
+
+/* 表单元素 */
+.tmd-sheet input:not([type="checkbox"]),
+.tmd-sheet select,
+.tmd-sheet textarea,
+.tmd-preview {background: var(--tmd-surface-2); color: var(--tmd-fg); border: 1px solid var(--tmd-line); border-radius: 12px; padding: 9px 12px; font-size: 14px; transition: border-color 0.18s, box-shadow 0.18s; box-sizing: border-box;}
+.tmd-sheet input:focus,
+.tmd-sheet select:focus,
+.tmd-sheet textarea:focus {outline: none; border-color: var(--tmd-blue); box-shadow: 0 0 0 3px var(--tmd-blue-soft);}
+.tmd-sheet input[type="checkbox"] {width: 18px; height: 18px; accent-color: var(--tmd-blue); cursor: pointer; flex-shrink: 0;}
+.tmd-sheet textarea {width: 100%; min-height: 92px; resize: vertical; line-height: 1.5;}
+.tmd-preview {margin: 0; white-space: pre-wrap; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.6;}
+.tmd-number {width: 72px; text-align: center;}
+.tmd-type {width: 56px; font-weight: 600; color: var(--tmd-sub); text-transform: uppercase; font-size: 12px;}
+
+/* ---------- 设置中心：PC左侧导航 / 手机顶部分类导航 ---------- */
+.tmd-sheet.tmd-settings {width: min(920px, 100%); height: min(760px, 90dvh); padding: 0; overflow: hidden; display: flex; flex-direction: column;}
+.tmd-settings-header {display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; background: var(--tmd-surface); border-bottom: 1px solid var(--tmd-line);}
+.tmd-settings-body {display: grid; grid-template-columns: 200px 1fr; flex: 1 1 auto; min-height: 0; overflow: hidden;}
+.tmd-settings-nav {display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; background: var(--tmd-surface); border-right: 1px solid var(--tmd-line); overflow-y: auto;}
+.tmd-nav-btn {display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 14px; border: none; border-radius: 12px; background: transparent; color: var(--tmd-sub); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; transition: all 0.18s ease; white-space: nowrap;}
+.tmd-nav-btn:hover {background: var(--tmd-hover); color: var(--tmd-fg);}
+.tmd-nav-btn.active {background: var(--tmd-blue-soft); color: var(--tmd-blue);}
+.tmd-settings-content {padding: 20px 24px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 16px;}
+.tmd-settings-footer {display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 14px 24px; background: var(--tmd-surface); border-top: 1px solid var(--tmd-line);}
+.tmd-box {display: flex; flex-direction: column; gap: 12px; background: var(--tmd-surface); border: 1px solid var(--tmd-line); border-radius: var(--tmd-radius); padding: 18px 20px; box-shadow: var(--tmd-shadow);}
+.tmd-box-title {font-size: 15px; font-weight: 700; color: var(--tmd-fg); margin: 0 0 4px; display: flex; align-items: center; justify-content: space-between;}
+.tmd-option {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; min-height: 36px; padding: 4px 0;}
+.tmd-option > span {flex: 1; min-width: 140px;}
+.tmd-option label, .tmd-option select {max-width: 100%;}
+
+/* ---------- 下载面板 ---------- */
+.tmd-sheet.tmd-panel {width: min(980px, 100%); height: min(820px, 90dvh); padding: 20px 24px; overflow: hidden;}
+.tmd-panel .tmd-tabs {display: flex; gap: 6px; background: var(--tmd-surface); padding: 6px; border-radius: 16px; border: 1px solid var(--tmd-line); box-shadow: var(--tmd-shadow); overflow-x: auto;}
+.tmd-panel .tmd-tabs .tmd-pill {flex: 1; border: none; border-radius: 12px; background: transparent; color: var(--tmd-sub); padding: 9px 14px; font-size: 14px; white-space: nowrap; box-shadow: none;}
+.tmd-panel .tmd-tabs .tmd-pill:hover {background: var(--tmd-hover); color: var(--tmd-fg);}
+.tmd-panel .tmd-tabs .tmd-pill.active {background: var(--tmd-blue); color: #fff; box-shadow: 0 4px 12px rgba(29, 155, 240, 0.28);}
+.tmd-panel-footer {display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 4px;}
+.tmd-sheet .tmd-list {flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 4px 2px 12px;}
+.tmd-empty {padding: 48px 24px; text-align: center; color: var(--tmd-sub); background: var(--tmd-surface); border: 1px dashed var(--tmd-line); border-radius: var(--tmd-radius); font-size: 14px;}
+
+/* 搜索筛选卡片 */
+.tmd-bar {display: flex; flex-direction: column; gap: 10px; background: var(--tmd-surface); border: 1px solid var(--tmd-line); border-radius: var(--tmd-radius); padding: 14px 16px; box-shadow: var(--tmd-shadow);}
+.tmd-bar:empty {display: none;}
+.tmd-bar input[type="search"] {width: 100%; border-radius: 12px; padding: 10px 14px; font-size: 14px;}
+.tmd-line {display: flex; flex-wrap: wrap; align-items: center; gap: 8px;}
+.tmd-bar-selects {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%;}
+.tmd-bar-selects select {width: 100%; min-width: 0;}
+.tmd-bar-dates {display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; width: 100%;}
+.tmd-bar-dates input[type="date"] {width: 100%; min-width: 0;}
+.tmd-date-sep {color: var(--tmd-sub); text-align: center;}
+.tmd-count {margin-right: auto; color: var(--tmd-sub); font-size: 13px; font-weight: 500;}
+
+/* 下载任务卡片 */
+.tmd-row {background: var(--tmd-surface); border: 1px solid var(--tmd-line); border-radius: var(--tmd-radius); padding: 14px 16px; box-shadow: var(--tmd-shadow); word-break: break-all; transition: transform 0.15s, border-color 0.15s;}
+.tmd-row:hover {border-color: var(--tmd-blue);}
+.tmd-task {display: flex; flex-direction: column; gap: 8px; font-size: 13px;}
+.tmd-task .tmd-name {font-weight: 600; color: var(--tmd-fg); font-size: 14px;}
+.tmd-task small {color: var(--tmd-sub); font-size: 12px;}
+.tmd-task small.tmd-error {color: var(--tmd-red);}
+.tmd-progress {height: 8px; border-radius: 999px; overflow: hidden; background: var(--tmd-surface-2); border: 1px solid var(--tmd-line);}
+.tmd-progress i {display: block; height: 100%; background: var(--tmd-blue); border-radius: 999px; transition: width 0.25s ease;}
+.tmd-progress.done i {background: var(--tmd-green);}
+.tmd-progress.failed i {background: var(--tmd-red);}
+.tmd-progress.unknown i {animation: tmd-slide 1.1s linear infinite;}
+
+/* 历史记录卡片 */
+.tmd-item {display: flex; align-items: flex-start; gap: 12px; font-size: 13px;}
+.tmd-item .tmd-body {flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0;}
+.tmd-item .tmd-body small {color: var(--tmd-sub); font-size: 12px; line-height: 1.4;}
+.tmd-item small.tmd-error {color: var(--tmd-red);}
+.tmd-item b {cursor: pointer; color: var(--tmd-fg);}
+.tmd-avatar {width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--tmd-line);}
+span.tmd-avatar {display: flex; align-items: center; justify-content: center; background: var(--tmd-blue-soft); color: var(--tmd-blue); font-weight: 700; font-size: 16px;}
+.tmd-who {display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; min-width: 0; cursor: pointer;}
+.tmd-who b {font-size: 14px; font-weight: 700; max-width: 65%;}
+.tmd-who small {color: var(--tmd-sub); font-size: 13px;}
+.tmd-text {display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; color: var(--tmd-fg); font-size: 13px; line-height: 1.5;}
+.tmd-thumb {width: 100%; max-width: 360px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 1px solid var(--tmd-line); margin-top: 2px;}
+.tmd-actions {display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--tmd-line);}
+.tmd-actions a, .tmd-actions button:not(.tmd-chip) {display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: none; border-radius: 10px; background: var(--tmd-surface-2); color: var(--tmd-sub); cursor: pointer; text-decoration: none; font-size: 15px; transition: all 0.15s;}
+.tmd-api-spinner {display: inline-block; width: 16px; height: 16px; border: 2px solid var(--tmd-blue); border-right-color: transparent; border-radius: 50%; animation: tmd-spin 0.75s linear infinite; flex-shrink: 0;}
+.tmd-actions a:hover, .tmd-actions button:not(.tmd-chip):hover {background: var(--tmd-blue-soft); color: var(--tmd-blue);}
+.tmd-actions .tmd-del {color: var(--tmd-red);}
+.tmd-actions .tmd-del:hover {background: var(--tmd-red-soft); color: var(--tmd-red);}
+.tmd-name {overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;}
+
+/* ---------- Bento 数据统计 ---------- */
+.tmd-cards {display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;}
+.tmd-card {display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; background: var(--tmd-surface); color: var(--tmd-fg); border: 1px solid var(--tmd-line); border-radius: var(--tmd-radius); padding: 16px; text-align: left; cursor: pointer; box-shadow: var(--tmd-shadow); transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;}
+.tmd-card:hover {transform: translateY(-2px); border-color: var(--tmd-blue); box-shadow: 0 8px 20px rgba(29, 155, 240, 0.12);}
+.tmd-card b {max-width: 100%; color: var(--tmd-blue); font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;}
+.tmd-card small {color: var(--tmd-sub); font-size: 12px; font-weight: 500;}
+.tmd-bento-card {background: var(--tmd-surface); border: 1px solid var(--tmd-line); border-radius: var(--tmd-radius); padding: 18px 20px; box-shadow: var(--tmd-shadow);}
+.tmd-bento-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;}
+.tmd-bento-wide {grid-column: 1 / -1;}
+.tmd-stat {display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; font-size: 13px; cursor: pointer; transition: background 0.15s;}
+.tmd-stat:hover {background: var(--tmd-hover);}
+.tmd-stat > div {height: 10px; border-radius: 999px; background: var(--tmd-surface-2); overflow: hidden;}
+.tmd-stat i {display: block; height: 100%; border-radius: 999px; background: var(--tmd-blue);}
+.tmd-heat {display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 13px); grid-auto-columns: 13px; gap: 4px; overflow-x: auto; padding-bottom: 6px; flex: none;}
+.tmd-heat i {border-radius: 4px; background: var(--tmd-surface-2); border: 1px solid var(--tmd-line); cursor: pointer; transition: transform 0.1s;}
+.tmd-heat i:hover {transform: scale(1.25);}
+.tmd-heat i.level-1 {background: rgba(29,155,240,0.28); border-color: transparent;}
+.tmd-heat i.level-2 {background: rgba(29,155,240,0.52); border-color: transparent;}
+.tmd-heat i.level-3 {background: rgba(29,155,240,0.78); border-color: transparent;}
+.tmd-heat i.level-4 {background: var(--tmd-blue); border-color: transparent;}
+.tmd-author {display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-top: 1px solid var(--tmd-line); border-radius: 10px; cursor: pointer; transition: background 0.15s;}
+.tmd-author:first-child {border-top: none;}
+.tmd-author:hover {background: var(--tmd-hover);}
+.tmd-author .tmd-who {flex: 1; flex-direction: column; gap: 2px; min-width: 0;}
+.tmd-author-title {display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; min-width: 0;}
+.tmd-author-title b {max-width: 65%;}
+.tmd-author .tmd-avatar {width: 36px; height: 36px;}
+
+/* ---------- 批量下载独立操作区 ---------- */
+.tmd-batch-grid {display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px;}
+.tmd-batch-card {background: var(--tmd-surface); border: 1px solid var(--tmd-line); border-radius: var(--tmd-radius); padding: 16px 18px; box-shadow: var(--tmd-shadow); display: flex; flex-direction: column; gap: 12px;}
+.tmd-batch-card h4 {margin: 0; font-size: 14px; font-weight: 700; color: var(--tmd-fg);}
+
+/* ---------- 移动端优先自适应 ---------- */
+.tmd-nav-icon {display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;}
+@media (max-width: 768px) {
+    .tmd-overlay {padding: 0; align-items: flex-end;}
+    .tmd-overlay.tmd-top.tmd-picker-center {align-items: center; padding: 16px;}
+    .tmd-overlay.tmd-top.tmd-picker-center .tmd-sheet {border-radius: var(--tmd-radius-lg); width: min(440px, 100%);}
+    .tmd-overlay.tmd-top.tmd-picker-bottom {align-items: flex-end; padding: 0;}
+    .tmd-overlay.tmd-top.tmd-picker-bottom .tmd-sheet {border-radius: var(--tmd-radius-lg) var(--tmd-radius-lg) 0 0; width: 100%; padding-bottom: calc(16px + env(safe-area-inset-bottom));}
+    .tmd-sheet.tmd-panel,
+    .tmd-sheet.tmd-settings {width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; border: none; gap: 0;}
+
+    /* 外层贴边，内部严格限制在 100% 宽度内 */
+    .tmd-sheet.tmd-panel {padding: 0;}
+    .tmd-panel > h3 {
+        padding: 6px 10px 2px;
+        font-size: 14px;
+        flex-shrink: 0;
+        margin: 0;
+        background: var(--tmd-surface);
+    }
+    .tmd-panel .tmd-tabs {
+        flex-shrink: 0;
+        padding: 4px 6px;
+        gap: 4px;
+        border-radius: 0;
+        border: none;
+        border-bottom: 1px solid var(--tmd-line);
+        box-shadow: none;
+        background: var(--tmd-surface);
+        overflow-x: auto;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .tmd-panel .tmd-tabs .tmd-pill {flex: 1 0 auto; padding: 3px 8px; font-size: 12px; min-height: 28px; border-radius: 7px;}
+
+    /* 下载历史：搜索框占满一行；日期框/筛选框/按钮用紧凑网格或受控换行，绝不溢出容器 */
+    .tmd-bar {
+        flex-shrink: 0;
+        padding: 5px 8px;
+        gap: 4px;
+        border-radius: 0;
+        border: none;
+        border-bottom: 1px solid var(--tmd-line);
+        box-shadow: none;
+        background: var(--tmd-surface);
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+    .tmd-bar input[type="search"] {
+        padding: 3px 8px !important;
+        font-size: 12px !important;
+        height: 26px !important;
+        border-radius: 7px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .tmd-bar .tmd-line {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        align-items: center !important;
+    }
+    .tmd-bar select,
+    .tmd-bar input[type="date"] {
+        padding: 2px 4px !important;
+        font-size: 11px !important;
+        height: 24px !important;
+        border-radius: 6px !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+    .tmd-bar .tmd-bar-selects {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+        width: 100% !important;
+    }
+    .tmd-bar .tmd-bar-dates {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+        gap: 4px !important;
+        width: 100% !important;
+    }
+    .tmd-bar input[type="date"],
+    .tmd-bar select {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+    .tmd-bar .tmd-chip {
+        padding: 2px 7px !important;
+        font-size: 11px !important;
+        min-height: 24px !important;
+        height: 24px !important;
+        border-radius: 6px !important;
+        flex: 0 1 auto !important;
+        max-width: 100% !important;
+    }
+    .tmd-bar .tmd-count {
+        font-size: 11px !important;
+        margin-right: auto !important;
+        flex: 1 0 100% !important;
+    }
+
+    /* 批量下载：参数与按钮在容器内紧凑折行，不撑出横向滚动条 */
+    .tmd-batch-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 4px !important;
+        padding: 5px 8px !important;
+        flex-shrink: 0;
+        background: var(--tmd-surface);
+        border-bottom: 1px solid var(--tmd-line);
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+    .tmd-batch-card {
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        gap: 0 !important;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .tmd-batch-card h4 {display: none !important;}
+    .tmd-batch-card .tmd-line {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 4px 6px !important;
+        align-items: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+    .tmd-batch-card .tmd-option {
+        min-height: 24px !important;
+        height: 24px !important;
+        padding: 0 !important;
+        gap: 3px !important;
+        font-size: 11px !important;
+        flex: 0 1 auto !important;
+        max-width: 100% !important;
+    }
+    .tmd-batch-card .tmd-option > span {flex: none !important; min-width: 0 !important;}
+    .tmd-batch-card input[type="checkbox"] {width: 13px !important; height: 13px !important;}
+    .tmd-batch-card select,
+    .tmd-batch-card input.tmd-number {
+        padding: 1px 4px !important;
+        font-size: 11px !important;
+        height: 24px !important;
+        border-radius: 6px !important;
+        min-width: 0 !important;
+    }
+    .tmd-batch-card input.tmd-number {width: 40px !important;}
+    .tmd-batch-card .tmd-chip {
+        padding: 2px 7px !important;
+        font-size: 11px !important;
+        min-height: 24px !important;
+        height: 24px !important;
+        border-radius: 6px !important;
+        flex: 0 1 auto !important;
+    }
+    .tmd-panel > small.tmd-count {
+        padding: 3px 8px !important;
+        font-size: 11px !important;
+        flex-shrink: 0;
+        background: var(--tmd-surface);
+        border-bottom: 1px solid var(--tmd-line);
+    }
+
+    /* 帖子列表：占满剩余屏幕，紧凑卡片便于一屏看多条 */
+    .tmd-sheet .tmd-list {flex: 1 1 auto; gap: 6px; padding: 6px 8px 8px; margin: 0; max-width: 100%; box-sizing: border-box;}
+    .tmd-panel-footer {
+        flex-shrink: 0;
+        padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--tmd-line);
+        background: var(--tmd-surface);
+    }
+    .tmd-panel-footer .tmd-pill,
+    .tmd-panel-footer .tmd-link,
+    .tmd-panel > button.tmd-link {
+        min-height: 28px !important;
+        padding: 3px 10px !important;
+        font-size: 12px !important;
+    }
+    .tmd-item {padding: 7px 9px !important; gap: 7px !important; border-radius: 10px !important; max-width: 100%; box-sizing: border-box;}
+    .tmd-item .tmd-avatar {width: 30px !important; height: 30px !important; font-size: 12px !important;}
+    .tmd-item .tmd-body {gap: 2px !important; min-width: 0 !important;}
+    .tmd-item .tmd-text {-webkit-line-clamp: 2 !important; font-size: 12px !important; line-height: 1.3 !important;}
+    .tmd-item .tmd-thumb {max-width: 110px !important; max-height: 68px !important; aspect-ratio: auto !important; border-radius: 7px !important;}
+    .tmd-item .tmd-actions {margin-top: 2px !important; padding-top: 3px !important; gap: 5px !important;}
+    .tmd-item .tmd-actions a,
+    .tmd-item .tmd-actions button:not(.tmd-chip) {width: 26px !important; height: 26px !important; font-size: 12px !important;}
+    .tmd-item .tmd-actions .tmd-chip {min-height: 24px !important; height: 24px !important; padding: 2px 7px !important; font-size: 11px !important;}
+
+    /* 设置页：5 个分类导航全部用图标均匀铺满一行 */
+    .tmd-settings-header {padding: 10px 12px; flex-shrink: 0;}
+    .tmd-settings-header h3 {font-size: 16px;}
+    .tmd-settings-body {grid-template-columns: 1fr; grid-template-rows: auto 1fr;}
+    .tmd-settings-nav {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        border-right: none;
+        border-bottom: 1px solid var(--tmd-line);
+        padding: 6px 8px;
+        gap: 4px;
+        overflow: visible;
+        background: var(--tmd-surface);
+    }
+    .tmd-nav-btn {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        justify-content: center;
+        padding: 8px 4px;
+        border-radius: 10px;
+    }
+    .tmd-nav-btn .tmd-nav-label {display: none;}
+    .tmd-settings-content {padding: 10px; gap: 10px;}
+    .tmd-settings-footer {flex-shrink: 0; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); gap: 8px;}
+
+    /* 其余卡片与控件整体紧凑化 */
+    .tmd-row, .tmd-bento-card, .tmd-box {padding: 10px 12px; border-radius: 12px;}
+    .tmd-bento-grid {grid-template-columns: 1fr; gap: 10px;}
+    .tmd-cards {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;}
+    .tmd-card {padding: 10px 12px;}
+    .tmd-card b {font-size: 18px;}
+    .tmd-option {min-height: 36px; gap: 6px;}
+    .tmd-sheet input:not([type="checkbox"]),
+    .tmd-sheet select,
+    .tmd-sheet textarea {padding: 6px 10px; font-size: 13px; border-radius: 10px;}
+    .tmd-pill, .tmd-chip {min-height: 32px; padding: 4px 10px; font-size: 12px; border-radius: 8px;}
+    .tmd-link {min-height: 32px; padding: 4px 10px; font-size: 12px;}
+
+    /* 修复“下载最多的作者”等长文本撑爆容器 */
+    .tmd-author {min-width: 0; padding: 8px 4px; gap: 8px;}
+    .tmd-author .tmd-who {flex: 1; min-width: 0;}
+    .tmd-author .tmd-who small {white-space: normal; word-break: break-word; overflow-wrap: anywhere; line-height: 1.4;}
+}
 `,
         css_ss: `
 /* show sensitive in media tab */
