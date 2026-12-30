@@ -64,6 +64,18 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Cập nhật bản ghi</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter tải xuống phương tiện Nhật ký thay đổi</strong></h1>
+<h3><strong>📅 2026.12.30.2</strong></h3>
+<p>【Mới】
+- Tiến trình tải xuống hiển thị kích thước đã tải xuống/Tổng kích thước và thời gian còn lại。
+- Dự phòng cho GM_download Khi tải trực tiếp，Cũng hiển thị tiến trình tải xuống。</p>
+<p>【cải thiện 】
+- Sau khi quá trình tải xuống hoàn tất, siêu dữ liệu sẽ bị ghi đè bằng dữ liệu này.；Giá trị null không được truy xuất vẫn giữ nguyên nội dung gốc.。</p>
+<p>【Sửa chữa】
+- Khi tiến độ sửa chữa được làm mới，Hoạt ảnh của thanh tiến trình chờ tiếp tục bắt đầu lại từ đầu。
+- Đã khắc phục sự cố vẫn giữ nguyên kích thước cũ sau khi tải xuống lại、Ước tính kích thước、Thẻ tham chiếu và không có sẵn。
+  - Làm sạch các thẻ tham chiếu:bật lên“Đánh dấu nguồn trích dẫn”giờ，Tải bài trích dẫn sẽ ra bài gốc A Viết dấu tham chiếu、Đưa ra bài viết được trích dẫn B Viết hồ sơ đầy đủ；Nếu phương tiện truyền thông riêng thực sự được tải xuống sau một bài đăng，sau đó xóa dấu tham chiếu của nó，Làm cho nó hiển thị đúng trong lịch sử tải xuống。
+  - Điều này hiếm khi xảy ra，Trừ khi bài viết được chỉnh sửa lại</p>
+<hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
 <h4>Mới</h4>
 <p><strong>Xuất khẩu</strong></p>
@@ -168,8 +180,8 @@
 <li>Các mục cấu hình <code>use_first_screen_name</code>（Tắt theo mặc định，Không hiển thị trong giao diện cài đặt）：Sau khi mở，trong tên tệp tải xuống <code>{user-id}</code> Sử dụng tên người dùng được ghi lại lâu đời nhất cho người dùng này。</li>
 <li>Tìm kiếm lịch sử tải xuống：biệt danh、<code>@người dùng名</code>（Chứa tên trước đó）、chữ、Bưu kiện ID、用户 ID。</li>
 <li>按下载日期或发布日期lọc，báo chí hình ảnh / băng hình / GIF 筛选，Phân loại mới và cũ。</li>
-<li>Xóa một bản ghi、Xóa các bản ghi đã chọn theo lô，Xác nhận trước khi xóa。Khi xóa bản ghi bài tham khảo，Đồng thời xóa bản ghi bài gốc chỉ vì nó đã được đánh dấu。</li>
-<li>Xuất kết quả lọc dưới dạng CSV，Sao chép liên kết bài đăng，Bấm vào tên người dùng để chỉ xem người dùng đó。</li>
+<li>Xóa một bản ghi、Xóa các bản ghi đã chọn theo lô，Xác nhận trước khi xóa。Khi xóa hồ sơ bài viết tham khảo，Đồng thời xóa bản ghi bài gốc chỉ vì nó đã được đánh dấu。</li>
+<li>Xuất kết quả lọc dưới dạng CSV，Sao chép liên kết bài viết，Bấm vào tên người dùng để chỉ xem người dùng đó。</li>
 <li>Trang thống kê：Bưu kiện、phương tiện truyền thông、Tổng số tác giả，今bầu trời / 7 天 / 30 Số lượt tải xuống mỗi ngày，đóng 14 biểu đồ ngày，Được tải xuống nhiều nhất 10 tác giả。</li>
 <li>Tải bản ghi tiết kiệm thời gian đăng bài <code>posted_at</code>。</li>
 </ul>
@@ -201,7 +213,7 @@
 <li>Biểu tượng xong có mũi tên tham chiếu ở góc dưới bên phải，Phân biệt với tải trực tiếp，Giữ lại sau khi làm mới trang</li>
 <li>Bản ghi bài đăng gốc không có trong lịch sử tải xuống và Markdown Thể hiện trong xuất khẩu</li>
 </ul>
-<p><strong>Siêu dữ liệu</strong></p>
+<p><strong>siêu dữ liệu</strong></p>
 <ul>
 <li>JPEG viết EXIF Và XMP（chữ、tác giả、Liên kết nguồn、đánh dấu phương tiện truyền thông、Thời gian đăng bài và múi giờ）</li>
 <li>MP4 viết XMP；chỉ giờ địa phương 2026-12-01 Bài viết được viết từ lúc tạo video</li>

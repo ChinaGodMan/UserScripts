@@ -64,6 +64,18 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter media download Change log</strong></h1>
+<h3><strong>📅 2026.12.30.2</strong></h3>
+<p>【New】
+- The download progress shows the downloaded size/Total size and remaining time。
+- Fallback to GM_download When downloading directly，Also shows download progress。</p>
+<p>【improve】
+- After the download is completed, the metadata is forcibly overwritten with this data.；Unretrieved null values ​​retain the original content.。</p>
+<p>【repair】
+- When the repair progress is refreshed，The waiting progress bar animation keeps starting from the beginning。
+- Fixed the issue where the old size still remains after re-downloading、Estimate size、Unavailable and reference tags。
+  - Clean up reference tags:turn on“Mark citation sources”hour，Downloading the quoted post will give you the original post A Write reference mark、Give the cited post B Write complete record；If the own media is actually downloaded after a post，then clear its reference mark，Make it show up properly in download history。
+  - This is rarely the case，Unless the post is re-edited</p>
+<hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
 <h4>New</h4>
 <p><strong>Export</strong></p>
@@ -201,7 +213,7 @@
 <li>Done icon with reference arrow in the lower right corner，Differentiate from direct download，Keep after refreshing the page</li>
 <li>The original post record is not in the download history and Markdown Shown in export</li>
 </ul>
-<p><strong>Metadata</strong></p>
+<p><strong>metadata</strong></p>
 <ul>
 <li>JPEG write EXIF and XMP（text、author、Source link、media markup、Posting time and time zone）</li>
 <li>MP4 write XMP；local time only 2026-12-01 Post written since video creation time</li>

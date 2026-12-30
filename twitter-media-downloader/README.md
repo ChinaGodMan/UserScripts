@@ -64,6 +64,18 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h3><strong>📅 2026.12.30.2</strong></h3>
+<p>【新增】
+- 下载进度显示已下载大小/总大小和剩余时间。
+- 回退到 GM_download 直接下载时，同样显示下载进度。</p>
+<p>【改进】
+- 下载完成后用本次数据强制覆盖元数据；未取到的空值保留原内容。</p>
+<p>【修复】
+- 修复进度刷新时，等待中的进度条动画不断从头开始。
+- 修复重新下载后仍残留旧的大小、估算大小、不可用和引用标记。
+  - 清理引用标记:开启“标记引用来源”时，下载引用帖会给原帖 A 写入引用标记、给被引帖 B 写入完整记录；若某帖之后自身媒体被实际下载，则清除其引用标记，使它正常显示在下载历史中。
+  - 此情况很少，除非帖子重新编辑</p>
+<hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
 <h4>新增</h4>
 <p><strong>导出</strong></p>

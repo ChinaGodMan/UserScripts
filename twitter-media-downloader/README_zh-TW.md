@@ -56,7 +56,7 @@
 <!--HISTORY-->
 <center><div align="center">
     <h1>Twitter 媒體下載</h1>
-    <p>「 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 原始材質、自訂檔名、引用貼文下載。 」</p>
+    <p>「 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 原始材料、自訂檔名、引用貼文下載。 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
     <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=%E4%BD%BF%E7%94%A8%E8%80%85%E6%95%B8%E9%87%8F">
@@ -64,6 +64,18 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新記錄</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒體下載 更新日誌</strong></h1>
+<h3><strong>📅 2026.12.30.2</strong></h3>
+<p>【新增】
+- 下載進度顯示已下載大小/總大小和剩餘時間。
+- 回退到 GM_download 直接下載時，同樣顯示下載進度。</p>
+<p>【改進】
+- 下載完成後用本次數據強制覆蓋元數據；未取到的空值保留原內容。</p>
+<p>【修復】
+- 修復進度刷新時，等待中的進度條動畫不斷從頭開始。
+- 修復重新下載後仍殘留舊的大小、估算大小、不可用和引用標記。
+  - 清理引用標記:開啟“標記引用來源”時，下載引用帖會給原帖 A 寫入引用標記、給被引帖 B 寫入完整記錄；若某帖後自身媒體實際下載，則清除其引用標記，使它正常顯示在下載歷史中。
+  - 此情況很少，除非帖子重新編輯</p>
+<hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
 <h4>新增</h4>
 <p><strong>匯出</strong></p>
@@ -109,7 +121,7 @@
 </ul>
 <p><strong>媒體頁</strong></p>
 <ul>
-<li>圖片和影片上的下載按鈕改為透明背景，用图标阴影保证清晰度。</li>
+<li>圖片和影片上的下載按鈕改為透明背景，以圖示陰影保證清晰度。</li>
 <li>跳轉按鈕懸停時不再顯示藍色背景。</li>
 <li>搜尋媒體頁的使用者名稱標籤縮小。</li>
 </ul>
@@ -143,7 +155,7 @@
 <li>歷史列表顯示沒有 meta 的舊記錄及其發布日期</li>
 <li>條目進入可視區域後單線程限速補查並寫入 meta</li>
 <li>按限流響應頭暫停，每 15 分鐘最多補查 50 條</li>
-<li>按最高畫質估算檔案大小，與實際下載大小分開統計</li>
+<li>依最高畫質估算檔案大小，與實際下載大小分開統計</li>
 <li>不可用貼文打標記，7 天后重試</li>
 </ul>
 <h4>記錄下載大小並增強統計頁</h4>

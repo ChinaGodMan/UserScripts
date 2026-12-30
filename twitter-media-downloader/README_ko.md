@@ -64,6 +64,18 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">기록 업데이트</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 미디어 다운로드 변경 로그</strong></h1>
+<h3><strong>📅 2026.12.30.2</strong></h3>
+<p>【새로운】
+- 다운로드 진행률에 다운로드된 크기가 표시됩니다./전체 크기 및 남은 시간。
+- 대체 대상 GM_download 직접 다운로드하는 경우，다운로드 진행률도 표시됩니다.。</p>
+<p>【개선하다】
+- 다운로드가 완료된 후 이 데이터로 메타데이터를 강제로 덮어씁니다.；검색되지 않은 null 값은 원래 내용을 유지합니다.。</p>
+<p>【수리하다】
+- 수리 진행이 새로 고쳐지면，대기 진행률 표시줄 애니메이션이 처음부터 계속 시작됩니다.。
+- 재다운로드 후에도 이전 크기가 남아있는 문제를 수정했습니다.、추정 사이즈、사용할 수 없는 태그 및 참조 태그。
+  - 참조 태그 정리:켜다“인용 출처 표시”시간，인용된 게시물을 다운로드하면 원본 게시물이 제공됩니다. A 레퍼런스 마크 쓰기、인용된 게시물을 제공하세요. B 전체 기록 작성；게시물 이후 실제로 자신의 미디어를 다운로드한 경우，그런 다음 참조 표시를 지웁니다.，다운로드 기록에 제대로 표시되도록 설정。
+  - 이런 경우는 거의 없습니다，게시물을 다시 수정하지 않는 이상</p>
+<hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
 <h4>새로운</h4>
 <p><strong>내보내다</strong></p>
@@ -247,7 +259,7 @@
 <li>세부정보 페이지의 기본 게시물 버튼을 사용하면 인용된 게시물을 가져올 수 있습니다. ID，이로 인해 메인 포스트 미디어를 다운로드할 수 없습니다.、선택창이 뜨지 않는 문제</li>
 <li>인용된 카드의 사진은 메인 게시물을 기반으로 할 수 있습니다. ID 다운로드 버튼 추가 문제</li>
 </ul>
-<h3>업그레이드 참고사항</h3>
+<h3>업그레이드 참고 사항</h3>
 <ul>
 <li>파일 일련 번호는 다음에서 시작됩니다. <code>0</code> 시작改为从 <code>1</code> 开始，새로 다운로드한 파일 이름이 이전 버전과 일치하지 않습니다.</li>
 <li>인용된 게시물에서만 다운로드한 원본 게시물은 자동으로 표시되지 않습니다.，다운로드하려면 다시 클릭해야 합니다.</li>
