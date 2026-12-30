@@ -98,7 +98,7 @@
 <ul>
 <li><strong>Trích xuất và làm sạch văn bản</strong>：<code>getFullTextFromResult</code> loại bỏ phần cuối <code>https://t.co/...</code> chuỗi ngắn <code>trimEnd()</code>。</li>
 <li><strong>Quá trình khởi tạo</strong>：<code>TMD.init</code> truy cập trung gian <code>TMDBackup.remind</code> Lời nhắc sao lưu。</li>
-<li><strong>Toast gia hạn能力</strong>：<code>showToast</code> trả lại <code>update(value, isHtml)</code> ủng hộ HTML 更新。</li>
+<li><strong>Toast gia hạnkhả năng</strong>：<code>showToast</code> trả lại <code>update(value, isHtml)</code> ủng hộ HTML gia hạn。</li>
 <li><strong>Liên kết xóa hồ sơ thất bại</strong>：<code>renderFailed</code> Đặt lại đồng bộ số lần lỗi và trạng thái thông báo ở góc dưới bên trái khi danh sách lỗi trống.。</li>
 </ul>
 <h4>Fixed</h4>
@@ -164,7 +164,7 @@
 <p><strong>Mục cài đặt</strong></p>
 <ul>
 <li>Trang tìm kiếm hiển thị tên người dùng（Được bật theo mặc định）。</li>
-<li>历史自动补全的时间窗口和最大请求dải数可自定义（mặc định 15 phút 50 条）。</li>
+<li>Khoảng thời gian và yêu cầu tối đa để tự động hoàn thành lịch sửdảiSố có thể được tùy chỉnh（mặc định 15 phút 50 dải）。</li>
 <li>Tên tệp sử dụng tên người dùng được ghi lại lâu đời nhất（Ban đầu là một cấu hình ẩn，Bây giờ mở tới giao diện cài đặt）。</li>
 <li>Có thể chuyển đổi riêng：Nút chuyển bài、Nút chuyển đến trang phương tiện、Mở bằng nút chuyển đổi phím tắt、Nút nổi tải xuống hàng loạt。</li>
 <li>Chọn vị trí cửa sổ bật lên trên thiết bị đầu cuối di động：dưới cùng hoặc trung tâm。</li>
@@ -243,11 +243,11 @@
 <ul>
 <li>Mục cài đặt“Nội dung tải bài trích dẫn”：Hỏi mọi lúc（mặc định）、Tải bài viết gốc、Tải xuống báo giá、Tải xuống cả hai。Nó chỉ có hiệu lực khi cả bài đăng gốc và bài đăng được tham chiếu đều có phương tiện.。</li>
 <li>Các mục cấu hình <code>use_first_screen_name</code>（Tắt theo mặc định，Không hiển thị trong giao diện cài đặt）：Sau khi mở，trong tên tệp tải xuống <code>{user-id}</code> Sử dụng tên người dùng được ghi lại lâu đời nhất cho người dùng này。</li>
-<li>Tìm kiếm lịch sử tải xuống：biệt danh、<code>@người dùng名</code>（Chứa tên trước đó）、chữ、Bưu kiện ID、用户 ID。</li>
-<li>按下载日期或发布日期lọc，báo chí hình ảnh / băng hình / GIF 筛选，Phân loại mới và cũ。</li>
+<li>Tìm kiếm lịch sử tải xuống：biệt danh、<code>@người dùngtên</code>（Chứa tên trước đó）、chữ、Bưu kiện ID、người dùng ID。</li>
+<li>Theo ngày tải xuống hoặc ngày phát hànhlọc，báo chí hình ảnh / băng hình / GIF lọc，Phân loại mới và cũ。</li>
 <li>Xóa một bản ghi、Xóa các bản ghi đã chọn theo lô，Xác nhận trước khi xóa。Khi xóa hồ sơ bài viết tham khảo，Đồng thời xóa bản ghi bài gốc chỉ vì nó đã được đánh dấu。</li>
 <li>Xuất kết quả lọc dưới dạng CSV，Sao chép liên kết bài viết，Bấm vào tên người dùng để chỉ xem người dùng đó。</li>
-<li>Trang thống kê：Bưu kiện、phương tiện truyền thông、Tổng số tác giả，今bầu trời / 7 天 / 30 Số lượt tải xuống mỗi ngày，đóng 14 biểu đồ ngày，Được tải xuống nhiều nhất 10 tác giả。</li>
+<li>Trang thống kê：Bưu kiện、phương tiện truyền thông、Tổng số tác giả，Hiện naybầu trời / 7 bầu trời / 30 Số lượt tải xuống mỗi ngày，đóng 14 biểu đồ ngày，Được tải xuống nhiều nhất 10 tác giả。</li>
 <li>Tải bản ghi tiết kiệm thời gian đăng bài <code>posted_at</code>。</li>
 </ul>
 <h4>thay đổi</h4>
@@ -326,7 +326,7 @@
 </ul>
 <h3>Lưu ý khi nâng cấp</h3>
 <ul>
-<li>Số sê-ri của tập tin bắt đầu từ <code>0</code> bắt đầu改为从 <code>1</code> 开始，Tên file mới tải về không trùng với phiên bản cũ</li>
+<li>Số sê-ri của tập tin bắt đầu từ <code>0</code> bắt đầuThay đổi từ <code>1</code> bắt đầu，Tên file mới tải về không trùng với phiên bản cũ</li>
 <li>Bài viết gốc chỉ được tải xuống từ bài đăng được trích dẫn sẽ không được tự động đánh dấu.，Cần click lại để tải về</li>
 </ul>
 <hr />
