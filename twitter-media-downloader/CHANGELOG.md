@@ -1,5 +1,41 @@
 # **🛠️Twitter 媒体下载 更新日志**
 
+### **📅 2026.12.31.1**
+
+#### Added
+
+- **存储并发串行化 (`withStore`)**：引入 Web Locks（Firefox 除外）与本地 Promise 队列，防止多标签页或并发读写覆盖历史、元数据与备份状态。
+
+- **备份与恢复增强 (`TMDBackup`)**：
+  - 新增备份文件导出下载（`download`）与定期备份提醒（`remind`），支持 `backup_remind_days` 配置。
+  - 备份导入支持 `withStore` 串行化写入，并新增 `zip_on_error` 校验。
+
+- **批量下载队列持久化与恢复 (`TMDBatch`)**：
+  - 支持队列持久化到 `batch_queue`、多标签页心跳检测（`tabId` / `otherTabBusy`）及刷新/切页后恢复或合并/丢弃未完成任务。
+  - 进度 Toast 升级为支持 HTML 富文本展示，显示当前下载中的 `@screen` 与媒体数量徽章。
+  - 批量下载 `download` 支持 `tmdOnMeta` 回报 `media_count`，停止操作增加 `stopping` 提示。
+
+- **历史记录与统计页增强 (`TMD.downloader`)**：
+  - 新增单条手动同步（`syncItem`）、同步加载指示器（`setBackfillLoading`）及按最高画质 `HEAD` 估算媒体体积（`estimateSize`）。
+  - 新增失效/已查标记清理与取消（`clearUnavailable`、`unmarkUnavailable`）及筛选状态 `unavailable`。
+  - 统计面板新增分片让出主线程（`ticket` 取消机制）、空间占用覆盖率展示、作者/帖子空间排行、热门话题标签提取（`hotTags`）及数据完整度卡片。
+  - 历史导出支持 `pickMissing` 增量补全且不覆盖已有字段。
+- **配置项扩展**：新增 `zip_on_error`（默认 `'skip'`）与 `backup_remind_days`（默认 `30`）。
+
+#### Changed
+
+- **正文提取与清理**：`getFullTextFromResult` 移除末尾 `https://t.co/...` 短链并 `trimEnd()`。
+- **初始化流程**：`TMD.init` 中接入 `TMDBackup.remind` 备份提醒。
+- **Toast 更新能力**：`showToast` 返回的 `update(value, isHtml)` 支持 HTML 更新。
+- **失败记录清空联动**：`renderFailed` 在失败列表为空时同步重置左下角失败计数与通知器状态。
+
+#### Fixed
+
+- **ZIP 打包容错与状态标记**：支持 `zip_on_error`（`skip` / `fail`），缺文件时标记为部分失败而不误标为已下载。
+- **元数据写入与历史合并**：`storageMeta` 清理过期的 `unavailable_at` / `backfilled_at` 与残留体积字段，避免并发写入覆盖。
+
+---
+
 ### **📅 2026.12.30.3**
 
 #### 新增
