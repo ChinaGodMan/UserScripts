@@ -28,7 +28,7 @@
 <img src="https://img.shields.io/badge/dynamic/json?&label=%E4%BB%8A%E6%97%A5%E6%89%80%E6%9C%89%E8%85%B3%E6%9C%AC%E5%AE%89%E8%A3%9D%E6%95%B8&query=$.totalDailyInstalls&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&style=for-the-badge&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/total_installs.json" alt="Total Daily Installs">
 <img src="https://img.shields.io/badge/dynamic/json?&label=%E8%85%B3%E6%9C%AC%E6%95%B8%E9%87%8F&query=$.numScripts&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&style=for-the-badge&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/total_installs.json" alt="Scripts Count"><br>
 <img src="https://img.shields.io/badge/dynamic/json?&label=%E6%89%80%E6%9C%89%E5%A5%BD%E8%A9%95&query=$.totalGoodRatings&logo=greasyfork&logoColor=white&labelColor=%23670000&color=4CAF50&style=for-the-badge&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/total_installs.json" alt="Good Ratings">
-<img src="https://img.shields.io/badge/dynamic/json?&label=%E6%89%80%E6%9C%89%E4%B8%80%E8%88%AC&query=$.totalOkRatings&logo=greasyfork&logoColor=white&labelColor=%23670000&color=FF9800&style=for-the-badge&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/total_installs.json" alt="Ok Ratings">
+<img src="https://img.shields.io/badge/dynamic/json?&label=所有一般&query=$.totalOkRatings&logo=greasyfork&logoColor=white&labelColor=%23670000&color=FF9800&style=for-the-badge&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/total_installs.json" alt="Ok Ratings">
 <img src="https://img.shields.io/badge/dynamic/json?label=%E6%89%80%E6%9C%89%E5%B7%AE%E8%A9%95&query=$.totalBadRatings&logo=greasyfork&logoColor=white&labelColor=%23670000&color=F44336&style=for-the-badge&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/total_installs.json" alt="Bad Ratings">
 <a href="https://www.codefactor.io/repository/github/ChinaGodMan/UserScripts" target="_blank"><img src="https://img.shields.io/codefactor/grade/github/ChinaGodMan/UserScripts?label=%E4%BB%A3%E7%A2%BC%E8%B3%AA%E9%87%8F&logo=codefactor&logoColor=white&labelColor=464646&color=b5fc7b&style=for-the-badge" alt="CodeQuality"></a>
 <a href="https://github.com/ChinaGodMan/UserScripts" target="_blank"><img src="https://img.shields.io/github/stars/ChinaGodMan/UserScripts?label=%E6%98%9F%E6%A8%99&logo=github&logoColor=white&labelColor=black&color=FF69B4&style=for-the-badge" alt="Stars"></a>
@@ -56,360 +56,384 @@
 <!--HISTORY-->
 <center><div align="center">
     <h1>Twitter 媒體下載</h1>
-    <p>「 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 原始材料、自訂檔名、引用貼文下載。 」</p>
+    <p>「 一鍵下載影片/圖片。支援打包 ZIP、畫質選擇、下載歷史、寫入 EXIF/XMP 元資料、自訂檔名、引用貼文下載。 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
-    <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=%E4%BD%BF%E7%94%A8%E8%80%85%E6%95%B8%E9%87%8F">
-    <img src="https://img.shields.io/badge/dynamic/json?&label=%E6%AF%8F%E6%97%A5%E6%AA%A2%E6%9F%A5%E6%9B%B4%E6%96%B0%E6%AC%A1%E6%95%B8&query=$.529453&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
+    <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=用户数量">
+    <img src="https://img.shields.io/badge/dynamic/json?&label=每日检查更新次数&query=$.529453&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
-            Fork</a></p><details><summary style="color:#FFD700">更新記錄</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒體下載 更新日誌</strong></h1>
+            Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h2>2026.12.31.3</h2>
+<h3>新增</h3>
+<ul>
+<li>新下载记录保存 hashtags 和视频时长,同步与 API 补全时可补齐</li>
+<li>历史正文中的 @用户名、卡片上的 #标签可点击筛选</li>
+<li>收藏、备注及对应筛选</li>
+<li>搜索历史(默认 10 条)与已保存筛选下拉框</li>
+<li>“当前条件”文字摘要,支持保存</li>
+<li>清晰度、视频时长、多视频筛选</li>
+<li>统计页:标签趋势、常见标签组合、久未下载的作者、历史上的今天、视频时长</li>
+<li>历史卡片显示视频总时长</li>
+</ul>
+<h3>变更</h3>
+<ul>
+<li>标签和作者支持多选,标签可选“同时/任一包含”</li>
+<li>记住上次的筛选状态</li>
+<li>标签筛选与统计优先使用 hashtags,缺失时从正文提取</li>
+<li>统计页点击改为按规则筛选,可保存,新记录同样适用</li>
+</ul>
+<h3>修复</h3>
+<ul>
+<li>写入元数据和保存记录时,去掉正文末尾的所有 t.co 链接</li>
+</ul>
+<hr />
 <h2>2026.12.31.2</h2>
 <h3>新增</h3>
 <ul>
-<li>年度報告:12 月 17–31 日置頂於統計頁,含貼文數、體積、活躍天數、Top 3 作者和熱門標籤</li>
-<li>統計頁:時間範圍切換(全部/近一年/近 90 天)、懸浮目錄</li>
-<li>統計頁:7/30 天環比、星期×時段熱力矩陣、發文時差分佈</li>
-<li>統計頁:原文貼文與引文佔比、清晰度分佈、大小覆蓋率</li>
-<li>統計頁:曾改名作者、作者媒體偏好、照片/GIF 平均體積、缺頭像計數</li>
-<li>統計摘要:複製 Markdown/純文字,匯出 Markdown</li>
-<li>歷史篩選:來源類型、熱門標籤、下載最多作者、作者佔用空間</li>
-<li>設定:三個篩選清單的顯示數量(預設 30,0 為不限制)</li>
-<li>引用記錄:儲存完整資訊並在歷史中顯示,帶綠色標記</li>
-<li>歷史卡片:“原始推文 / 引用推文”原地切換</li>
+<li>年度报告:12 月 17–31 日置顶于统计页,含帖子数、体积、活跃天数、Top 3 作者和热门标签</li>
+<li>统计页:时间范围切换(全部/近一年/近 90 天)、悬浮目录</li>
+<li>统计页:7/30 天环比、星期×时段热力矩阵、发帖时差分布</li>
+<li>统计页:原帖与引用占比、清晰度分布、大小覆盖率</li>
+<li>统计页:曾改名作者、作者媒体偏好、照片/GIF 平均体积、缺头像计数</li>
+<li>统计摘要:复制 Markdown/纯文本,导出 Markdown</li>
+<li>历史筛选:来源类型、热门标签、下载最多作者、作者占用空间</li>
+<li>设置:三个筛选列表的显示数量(默认 30,0 为不限制)</li>
+<li>引用记录:保存完整信息并在历史中显示,带绿色标记</li>
+<li>历史卡片:“原始推文 / 引用推文”原地切换</li>
 </ul>
-<h3>變更</h3>
+<h3>变更</h3>
 <ul>
-<li>只下載引用推文時,帶自身媒體的原始推文也會打引用標記</li>
-<li>已下載過自身媒體的推文,不會被改成引用標記</li>
+<li>只下载引用推文时,带自身媒体的原始推文也会打引用标记</li>
+<li>已下载过自身媒体的推文,不会被改成引用标记</li>
 <li>统计数据不重复计算引用记录</li>
-<li>歷史顯示、搜尋和導出去掉正文末尾的 <code>t.co</code> 連結</li>
-<li>熱力學圖和月度統計跟隨時間範圍</li>
+<li>历史显示、搜索和导出去掉正文末尾的 <code>t.co</code> 链接</li>
+<li>热力图和月度统计跟随时间范围</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.31.1</strong></h3>
 <h4>Added</h4>
 <ul>
 <li>
-<p><strong>儲存並發串行化 (<code>withStore</code>)</strong>：引入 Web Locks（Firefox 除外）與本地 Promise 佇列，防止多標籤頁或並發讀寫覆蓋歷史、元資料與備份狀態。</p>
+<p><strong>存储并发串行化 (<code>withStore</code>)</strong>：引入 Web Locks（Firefox 除外）与本地 Promise 队列，防止多标签页或并发读写覆盖历史、元数据与备份状态。</p>
 </li>
 <li>
-<p><strong>備份與恢復增強 (<code>TMDBackup</code>)</strong>：</p>
+<p><strong>备份与恢复增强 (<code>TMDBackup</code>)</strong>：</p>
 </li>
-<li>新增備份檔案匯出下載（<code>download</code>）與定期備份提醒（<code>remind</code>），支援 <code>backup_remind_days</code> 配置。</li>
+<li>新增备份文件导出下载（<code>download</code>）与定期备份提醒（<code>remind</code>），支持 <code>backup_remind_days</code> 配置。</li>
 <li>
-<p>備份導入支持 <code>withStore</code> 序列化寫入，並新增 <code>zip_on_error</code> 校驗。</p>
-</li>
-<li>
-<p><strong>批次下載隊列持久化與恢復 (<code>TMDBatch</code>)</strong>：</p>
-</li>
-<li>支援隊列持久化到 <code>batch_queue</code>、多標籤頁心跳檢測（<code>tabId</code> / <code>otherTabBusy</code>）及重新整理/切頁後恢復或合併/丟棄未完成任務。</li>
-<li>進度 Toast 升級為支援 HTML 富文本展示，顯示目前下載中的 <code>@screen</code> 與媒體數量徽章。</li>
-<li>
-<p>大量下載 <code>download</code> 支援 <code>tmdOnMeta</code> 回報 <code>media_count</code>，停止操作增加 <code>stopping</code> 提示。</p>
+<p>备份导入支持 <code>withStore</code> 串行化写入，并新增 <code>zip_on_error</code> 校验。</p>
 </li>
 <li>
-<p><strong>歷史記錄與統計頁增強 (<code>TMD.downloader</code>)</strong>：</p>
+<p><strong>批量下载队列持久化与恢复 (<code>TMDBatch</code>)</strong>：</p>
 </li>
-<li>新增單一手動同步（<code>syncItem</code>）、同步載入指示器（<code>setBackfillLoading</code>）及按最高畫質 <code>HEAD</code> 估算媒體體積（<code>estimateSize</code>）。</li>
-<li>新增失效/已查標記清理與取消（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）及篩選狀態 <code>unavailable</code>。</li>
-<li>統計面板新增分片讓出主線程（<code>ticket</code> 取消機制）、空間佔用覆蓋率展示、作者/貼文空間排行、熱門話題標籤擷取（<code>hotTags</code>）及數據完整度卡片。</li>
-<li>歷史導出支持 <code>pickMissing</code> 增量補全且不覆蓋已有字段。</li>
-<li><strong>配置項擴充</strong>：新增 <code>zip_on_error</code>（預設 <code>'skip'</code>）與 <code>backup_remind_days</code>（預設 <code>30</code>）。</li>
+<li>支持队列持久化到 <code>batch_queue</code>、多标签页心跳检测（<code>tabId</code> / <code>otherTabBusy</code>）及刷新/切页后恢复或合并/丢弃未完成任务。</li>
+<li>进度 Toast 升级为支持 HTML 富文本展示，显示当前下载中的 <code>@screen</code> 与媒体数量徽章。</li>
+<li>
+<p>批量下载 <code>download</code> 支持 <code>tmdOnMeta</code> 回报 <code>media_count</code>，停止操作增加 <code>stopping</code> 提示。</p>
+</li>
+<li>
+<p><strong>历史记录与统计页增强 (<code>TMD.downloader</code>)</strong>：</p>
+</li>
+<li>新增单条手动同步（<code>syncItem</code>）、同步加载指示器（<code>setBackfillLoading</code>）及按最高画质 <code>HEAD</code> 估算媒体体积（<code>estimateSize</code>）。</li>
+<li>新增失效/已查标记清理与取消（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）及筛选状态 <code>unavailable</code>。</li>
+<li>统计面板新增分片让出主线程（<code>ticket</code> 取消机制）、空间占用覆盖率展示、作者/帖子空间排行、热门话题标签提取（<code>hotTags</code>）及数据完整度卡片。</li>
+<li>历史导出支持 <code>pickMissing</code> 增量补全且不覆盖已有字段。</li>
+<li><strong>配置项扩展</strong>：新增 <code>zip_on_error</code>（默认 <code>'skip'</code>）与 <code>backup_remind_days</code>（默认 <code>30</code>）。</li>
 </ul>
 <h4>Changed</h4>
 <ul>
-<li><strong>正文擷取與清理</strong>：<code>getFullTextFromResult</code> 移除末端 <code>https://t.co/...</code> 短鏈並 <code>trimEnd()</code>。</li>
-<li><strong>初始化流程</strong>：<code>TMD.init</code> 中接 <code>TMDBackup.remind</code> 備份提醒。</li>
-<li><strong>Toast 更新能力</strong>：<code>showToast</code> 返回的 <code>update(value, isHtml)</code> 支援 HTML 更新。</li>
-<li><strong>失敗記錄清空連動</strong>：<code>renderFailed</code> 在失敗清單為空時同步重置左下角失敗計數與通知器狀態。</li>
+<li><strong>正文提取与清理</strong>：<code>getFullTextFromResult</code> 移除末尾 <code>https://t.co/...</code> 短链并 <code>trimEnd()</code>。</li>
+<li><strong>初始化流程</strong>：<code>TMD.init</code> 中接入 <code>TMDBackup.remind</code> 备份提醒。</li>
+<li><strong>Toast 更新能力</strong>：<code>showToast</code> 返回的 <code>update(value, isHtml)</code> 支持 HTML 更新。</li>
+<li><strong>失败记录清空联动</strong>：<code>renderFailed</code> 在失败列表为空时同步重置左下角失败计数与通知器状态。</li>
 </ul>
 <h4>Fixed</h4>
 <ul>
-<li><strong>ZIP 打包容錯與狀態標記</strong>：支援 <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），缺少檔案時標記為部分失敗而不誤標為已下載。</li>
-<li><strong>元資料寫入與歷史合併</strong>：<code>storageMeta</code> 清理過期的 <code>unavailable_at</code> / <code>backfilled_at</code> 與殘留體積字段，避免並發寫入覆蓋。</li>
+<li><strong>ZIP 打包容错与状态标记</strong>：支持 <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），缺文件时标记为部分失败而不误标为已下载。</li>
+<li><strong>元数据写入与历史合并</strong>：<code>storageMeta</code> 清理过期的 <code>unavailable_at</code> / <code>backfilled_at</code> 与残留体积字段，避免并发写入覆盖。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.30.3</strong></h3>
 <h4>新增</h4>
 <ul>
-<li>進度頁頂部顯示總進度、完成文件數、已下載大小和目前速度。</li>
-<li>批量下載時常駐顯示當前進度和剩餘數量，點擊可重新開啟批次面板。</li>
-<li>批次下載懸浮按鈕支援拖曳並記住位置，預設跟隨開啟方式切換按鈕。</li>
-<li>新增腳本內部配置 float_button_style 和 batch_button_position。</li>
+<li>进度页顶部显示总进度、完成文件数、已下载大小和当前速度。</li>
+<li>批量下载时常驻显示当前进度和剩余数量，点击可重新打开批量面板。</li>
+<li>批量下载悬浮按钮支持拖动并记住位置，默认跟随打开方式切换按钮。</li>
+<li>新增脚本内部配置 float_button_style 和 batch_button_position。</li>
 </ul>
-<h4>改進</h4>
+<h4>改进</h4>
 <ul>
-<li>“跳過已下載”勾選後，從批次清單隱藏已下載項，數量中扣除並顯示跳過數。</li>
-<li>開始批量下載後自動收起面板，結束時提示成功和失敗數量。</li>
-<li>兩個懸浮按鈕預設使用透明樣式，可改回閒置後半透明的原樣式。</li>
-<li>showToast 支援常駐、原地更新點擊操作。</li>
+<li>“跳过已下载”勾选后，从批量列表隐藏已下载项，数量中扣除并显示跳过数。</li>
+<li>开始批量下载后自动收起面板，结束时提示成功和失败数量。</li>
+<li>两个悬浮按钮默认使用透明样式，可改回闲置后半透明的原样式。</li>
+<li>showToast 支持常驻、原地更新和点击操作。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.30.2</strong></h3>
 <h4>新增</h4>
 <ul>
-<li>下載進度顯示已下載大小/總大小和剩餘時間。</li>
-<li>回退到 GM_download 直接下載時，同樣顯示下載進度。</li>
+<li>下载进度显示已下载大小/总大小和剩余时间。</li>
+<li>回退到 GM_download 直接下载时，同样显示下载进度。</li>
 </ul>
-<h4>改進</h4>
+<h4>改进</h4>
 <ul>
-<li>下載完成後用本次數據強制覆蓋元數據；未取到的空值保留原內容。</li>
+<li>下载完成后用本次数据强制覆盖元数据；未取到的空值保留原内容。</li>
 </ul>
-<h4>修復</h4>
+<h4>修复</h4>
 <ul>
-<li>修復進度刷新時，等待中的進度條動畫不斷從頭開始。</li>
-<li>修復重新下載後仍殘留舊的大小、估算大小、不可用和引用標記。</li>
-<li>清理引用標記:開啟“標記引用來源”時，下載引用帖會給原帖 A 寫入引用標記、給被引帖 B 寫入完整記錄；若某帖後自身媒體實際下載，則清除其引用標記，使它正常顯示在下載歷史中。</li>
-<li>此情況很少，除非帖子重新編輯</li>
+<li>修复进度刷新时，等待中的进度条动画不断从头开始。</li>
+<li>修复重新下载后仍残留旧的大小、估算大小、不可用和引用标记。</li>
+<li>清理引用标记:开启“标记引用来源”时，下载引用帖会给原帖 A 写入引用标记、给被引帖 B 写入完整记录；若某帖之后自身媒体被实际下载，则清除其引用标记，使它正常显示在下载历史中。</li>
+<li>此情况很少，除非帖子重新编辑</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
 <h4>新增</h4>
-<p><strong>匯出</strong></p>
+<p><strong>导出</strong></p>
 <ul>
-<li>下載歷史的“匯出 CSV”升級為“匯出數據”，支援 TXT、JSON、Markdown、CSV。</li>
-<li>面板導出：有勾選時只匯出勾選的記錄，沒勾選時匯出目前篩選結果。</li>
-<li>油猴菜單匯出：固定匯出全部記錄，格式從僅 Markdown 擴展為四種。</li>
-<li>新增設定“導出格式”：詳細（預設）或簡潔（原格式）。</li>
-<li>詳細格式包含作者、曾用名、正文、時間、媒體數量與大小、清晰度、可用狀態、縮圖和頭像連結等；沒有值的欄位不寫出。</li>
-<li>詳細 Markdown 採用新版式：序號標題鏈接、引用正文、縮圖和頭像鏈接、分行字段。</li>
-<li>新增設定“導出時透過介面補查缺失訊息”（預設關閉），只補缺失字段。</li>
+<li>下载历史的“导出 CSV”升级为“导出数据”，支持 TXT、JSON、Markdown、CSV。</li>
+<li>面板导出：有勾选时只导出勾选的记录，没勾选时导出当前筛选结果。</li>
+<li>油猴菜单导出：固定导出全部记录，格式从仅 Markdown 扩展为四种。</li>
+<li>新增设置“导出格式”：详细（默认）或简洁（原格式）。</li>
+<li>详细格式包含作者、曾用名、正文、时间、媒体数量与大小、清晰度、可用状态、缩略图和头像链接等；没有值的字段不写出。</li>
+<li>详细 Markdown 采用新版式：序号标题链接、引用正文、缩略图和头像链接、分行字段。</li>
+<li>新增设置“导出时通过接口补查缺失信息”（默认关闭），只补缺失字段。</li>
 </ul>
-<p><strong>下載歷史</strong></p>
+<p><strong>下载历史</strong></p>
 <ul>
-<li>每筆記錄新增同步按鈕（↻），可單獨補全訊息。</li>
-<li>補查中的記錄顯示載入動畫。</li>
-<li>自動補全範圍擴大：有縮圖但缺作者、時間、頭像、媒體數或大小等資訊的記錄也會補全，每條成功請求一次後不再重複。</li>
-<li>有下載記錄的條目也能補全缺失的作者、正文等字段。</li>
-<li>統計頁“待補全”數量以新條件計算。</li>
+<li>每条记录新增同步按钮（↻），可单独补全信息。</li>
+<li>补查中的记录显示加载动画。</li>
+<li>自动补全范围扩大：有缩略图但缺作者、时间、头像、媒体数或大小等信息的记录也会补全，每条成功请求一次后不再重复。</li>
+<li>有下载记录的条目也能补全缺失的作者、正文等字段。</li>
+<li>统计页“待补全”数量按新条件计算。</li>
 </ul>
-<p><strong>設定項</strong></p>
+<p><strong>设置项</strong></p>
 <ul>
-<li>搜尋頁面顯示使用者名稱（預設開啟）。</li>
-<li>历史自动补全的时间窗口和最大请求條数可自定义（預設 15 分分鐘 50 条）。</li>
-<li>檔案名稱使用最早記錄的用戶名（原為隱藏配置，現開放到設定介面）。</li>
-<li>可分別開關：跳轉貼文按鈕、跳轉媒體頁按鈕、開啟方式快速切換按鈕、批次下載懸浮按鈕。</li>
-<li>移動端選擇彈跳窗位置：底部或中央。</li>
+<li>搜索页面显示用户名（默认开启）。</li>
+<li>历史自动补全的时间窗口和最大请求条数可自定义（默认 15 分钟 50 条）。</li>
+<li>文件名使用最早记录的用户名（原为隐藏配置，现开放到设置界面）。</li>
+<li>可分别开关：跳转贴文按钮、跳转媒体页按钮、打开方式快捷切换按钮、批量下载悬浮按钮。</li>
+<li>移动端选择弹窗位置：底部或中央。</li>
 </ul>
-<h4>改進</h4>
-<p><strong>介面</strong></p>
+<h4>改进</h4>
+<p><strong>界面</strong></p>
 <ul>
-<li>設定頁重新設計，分為下載與行為、元資料寫入、外觀與顯示、檔案名稱與類型、資料與備份五組，帶分類導航。</li>
-<li>批量下載面板分為“參數配置”和“任務控制”兩張卡片。</li>
-<li>批量下載按鈕改為側邊懸浮圖標，位置跟隨開啟方式切換按鈕。</li>
-<li>整體樣式更新，包括彈跳窗、下載面板、歷史記錄卡片和懸浮控件。</li>
+<li>设置页重新设计，分为下载与行为、元数据写入、外观与显示、文件名与类型、数据与备份五组，带分类导航。</li>
+<li>批量下载面板分为“参数配置”和“任务控制”两张卡片。</li>
+<li>批量下载按钮改为侧边悬浮图标，位置跟随打开方式切换按钮。</li>
+<li>整体样式更新，包括弹窗、下载面板、历史记录卡片和悬浮控件。</li>
 </ul>
-<p><strong>歷史與統計</strong></p>
+<p><strong>历史与统计</strong></p>
 <ul>
-<li>篩選欄重新排版，下拉篩選和日期範圍分行顯示。</li>
-<li>發佈時間與下載時間單獨成行；總大小與單一類型大小相同時不重複顯示。</li>
-<li>統計頁改為卡片式佈局。</li>
-<li>沒有實際大小的記錄改用估算大小參與統計，作者和貼文排行中以“≈”標註。</li>
+<li>筛选栏重新排版，下拉筛选和日期范围分行显示。</li>
+<li>发布时间和下载时间单独成行；总大小与单一类型大小相同时不重复显示。</li>
+<li>统计页改为卡片式布局。</li>
+<li>没有实际大小的记录改用估算大小参与统计，作者和帖子排行中以“≈”标注。</li>
 </ul>
-<p><strong>媒體頁</strong></p>
+<p><strong>媒体页</strong></p>
 <ul>
-<li>圖片和影片上的下載按鈕改為透明背景，以圖示陰影保證清晰度。</li>
-<li>跳轉按鈕懸停時不再顯示藍色背景。</li>
-<li>搜尋媒體頁的使用者名稱標籤縮小。</li>
+<li>图片和视频上的下载按钮改为透明背景，用图标阴影保证清晰度。</li>
+<li>跳转按钮悬停时不再显示蓝色背景。</li>
+<li>搜索媒体页的用户名标签缩小。</li>
 </ul>
-<p><strong>多語言</strong></p>
+<p><strong>多语言</strong></p>
 <ul>
-<li>設定頁、批量下載面板、同步和匯出相關文字支援英文、日文、简体中文、繁體中文。</li>
+<li>设置页、批量下载面板、同步和导出相关文字支持英文、日文、简体中文、繁体中文。</li>
 </ul>
-<h4>修復</h4>
+<h4>修复</h4>
 <ul>
-<li>重新下載貼文時保留原有元數據，不再整條覆蓋。</li>
-<li>歷史記錄補查不再覆蓋現有的大小、估算大小等字段。</li>
-<li>選單匯出時的聯網補查不再覆蓋已有元數據。</li>
+<li>重新下载帖子时保留原有元数据，不再整条覆盖。</li>
+<li>历史记录补查不再覆盖已有的大小、估算大小等字段。</li>
+<li>菜单导出时的联网补查不再覆盖已有元数据。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.29.2</strong></h3>
-<h4>批次抓取下載</h4>
+<h4>批量抓取下载</h4>
 <ul>
-<li>頁面支援批量抓取與批量下載</li>
-<li>下載歷史中顯示貼文預覽圖</li>
+<li>页面支持批量抓取与批量下载</li>
+<li>下载历史中显示帖子预览图</li>
 </ul>
-<h4>行為分析、失敗記錄與介面更新</h4>
+<h4>行为分析、失败记录与界面更新</h4>
 <ul>
-<li>統計頁新增熱力圖、每月趨勢、類型與年份分佈、佔用排行和資料完整度</li>
-<li>新增行為分析：常看作者、下載時段、星期、類型和清晰度</li>
-<li>下載記錄寫入清晰度 <code>quality</code></li>
-<li>失敗下載寫入 <code>download_failed</code>，支援重試、刪除和備份</li>
-<li>下載面板改為貼近 X 的樣式，適配手機全螢幕</li>
+<li>统计页新增热力图、月度趋势、类型与年份分布、占用排行和数据完整度</li>
+<li>新增行为分析：常看作者、下载时段、星期、类型和清晰度</li>
+<li>下载记录写入清晰度 <code>quality</code></li>
+<li>失败下载写入 <code>download_failed</code>，支持重试、删除和备份</li>
+<li>下载面板改为贴近 X 的样式，适配手机全屏</li>
 </ul>
-<h4>顯示並補全僅有 ID 的歷史記錄</h4>
+<h4>显示并补全仅有 ID 的历史记录</h4>
 <ul>
-<li>歷史列表顯示沒有 meta 的舊記錄及其發布日期</li>
-<li>條目進入可視區域後單線程限速補查並寫入 meta</li>
-<li>按限流響應頭暫停，每 15 分鐘最多補查 50 條</li>
-<li>依最高畫質估算檔案大小，與實際下載大小分開統計</li>
-<li>不可用貼文打標記，7 天后重試</li>
+<li>历史列表显示没有 meta 的旧记录及其发布日期</li>
+<li>条目进入可视区域后单线程限速补查并写入 meta</li>
+<li>按限流响应头暂停，每 15 分钟最多补查 50 条</li>
+<li>按最高画质估算文件大小，与实际下载大小分开统计</li>
+<li>不可用帖子打标记，7 天后重试</li>
 </ul>
-<h4>記錄下載大小並增強統計頁</h4>
+<h4>记录下载大小并增强统计页</h4>
 <ul>
-<li>下載記錄寫入總大小及圖片、影片、GIF 分項大小</li>
-<li>統計頁與下載歷史按 GB/MB/KB 顯示大小，舊記錄不顯示</li>
-<li>統計卡片、每日柱條和作者行可點擊跳轉篩選</li>
-<li>歷史新增按體積排序</li>
-<li>作者展示改為頭像、名稱與 @使用者名稱</li>
+<li>下载记录写入总大小及图片、视频、GIF 分项大小</li>
+<li>统计页与下载历史按 GB/MB/KB 显示大小，旧记录不显示</li>
+<li>统计卡片、每日柱条和作者行可点击跳转筛选</li>
+<li>历史新增按体积排序</li>
+<li>作者展示改为头像、名称与 @用户名</li>
 </ul>
-<h4>修復進度條顯示並完善下載交互</h4>
+<h4>修复进度条显示并完善下载交互</h4>
 <ul>
-<li>用自繪進度條取代原生 <code>progress</code>，區分下載中、完成和失敗狀態</li>
-<li>下載歷史滾動到底部時自動加載，移除"加載更多"按鈕</li>
-<li>下載失敗時透過 <code>showToast</code> 顯示錯誤訊息（轉義後輸出）</li>
+<li>用自绘进度条替换原生 <code>progress</code>，区分下载中、完成和失败状态</li>
+<li>下载历史滚动到底部时自动加载，移除"加载更多"按钮</li>
+<li>下载失败时通过 <code>showToast</code> 显示错误信息（转义后输出）</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.29.1</strong></h3>
 <h4>新增</h4>
 <ul>
-<li>設定項“引用帖下載內容”：每次詢問（預設）、下載原帖、下載引用帖、兩個都下載。僅當原帖和引用帖都有媒體時生效。</li>
-<li>配置項 <code>use_first_screen_name</code>（預設關閉，不在設定介面顯示）：開啟後，下載檔案名稱中的 <code>{user-id}</code> 使用該用戶最早記錄的用戶名。</li>
-<li>下載歷史搜尋：暱稱、<code>@使用者名</code>（含曾用名）、正文、貼文 ID、用户 ID。</li>
-<li>按下载日期或发布日期篩選，按圖片 / 影片 / GIF 筛选，新舊排序。</li>
-<li>刪除單一記錄、大量刪除所選記錄，刪除前確認。刪除引用貼文記錄時，一併刪除僅因它標記的原帖記錄。</li>
-<li>將篩選結果匯出為 CSV，複製貼文連結，點擊用戶名只看該用戶。</li>
-<li>統計頁：貼文、媒體、作者總數，今天 / 7 天 / 30 天下載量，近 14 天圖表，下載最多的 10 位作者。</li>
-<li>下載記錄保存發文時間 <code>posted_at</code>。</li>
+<li>设置项“引用帖下载内容”：每次询问（默认）、下载原帖、下载引用帖、两个都下载。仅当原帖和引用帖都有媒体时生效。</li>
+<li>配置项 <code>use_first_screen_name</code>（默认关闭，不在设置界面显示）：开启后，下载文件名中的 <code>{user-id}</code> 使用该用户最早记录的用户名。</li>
+<li>下载历史搜索：昵称、<code>@用户名</code>（含曾用名）、正文、帖子 ID、用户 ID。</li>
+<li>按下载日期或发布日期筛选，按图片 / 视频 / GIF 筛选，新旧排序。</li>
+<li>删除单条记录、批量删除所选记录，删除前确认。删除引用帖记录时，一并删除仅因它标记的原帖记录。</li>
+<li>将筛选结果导出为 CSV，复制帖子链接，点击用户名只看该用户。</li>
+<li>统计页：帖子、媒体、作者总数，今天 / 7 天 / 30 天下载量，近 14 天图表，下载最多的 10 位作者。</li>
+<li>下载记录保存发帖时间 <code>posted_at</code>。</li>
 </ul>
-<h4>變更</h4>
+<h4>变更</h4>
 <ul>
-<li>點選單張圖片的儲存按鈕時，按圖片連結中的帖子 ID 判斷來源，直接下載，不再彈出貼文選擇框。</li>
-<li>重做下載面板樣式：長文件名單行截斷，字號和進度條縮小。</li>
-<li>新增的介面文字支持 en、ja、zh-CN、zh-TW，其他語言顯示英文。</li>
-<li><code>quote_target</code> 和 <code>use_first_screen_name</code> 納入備份與復原。</li>
+<li>点击单张图片的保存按钮时，按图片链接中的帖子 ID 判断来源，直接下载，不再弹出贴文选择框。</li>
+<li>重做下载面板样式：长文件名单行截断，字号和进度条缩小。</li>
+<li>新增的界面文本支持 en、ja、zh-CN、zh-TW，其他语言显示英文。</li>
+<li><code>quote_target</code> 和 <code>use_first_screen_name</code> 纳入备份与恢复。</li>
 </ul>
-<h4>相容性</h4>
+<h4>兼容性</h4>
 <ul>
-<li>舊記錄沒有 <code>posted_at</code> 時，從貼文 ID 推算發佈時間，無需遷移數據。</li>
+<li>旧记录没有 <code>posted_at</code> 时，从帖子 ID 推算发布时间，无需迁移数据。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.28.1</strong></h3>
 <h4>新功能</h4>
-<p><strong>下載</strong></p>
+<p><strong>下载</strong></p>
 <ul>
-<li>下載時選擇媒體畫質：每次詢問（預設）/ 最高 / 中 / 低（#381）</li>
-<li>原文貼文與引用貼文都包含媒體時，支援「全部下載」</li>
-<li>下載並發數可設定（1–10，預設 5）</li>
-<li>下載進度列表：顯示每個文件的大小、百分比和狀態</li>
-<li>下載歷史：顯示頭像、使用者名稱、正文、媒體數量、下載時間和帖子鏈接</li>
-<li>點擊左下角計數開啟下載進度；油猴菜單直接打開下載歷史</li>
-<li>任務全部完成後自動隱藏左下角計數（有失敗任務時保留）</li>
-<li>原文貼文及轉發貼含媒體，如果選擇下載轉送貼媒體時，原帖不會被標記下載 <a href="https://x.com/xinzoruo/status/1978055635028607325">測試地址</a></li>
-<li>原文貼文沒有媒體、只下載引用帖時，原帖也可標示為下載完成（預設開啟，需同時開啟「儲存下載記錄」）<a href="https://x.com/PankajT04765688/status/2108783103108124756">測試地址</a></li>
-<li>完成圖示右下角帶引用箭頭，與直接下載區分，刷新頁面後保留</li>
-<li>原帖記錄不在下載歷史和 Markdown 匯出中顯示</li>
+<li>下载时选择媒体画质：每次询问（默认）/ 最高 / 中 / 低（#381）</li>
+<li>原帖与引用帖都包含媒体时，支持「全部下载」</li>
+<li>下载并发数可设置（1–10，默认 5）</li>
+<li>下载进度列表：显示每个文件的大小、百分比和状态</li>
+<li>下载历史：显示头像、用户名、正文、媒体数量、下载时间和帖子链接</li>
+<li>点击左下角计数打开下载进度；油猴菜单直接打开下载历史</li>
+<li>任务全部完成后自动隐藏左下角计数（有失败任务时保留）</li>
+<li>原帖和转发贴中含有媒体，如果选择下载转发贴媒体时，原帖不会被标记下载 <a href="https://x.com/xinzoruo/status/1978055635028607325">测试地址</a></li>
+<li>原帖没有媒体、只下载引用帖时，原帖也可标记为下载完成（默认开启，需同时开启「保存下载记录」）<a href="https://x.com/PankajT04765688/status/2108783103108124756">测试地址</a></li>
+<li>完成图标右下角带引用箭头，与直接下载区分，刷新页面后保留</li>
+<li>原帖记录不在下载历史和 Markdown 导出中显示</li>
 </ul>
-<p><strong>元數據</strong></p>
+<p><strong>元数据</strong></p>
 <ul>
-<li>JPEG 寫入 EXIF 和 XMP（正文、作者、來源連結、媒體標記、發文時間和時區）</li>
-<li>MP4 寫入 XMP；僅對本地時間 2026-12-01 起的帖子寫入視頻創建時間</li>
-<li>照片時間、視訊時間、照片推文訊息、視訊推文資訊可分別開關</li>
+<li>JPEG 写入 EXIF 和 XMP（正文、作者、来源链接、媒体标记、发帖时间和时区）</li>
+<li>MP4 写入 XMP；仅对本地时间 2026-12-01 起的帖子写入视频创建时间</li>
+<li>照片时间、视频时间、照片推文信息、视频推文信息可分别开关</li>
 </ul>
-<p><strong>檔案名稱</strong></p>
+<p><strong>文件名</strong></p>
 <ul>
-<li>新增標籤：<code>{user-uid}</code>（帶 <code>ID</code> 前綴的用戶絕對 ID）、<code>{index}</code>、<code>{total}</code>、<code>{date_time}</code>、<code>{date_time_local}</code></li>
-<li><code>{file-type}</code> 的顯示名稱可自訂（如 <code>photo</code> → <code>img</code>）</li>
-<li>貼文只有一個媒體時，<code>{index}</code> 及其分隔符號自動省略</li>
-<li>底線時間格式為 <code>20230109_184238</code></li>
-<li>本地時間預設追加 <code>L</code>，可在設定中關閉</li>
-<li><code>{full-text}</code> 自動過濾 <code>@使用者名稱</code></li>
-<li>設定介面即時預覽檔名</li>
+<li>新增标签：<code>{user-uid}</code>（带 <code>ID</code> 前缀的用户绝对 ID）、<code>{index}</code>、<code>{total}</code>、<code>{date_time}</code>、<code>{date_time_local}</code></li>
+<li><code>{file-type}</code> 的显示名称可自定义（如 <code>photo</code> → <code>img</code>）</li>
+<li>帖子只有一个媒体时，<code>{index}</code> 及其分隔符自动省略</li>
+<li>下划线时间格式为 <code>20230109_184238</code></li>
+<li>本地时间默认追加 <code>L</code>，可在设置中关闭</li>
+<li><code>{full-text}</code> 自动过滤 <code>@用户名</code></li>
+<li>设置界面实时预览文件名</li>
 </ul>
-<p><strong>介面</strong></p>
+<p><strong>界面</strong></p>
 <ul>
-<li>主題：跟隨系統 / 深色 / 淺色（預設）</li>
-<li>設定介面自適應螢幕，彈跳窗樣式統一，打開時背景不滾動</li>
-<li>媒體頁增加「開啟貼文」按鈕，搜尋媒體頁另有「打開用戶媒體頁」按鈕和使用者名稱標籤</li>
-<li>目前頁 / 新視窗快捷切換按鈕：僅在媒體頁顯示，支援拖曳貼邊</li>
+<li>主题：跟随系统 / 深色 / 浅色（默认）</li>
+<li>设置界面自适应屏幕，弹窗样式统一，打开时背景不滚动</li>
+<li>媒体页增加「打开帖子」按钮，搜索媒体页另有「打开用户媒体页」按钮和用户名标签</li>
+<li>当前页 / 新窗口快捷切换按钮：仅在媒体页显示，支持拖动贴边</li>
 </ul>
-<p><strong>國際化</strong></p>
+<p><strong>国际化</strong></p>
 <ul>
-<li>新增的介面文字支援英語、日語、简体中文、繁體中文</li>
-<li>一組翻譯可符合多個語言程式碼</li>
+<li>新增的界面文字支持英语、日语、简体中文、繁体中文</li>
+<li>一组翻译可匹配多个语言代码</li>
 </ul>
-<h4>資料儲存</h4>
+<h4>数据存储</h4>
 <ul>
-<li><code>download_history_meta</code> 新增：下載時間、媒體/照片/影片/GIF 數量、頭像連結、用戶絕對 ID</li>
-<li><code>download_history_meta</code> 新增 <code>quote_only</code>、<code>quoted_id</code>：標記僅下載了引用帖的原帖，並記錄引用帖 ID</li>
-<li>新增 <code>user_screen_names</code>：以用戶絕對 ID 為鍵，記錄用過的用戶名</li>
-<li>新增設定項 <code>mark_quote_source</code>，隨備份匯出和匯入</li>
+<li><code>download_history_meta</code> 新增：下载时间、媒体/照片/视频/GIF 数量、头像链接、用户绝对 ID</li>
+<li><code>download_history_meta</code> 新增 <code>quote_only</code>、<code>quoted_id</code>：标记仅下载了引用帖的原帖，并记录引用帖 ID</li>
+<li>新增 <code>user_screen_names</code>：以用户绝对 ID 为键，记录用过的用户名</li>
+<li>新增设置项 <code>mark_quote_source</code>，随备份导出和导入</li>
 </ul>
-<h4>依賴</h4>
+<h4>依赖</h4>
 <ul>
 <li>新增 <code>@require https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js</code></li>
 </ul>
-<h4>修復</h4>
+<h4>修复</h4>
 <ul>
-<li>下載按鈕可能插入到視訊播放器控制條、覆蓋播放按鈕的問題</li>
-<li>詳情頁中可能會把影片來源連結誤認為當前帖子 ID 的問題</li>
-<li>詳情頁中主帖按鈕可能會取到引用帖 ID，導致無法下載主貼媒體、不彈出選擇框的問題</li>
-<li>引用卡片內的圖片可能按主帖 ID 新增下載按鈕的問題</li>
+<li>下载按钮可能插入到视频播放器控制条、覆盖播放按钮的问题</li>
+<li>详情页中可能把视频来源链接误认为当前帖子 ID 的问题</li>
+<li>详情页中主帖按钮可能取到引用帖 ID，导致无法下载主帖媒体、不弹出选择框的问题</li>
+<li>引用卡片内的图片可能按主帖 ID 添加下载按钮的问题</li>
 </ul>
-<h3>升級注意</h3>
+<h3>升级注意</h3>
 <ul>
-<li>文件序號從 <code>0</code> 開始改为从 <code>1</code> 开始，新下載的檔案名稱與舊版不一致</li>
-<li>先前只下載過引用貼文的原帖不會自動補標記，需再點一次下載</li>
+<li>文件序号从 <code>0</code> 开始改为从 <code>1</code> 开始，新下载的文件名与旧版不一致</li>
+<li>此前只下载过引用帖的原帖不会自动补标记，需再点一次下载</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.21.2</strong></h3>
-<h3>修改內容</h3>
-<h3>1. 修復單檔下載檔名失效變成隨機 UUID 的問題（關聯 #365）</h3>
+<h3>修改内容</h3>
+<h3>1. 修复单文件下载文件名失效变成随机 UUID 的问题（关联 #365）</h3>
 <ul>
-<li><strong>原因</strong>：多文件打包 ZIP 在非 Firefox 瀏覽器中使用 <code>fetch</code> + 同源 <code>Blob</code> + <code>&lt;a download&gt;</code> 下載，檔案名稱始終正常；而單文件（及關閉打包的多文件）直接調用 <code>GM_download</code>，在部分油猴下載模式 / 瀏覽器環境下容易遺失 <code>name</code> 參數並回退為內部 <code>blob:</code> URL 的隨機 UUID（如 <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
-<li><strong>修復</strong>：非 Firefox 瀏覽器下，單文件與不打包多文件改為使用與 ZIP 一致的 <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> 方式下載；若 <code>fetch</code> 異常自動回退到 <code>GM_download</code>（Firefox 保持原 <code>GM_download</code> 邏輯），同時將 <code>URL.revokeObjectURL</code> 釋延遲延長至 60s 避免大檔案下載中斷。</li>
+<li><strong>原因</strong>：多文件打包 ZIP 在非 Firefox 浏览器中使用 <code>fetch</code> + 同源 <code>Blob</code> + <code>&lt;a download&gt;</code> 下载，文件名始终正常；而单文件（及关闭打包的多文件）直接调用 <code>GM_download</code>，在部分油猴下载模式 / 浏览器环境下容易丢失 <code>name</code> 参数并回退为内部 <code>blob:</code> URL 的随机 UUID（如 <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
+<li><strong>修复</strong>：非 Firefox 浏览器下，单文件与不打包多文件改为使用与 ZIP 一致的 <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> 方式下载；若 <code>fetch</code> 异常自动回退到 <code>GM_download</code>（Firefox 保持原 <code>GM_download</code> 逻辑），同时将 <code>URL.revokeObjectURL</code> 释放延迟延长至 60s 避免大文件下载中断。</li>
 </ul>
-<h3>2. 修復多項隱藏 Bug</h3>
+<h3>2. 修复多项隐藏 Bug</h3>
 <ul>
-<li><strong>匯出 Markdown 歷史</strong>：將 <code>invalid_chars</code> 提升為模組內共享變數，修復 <code>generateMarkdown</code> 中報 <code>ReferenceError: invalid_chars is not defined</code> 的問題；下載完成時順手快取推文摘要（<code>download_history_meta</code>，清空歷史記錄時同步清除），導出時優先讀取本機緩存，舊記錄按 3 並行 + 150ms 間隔分批拉取，單條已刪/受限推文自動降級為純鏈接，避免觸發 <code>429</code> 或中斷整次導出。</li>
-<li><strong>引用推文與卡片推文</strong>：</li>
+<li><strong>导出 Markdown 历史</strong>：将 <code>invalid_chars</code> 提升为模块内共享变量，修复 <code>generateMarkdown</code> 中报 <code>ReferenceError: invalid_chars is not defined</code> 的问题；下载完成时顺手缓存推文摘要（<code>download_history_meta</code>，清空历史时同步清除），导出时优先读取本地缓存，旧记录按 3 并发 + 150ms 间隔分批拉取，单条已删/受限推文自动降级为纯链接，避免触发 <code>429</code> 或中断整次导出。</li>
+<li><strong>引用推文与卡片推文</strong>：</li>
 <li>引用推文增加 <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）解包。</li>
-<li>僅當原推文和引用推文<strong>同時</strong>含媒體時才彈窗二選一；若只有引用推文含媒體則直接下載引用推文（並使用引用推文的 <code>rest_id</code>）。</li>
-<li>調整 <code>card</code> 判斷順序：先判斷是否有可下載媒體，不再誤殺同時帶卡片字段的媒體推文；確實無媒體時再提示連結卡不支持。</li>
-<li><strong>介面異常與進度條計數</strong>：</li>
-<li><code>fetchJson</code> 補齊 <code>cookies.ct0</code> 空值檢查、HTTP 狀態碼檢查與已刪/受限推文處理；<code>click()</code> 整體包裹 <code>try/catch</code>，失敗後正確恢復按鈕狀態並可重試，不再卡死轉圈。</li>
-<li>修復 <code>TODO.md</code> 中記錄的進度條失敗計數問題（ZIP 拉取失敗補上 <code>thread--</code>，等待數改為 <code>Math.max(0, tasks.length - thread)</code>，不再出現負數）。</li>
-<li><strong>檔案名稱與 ZIP 命名優化</strong>：</li>
-<li>相容 X 新版 <code>user_results.result.core</code> 用戶名字段與 <code>note_tweet</code> 長推文正文，補充 <code>&lt;</code> <code>&gt;</code> 及控製字元過濾。</li>
-<li>多文件 ZIP 命名去除首個檔案的 <code>-0.jpg</code> 冗餘後綴（同類型如 <code>..._photo.zip</code>，混合媒體為 <code>..._media.zip</code>）。</li>
-<li>對超長檔名做 UTF-8 位元組級安全截斷（限制 240 位元組內、不截斷 Emoji 代理對、優先壓縮 <code>{full-text}</code> 並保留後綴與 <code>status-id</code>），同時防止檔案名稱以 <code>.</code> 開頭變成隱藏文件。</li>
+<li>仅当原推文和引用推文<strong>同时</strong>含媒体时才弹窗二选一；若只有引用推文含媒体则直接下载引用推文（并使用引用推文的 <code>rest_id</code>）。</li>
+<li>调整 <code>card</code> 判断顺序：先判断是否有可下载媒体，不再误杀同时带卡片字段的媒体推文；确实无媒体时再提示链接卡片不支持。</li>
+<li><strong>接口异常与进度条计数</strong>：</li>
+<li><code>fetchJson</code> 补齐 <code>cookies.ct0</code> 空值检查、HTTP 状态码检查与已删/受限推文处理；<code>click()</code> 整体包裹 <code>try/catch</code>，失败后正确恢复按钮状态并可重试，不再卡死转圈。</li>
+<li>修复 <code>TODO.md</code> 中记录的进度条失败计数问题（ZIP 拉取失败补上 <code>thread--</code>，等待数改为 <code>Math.max(0, tasks.length - thread)</code>，不再出现负数）。</li>
+<li><strong>文件名与 ZIP 命名优化</strong>：</li>
+<li>兼容 X 新版 <code>user_results.result.core</code> 用户名字段与 <code>note_tweet</code> 长推文正文，补充 <code>&lt;</code> <code>&gt;</code> 及控制字符过滤。</li>
+<li>多文件 ZIP 命名去除首个文件的 <code>-0.jpg</code> 冗余后缀（同类型如 <code>..._photo.zip</code>，混合媒体为 <code>..._media.zip</code>）。</li>
+<li>对超长文件名做 UTF-8 字节级安全截断（限制 240 字节内、不截断 Emoji 代理对、优先压缩 <code>{full-text}</code> 并保留后缀与 <code>status-id</code>），同时防止文件名以 <code>.</code> 开头变成隐藏文件。</li>
 </ul>
-<h2>驗證情況</h2>
+<h2>验证情况</h2>
 <ul>
-<li>已在 X 頁面實測單視頻/單圖/多文件 ZIP 下載，檔案名稱均恢復正常。</li>
-<li>已通過倉庫 <code>npm run lint</code>（ESLint）及末期換行符檢查。</li>
-<li>已通過單一文件、引用推文、卡片推文、<code>429</code> 例外恢復、混合 ZIP 命名、長中文截斷與 Markdown 歷史匯出模擬測試。</li>
+<li>已在 X 页面实测单视频/单图/多文件 ZIP 下载，文件名均恢复正常。</li>
+<li>已通过仓库 <code>npm run lint</code>（ESLint）及末尾换行符检查。</li>
+<li>已通过单文件、引用推文、卡片推文、<code>429</code> 异常恢复、混合 ZIP 命名、长中文截断与 Markdown 历史导出模拟测试。</li>
 </ul>
 <hr />
 <h2><strong>📅 2026.11.30.1</strong></h2>
-<p><strong>修復</strong>: 🔨 因 X 更新網頁樣式，同步更新腳本 <a href="https://github.com/Peter-JXL">Peter-JXL</a>修復於<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
+<p><strong>修复</strong>: 🔨 因 X 更新网页样式，同步更新脚本 <a href="https://github.com/Peter-JXL">Peter-JXL</a>修复于<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
 <hr />
 <h3><strong>📅 2025.04.28.1719</strong></h3>
-<p><strong>新增</strong>: 匯出下載歷史為 <code>MarkDown</code>,代碼來自 GreasyFork 使用者<a href="https://greasyfork.org/users/1462808">SteveSun</a>發佈於<a href="https://greasyfork.org/scripts/495368/discussions/296680#comment-589869">#296680</a><br>
-<strong>截圖</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
+<p><strong>新增</strong>: 导出下载历史为 <code>MarkDown</code>,代码来自 GreasyFork 用户<a href="https://greasyfork.org/users/1462808">SteveSun</a>发布于<a href="https://greasyfork.org/scripts/495368/discussions/296680#comment-589869">#296680</a><br>
+<strong>截图</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
 <hr />
 <h3><strong>📅 2025.04.28.1503</strong></h3>
-<p><strong>修復</strong>: 2025.04.28,修復了<code>Api</code>失效後後無法正常下載媒體的問題<br>
-<strong>修復</strong>: 修復代碼來自 GreasyFork 使用者<a href="https://greasyfork.org/users/1462596">goemon2017</a>發布的<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
+<p><strong>修复</strong>: 2025.04.28,修复了<code>Api</code>在失效后后无法正常下载媒体的问题<br>
+<strong>修复</strong>: 修复代码来自 GreasyFork 用户<a href="https://greasyfork.org/users/1462596">goemon2017</a>发布的<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
 <hr />
 <h3><strong>📅 2025.03.13.0544</strong></h3>
-<p><strong>新增</strong>: • 啟用自訂打包為<code>zip</code>功能,允許手動設定 <a href="https://greasyfork.org/scripts/529453/discussions/292483">#292483</a><br>
-<strong>截圖</strong>: <img alt="zip.png" src="https://s2.loli.net/2025/03/13/ue7V5Hg31SBfv2I.png" /> <br>
-<strong>修復</strong>: • 使原腳本的下載進度能被顯示.</p>
+<p><strong>新增</strong>: • 启用自定义打包为<code>zip</code>功能,允许手动设置 <a href="https://greasyfork.org/scripts/529453/discussions/292483">#292483</a><br>
+<strong>截图</strong>: <img alt="zip.png" src="https://s2.loli.net/2025/03/13/ue7V5Hg31SBfv2I.png" /> <br>
+<strong>修复</strong>: • 使原脚本的下载进度能被显示.</p>
 <hr />
 <h3><strong>📅 2025.03.13.0246</strong></h3>
-<p><strong>新增</strong>: • 支援對轉發的推文影片和圖片進行下載<br>
-<strong>測試地址</strong>: <a href="https://x.com/elonmusk/status/1899865564773859555">Elon Musk</a> <br>
-<strong>測試截圖</strong>: <img alt="el.png" src="https://s2.loli.net/2025/03/13/L5gcNm7XvAGxsnw.png" /> <br>
-<strong>新增</strong>: 對於含有連結的帖子中顯示的預覽截圖不予下載,並添加提示 <br> <img alt="link.png" src="https://s2.loli.net/2025/03/13/e4EsrYtjHXRzMTh.png" /> <br>
-<strong>新增</strong>: 對於媒體檔案提取為空時,直接報錯.<br></p>
+<p><strong>新增</strong>: • 支持对转发的推文视频和图片进行下载<br>
+<strong>测试地址</strong>: <a href="https://x.com/elonmusk/status/1899865564773859555">Elon Musk</a> <br>
+<strong>测试截图</strong>: <img alt="el.png" src="https://s2.loli.net/2025/03/13/L5gcNm7XvAGxsnw.png" /> <br>
+<strong>新增</strong>: 对于含有链接的帖子中显示的预览截图不予下载,并添加提示 <br> <img alt="link.png" src="https://s2.loli.net/2025/03/13/e4EsrYtjHXRzMTh.png" /> <br>
+<strong>新增</strong>: 对于媒体文件提取为空时,直接报错.<br></p>
 <hr />
 <h3><strong>📅 2025.03.11.0811</strong></h3>
-<p><strong>新增</strong>: • 大量下載時,打包為一個 zip 文件</p>
+<p><strong>新增</strong>: • 批量下载时,打包为一个 zip 文件</p>
 <hr />
 <h3><strong>📅 2025.12.01.01</strong></h3>
-<p><strong>新增</strong>: • 當偵測到推文包含引用推文且引用推文含有媒體時，彈出對話框讓使用者選擇下載原始推文還是引用推文的媒體 <a href="https://github.com/ChinaGodMan/UserScripts/pull/235">#235</a>  </p>
+<p><strong>新增</strong>: • 当检测到推文包含引用推文且引用推文含有媒体时，弹出对话框让用户选择下载原始推文还是引用推文的媒体 <a href="https://github.com/ChinaGodMan/UserScripts/pull/235">#235</a>  </p>
 <hr /></details>
     <img src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/stats/529453.png">
 </div></center>

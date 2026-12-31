@@ -59,357 +59,381 @@
     <p>「 Tải video và hình ảnh chỉ với một cú nhấp. Đóng gói ZIP, chọn chất lượng, lịch sử tải, siêu dữ liệu EXIF/XMP, tên tệp tùy chỉnh và bài trích dẫn. 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
-    <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=s%E1%BB%91%20l%C6%B0%E1%BB%A3ng%20ng%C6%B0%E1%BB%9Di%20d%C3%B9ng">
-    <img src="https://img.shields.io/badge/dynamic/json?&label=Ki%E1%BB%83m%20tra%20c%E1%BA%ADp%20nh%E1%BA%ADt%20h%C3%A0ng%20ng%C3%A0y&query=$.529453&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
+    <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=用户数量">
+    <img src="https://img.shields.io/badge/dynamic/json?&label=每日检查更新次数&query=$.529453&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
-            Fork</a></p><details><summary style="color:#FFD700">Cập nhật bản ghi</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter tải xuống phương tiện Nhật ký thay đổi</strong></h1>
-<h2>2026.12.31.2</h2>
-<h3>Mới</h3>
+            Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h2>2026.12.31.3</h2>
+<h3>新增</h3>
 <ul>
-<li>年度报告:12 mặt trăng 17–31 Được ghim vào đầu trang thống kê,Bao gồm số lượng bài viết、âm lượng、ngày hoạt động、Top 3 Tác giả và thẻ phổ biến</li>
-<li>统计页:Chuyển đổi phạm vi thời gian(tất cả/đóng一年/近 90 bầu trời)、thư mục nổi</li>
-<li>Trang thống kê:7/30 So sánh hàng ngày、Tuần×Ma trận nhiệt chu kỳ、Phân phối chênh lệch thời gian đăng bài</li>
-<li>Trang thống kê:原帖与引用占比、phân bố độ sắc nét、大小覆盖率</li>
-<li>Trang thống kê:Tác giả đã đổi tên、Tùy chọn phương tiện của tác giả、bức ảnh/GIF khối lượng trung bình、Thiếu số lượng avatar</li>
-<li>Tóm tắt thống kê:sao chép Markdown/văn bản thuần túy,Xuất khẩu Markdown</li>
-<li>Bộ lọc lịch sử:Loại nguồn、Thẻ phổ biến、Tác giả được tải xuống nhiều nhất、作者占用空间</li>
-<li>cài đặt:Số lượng hiển thị cho ba danh sách bộ lọc(mặc định 30,0 không giới hạn)</li>
-<li>Bản ghi trích dẫn:Lưu thông tin đầy đủ và hiển thị trong lịch sử,có dấu xanh</li>
-<li>thẻ lịch sử:“Tweet gốc / trích dẫn tweet”Chuyển đổi tại chỗ</li>
+<li>新下载记录保存 hashtags 和视频时长,同步与 API 补全时可补齐</li>
+<li>历史正文中的 @用户名、卡片上的 #标签可点击筛选</li>
+<li>收藏、备注及对应筛选</li>
+<li>搜索历史(默认 10 条)与已保存筛选下拉框</li>
+<li>“当前条件”文字摘要,支持保存</li>
+<li>清晰度、视频时长、多视频筛选</li>
+<li>统计页:标签趋势、常见标签组合、久未下载的作者、历史上的今天、视频时长</li>
+<li>历史卡片显示视频总时长</li>
 </ul>
-<h3>thay đổi</h3>
+<h3>变更</h3>
 <ul>
-<li>Chỉ tải xuống các tweet được trích dẫn,Các tweet gốc có phương tiện riêng cũng sẽ được gắn thẻ trích dẫn</li>
-<li>Tweet từ phương tiện truyền thông riêng đã được tải xuống,sẽ không được thay đổi thành thẻ tham chiếu</li>
-<li>Thống kê không tính hai lần các bản ghi tham chiếu</li>
-<li>Hiển thị lịch sử、Tìm kiếm và xuất loại bỏ <code>t.co</code> liên kết</li>
-<li>Bản đồ nhiệt và số liệu thống kê hàng tháng theo khung thời gian</li>
+<li>标签和作者支持多选,标签可选“同时/任一包含”</li>
+<li>记住上次的筛选状态</li>
+<li>标签筛选与统计优先使用 hashtags,缺失时从正文提取</li>
+<li>统计页点击改为按规则筛选,可保存,新记录同样适用</li>
+</ul>
+<h3>修复</h3>
+<ul>
+<li>写入元数据和保存记录时,去掉正文末尾的所有 t.co 链接</li>
+</ul>
+<hr />
+<h2>2026.12.31.2</h2>
+<h3>新增</h3>
+<ul>
+<li>年度报告:12 月 17–31 日置顶于统计页,含帖子数、体积、活跃天数、Top 3 作者和热门标签</li>
+<li>统计页:时间范围切换(全部/近一年/近 90 天)、悬浮目录</li>
+<li>统计页:7/30 天环比、星期×时段热力矩阵、发帖时差分布</li>
+<li>统计页:原帖与引用占比、清晰度分布、大小覆盖率</li>
+<li>统计页:曾改名作者、作者媒体偏好、照片/GIF 平均体积、缺头像计数</li>
+<li>统计摘要:复制 Markdown/纯文本,导出 Markdown</li>
+<li>历史筛选:来源类型、热门标签、下载最多作者、作者占用空间</li>
+<li>设置:三个筛选列表的显示数量(默认 30,0 为不限制)</li>
+<li>引用记录:保存完整信息并在历史中显示,带绿色标记</li>
+<li>历史卡片:“原始推文 / 引用推文”原地切换</li>
+</ul>
+<h3>变更</h3>
+<ul>
+<li>只下载引用推文时,带自身媒体的原始推文也会打引用标记</li>
+<li>已下载过自身媒体的推文,不会被改成引用标记</li>
+<li>统计数据不重复计算引用记录</li>
+<li>历史显示、搜索和导出去掉正文末尾的 <code>t.co</code> 链接</li>
+<li>热力图和月度统计跟随时间范围</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.31.1</strong></h3>
 <h4>Added</h4>
 <ul>
 <li>
-<p><strong>tuần tự hóa đồng thời lưu trữ (<code>withStore</code>)</strong>：giới thiệu Web Locks（Firefox ngoại trừ）với địa phương Promise xếp hàng，Ngăn chặn nhiều tab hoặc đọc và ghi đồng thời từ lịch sử ghi đè、Siêu dữ liệu và trạng thái sao lưu。</p>
+<p><strong>存储并发串行化 (<code>withStore</code>)</strong>：引入 Web Locks（Firefox 除外）与本地 Promise 队列，防止多标签页或并发读写覆盖历史、元数据与备份状态。</p>
 </li>
 <li>
-<p><strong>Cải tiến sao lưu và phục hồi (<code>TMDBackup</code>)</strong>：</p>
+<p><strong>备份与恢复增强 (<code>TMDBackup</code>)</strong>：</p>
 </li>
-<li>Đã thêm xuất và tải xuống tệp sao lưu（<code>download</code>）Lời nhắc với bản sao lưu thường xuyên（<code>remind</code>），ủng hộ <code>backup_remind_days</code> Cấu hình。</li>
+<li>新增备份文件导出下载（<code>download</code>）与定期备份提醒（<code>remind</code>），支持 <code>backup_remind_days</code> 配置。</li>
 <li>
-<p>Hỗ trợ nhập dự phòng <code>withStore</code> viết tuần tự，và thêm <code>zip_on_error</code> kiểm tra。</p>
-</li>
-<li>
-<p><strong>Kiên trì và phục hồi hàng đợi tải xuống hàng loạt (<code>TMDBatch</code>)</strong>：</p>
-</li>
-<li>Hỗ trợ kiên trì hàng đợi để <code>batch_queue</code>、Phát hiện nhịp tim nhiều tab（<code>tabId</code> / <code>otherTabBusy</code>）và làm mới/Khôi phục hoặc hợp nhất sau khi cắt trang/Loại bỏ những nhiệm vụ chưa hoàn thành。</li>
-<li>lịch trình Toast Nâng cấp để được hỗ trợ HTML Hiển thị văn bản phong phú，Hiển thị hiện đang tải xuống <code>@screen</code> Huy hiệu có số phương tiện。</li>
-<li>
-<p>Tải xuống hàng loạt <code>download</code> ủng hộ <code>tmdOnMeta</code> trở lại <code>media_count</code>，ngừng hoạt động tăng <code>stopping</code> gợi ý。</p>
+<p>备份导入支持 <code>withStore</code> 串行化写入，并新增 <code>zip_on_error</code> 校验。</p>
 </li>
 <li>
-<p><strong>Cải tiến trang lịch sử và thống kê (<code>TMD.downloader</code>)</strong>：</p>
+<p><strong>批量下载队列持久化与恢复 (<code>TMDBatch</code>)</strong>：</p>
 </li>
-<li>Đã thêm đồng bộ hóa thủ công duy nhất（<code>syncItem</code>）、Chỉ báo tải đồng bộ（<code>setBackfillLoading</code>）và nhấp vào chất lượng cao nhất <code>HEAD</code> Ước tính khối lượng phương tiện truyền thông（<code>estimateSize</code>）。</li>
-<li>Vô hiệu mới/Làm sạch và hủy bỏ dấu kiểm（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）và trạng thái lọc <code>unavailable</code>。</li>
-<li>Thêm phân đoạn mới vào bảng thống kê để nhường chỗ cho chủ đề chính（<code>ticket</code> Cơ chế hủy）、Hiển thị phạm vi chiếm đóng không gian、tác giả/Xếp hạng không gian bài đăng、Trích xuất thẻ chủ đề phổ biến（<code>hotTags</code>）và thẻ toàn vẹn dữ liệu。</li>
-<li>Hỗ trợ xuất lịch sử <code>pickMissing</code> Hoàn thành tăng dần mà không ghi đè các trường hiện có。</li>
-<li><strong>Phần mở rộng mục cấu hình</strong>：Mới <code>zip_on_error</code>（mặc định <code>'skip'</code>）Và <code>backup_remind_days</code>（mặc định <code>30</code>）。</li>
+<li>支持队列持久化到 <code>batch_queue</code>、多标签页心跳检测（<code>tabId</code> / <code>otherTabBusy</code>）及刷新/切页后恢复或合并/丢弃未完成任务。</li>
+<li>进度 Toast 升级为支持 HTML 富文本展示，显示当前下载中的 <code>@screen</code> 与媒体数量徽章。</li>
+<li>
+<p>批量下载 <code>download</code> 支持 <code>tmdOnMeta</code> 回报 <code>media_count</code>，停止操作增加 <code>stopping</code> 提示。</p>
+</li>
+<li>
+<p><strong>历史记录与统计页增强 (<code>TMD.downloader</code>)</strong>：</p>
+</li>
+<li>新增单条手动同步（<code>syncItem</code>）、同步加载指示器（<code>setBackfillLoading</code>）及按最高画质 <code>HEAD</code> 估算媒体体积（<code>estimateSize</code>）。</li>
+<li>新增失效/已查标记清理与取消（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）及筛选状态 <code>unavailable</code>。</li>
+<li>统计面板新增分片让出主线程（<code>ticket</code> 取消机制）、空间占用覆盖率展示、作者/帖子空间排行、热门话题标签提取（<code>hotTags</code>）及数据完整度卡片。</li>
+<li>历史导出支持 <code>pickMissing</code> 增量补全且不覆盖已有字段。</li>
+<li><strong>配置项扩展</strong>：新增 <code>zip_on_error</code>（默认 <code>'skip'</code>）与 <code>backup_remind_days</code>（默认 <code>30</code>）。</li>
 </ul>
 <h4>Changed</h4>
 <ul>
-<li><strong>Trích xuất và làm sạch văn bản</strong>：<code>getFullTextFromResult</code> loại bỏ phần cuối <code>https://t.co/...</code> chuỗi ngắn <code>trimEnd()</code>。</li>
-<li><strong>Quá trình khởi tạo</strong>：<code>TMD.init</code> truy cập trung gian <code>TMDBackup.remind</code> Lời nhắc sao lưu。</li>
-<li><strong>Toast gia hạn能力</strong>：<code>showToast</code> trả lại <code>update(value, isHtml)</code> ủng hộ HTML 更新。</li>
-<li><strong>Liên kết xóa hồ sơ thất bại</strong>：<code>renderFailed</code> Đặt lại đồng bộ số lần lỗi và trạng thái thông báo ở góc dưới bên trái khi danh sách lỗi trống.。</li>
+<li><strong>正文提取与清理</strong>：<code>getFullTextFromResult</code> 移除末尾 <code>https://t.co/...</code> 短链并 <code>trimEnd()</code>。</li>
+<li><strong>初始化流程</strong>：<code>TMD.init</code> 中接入 <code>TMDBackup.remind</code> 备份提醒。</li>
+<li><strong>Toast 更新能力</strong>：<code>showToast</code> 返回的 <code>update(value, isHtml)</code> 支持 HTML 更新。</li>
+<li><strong>失败记录清空联动</strong>：<code>renderFailed</code> 在失败列表为空时同步重置左下角失败计数与通知器状态。</li>
 </ul>
 <h4>Fixed</h4>
 <ul>
-<li><strong>ZIP Lỗi đóng gói và cờ trạng thái</strong>：ủng hộ <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），Khi thiếu một tệp, tệp đó sẽ được đánh dấu là lỗi một phần thay vì bị đánh dấu nhầm là đã tải xuống.。</li>
-<li><strong>Viết siêu dữ liệu và hợp nhất lịch sử</strong>：<code>storageMeta</code> Dọn dẹp hết hạn <code>unavailable_at</code> / <code>backfilled_at</code> với trường thể tích dư，Tránh ghi đè đồng thời。</li>
+<li><strong>ZIP 打包容错与状态标记</strong>：支持 <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），缺文件时标记为部分失败而不误标为已下载。</li>
+<li><strong>元数据写入与历史合并</strong>：<code>storageMeta</code> 清理过期的 <code>unavailable_at</code> / <code>backfilled_at</code> 与残留体积字段，避免并发写入覆盖。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.30.3</strong></h3>
-<h4>Mới</h4>
+<h4>新增</h4>
 <ul>
-<li>Tổng tiến trình được hiển thị ở đầu trang tiến trình、Tập tin đã hoàn thành、Kích thước tải xuống và tốc độ hiện tại。</li>
-<li>Trong quá trình tải xuống hàng loạt, tiến độ hiện tại và số lượng còn lại sẽ được hiển thị vĩnh viễn.，Nhấp để mở lại bảng điều khiển hàng loạt。</li>
-<li>Nút nổi tải hàng loạt hỗ trợ kéo và ghi nhớ vị trí，Thực hiện theo nút chuyển đổi chế độ mở theo mặc định。</li>
-<li>Đã thêm cấu hình nội bộ tập lệnh float_button_style Và batch_button_position。</li>
+<li>进度页顶部显示总进度、完成文件数、已下载大小和当前速度。</li>
+<li>批量下载时常驻显示当前进度和剩余数量，点击可重新打开批量面板。</li>
+<li>批量下载悬浮按钮支持拖动并记住位置，默认跟随打开方式切换按钮。</li>
+<li>新增脚本内部配置 float_button_style 和 batch_button_position。</li>
 </ul>
-<h4>cải thiện </h4>
+<h4>改进</h4>
 <ul>
-<li>“Bỏ qua tải xuống”Sau khi kiểm tra，Ẩn các mục đã tải xuống khỏi danh sách hàng loạt，Trừ số từ số lượng và hiển thị số bỏ qua。</li>
-<li>Tự động đóng bảng điều khiển sau khi bắt đầu tải xuống hàng loạt，Nhắc số lần thành công và thất bại ở cuối。</li>
-<li>Hai nút nổi mặc định sử dụng kiểu trong suốt，Có thể thay đổi lại kiểu bán trong suốt ban đầu khi không hoạt động。</li>
-<li>showToast Hỗ trợ cư dân、Cập nhật tại chỗ và thao tác nhấp chuột。</li>
+<li>“跳过已下载”勾选后，从批量列表隐藏已下载项，数量中扣除并显示跳过数。</li>
+<li>开始批量下载后自动收起面板，结束时提示成功和失败数量。</li>
+<li>两个悬浮按钮默认使用透明样式，可改回闲置后半透明的原样式。</li>
+<li>showToast 支持常驻、原地更新和点击操作。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.30.2</strong></h3>
-<h4>Mới</h4>
+<h4>新增</h4>
 <ul>
-<li>Tiến trình tải xuống hiển thị kích thước đã tải xuống/Tổng kích thước và thời gian còn lại。</li>
-<li>Dự phòng cho GM_download Khi tải trực tiếp，Cũng hiển thị tiến trình tải xuống。</li>
+<li>下载进度显示已下载大小/总大小和剩余时间。</li>
+<li>回退到 GM_download 直接下载时，同样显示下载进度。</li>
 </ul>
-<h4>cải thiện </h4>
+<h4>改进</h4>
 <ul>
-<li>Sau khi quá trình tải xuống hoàn tất, siêu dữ liệu sẽ bị ghi đè bằng dữ liệu này.；Các giá trị null không được truy xuất vẫn giữ nguyên nội dung gốc.。</li>
+<li>下载完成后用本次数据强制覆盖元数据；未取到的空值保留原内容。</li>
 </ul>
-<h4>Sửa chữa</h4>
+<h4>修复</h4>
 <ul>
-<li>Khi tiến độ sửa chữa được làm mới，Hoạt ảnh của thanh tiến trình chờ tiếp tục bắt đầu lại từ đầu。</li>
-<li>Đã khắc phục sự cố vẫn giữ nguyên kích thước cũ sau khi tải xuống lại、Ước tính kích thước、Thẻ tham chiếu và không có sẵn。</li>
-<li>Làm sạch các thẻ tham chiếu:bật lên“Đánh dấu nguồn trích dẫn”giờ，Tải bài trích dẫn sẽ ra bài gốc A Viết dấu tham chiếu、Đưa ra bài viết được trích dẫn B Viết hồ sơ đầy đủ；Nếu phương tiện truyền thông riêng thực sự được tải xuống sau một bài đăng，sau đó xóa dấu tham chiếu của nó，Làm cho nó hiển thị đúng trong lịch sử tải xuống。</li>
-<li>Điều này hiếm khi xảy ra，Trừ khi bài viết được chỉnh sửa lại</li>
+<li>修复进度刷新时，等待中的进度条动画不断从头开始。</li>
+<li>修复重新下载后仍残留旧的大小、估算大小、不可用和引用标记。</li>
+<li>清理引用标记:开启“标记引用来源”时，下载引用帖会给原帖 A 写入引用标记、给被引帖 B 写入完整记录；若某帖之后自身媒体被实际下载，则清除其引用标记，使它正常显示在下载历史中。</li>
+<li>此情况很少，除非帖子重新编辑</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
-<h4>Mới</h4>
-<p><strong>Xuất khẩu</strong></p>
+<h4>新增</h4>
+<p><strong>导出</strong></p>
 <ul>
-<li>Lịch sử tải xuống“Xuất khẩu CSV”nâng cấp lên“Xuất dữ liệu”，ủng hộ TXT、JSON、Markdown、CSV。</li>
-<li>Xuất bảng điều khiển：Khi được chọn, chỉ những bản ghi đã được kiểm tra mới được xuất.，Xuất kết quả bộ lọc hiện tại khi không được chọn。</li>
-<li>Thực đơn khỉ dầu xuất khẩu：Đã sửa lỗi xuất tất cả hồ sơ，Chỉ định dạng từ Markdown mở rộng thành bốn。</li>
-<li>Thêm cài đặt mới“Định dạng xuất”：chi tiết（mặc định）hoặc ngắn gọn（Định dạng gốc）。</li>
-<li>Định dạng chi tiết bao gồm tác giả、Tên cũ、chữ、thời gian、Số lượng và kích thước phương tiện truyền thông、sự rõ ràng、Trạng thái sẵn có、Hình thu nhỏ và liên kết hình đại diện, v.v.；Các trường không có giá trị sẽ không được viết ra。</li>
-<li>chi tiết Markdown Áp dụng bố cục mới：Liên kết tiêu đề số sê-ri、Trích dẫn văn bản、Hình thu nhỏ và liên kết hình đại diện、lĩnh vực chi nhánh。</li>
-<li>Thêm cài đặt mới“Kiểm tra thông tin còn thiếu qua giao diện khi xuất”（Tắt theo mặc định），Chỉ điền vào các trường còn thiếu。</li>
+<li>下载历史的“导出 CSV”升级为“导出数据”，支持 TXT、JSON、Markdown、CSV。</li>
+<li>面板导出：有勾选时只导出勾选的记录，没勾选时导出当前筛选结果。</li>
+<li>油猴菜单导出：固定导出全部记录，格式从仅 Markdown 扩展为四种。</li>
+<li>新增设置“导出格式”：详细（默认）或简洁（原格式）。</li>
+<li>详细格式包含作者、曾用名、正文、时间、媒体数量与大小、清晰度、可用状态、缩略图和头像链接等；没有值的字段不写出。</li>
+<li>详细 Markdown 采用新版式：序号标题链接、引用正文、缩略图和头像链接、分行字段。</li>
+<li>新增设置“导出时通过接口补查缺失信息”（默认关闭），只补缺失字段。</li>
 </ul>
-<p><strong>Lịch sử tải xuống</strong></p>
+<p><strong>下载历史</strong></p>
 <ul>
-<li>Thêm nút đồng bộ cho từng bản ghi（↻），Thông tin có thể được hoàn thành riêng lẻ。</li>
-<li>Các bản ghi đang được kiểm tra lại sẽ hiển thị hoạt ảnh đang tải。</li>
-<li>Phạm vi tự động hoàn thành được mở rộng：Có hình thu nhỏ nhưng không có tác giả、thời gian、hình đại diện、Hồ sơ thông tin như số lượng hoặc kích thước của phương tiện cũng sẽ được hoàn thành.，Mỗi yêu cầu thành công sẽ không được lặp lại nữa.。</li>
-<li>Các mục có bản ghi tải xuống cũng có thể điền vào các tác giả còn thiếu.、Văn bản và các trường khác。</li>
-<li>统计页“Sẽ được hoàn thành”Số lượng được tính toán dựa trên điều kiện mới。</li>
+<li>每条记录新增同步按钮（↻），可单独补全信息。</li>
+<li>补查中的记录显示加载动画。</li>
+<li>自动补全范围扩大：有缩略图但缺作者、时间、头像、媒体数或大小等信息的记录也会补全，每条成功请求一次后不再重复。</li>
+<li>有下载记录的条目也能补全缺失的作者、正文等字段。</li>
+<li>统计页“待补全”数量按新条件计算。</li>
 </ul>
-<p><strong>Mục cài đặt</strong></p>
+<p><strong>设置项</strong></p>
 <ul>
-<li>Trang tìm kiếm hiển thị tên người dùng（Được bật theo mặc định）。</li>
-<li>历史自动补全的时间窗口和最大请求dải数可自定义（mặc định 15 phút 50 条）。</li>
-<li>Tên tệp sử dụng tên người dùng được ghi lại lâu đời nhất（Ban đầu là một cấu hình ẩn，Bây giờ mở tới giao diện cài đặt）。</li>
-<li>Có thể chuyển đổi riêng：Nút chuyển bài、Nút chuyển đến trang phương tiện、Mở bằng nút chuyển đổi phím tắt、Nút nổi tải xuống hàng loạt。</li>
-<li>Chọn vị trí cửa sổ bật lên trên thiết bị đầu cuối di động：dưới cùng hoặc trung tâm。</li>
+<li>搜索页面显示用户名（默认开启）。</li>
+<li>历史自动补全的时间窗口和最大请求条数可自定义（默认 15 分钟 50 条）。</li>
+<li>文件名使用最早记录的用户名（原为隐藏配置，现开放到设置界面）。</li>
+<li>可分别开关：跳转贴文按钮、跳转媒体页按钮、打开方式快捷切换按钮、批量下载悬浮按钮。</li>
+<li>移动端选择弹窗位置：底部或中央。</li>
 </ul>
-<h4>cải thiện </h4>
-<p><strong>giao diện</strong></p>
+<h4>改进</h4>
+<p><strong>界面</strong></p>
 <ul>
-<li>Thiết kế lại trang cài đặt，Chia thành lượt tải xuống và hành vi、Viết siêu dữ liệu、Ngoại hình và hiển thị、Tên và loại tệp、Dữ liệu và sao lưu 5 nhóm，Điều hướng với các danh mục。</li>
-<li>Bảng tải xuống hàng loạt được chia thành“Cấu hình tham số”Và“điều khiển sứ mệnh”hai thẻ。</li>
-<li>Nút tải hàng loạt được đổi thành biểu tượng nổi bên cạnh，Vị trí theo nút chuyển đổi chế độ mở。</li>
-<li>Cập nhật phong cách tổng thể，Bao gồm cửa sổ bật lên、Bảng tải xuống、Thẻ lịch sử và điều khiển nổi。</li>
+<li>设置页重新设计，分为下载与行为、元数据写入、外观与显示、文件名与类型、数据与备份五组，带分类导航。</li>
+<li>批量下载面板分为“参数配置”和“任务控制”两张卡片。</li>
+<li>批量下载按钮改为侧边悬浮图标，位置跟随打开方式切换按钮。</li>
+<li>整体样式更新，包括弹窗、下载面板、历史记录卡片和悬浮控件。</li>
 </ul>
-<p><strong>Lịch sử và Thống kê</strong></p>
+<p><strong>历史与统计</strong></p>
 <ul>
-<li>Sắp xếp lại thanh bộ lọc，Lọc thả xuống và hiển thị phạm vi ngày trong các hàng riêng biệt。</li>
-<li>Thời gian xuất bản và thời gian tải xuống nằm ở dòng riêng biệt；Không hiển thị lặp lại khi kích thước tổng bằng kích thước của một loại。</li>
-<li>Trang thống kê đã thay đổi thành bố cục thẻ。</li>
-<li>Các bản ghi không có kích thước thực tế sẽ sử dụng kích thước ước tính để tham gia thống kê.，Tác giả và bài viết được xếp hạng với“≈”đánh dấu。</li>
+<li>筛选栏重新排版，下拉筛选和日期范围分行显示。</li>
+<li>发布时间和下载时间单独成行；总大小与单一类型大小相同时不重复显示。</li>
+<li>统计页改为卡片式布局。</li>
+<li>没有实际大小的记录改用估算大小参与统计，作者和帖子排行中以“≈”标注。</li>
 </ul>
-<p><strong>trang truyền thông</strong></p>
+<p><strong>媒体页</strong></p>
 <ul>
-<li>Nút tải xuống trên hình ảnh và video được thay đổi thành nền trong suốt，Sử dụng bóng biểu tượng để rõ ràng。</li>
-<li>Nút nhảy không còn hiển thị nền màu xanh khi di chuột。</li>
-<li>Thu hẹp thẻ tên người dùng của trang phương tiện tìm kiếm。</li>
+<li>图片和视频上的下载按钮改为透明背景，用图标阴影保证清晰度。</li>
+<li>跳转按钮悬停时不再显示蓝色背景。</li>
+<li>搜索媒体页的用户名标签缩小。</li>
 </ul>
-<p><strong>đa ngôn ngữ</strong></p>
+<p><strong>多语言</strong></p>
 <ul>
-<li>trang cài đặt、Bảng tải xuống hàng loạt、Đồng bộ hóa và xuất văn bản liên quan hỗ trợ tiếng Anh、tiếng Nhật、简体中文、Tiếng Trung phồn thể。</li>
+<li>设置页、批量下载面板、同步和导出相关文字支持英文、日文、简体中文、繁体中文。</li>
 </ul>
-<h4>Sửa chữa</h4>
+<h4>修复</h4>
 <ul>
-<li>Giữ siêu dữ liệu gốc khi tải lại bài viết，Không còn bao phủ toàn bộ dải。</li>
-<li>Việc cập nhật lịch sử không còn ghi đè lên kích thước hiện có、Các trường như kích thước ước tính。</li>
-<li>Kiểm tra bổ sung trực tuyến khi xuất menu không còn ghi đè lên siêu dữ liệu hiện có.。</li>
+<li>重新下载帖子时保留原有元数据，不再整条覆盖。</li>
+<li>历史记录补查不再覆盖已有的大小、估算大小等字段。</li>
+<li>菜单导出时的联网补查不再覆盖已有元数据。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.29.2</strong></h3>
-<h4>Tải xuống thu thập thông tin hàng loạt</h4>
+<h4>批量抓取下载</h4>
 <ul>
-<li>Trang hỗ trợ thu thập thông tin hàng loạt và tải xuống hàng loạt</li>
-<li>Hiển thị bản xem trước bài đăng trong lịch sử tải xuống</li>
+<li>页面支持批量抓取与批量下载</li>
+<li>下载历史中显示帖子预览图</li>
 </ul>
-<h4>phân tích hành vi、Bản ghi lỗi và cập nhật giao diện</h4>
+<h4>行为分析、失败记录与界面更新</h4>
 <ul>
-<li>Đã thêm bản đồ nhiệt vào trang thống kê、xu hướng hàng tháng、Loại và phân bố năm、Xếp hạng tỷ lệ sử dụng phòng và tính đầy đủ của dữ liệu</li>
-<li>Đã thêm phân tích hành vi：Đọc tác giả thường xuyên、Thời gian tải xuống、Tuần、loại và sự rõ ràng</li>
-<li>Tải xuống bản ghi văn bản rõ ràng <code>quality</code></li>
-<li>Ghi tải xuống không thành công <code>download_failed</code>，Hỗ trợ thử lại、Xóa và sao lưu</li>
-<li>Bảng tải xuống đã thay đổi gần hơn X phong cách，Thích ứng với toàn màn hình điện thoại di động</li>
+<li>统计页新增热力图、月度趋势、类型与年份分布、占用排行和数据完整度</li>
+<li>新增行为分析：常看作者、下载时段、星期、类型和清晰度</li>
+<li>下载记录写入清晰度 <code>quality</code></li>
+<li>失败下载写入 <code>download_failed</code>，支持重试、删除和备份</li>
+<li>下载面板改为贴近 X 的样式，适配手机全屏</li>
 </ul>
-<h4>Chỉ hiển thị và hoàn thành ID lịch sử</h4>
+<h4>显示并补全仅有 ID 的历史记录</h4>
 <ul>
-<li>Danh sách lịch sử hiển thị không meta hồ sơ cũ và ngày xuất bản của họ</li>
-<li>Sau khi mục nhập đi vào vùng hiển thị, giới hạn tốc độ một luồng được sử dụng để kiểm tra và ghi meta</li>
-<li>Tạm dừng theo tiêu đề phản hồi giới hạn hiện tại，Mọi 15 Kiểm tra bắt kịp tối đa trong vài phút 50 dải</li>
-<li>Kích thước tệp ước tính dựa trên chất lượng cao nhất，Tách số liệu thống kê khỏi kích thước tải xuống thực tế</li>
-<li>Bài viết không thể được đánh dấu，7 Nữ hoàng thử lại</li>
+<li>历史列表显示没有 meta 的旧记录及其发布日期</li>
+<li>条目进入可视区域后单线程限速补查并写入 meta</li>
+<li>按限流响应头暂停，每 15 分钟最多补查 50 条</li>
+<li>按最高画质估算文件大小，与实际下载大小分开统计</li>
+<li>不可用帖子打标记，7 天后重试</li>
 </ul>
-<h4>Ghi lại kích thước tải xuống và nâng cao trang thống kê</h4>
+<h4>记录下载大小并增强统计页</h4>
 <ul>
-<li>Tải về bản ghi tổng kích thước và hình ảnh、băng hình、GIF Kích thước mặt hàng</li>
-<li>Trang thống kê và nút lịch sử tải xuống GB/MB/KB kích thước hiển thị，Bản ghi cũ không được hiển thị</li>
-<li>Thẻ thống kê、Có thể nhấp vào thanh hàng ngày và hàng tác giả để chuyển sang bộ lọc</li>
-<li>Những bổ sung mới trong lịch sử được sắp xếp theo số lượng</li>
-<li>Hiển thị tác giả đã thay đổi thành hình đại diện、tên với @tên người dùng</li>
+<li>下载记录写入总大小及图片、视频、GIF 分项大小</li>
+<li>统计页与下载历史按 GB/MB/KB 显示大小，旧记录不显示</li>
+<li>统计卡片、每日柱条和作者行可点击跳转筛选</li>
+<li>历史新增按体积排序</li>
+<li>作者展示改为头像、名称与 @用户名</li>
 </ul>
-<h4>Sửa lỗi hiển thị thanh tiến trình và cải thiện tương tác tải xuống</h4>
+<h4>修复进度条显示并完善下载交互</h4>
 <ul>
-<li>Thay thế bản gốc bằng thanh tiến trình tự vẽ <code>progress</code>，Tải xuống khác biệt、trạng thái hoàn thành và thất bại</li>
-<li>Lịch sử tải xuống tự động tải khi cuộn xuống phía dưới，Di dời"tải thêm"cái nút</li>
-<li>Đã vượt qua khi tải xuống không thành công <code>showToast</code> Hiển thị thông báo lỗi（Đầu ra sau khi thoát）</li>
+<li>用自绘进度条替换原生 <code>progress</code>，区分下载中、完成和失败状态</li>
+<li>下载历史滚动到底部时自动加载，移除"加载更多"按钮</li>
+<li>下载失败时通过 <code>showToast</code> 显示错误信息（转义后输出）</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.29.1</strong></h3>
-<h4>Mới</h4>
+<h4>新增</h4>
 <ul>
-<li>设置项“Nội dung tải bài trích dẫn”：Hỏi mọi lúc（mặc định）、下载原帖、Tải xuống báo giá、Tải xuống cả hai。Nó chỉ có hiệu lực khi cả bài đăng gốc và bài đăng được tham chiếu đều có phương tiện.。</li>
-<li>Các mục cấu hình <code>use_first_screen_name</code>（Tắt theo mặc định，Không hiển thị trong giao diện cài đặt）：Sau khi mở，trong tên tệp tải xuống <code>{user-id}</code> Sử dụng tên người dùng được ghi lại lâu đời nhất cho người dùng này。</li>
-<li>下载历史搜索：biệt danh、<code>@người dùng名</code>（Chứa tên trước đó）、chữ、Bưu kiện ID、用户 ID。</li>
-<li>按下载日期或发布日期lọc，báo chí hình ảnh / băng hình / GIF 筛选，Phân loại mới và cũ。</li>
-<li>Xóa một bản ghi、Xóa các bản ghi đã chọn theo lô，删除前确认。Khi xóa bản ghi bài tham khảo，Đồng thời xóa bản ghi bài gốc chỉ vì nó đã được đánh dấu。</li>
-<li>Xuất kết quả lọc dưới dạng CSV，Sao chép liên kết bài viết，Bấm vào tên người dùng để chỉ xem người dùng đó。</li>
-<li>Trang thống kê：Bưu kiện、phương tiện truyền thông、Tổng số tác giả，今bầu trời / 7 天 / 30 Số lượt tải xuống mỗi ngày，đóng 14 biểu đồ ngày，下载最多的 10 tác giả。</li>
-<li>Tải bản ghi tiết kiệm thời gian đăng bài <code>posted_at</code>。</li>
+<li>设置项“引用帖下载内容”：每次询问（默认）、下载原帖、下载引用帖、两个都下载。仅当原帖和引用帖都有媒体时生效。</li>
+<li>配置项 <code>use_first_screen_name</code>（默认关闭，不在设置界面显示）：开启后，下载文件名中的 <code>{user-id}</code> 使用该用户最早记录的用户名。</li>
+<li>下载历史搜索：昵称、<code>@用户名</code>（含曾用名）、正文、帖子 ID、用户 ID。</li>
+<li>按下载日期或发布日期筛选，按图片 / 视频 / GIF 筛选，新旧排序。</li>
+<li>删除单条记录、批量删除所选记录，删除前确认。删除引用帖记录时，一并删除仅因它标记的原帖记录。</li>
+<li>将筛选结果导出为 CSV，复制帖子链接，点击用户名只看该用户。</li>
+<li>统计页：帖子、媒体、作者总数，今天 / 7 天 / 30 天下载量，近 14 天图表，下载最多的 10 位作者。</li>
+<li>下载记录保存发帖时间 <code>posted_at</code>。</li>
 </ul>
-<h4>thay đổi</h4>
+<h4>变更</h4>
 <ul>
-<li>Khi nhấp vào nút lưu cho một hình ảnh，Bài viết theo liên kết hình ảnh ID Nguồn phán quyết，Tải xuống trực tiếp，Hộp chọn bài đăng không còn bật lên。</li>
-<li>Làm lại kiểu bảng tải xuống：Cắt bớt dòng danh sách tập tin dài，Kích thước phông chữ và thanh tiến trình giảm。</li>
-<li>Hỗ trợ văn bản giao diện mới en、ja、zh-CN、zh-TW，Các ngôn ngữ khác hiển thị tiếng Anh。</li>
-<li><code>quote_target</code> Và <code>use_first_screen_name</code> Tích hợp sao lưu và phục hồi。</li>
+<li>点击单张图片的保存按钮时，按图片链接中的帖子 ID 判断来源，直接下载，不再弹出贴文选择框。</li>
+<li>重做下载面板样式：长文件名单行截断，字号和进度条缩小。</li>
+<li>新增的界面文本支持 en、ja、zh-CN、zh-TW，其他语言显示英文。</li>
+<li><code>quote_target</code> 和 <code>use_first_screen_name</code> 纳入备份与恢复。</li>
 </ul>
-<h4>khả năng tương thích</h4>
+<h4>兼容性</h4>
 <ul>
-<li>Không có hồ sơ cũ <code>posted_at</code> giờ，từ bài viết ID Thời gian phát hành dự kiến，Không cần di chuyển dữ liệu。</li>
+<li>旧记录没有 <code>posted_at</code> 时，从帖子 ID 推算发布时间，无需迁移数据。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.28.1</strong></h3>
-<h4>tính năng mới</h4>
-<p><strong>tải về</strong></p>
+<h4>新功能</h4>
+<p><strong>下载</strong></p>
 <ul>
-<li>Chọn chất lượng phương tiện khi tải xuống：Hỏi mọi lúc（mặc định）/ Cao nhất / ở giữa / Thấp（#381）</li>
-<li>Khi cả bài gốc và bài được trích dẫn đều chứa phương tiện，ủng hộ「Tải xuống tất cả」</li>
-<li>Số lượng tải xuống đồng thời có thể được thiết lập（1–10，mặc định 5）</li>
-<li>Tải xuống danh sách tiến trình：Hiển thị kích thước của mỗi tập tin、Tỷ lệ phần trăm và trạng thái</li>
-<li>Lịch sử tải xuống：Hiển thị hình đại diện、tên người dùng、chữ、Số lượng phương tiện truyền thông、Thời gian tải xuống và đăng liên kết</li>
-<li>Bấm vào số đếm ở góc dưới bên trái để mở tiến trình tải xuống；Mở lịch sử tải xuống trực tiếp từ menu Oil Monkey</li>
-<li>Sau khi hoàn thành tất cả các nhiệm vụ, số đếm ở góc dưới bên trái sẽ tự động bị ẩn.（Giữ lại khi có nhiệm vụ thất bại）</li>
-<li>Bài đăng gốc và bài đăng lại có chứa phương tiện truyền thông，Nếu bạn chọn tải xuống phương tiện được đăng lại，Bài viết gốc sẽ không được đánh dấu để tải xuống <a href="https://x.com/xinzoruo/status/1978055635028607325">Địa chỉ kiểm tra</a></li>
-<li>Bài viết gốc không có phương tiện truyền thông、Chỉ khi tải bài viết được trích dẫn，Bài đăng gốc cũng có thể được đánh dấu là tải xuống hoàn tất（Được bật theo mặc định，Cần phải bật cùng lúc「Lưu lịch sử tải xuống」）<a href="https://x.com/PankajT04765688/status/2108783103108124756">Địa chỉ kiểm tra</a></li>
-<li>Biểu tượng xong có mũi tên tham chiếu ở góc dưới bên phải，Phân biệt với tải trực tiếp，Giữ lại sau khi làm mới trang</li>
-<li>Bản ghi bài đăng gốc không có trong lịch sử tải xuống và Markdown Thể hiện trong xuất khẩu</li>
+<li>下载时选择媒体画质：每次询问（默认）/ 最高 / 中 / 低（#381）</li>
+<li>原帖与引用帖都包含媒体时，支持「全部下载」</li>
+<li>下载并发数可设置（1–10，默认 5）</li>
+<li>下载进度列表：显示每个文件的大小、百分比和状态</li>
+<li>下载历史：显示头像、用户名、正文、媒体数量、下载时间和帖子链接</li>
+<li>点击左下角计数打开下载进度；油猴菜单直接打开下载历史</li>
+<li>任务全部完成后自动隐藏左下角计数（有失败任务时保留）</li>
+<li>原帖和转发贴中含有媒体，如果选择下载转发贴媒体时，原帖不会被标记下载 <a href="https://x.com/xinzoruo/status/1978055635028607325">测试地址</a></li>
+<li>原帖没有媒体、只下载引用帖时，原帖也可标记为下载完成（默认开启，需同时开启「保存下载记录」）<a href="https://x.com/PankajT04765688/status/2108783103108124756">测试地址</a></li>
+<li>完成图标右下角带引用箭头，与直接下载区分，刷新页面后保留</li>
+<li>原帖记录不在下载历史和 Markdown 导出中显示</li>
 </ul>
-<p><strong>siêu dữ liệu</strong></p>
+<p><strong>元数据</strong></p>
 <ul>
-<li>JPEG viết EXIF Và XMP（chữ、tác giả、Liên kết nguồn、đánh dấu phương tiện truyền thông、Thời gian đăng bài và múi giờ）</li>
-<li>MP4 viết XMP；chỉ giờ địa phương 2026-12-01 Bài viết được viết từ lúc tạo video</li>
-<li>thời gian chụp ảnh、thời gian video、thông tin tweet ảnh、Thông tin tweet video có thể được bật và tắt riêng biệt</li>
+<li>JPEG 写入 EXIF 和 XMP（正文、作者、来源链接、媒体标记、发帖时间和时区）</li>
+<li>MP4 写入 XMP；仅对本地时间 2026-12-01 起的帖子写入视频创建时间</li>
+<li>照片时间、视频时间、照片推文信息、视频推文信息可分别开关</li>
 </ul>
-<p><strong>tên tập tin</strong></p>
+<p><strong>文件名</strong></p>
 <ul>
-<li>Thêm thẻ mới：<code>{user-uid}</code>（mang đến  <code>ID</code> tiền tố người dùng tuyệt đối ID）、<code>{index}</code>、<code>{total}</code>、<code>{date_time}</code>、<code>{date_time_local}</code></li>
-<li><code>{file-type}</code> tên hiển thị có thể tùy chỉnh（giống <code>photo</code> → <code>img</code>）</li>
-<li>Khi bài viết chỉ có một media，<code>{index}</code> và dấu phân cách của nó sẽ tự động bị bỏ qua</li>
-<li>Định dạng thời gian được gạch chân là <code>20230109_184238</code></li>
-<li>Giờ địa phương được thêm theo mặc định <code>L</code>，Có thể tắt trong cài đặt</li>
-<li><code>{full-text}</code> lọc tự động <code>@tên người dùng</code></li>
-<li>Xem trước tên tệp theo thời gian thực trong giao diện cài đặt</li>
+<li>新增标签：<code>{user-uid}</code>（带 <code>ID</code> 前缀的用户绝对 ID）、<code>{index}</code>、<code>{total}</code>、<code>{date_time}</code>、<code>{date_time_local}</code></li>
+<li><code>{file-type}</code> 的显示名称可自定义（如 <code>photo</code> → <code>img</code>）</li>
+<li>帖子只有一个媒体时，<code>{index}</code> 及其分隔符自动省略</li>
+<li>下划线时间格式为 <code>20230109_184238</code></li>
+<li>本地时间默认追加 <code>L</code>，可在设置中关闭</li>
+<li><code>{full-text}</code> 自动过滤 <code>@用户名</code></li>
+<li>设置界面实时预览文件名</li>
 </ul>
-<p><strong>giao diện</strong></p>
+<p><strong>界面</strong></p>
 <ul>
-<li>chủ đề：Theo dõi hệ thống / Tối tăm / màu sáng（mặc định）</li>
-<li>Đặt giao diện thích ứng với màn hình，Các kiểu cửa sổ bật lên thống nhất，Nền không cuộn khi mở</li>
-<li>Đã thêm trang phương tiện「mở bài」cái nút，Trang tìm kiếm phương tiện cũng「Mở trang phương tiện người dùng」Các nút và nhãn tên người dùng</li>
-<li>Trang hiện tại / Nút chuyển đổi lối tắt cửa sổ mới：Chỉ hiển thị trên các trang truyền thông，Hỗ trợ kéo mối hàn</li>
+<li>主题：跟随系统 / 深色 / 浅色（默认）</li>
+<li>设置界面自适应屏幕，弹窗样式统一，打开时背景不滚动</li>
+<li>媒体页增加「打开帖子」按钮，搜索媒体页另有「打开用户媒体页」按钮和用户名标签</li>
+<li>当前页 / 新窗口快捷切换按钮：仅在媒体页显示，支持拖动贴边</li>
 </ul>
-<p><strong>quốc tế hóa</strong></p>
+<p><strong>国际化</strong></p>
 <ul>
-<li>Giao diện văn bản mới hỗ trợ tiếng Anh、tiếng Nhật、简体中文、Tiếng Trung phồn thể</li>
-<li>Một bộ bản dịch có thể khớp với nhiều mã ngôn ngữ</li>
+<li>新增的界面文字支持英语、日语、简体中文、繁体中文</li>
+<li>一组翻译可匹配多个语言代码</li>
 </ul>
-<h4>lưu trữ dữ liệu</h4>
+<h4>数据存储</h4>
 <ul>
-<li><code>download_history_meta</code> Mới：Thời gian tải xuống、phương tiện truyền thông/bức ảnh/băng hình/GIF Số lượng、Liên kết hình đại diện、Người dùng hoàn toàn ID</li>
-<li><code>download_history_meta</code> Mới <code>quote_only</code>、<code>quoted_id</code>：Mark chỉ tải bài gốc của bài trích dẫn，và ghi lại bài viết trích dẫn ID</li>
-<li>Mới <code>user_screen_names</code>：Chắc chắn dựa trên người dùng ID làm chìa khóa，Ghi lại tên người dùng đã sử dụng</li>
-<li>Thêm mục cài đặt mới <code>mark_quote_source</code>，Xuất và nhập với bản sao lưu</li>
+<li><code>download_history_meta</code> 新增：下载时间、媒体/照片/视频/GIF 数量、头像链接、用户绝对 ID</li>
+<li><code>download_history_meta</code> 新增 <code>quote_only</code>、<code>quoted_id</code>：标记仅下载了引用帖的原帖，并记录引用帖 ID</li>
+<li>新增 <code>user_screen_names</code>：以用户绝对 ID 为键，记录用过的用户名</li>
+<li>新增设置项 <code>mark_quote_source</code>，随备份导出和导入</li>
 </ul>
-<h4>phụ thuộc</h4>
+<h4>依赖</h4>
 <ul>
-<li>Mới <code>@require https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js</code></li>
+<li>新增 <code>@require https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js</code></li>
 </ul>
-<h4>Sửa chữa</h4>
+<h4>修复</h4>
 <ul>
-<li>Nút tải xuống có thể được chèn vào dải điều khiển trình phát video、Vấn đề che nút phát</li>
-<li>Link nguồn video có thể bị nhầm với bài viết hiện tại ở trang chi tiết ID câu hỏi</li>
-<li>Nút bài đăng chính trong trang chi tiết có thể lấy các bài viết được trích dẫn ID，Kết quả là không thể tải xuống phương tiện bài đăng chính.、Vấn đề với hộp lựa chọn không bật lên</li>
-<li>Những hình ảnh trong thẻ trích dẫn có thể dựa trên bài viết chính ID Sự cố khi thêm nút tải xuống</li>
+<li>下载按钮可能插入到视频播放器控制条、覆盖播放按钮的问题</li>
+<li>详情页中可能把视频来源链接误认为当前帖子 ID 的问题</li>
+<li>详情页中主帖按钮可能取到引用帖 ID，导致无法下载主帖媒体、不弹出选择框的问题</li>
+<li>引用卡片内的图片可能按主帖 ID 添加下载按钮的问题</li>
 </ul>
-<h3>Lưu ý khi nâng cấp</h3>
+<h3>升级注意</h3>
 <ul>
-<li>Số sê-ri của tập tin bắt đầu từ <code>0</code> bắt đầu改为从 <code>1</code> 开始，Tên file mới tải về không trùng với phiên bản cũ</li>
-<li>Bài viết gốc chỉ được tải xuống từ bài đăng được trích dẫn sẽ không được tự động đánh dấu.，Cần click lại để tải về</li>
+<li>文件序号从 <code>0</code> 开始改为从 <code>1</code> 开始，新下载的文件名与旧版不一致</li>
+<li>此前只下载过引用帖的原帖不会自动补标记，需再点一次下载</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.21.2</strong></h3>
-<h3>Sửa đổi nội dung</h3>
-<h3>1. Đã khắc phục sự cố trong đó tên tệp của một lần tải xuống tệp không thành công và trở thành ngẫu nhiên. UUID câu hỏi（sự kết hợp #365）</h3>
+<h3>修改内容</h3>
+<h3>1. 修复单文件下载文件名失效变成随机 UUID 的问题（关联 #365）</h3>
 <ul>
-<li><strong>lý do</strong>：Đóng gói nhiều tập tin ZIP ở Châu Phi Firefox Sử dụng trong trình duyệt <code>fetch</code> + Tương đồng <code>Blob</code> + <code>&lt;a download&gt;</code> tải về，Tên file luôn bình thường；Và tập tin duy nhất（và đóng nhiều tập tin được đóng gói）gọi trực tiếp <code>GM_download</code>，Ở chế độ tải xuống một phần Grease Monkey / Dễ bị mất trong môi trường trình duyệt <code>name</code> các tham số và quay trở lại nội bộ <code>blob:</code> URL ngẫu nhiên UUID（giống <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
-<li><strong>Sửa chữa</strong>：KHÔNG Firefox Dưới trình duyệt，Một tệp duy nhất và không đóng gói nhiều tệp thay vào đó hãy sử dụng và ZIP nhất quán <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> Phương pháp tải xuống；giống <code>fetch</code> Các ngoại lệ tự động quay trở lại <code>GM_download</code>（Firefox Giữ bản gốc <code>GM_download</code> logic），Đồng thời, <code>URL.revokeObjectURL</code> Độ trễ phát hành kéo dài đến 60s Tránh gián đoạn khi tải xuống tệp lớn。</li>
+<li><strong>原因</strong>：多文件打包 ZIP 在非 Firefox 浏览器中使用 <code>fetch</code> + 同源 <code>Blob</code> + <code>&lt;a download&gt;</code> 下载，文件名始终正常；而单文件（及关闭打包的多文件）直接调用 <code>GM_download</code>，在部分油猴下载模式 / 浏览器环境下容易丢失 <code>name</code> 参数并回退为内部 <code>blob:</code> URL 的随机 UUID（如 <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
+<li><strong>修复</strong>：非 Firefox 浏览器下，单文件与不打包多文件改为使用与 ZIP 一致的 <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> 方式下载；若 <code>fetch</code> 异常自动回退到 <code>GM_download</code>（Firefox 保持原 <code>GM_download</code> 逻辑），同时将 <code>URL.revokeObjectURL</code> 释放延迟延长至 60s 避免大文件下载中断。</li>
 </ul>
-<h3>2. Sửa nhiều ẩn Bug</h3>
+<h3>2. 修复多项隐藏 Bug</h3>
 <ul>
-<li><strong>Xuất khẩu Markdown lịch sử</strong>：Sẽ <code>invalid_chars</code> Được thăng cấp thành một biến được chia sẻ trong mô-đun，Sửa chữa <code>generateMarkdown</code> báo cáo tạm thời <code>ReferenceError: invalid_chars is not defined</code> câu hỏi；Tóm tắt Tweet được lưu trữ khi quá trình tải xuống hoàn tất（<code>download_history_meta</code>，Xóa đồng thời khi xóa lịch sử），Ưu tiên đọc bộ đệm cục bộ khi xuất，máy ghi âm cũ 3 đồng thời + 150ms Kéo theo từng đợt，Đã xóa một mục/Các tweet bị hạn chế sẽ tự động bị hạ cấp xuống chỉ có liên kết，tránh các tác nhân <code>429</code> hoặc hủy bỏ toàn bộ quá trình xuất。</li>
-<li><strong>Tweet trích dẫn so với Tweet thẻ</strong>：</li>
-<li>Tăng tweet trích dẫn <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）Giải nén。</li>
-<li>Chỉ khi tweet gốc và tweet được trích dẫn<strong>cùng lúc</strong>Chỉ chọn một trong các cửa sổ bật lên khi có phương tiện；Nếu chỉ tweet được trích dẫn chứa phương tiện thì tweet được trích dẫn sẽ được tải xuống trực tiếp.（và sử dụng trích dẫn tweet <code>rest_id</code>）。</li>
-<li>Điều chỉnh <code>card</code> Lệnh xét xử：Trước tiên hãy xác định xem có phương tiện có thể tải xuống hay không，Không còn vô tình giết chết các tweet phương tiện cũng có trường thẻ；Khi thực sự không có phương tiện, nó sẽ nhắc rằng thẻ liên kết không được hỗ trợ.。</li>
-<li><strong>Ngoại lệ giao diện và số thanh tiến trình</strong>：</li>
-<li><code>fetchJson</code> hoàn thành <code>cookies.ct0</code> Kiểm tra giá trị null、HTTP Kiểm tra và xóa mã trạng thái/Xử lý Tweet bị hạn chế；<code>click()</code> gói tổng thể <code>try/catch</code>，Khôi phục chính xác trạng thái nút sau khi thất bại và thử lại，Không còn bị mắc kẹt khi quay vòng tròn。</li>
-<li>Sửa chữa <code>TODO.md</code> Vấn đề về số lần lỗi trên thanh tiến trình được ghi lại trong（ZIP Bù đắp cho lần kéo không thành công <code>thread--</code>，Số chờ được đổi thành <code>Math.max(0, tasks.length - thread)</code>，Không còn số âm）。</li>
-<li><strong>Tên tập tin giống như ZIP Tối ưu hóa việc đặt tên</strong>：</li>
-<li>tương thích X phiên bản mới <code>user_results.result.core</code> Trường tên người dùng giống như <code>note_tweet</code> Văn bản tweet dài，Bổ sung <code>&lt;</code> <code>&gt;</code> và điều khiển lọc ký tự。</li>
-<li>nhiều tập tin ZIP Xóa tên của tập tin đầu tiên <code>-0.jpg</code> hậu tố dư thừa（Cùng loại với <code>..._photo.zip</code>，phương tiện truyền thông hỗn hợp cho <code>..._media.zip</code>）。</li>
-<li>Đối với tên tập tin rất dài UTF-8 Cắt ngắn an toàn ở cấp độ byte（giới hạn 240 trong byte、Đừng cắt ngắn Emoji cặp đại lý、Ưu tiên nén <code>{full-text}</code> và giữ lại hậu tố với <code>status-id</code>），Đồng thời ngăn tên tệp kết thúc bằng <code>.</code> Bắt đầu như một tập tin ẩn。</li>
+<li><strong>导出 Markdown 历史</strong>：将 <code>invalid_chars</code> 提升为模块内共享变量，修复 <code>generateMarkdown</code> 中报 <code>ReferenceError: invalid_chars is not defined</code> 的问题；下载完成时顺手缓存推文摘要（<code>download_history_meta</code>，清空历史时同步清除），导出时优先读取本地缓存，旧记录按 3 并发 + 150ms 间隔分批拉取，单条已删/受限推文自动降级为纯链接，避免触发 <code>429</code> 或中断整次导出。</li>
+<li><strong>引用推文与卡片推文</strong>：</li>
+<li>引用推文增加 <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）解包。</li>
+<li>仅当原推文和引用推文<strong>同时</strong>含媒体时才弹窗二选一；若只有引用推文含媒体则直接下载引用推文（并使用引用推文的 <code>rest_id</code>）。</li>
+<li>调整 <code>card</code> 判断顺序：先判断是否有可下载媒体，不再误杀同时带卡片字段的媒体推文；确实无媒体时再提示链接卡片不支持。</li>
+<li><strong>接口异常与进度条计数</strong>：</li>
+<li><code>fetchJson</code> 补齐 <code>cookies.ct0</code> 空值检查、HTTP 状态码检查与已删/受限推文处理；<code>click()</code> 整体包裹 <code>try/catch</code>，失败后正确恢复按钮状态并可重试，不再卡死转圈。</li>
+<li>修复 <code>TODO.md</code> 中记录的进度条失败计数问题（ZIP 拉取失败补上 <code>thread--</code>，等待数改为 <code>Math.max(0, tasks.length - thread)</code>，不再出现负数）。</li>
+<li><strong>文件名与 ZIP 命名优化</strong>：</li>
+<li>兼容 X 新版 <code>user_results.result.core</code> 用户名字段与 <code>note_tweet</code> 长推文正文，补充 <code>&lt;</code> <code>&gt;</code> 及控制字符过滤。</li>
+<li>多文件 ZIP 命名去除首个文件的 <code>-0.jpg</code> 冗余后缀（同类型如 <code>..._photo.zip</code>，混合媒体为 <code>..._media.zip</code>）。</li>
+<li>对超长文件名做 UTF-8 字节级安全截断（限制 240 字节内、不截断 Emoji 代理对、优先压缩 <code>{full-text}</code> 并保留后缀与 <code>status-id</code>），同时防止文件名以 <code>.</code> 开头变成隐藏文件。</li>
 </ul>
-<h2>Trạng thái xác minh</h2>
+<h2>验证情况</h2>
 <ul>
-<li>已在 X Trang thử nghiệm thực tế video đơn/Hình ảnh đơn/nhiều tập tin ZIP tải về，Tên tập tin đã trở lại bình thường。</li>
-<li>Đã qua kho <code>npm run lint</code>（ESLint）và kết thúc kiểm tra dòng mới。</li>
-<li>Một tập tin đã được thông qua、trích dẫn tweet、tweet thẻ、<code>429</code> Phục hồi ngoại lệ、trộn ZIP tên、Tiếng Trung cắt ngắn và Markdown Kiểm tra mô phỏng xuất lịch sử。</li>
+<li>已在 X 页面实测单视频/单图/多文件 ZIP 下载，文件名均恢复正常。</li>
+<li>已通过仓库 <code>npm run lint</code>（ESLint）及末尾换行符检查。</li>
+<li>已通过单文件、引用推文、卡片推文、<code>429</code> 异常恢复、混合 ZIP 命名、长中文截断与 Markdown 历史导出模拟测试。</li>
 </ul>
 <hr />
 <h2><strong>📅 2026.11.30.1</strong></h2>
-<p><strong>Sửa chữa</strong>: 🔨 bởi vì X Cập nhật kiểu trang web，Kịch bản cập nhật đồng bộ <a href="https://github.com/Peter-JXL">Peter-JXL</a>cố định trong<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
+<p><strong>修复</strong>: 🔨 因 X 更新网页样式，同步更新脚本 <a href="https://github.com/Peter-JXL">Peter-JXL</a>修复于<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
 <hr />
 <h3><strong>📅 2025.04.28.1719</strong></h3>
-<p><strong>Mới</strong>: Xuất lịch sử tải xuống dưới dạng <code>MarkDown</code>,mã từ GreasyFork người dùng<a href="https://greasyfork.org/users/1462808">SteveSun</a>Đăng trong<a href="https://greasyfork.org/scripts/495368/discussions/296680#comment-589869">#296680</a><br>
-<strong>ảnh chụp màn hình</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
+<p><strong>新增</strong>: 导出下载历史为 <code>MarkDown</code>,代码来自 GreasyFork 用户<a href="https://greasyfork.org/users/1462808">SteveSun</a>发布于<a href="https://greasyfork.org/scripts/495368/discussions/296680#comment-589869">#296680</a><br>
+<strong>截图</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
 <hr />
 <h3><strong>📅 2025.04.28.1503</strong></h3>
-<p><strong>Sửa chữa</strong>: 2025.04.28,đã sửa<code>Api</code>Vấn đề không thể tải media bình thường sau khi vô hiệu hóa<br>
-<strong>Sửa chữa</strong>: Mã sửa lỗi đến từ GreasyFork người dùng<a href="https://greasyfork.org/users/1462596">goemon2017</a>được xuất bản<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
+<p><strong>修复</strong>: 2025.04.28,修复了<code>Api</code>在失效后后无法正常下载媒体的问题<br>
+<strong>修复</strong>: 修复代码来自 GreasyFork 用户<a href="https://greasyfork.org/users/1462596">goemon2017</a>发布的<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
 <hr />
 <h3><strong>📅 2025.03.13.0544</strong></h3>
-<p><strong>Mới</strong>: • Cho phép đóng gói tùy chỉnh cho<code>zip</code>Chức năng,Cho phép cài đặt thủ công <a href="https://greasyfork.org/scripts/529453/discussions/292483">#292483</a><br>
-<strong>ảnh chụp màn hình</strong>: <img alt="zip.png" src="https://s2.loli.net/2025/03/13/ue7V5Hg31SBfv2I.png" /> <br>
-<strong>Sửa chữa</strong>: • Cho phép hiển thị tiến trình tải xuống của tập lệnh gốc.</p>
+<p><strong>新增</strong>: • 启用自定义打包为<code>zip</code>功能,允许手动设置 <a href="https://greasyfork.org/scripts/529453/discussions/292483">#292483</a><br>
+<strong>截图</strong>: <img alt="zip.png" src="https://s2.loli.net/2025/03/13/ue7V5Hg31SBfv2I.png" /> <br>
+<strong>修复</strong>: • 使原脚本的下载进度能被显示.</p>
 <hr />
 <h3><strong>📅 2025.03.13.0246</strong></h3>
-<p><strong>Mới</strong>: • Hỗ trợ tải xuống video và hình ảnh tweet được chuyển tiếp<br>
-<strong>Địa chỉ kiểm tra</strong>: <a href="https://x.com/elonmusk/status/1899865564773859555">Elon Musk</a> <br>
-<strong>Kiểm tra ảnh chụp màn hình</strong>: <img alt="el.png" src="https://s2.loli.net/2025/03/13/L5gcNm7XvAGxsnw.png" /> <br>
-<strong>Mới</strong>: Ảnh chụp màn hình xem trước hiển thị trong các bài đăng có chứa liên kết sẽ không được tải xuống,và thêm gợi ý <br> <img alt="link.png" src="https://s2.loli.net/2025/03/13/e4EsrYtjHXRzMTh.png" /> <br>
-<strong>Mới</strong>: Để trích xuất tập tin phương tiện khi trống,Báo lỗi trực tiếp.<br></p>
+<p><strong>新增</strong>: • 支持对转发的推文视频和图片进行下载<br>
+<strong>测试地址</strong>: <a href="https://x.com/elonmusk/status/1899865564773859555">Elon Musk</a> <br>
+<strong>测试截图</strong>: <img alt="el.png" src="https://s2.loli.net/2025/03/13/L5gcNm7XvAGxsnw.png" /> <br>
+<strong>新增</strong>: 对于含有链接的帖子中显示的预览截图不予下载,并添加提示 <br> <img alt="link.png" src="https://s2.loli.net/2025/03/13/e4EsrYtjHXRzMTh.png" /> <br>
+<strong>新增</strong>: 对于媒体文件提取为空时,直接报错.<br></p>
 <hr />
 <h3><strong>📅 2025.03.11.0811</strong></h3>
-<p><strong>Mới</strong>: • Khi tải xuống hàng loạt,được đóng gói thành một zip tài liệu</p>
+<p><strong>新增</strong>: • 批量下载时,打包为一个 zip 文件</p>
 <hr />
 <h3><strong>📅 2025.12.01.01</strong></h3>
-<p><strong>Mới</strong>: • Khi một tweet được phát hiện có chứa một tweet trích dẫn và tweet trích dẫn chứa phương tiện truyền thông，Một hộp thoại bật lên cho phép người dùng chọn tải xuống tweet gốc hoặc phương tiện trích dẫn tweet đó. <a href="https://github.com/ChinaGodMan/UserScripts/pull/235">#235</a>  </p>
+<p><strong>新增</strong>: • 当检测到推文包含引用推文且引用推文含有媒体时，弹出对话框让用户选择下载原始推文还是引用推文的媒体 <a href="https://github.com/ChinaGodMan/UserScripts/pull/235">#235</a>  </p>
 <hr /></details>
     <img src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/stats/529453.png">
 </div></center>

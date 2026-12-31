@@ -59,357 +59,381 @@
     <p>「 Download videos and pictures with one click. ZIP packaging, quality selection, download history, EXIF/XMP metadata, custom filenames and quoted posts. 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
-    <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=number%20of%20users">
-    <img src="https://img.shields.io/badge/dynamic/json?&label=Daily%20check%20for%20updates&query=$.529453&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
+    <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=用户数量">
+    <img src="https://img.shields.io/badge/dynamic/json?&label=每日检查更新次数&query=$.529453&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
-            Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter media download Change log</strong></h1>
-<h2>2026.12.31.2</h2>
-<h3>New</h3>
+            Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h2>2026.12.31.3</h2>
+<h3>新增</h3>
 <ul>
-<li>annual report:12 moon 17–31 Pinned to the top of the statistics page,Including number of posts、volume、active days、Top 3 Authors and popular tags</li>
-<li>Statistics page:Time range switching(all/close一年/近 90 sky)、floating directory</li>
-<li>Statistics page:7/30 Day-to-day comparison、Week×Period thermal matrix、Posting time difference distribution</li>
-<li>Statistics page:Proportion of original posts and citations、sharpness distribution、size coverage</li>
-<li>Statistics page:Author who changed his name、Author media preferences、photo/GIF average volume、Missing avatar count</li>
-<li>Statistical summary:copy Markdown/plain text,Export Markdown</li>
-<li>History filter:Source type、Popular tags、Most downloaded author、Author takes up space</li>
-<li>set up:Number of displays for three filter lists(default 30,0 without limitation)</li>
-<li>Citation record:Save complete information and display in history,with green mark</li>
-<li>history cards:“Original tweet / quote tweet”Switch in place</li>
+<li>新下载记录保存 hashtags 和视频时长,同步与 API 补全时可补齐</li>
+<li>历史正文中的 @用户名、卡片上的 #标签可点击筛选</li>
+<li>收藏、备注及对应筛选</li>
+<li>搜索历史(默认 10 条)与已保存筛选下拉框</li>
+<li>“当前条件”文字摘要,支持保存</li>
+<li>清晰度、视频时长、多视频筛选</li>
+<li>统计页:标签趋势、常见标签组合、久未下载的作者、历史上的今天、视频时长</li>
+<li>历史卡片显示视频总时长</li>
 </ul>
-<h3>change</h3>
+<h3>变更</h3>
 <ul>
-<li>Only download quoted tweets,Original tweets with their own media will also be tagged with citations</li>
-<li>Tweets from own media have been downloaded,will not be changed into reference tags</li>
-<li>Statistics do not double-count reference records</li>
-<li>History display、Search and export remove the <code>t.co</code> Link</li>
-<li>Heatmap and monthly statistics follow time frame</li>
+<li>标签和作者支持多选,标签可选“同时/任一包含”</li>
+<li>记住上次的筛选状态</li>
+<li>标签筛选与统计优先使用 hashtags,缺失时从正文提取</li>
+<li>统计页点击改为按规则筛选,可保存,新记录同样适用</li>
+</ul>
+<h3>修复</h3>
+<ul>
+<li>写入元数据和保存记录时,去掉正文末尾的所有 t.co 链接</li>
+</ul>
+<hr />
+<h2>2026.12.31.2</h2>
+<h3>新增</h3>
+<ul>
+<li>年度报告:12 月 17–31 日置顶于统计页,含帖子数、体积、活跃天数、Top 3 作者和热门标签</li>
+<li>统计页:时间范围切换(全部/近一年/近 90 天)、悬浮目录</li>
+<li>统计页:7/30 天环比、星期×时段热力矩阵、发帖时差分布</li>
+<li>统计页:原帖与引用占比、清晰度分布、大小覆盖率</li>
+<li>统计页:曾改名作者、作者媒体偏好、照片/GIF 平均体积、缺头像计数</li>
+<li>统计摘要:复制 Markdown/纯文本,导出 Markdown</li>
+<li>历史筛选:来源类型、热门标签、下载最多作者、作者占用空间</li>
+<li>设置:三个筛选列表的显示数量(默认 30,0 为不限制)</li>
+<li>引用记录:保存完整信息并在历史中显示,带绿色标记</li>
+<li>历史卡片:“原始推文 / 引用推文”原地切换</li>
+</ul>
+<h3>变更</h3>
+<ul>
+<li>只下载引用推文时,带自身媒体的原始推文也会打引用标记</li>
+<li>已下载过自身媒体的推文,不会被改成引用标记</li>
+<li>统计数据不重复计算引用记录</li>
+<li>历史显示、搜索和导出去掉正文末尾的 <code>t.co</code> 链接</li>
+<li>热力图和月度统计跟随时间范围</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.31.1</strong></h3>
 <h4>Added</h4>
 <ul>
 <li>
-<p><strong>storage concurrency serialization (<code>withStore</code>)</strong>：introduce Web Locks（Firefox except）with local Promise queue，Prevent multiple tabs or concurrent reading and writing from overwriting history、Metadata and backup status。</p>
+<p><strong>存储并发串行化 (<code>withStore</code>)</strong>：引入 Web Locks（Firefox 除外）与本地 Promise 队列，防止多标签页或并发读写覆盖历史、元数据与备份状态。</p>
 </li>
 <li>
-<p><strong>Backup and recovery enhancements (<code>TMDBackup</code>)</strong>：</p>
+<p><strong>备份与恢复增强 (<code>TMDBackup</code>)</strong>：</p>
 </li>
-<li>Added backup file export and download（<code>download</code>）Reminders with regular backups（<code>remind</code>），support <code>backup_remind_days</code> Configuration。</li>
+<li>新增备份文件导出下载（<code>download</code>）与定期备份提醒（<code>remind</code>），支持 <code>backup_remind_days</code> 配置。</li>
 <li>
-<p>Backup import support <code>withStore</code> serialized write，and add <code>zip_on_error</code> check。</p>
-</li>
-<li>
-<p><strong>Batch download queue persistence and recovery (<code>TMDBatch</code>)</strong>：</p>
-</li>
-<li>Support queue persistence to <code>batch_queue</code>、Multi-tab heartbeat detection（<code>tabId</code> / <code>otherTabBusy</code>）and refresh/Restore or merge after page cut/Discard unfinished tasks。</li>
-<li>schedule Toast Upgrade to support HTML Rich text display，Show currently downloading <code>@screen</code> Badge with media number。</li>
-<li>
-<p>Batch download <code>download</code> support <code>tmdOnMeta</code> return <code>media_count</code>，stop operation increase <code>stopping</code> hint。</p>
+<p>备份导入支持 <code>withStore</code> 串行化写入，并新增 <code>zip_on_error</code> 校验。</p>
 </li>
 <li>
-<p><strong>History and statistics page enhancements (<code>TMD.downloader</code>)</strong>：</p>
+<p><strong>批量下载队列持久化与恢复 (<code>TMDBatch</code>)</strong>：</p>
 </li>
-<li>Added single manual synchronization（<code>syncItem</code>）、Sync loading indicator（<code>setBackfillLoading</code>）and click the highest quality <code>HEAD</code> Estimate media volume（<code>estimateSize</code>）。</li>
-<li>New invalidation/Cleaning and canceling checked marks（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）and filter status <code>unavailable</code>。</li>
-<li>Add new shards to the statistics panel to make way for the main thread（<code>ticket</code> Cancellation mechanism）、Space occupation coverage display、author/Post space ranking、Popular topic tag extraction（<code>hotTags</code>）and data integrity cards。</li>
-<li>History export support <code>pickMissing</code> Incremental completion without overwriting existing fields。</li>
-<li><strong>Configuration item extension</strong>：New <code>zip_on_error</code>（default <code>'skip'</code>）and <code>backup_remind_days</code>（default <code>30</code>）。</li>
+<li>支持队列持久化到 <code>batch_queue</code>、多标签页心跳检测（<code>tabId</code> / <code>otherTabBusy</code>）及刷新/切页后恢复或合并/丢弃未完成任务。</li>
+<li>进度 Toast 升级为支持 HTML 富文本展示，显示当前下载中的 <code>@screen</code> 与媒体数量徽章。</li>
+<li>
+<p>批量下载 <code>download</code> 支持 <code>tmdOnMeta</code> 回报 <code>media_count</code>，停止操作增加 <code>stopping</code> 提示。</p>
+</li>
+<li>
+<p><strong>历史记录与统计页增强 (<code>TMD.downloader</code>)</strong>：</p>
+</li>
+<li>新增单条手动同步（<code>syncItem</code>）、同步加载指示器（<code>setBackfillLoading</code>）及按最高画质 <code>HEAD</code> 估算媒体体积（<code>estimateSize</code>）。</li>
+<li>新增失效/已查标记清理与取消（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）及筛选状态 <code>unavailable</code>。</li>
+<li>统计面板新增分片让出主线程（<code>ticket</code> 取消机制）、空间占用覆盖率展示、作者/帖子空间排行、热门话题标签提取（<code>hotTags</code>）及数据完整度卡片。</li>
+<li>历史导出支持 <code>pickMissing</code> 增量补全且不覆盖已有字段。</li>
+<li><strong>配置项扩展</strong>：新增 <code>zip_on_error</code>（默认 <code>'skip'</code>）与 <code>backup_remind_days</code>（默认 <code>30</code>）。</li>
 </ul>
 <h4>Changed</h4>
 <ul>
-<li><strong>Text extraction and cleaning</strong>：<code>getFullTextFromResult</code> remove end <code>https://t.co/...</code> short chain <code>trimEnd()</code>。</li>
-<li><strong>Initialization process</strong>：<code>TMD.init</code> middle access <code>TMDBackup.remind</code> Backup reminder。</li>
-<li><strong>Toast renew能力</strong>：<code>showToast</code> returned <code>update(value, isHtml)</code> support HTML 更新。</li>
-<li><strong>Failure record clearing linkage</strong>：<code>renderFailed</code> Synchronously reset the failure count and notifier status in the lower left corner when the failure list is empty.。</li>
+<li><strong>正文提取与清理</strong>：<code>getFullTextFromResult</code> 移除末尾 <code>https://t.co/...</code> 短链并 <code>trimEnd()</code>。</li>
+<li><strong>初始化流程</strong>：<code>TMD.init</code> 中接入 <code>TMDBackup.remind</code> 备份提醒。</li>
+<li><strong>Toast 更新能力</strong>：<code>showToast</code> 返回的 <code>update(value, isHtml)</code> 支持 HTML 更新。</li>
+<li><strong>失败记录清空联动</strong>：<code>renderFailed</code> 在失败列表为空时同步重置左下角失败计数与通知器状态。</li>
 </ul>
 <h4>Fixed</h4>
 <ul>
-<li><strong>ZIP Packaging errors and status flags</strong>：support <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），When a file is missing, it is marked as a partial failure rather than mistakenly marked as downloaded.。</li>
-<li><strong>Metadata writing and history merging</strong>：<code>storageMeta</code> Clean up expired <code>unavailable_at</code> / <code>backfilled_at</code> with the residual volume field，Avoid concurrent write overwrites。</li>
+<li><strong>ZIP 打包容错与状态标记</strong>：支持 <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），缺文件时标记为部分失败而不误标为已下载。</li>
+<li><strong>元数据写入与历史合并</strong>：<code>storageMeta</code> 清理过期的 <code>unavailable_at</code> / <code>backfilled_at</code> 与残留体积字段，避免并发写入覆盖。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.30.3</strong></h3>
-<h4>New</h4>
+<h4>新增</h4>
 <ul>
-<li>The total progress is displayed at the top of the progress page、Completed files、Downloaded size and current speed。</li>
-<li>During batch downloading, the current progress and remaining quantity are permanently displayed.，Click to reopen the bulk panel。</li>
-<li>The batch download floating button supports dragging and remembering the location，Follow the open mode switch button by default。</li>
-<li>Added script internal configuration float_button_style and batch_button_position。</li>
+<li>进度页顶部显示总进度、完成文件数、已下载大小和当前速度。</li>
+<li>批量下载时常驻显示当前进度和剩余数量，点击可重新打开批量面板。</li>
+<li>批量下载悬浮按钮支持拖动并记住位置，默认跟随打开方式切换按钮。</li>
+<li>新增脚本内部配置 float_button_style 和 batch_button_position。</li>
 </ul>
-<h4>improve</h4>
+<h4>改进</h4>
 <ul>
-<li>“Skip downloaded”After checking，Hide downloaded items from bulk list，Deduct the number from the quantity and display the skip number。</li>
-<li>Automatically close the panel after starting batch downloading，Prompt the number of successes and failures at the end。</li>
-<li>The two floating buttons use transparent style by default，Can be changed back to the original semi-transparent style when idle。</li>
-<li>showToast Support resident、In-place updates and click operations。</li>
+<li>“跳过已下载”勾选后，从批量列表隐藏已下载项，数量中扣除并显示跳过数。</li>
+<li>开始批量下载后自动收起面板，结束时提示成功和失败数量。</li>
+<li>两个悬浮按钮默认使用透明样式，可改回闲置后半透明的原样式。</li>
+<li>showToast 支持常驻、原地更新和点击操作。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.30.2</strong></h3>
-<h4>New</h4>
+<h4>新增</h4>
 <ul>
-<li>The download progress shows the downloaded size/Total size and remaining time。</li>
-<li>Fallback to GM_download When downloading directly，Also shows download progress。</li>
+<li>下载进度显示已下载大小/总大小和剩余时间。</li>
+<li>回退到 GM_download 直接下载时，同样显示下载进度。</li>
 </ul>
-<h4>improve</h4>
+<h4>改进</h4>
 <ul>
-<li>After the download is completed, the metadata is forcibly overwritten with this data.；Unretrieved null values ​​retain the original content.。</li>
+<li>下载完成后用本次数据强制覆盖元数据；未取到的空值保留原内容。</li>
 </ul>
-<h4>repair</h4>
+<h4>修复</h4>
 <ul>
-<li>When the repair progress is refreshed，The waiting progress bar animation keeps starting from the beginning。</li>
-<li>Fixed the issue where the old size still remains after re-downloading、Estimate size、Unavailable and reference tags。</li>
-<li>Clean up reference tags:turn on“Mark citation sources”hour，Downloading the quoted post will give you the original post A Write reference mark、Give the cited post B Write complete record；If the own media is actually downloaded after a post，then clear its reference mark，Make it show up properly in download history。</li>
-<li>This is rarely the case，Unless the post is re-edited</li>
+<li>修复进度刷新时，等待中的进度条动画不断从头开始。</li>
+<li>修复重新下载后仍残留旧的大小、估算大小、不可用和引用标记。</li>
+<li>清理引用标记:开启“标记引用来源”时，下载引用帖会给原帖 A 写入引用标记、给被引帖 B 写入完整记录；若某帖之后自身媒体被实际下载，则清除其引用标记，使它正常显示在下载历史中。</li>
+<li>此情况很少，除非帖子重新编辑</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
-<h4>New</h4>
-<p><strong>Export</strong></p>
+<h4>新增</h4>
+<p><strong>导出</strong></p>
 <ul>
-<li>Download history“Export CSV”upgraded to“Export data”，support TXT、JSON、Markdown、CSV。</li>
-<li>Panel export：When checked, only the checked records will be exported.，Export current filter results when unchecked。</li>
-<li>Oil monkey menu export：Fixed export of all records，Format from only Markdown expanded to four。</li>
-<li>Add new settings“Export format”：detailed（default）or concise（Original format）。</li>
-<li>Detailed format includes author、Former name、text、time、Media quantity and size、clarity、Available status、Thumbnails and avatar links, etc.；Fields without values ​​are not written out。</li>
-<li>detailed Markdown Adopt new layout：Serial number title link、Quote text、Thumbnails and avatar links、branch field。</li>
-<li>Add new settings“Check for missing information through the interface when exporting”（Off by default），Only fill in missing fields。</li>
+<li>下载历史的“导出 CSV”升级为“导出数据”，支持 TXT、JSON、Markdown、CSV。</li>
+<li>面板导出：有勾选时只导出勾选的记录，没勾选时导出当前筛选结果。</li>
+<li>油猴菜单导出：固定导出全部记录，格式从仅 Markdown 扩展为四种。</li>
+<li>新增设置“导出格式”：详细（默认）或简洁（原格式）。</li>
+<li>详细格式包含作者、曾用名、正文、时间、媒体数量与大小、清晰度、可用状态、缩略图和头像链接等；没有值的字段不写出。</li>
+<li>详细 Markdown 采用新版式：序号标题链接、引用正文、缩略图和头像链接、分行字段。</li>
+<li>新增设置“导出时通过接口补查缺失信息”（默认关闭），只补缺失字段。</li>
 </ul>
-<p><strong>Download history</strong></p>
+<p><strong>下载历史</strong></p>
 <ul>
-<li>Add synchronization button for each record（↻），Information can be completed individually。</li>
-<li>Records being rechecked show loading animation。</li>
-<li>Auto-completion range expanded：There is a thumbnail but no author、time、avatar、Records of information such as the number or size of media will also be completed.，Each successful request will not be repeated again.。</li>
-<li>Entries with download records can also complete missing authors.、Text and other fields。</li>
-<li>Statistics page“To be completed”Quantity is calculated based on new conditions。</li>
+<li>每条记录新增同步按钮（↻），可单独补全信息。</li>
+<li>补查中的记录显示加载动画。</li>
+<li>自动补全范围扩大：有缩略图但缺作者、时间、头像、媒体数或大小等信息的记录也会补全，每条成功请求一次后不再重复。</li>
+<li>有下载记录的条目也能补全缺失的作者、正文等字段。</li>
+<li>统计页“待补全”数量按新条件计算。</li>
 </ul>
-<p><strong>Setting items</strong></p>
+<p><strong>设置项</strong></p>
 <ul>
-<li>Search page displays username（Enabled by default）。</li>
-<li>历史自动补全的时间窗口和最大请求strip数可自定义（default 15 minute 50 条）。</li>
-<li>The filename uses the oldest recorded username（Originally a hidden configuration，Now open to the settings interface）。</li>
-<li>Can be switched separately：Jump post button、Jump to media page button、Open with shortcut switch button、Batch download floating button。</li>
-<li>Select pop-up window location on mobile terminal：bottom or center。</li>
+<li>搜索页面显示用户名（默认开启）。</li>
+<li>历史自动补全的时间窗口和最大请求条数可自定义（默认 15 分钟 50 条）。</li>
+<li>文件名使用最早记录的用户名（原为隐藏配置，现开放到设置界面）。</li>
+<li>可分别开关：跳转贴文按钮、跳转媒体页按钮、打开方式快捷切换按钮、批量下载悬浮按钮。</li>
+<li>移动端选择弹窗位置：底部或中央。</li>
 </ul>
-<h4>improve</h4>
-<p><strong>interface</strong></p>
+<h4>改进</h4>
+<p><strong>界面</strong></p>
 <ul>
-<li>Settings page redesign，Divided into downloads and behaviors、Metadata writing、Appearance and display、File name and type、Data and backup five groups，Navigation with categories。</li>
-<li>The batch download panel is divided into“Parameter configuration”and“mission control”two cards。</li>
-<li>The batch download button is changed to a side floating icon，Location follow opening mode toggle button。</li>
-<li>Overall style update，Includes pop-ups、Download panel、History cards and floating controls。</li>
+<li>设置页重新设计，分为下载与行为、元数据写入、外观与显示、文件名与类型、数据与备份五组，带分类导航。</li>
+<li>批量下载面板分为“参数配置”和“任务控制”两张卡片。</li>
+<li>批量下载按钮改为侧边悬浮图标，位置跟随打开方式切换按钮。</li>
+<li>整体样式更新，包括弹窗、下载面板、历史记录卡片和悬浮控件。</li>
 </ul>
-<p><strong>History and Statistics</strong></p>
+<p><strong>历史与统计</strong></p>
 <ul>
-<li>Filter bar rearrangement，Drop-down filtering and date range display in separate rows。</li>
-<li>Publish time and download time are in separate lines；Do not display repeatedly when the total size is the same as the size of a single type。</li>
-<li>Statistics page changed to card layout。</li>
-<li>Records without actual size will use estimated size to participate in statistics.，Authors and posts ranked with“≈”mark。</li>
+<li>筛选栏重新排版，下拉筛选和日期范围分行显示。</li>
+<li>发布时间和下载时间单独成行；总大小与单一类型大小相同时不重复显示。</li>
+<li>统计页改为卡片式布局。</li>
+<li>没有实际大小的记录改用估算大小参与统计，作者和帖子排行中以“≈”标注。</li>
 </ul>
-<p><strong>media page</strong></p>
+<p><strong>媒体页</strong></p>
 <ul>
-<li>Download buttons on images and videos changed to transparent background，Use icon shadows for clarity。</li>
-<li>Jump buttons no longer display a blue background when hovered。</li>
-<li>Search media page username tag narrowing。</li>
+<li>图片和视频上的下载按钮改为透明背景，用图标阴影保证清晰度。</li>
+<li>跳转按钮悬停时不再显示蓝色背景。</li>
+<li>搜索媒体页的用户名标签缩小。</li>
 </ul>
-<p><strong>multilingual</strong></p>
+<p><strong>多语言</strong></p>
 <ul>
-<li>settings page、Batch download panel、Synchronization and export of related text supports English、Japanese、简体中文、Traditional Chinese。</li>
+<li>设置页、批量下载面板、同步和导出相关文字支持英文、日文、简体中文、繁体中文。</li>
 </ul>
-<h4>repair</h4>
+<h4>修复</h4>
 <ul>
-<li>Keep original metadata when redownloading posts，No longer covering the entire strip。</li>
-<li>History catch-up no longer overwrites existing size、Fields such as estimated size。</li>
-<li>The online supplementary check when exporting the menu no longer overwrites the existing metadata.。</li>
+<li>重新下载帖子时保留原有元数据，不再整条覆盖。</li>
+<li>历史记录补查不再覆盖已有的大小、估算大小等字段。</li>
+<li>菜单导出时的联网补查不再覆盖已有元数据。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.29.2</strong></h3>
-<h4>Batch crawl download</h4>
+<h4>批量抓取下载</h4>
 <ul>
-<li>The page supports batch crawling and batch downloading</li>
-<li>Show post preview in download history</li>
+<li>页面支持批量抓取与批量下载</li>
+<li>下载历史中显示帖子预览图</li>
 </ul>
-<h4>behavioral analysis、Failure records and interface updates</h4>
+<h4>行为分析、失败记录与界面更新</h4>
 <ul>
-<li>Added heat map to statistics page、monthly trends、Type and year distribution、Occupancy ranking and data completeness</li>
-<li>Added behavioral analysis：Read the author often、Download period、Week、type and clarity</li>
-<li>Download record writing clarity <code>quality</code></li>
-<li>Failed download write <code>download_failed</code>，Support retry、Delete and backup</li>
-<li>Download panel changed to closer X style，Adapt to mobile phone full screen</li>
+<li>统计页新增热力图、月度趋势、类型与年份分布、占用排行和数据完整度</li>
+<li>新增行为分析：常看作者、下载时段、星期、类型和清晰度</li>
+<li>下载记录写入清晰度 <code>quality</code></li>
+<li>失败下载写入 <code>download_failed</code>，支持重试、删除和备份</li>
+<li>下载面板改为贴近 X 的样式，适配手机全屏</li>
 </ul>
-<h4>Show and complete only ID history</h4>
+<h4>显示并补全仅有 ID 的历史记录</h4>
 <ul>
-<li>The history list shows no meta old records of and their publication dates</li>
-<li>After the entry enters the visible area, the single-thread speed limit is used to check and write meta</li>
-<li>Pause by current limiting response header，Every 15 Maximum catch-up check in minutes 50 strip</li>
-<li>Estimated file size based on highest quality，Separate statistics from actual download size</li>
-<li>Posts cannot be marked，7 Queen tries again</li>
+<li>历史列表显示没有 meta 的旧记录及其发布日期</li>
+<li>条目进入可视区域后单线程限速补查并写入 meta</li>
+<li>按限流响应头暂停，每 15 分钟最多补查 50 条</li>
+<li>按最高画质估算文件大小，与实际下载大小分开统计</li>
+<li>不可用帖子打标记，7 天后重试</li>
 </ul>
-<h4>Record download size and enhance statistics page</h4>
+<h4>记录下载大小并增强统计页</h4>
 <ul>
-<li>Download record written total size and pictures、video、GIF Item size</li>
-<li>Statistics page and download history button GB/MB/KB display size，Old records are not displayed</li>
-<li>Statistics cards、Daily bars and author rows can be clicked to jump to filter</li>
-<li>Historical new additions sorted by volume</li>
-<li>Author display changed to avatar、name with @username</li>
+<li>下载记录写入总大小及图片、视频、GIF 分项大小</li>
+<li>统计页与下载历史按 GB/MB/KB 显示大小，旧记录不显示</li>
+<li>统计卡片、每日柱条和作者行可点击跳转筛选</li>
+<li>历史新增按体积排序</li>
+<li>作者展示改为头像、名称与 @用户名</li>
 </ul>
-<h4>Fix progress bar display and improve download interaction</h4>
+<h4>修复进度条显示并完善下载交互</h4>
 <ul>
-<li>Replace native with self-drawn progress bar <code>progress</code>，Differentiated downloading、completion and failure status</li>
-<li>Download history automatically loads when scrolling to the bottom，Remove"load more"button</li>
-<li>Passed when download failed <code>showToast</code> Show error message（Output after escaping）</li>
+<li>用自绘进度条替换原生 <code>progress</code>，区分下载中、完成和失败状态</li>
+<li>下载历史滚动到底部时自动加载，移除"加载更多"按钮</li>
+<li>下载失败时通过 <code>showToast</code> 显示错误信息（转义后输出）</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.29.1</strong></h3>
-<h4>New</h4>
+<h4>新增</h4>
 <ul>
-<li>Setting items“Quotation post download content”：Ask every time（default）、Download original post、Download quote、Download both。It only takes effect when both the original post and the referenced post have media.。</li>
-<li>Configuration items <code>use_first_screen_name</code>（Off by default，Not displayed in the settings interface）：After opening，in the download file name <code>{user-id}</code> Use the oldest recorded username for this user。</li>
-<li>Download history search：Nick name、<code>@user名</code>（Contains previous names）、text、Post ID、用户 ID。</li>
-<li>按下载日期或发布日期filter，press picture / video / GIF 筛选，New and old sorting。</li>
-<li>Delete a single record、Delete selected records in batches，Confirm before deletion。When deleting reference post records，Also delete the original post record just because it was marked。</li>
-<li>Export filter results as CSV，Copy post link，Click on the user name to see only that user。</li>
-<li>Statistics page：Post、media、Total number of authors，今sky / 7 天 / 30 Downloads per day，close 14 day chart，Most downloaded 10 authors。</li>
-<li>Download record save posting time <code>posted_at</code>。</li>
+<li>设置项“引用帖下载内容”：每次询问（默认）、下载原帖、下载引用帖、两个都下载。仅当原帖和引用帖都有媒体时生效。</li>
+<li>配置项 <code>use_first_screen_name</code>（默认关闭，不在设置界面显示）：开启后，下载文件名中的 <code>{user-id}</code> 使用该用户最早记录的用户名。</li>
+<li>下载历史搜索：昵称、<code>@用户名</code>（含曾用名）、正文、帖子 ID、用户 ID。</li>
+<li>按下载日期或发布日期筛选，按图片 / 视频 / GIF 筛选，新旧排序。</li>
+<li>删除单条记录、批量删除所选记录，删除前确认。删除引用帖记录时，一并删除仅因它标记的原帖记录。</li>
+<li>将筛选结果导出为 CSV，复制帖子链接，点击用户名只看该用户。</li>
+<li>统计页：帖子、媒体、作者总数，今天 / 7 天 / 30 天下载量，近 14 天图表，下载最多的 10 位作者。</li>
+<li>下载记录保存发帖时间 <code>posted_at</code>。</li>
 </ul>
-<h4>change</h4>
+<h4>变更</h4>
 <ul>
-<li>When clicking the save button for a single image，Posts by image link ID Judgment source，Direct download，Post selection box no longer pops up。</li>
-<li>Redo download panel style：Long file list line truncation，Font size and progress bar reduced。</li>
-<li>New interface text support en、ja、zh-CN、zh-TW，Other languages ​​show English。</li>
-<li><code>quote_target</code> and <code>use_first_screen_name</code> Incorporate backup and recovery。</li>
+<li>点击单张图片的保存按钮时，按图片链接中的帖子 ID 判断来源，直接下载，不再弹出贴文选择框。</li>
+<li>重做下载面板样式：长文件名单行截断，字号和进度条缩小。</li>
+<li>新增的界面文本支持 en、ja、zh-CN、zh-TW，其他语言显示英文。</li>
+<li><code>quote_target</code> 和 <code>use_first_screen_name</code> 纳入备份与恢复。</li>
 </ul>
-<h4>compatibility</h4>
+<h4>兼容性</h4>
 <ul>
-<li>No old records <code>posted_at</code> hour，from post ID Estimated release time，No need to migrate data。</li>
+<li>旧记录没有 <code>posted_at</code> 时，从帖子 ID 推算发布时间，无需迁移数据。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.28.1</strong></h3>
-<h4>new features</h4>
-<p><strong>download</strong></p>
+<h4>新功能</h4>
+<p><strong>下载</strong></p>
 <ul>
-<li>Select media quality when downloading：Ask every time（default）/ Highest / middle / Low（#381）</li>
-<li>When both the original post and the quoted post contain media，support「Download all」</li>
-<li>The number of concurrent downloads can be set（1–10，default 5）</li>
-<li>Download progress list：Show the size of each file、Percentage and Status</li>
-<li>Download history：Show avatar、username、text、Number of media、Download time and post link</li>
-<li>Click the count in the lower left corner to open the download progress；Open the download history directly from the Oil Monkey menu</li>
-<li>After all tasks are completed, the count in the lower left corner will be automatically hidden.（Keep when there are failed tasks）</li>
-<li>The original post and repost contain media，If you choose to download reposted media，The original post will not be marked for download <a href="https://x.com/xinzoruo/status/1978055635028607325">Test address</a></li>
-<li>Original post has no media、Only when downloading cited posts，The original post can also be marked as download complete（Enabled by default，Need to be turned on at the same time「Save download history」）<a href="https://x.com/PankajT04765688/status/2108783103108124756">Test address</a></li>
-<li>Done icon with reference arrow in the lower right corner，Differentiate from direct download，Keep after refreshing the page</li>
-<li>The original post record is not in the download history and Markdown Shown in export</li>
+<li>下载时选择媒体画质：每次询问（默认）/ 最高 / 中 / 低（#381）</li>
+<li>原帖与引用帖都包含媒体时，支持「全部下载」</li>
+<li>下载并发数可设置（1–10，默认 5）</li>
+<li>下载进度列表：显示每个文件的大小、百分比和状态</li>
+<li>下载历史：显示头像、用户名、正文、媒体数量、下载时间和帖子链接</li>
+<li>点击左下角计数打开下载进度；油猴菜单直接打开下载历史</li>
+<li>任务全部完成后自动隐藏左下角计数（有失败任务时保留）</li>
+<li>原帖和转发贴中含有媒体，如果选择下载转发贴媒体时，原帖不会被标记下载 <a href="https://x.com/xinzoruo/status/1978055635028607325">测试地址</a></li>
+<li>原帖没有媒体、只下载引用帖时，原帖也可标记为下载完成（默认开启，需同时开启「保存下载记录」）<a href="https://x.com/PankajT04765688/status/2108783103108124756">测试地址</a></li>
+<li>完成图标右下角带引用箭头，与直接下载区分，刷新页面后保留</li>
+<li>原帖记录不在下载历史和 Markdown 导出中显示</li>
 </ul>
-<p><strong>metadata</strong></p>
+<p><strong>元数据</strong></p>
 <ul>
-<li>JPEG write EXIF and XMP（text、author、Source link、media markup、Posting time and time zone）</li>
-<li>MP4 write XMP；local time only 2026-12-01 Post written since video creation time</li>
-<li>photo time、video time、photo tweet information、Video tweet information can be turned on and off separately</li>
+<li>JPEG 写入 EXIF 和 XMP（正文、作者、来源链接、媒体标记、发帖时间和时区）</li>
+<li>MP4 写入 XMP；仅对本地时间 2026-12-01 起的帖子写入视频创建时间</li>
+<li>照片时间、视频时间、照片推文信息、视频推文信息可分别开关</li>
 </ul>
-<p><strong>file name</strong></p>
+<p><strong>文件名</strong></p>
 <ul>
-<li>Add new tag：<code>{user-uid}</code>（bring <code>ID</code> prefix user absolute ID）、<code>{index}</code>、<code>{total}</code>、<code>{date_time}</code>、<code>{date_time_local}</code></li>
-<li><code>{file-type}</code> display name is customizable（like <code>photo</code> → <code>img</code>）</li>
-<li>When the post has only one media，<code>{index}</code> and its separators are automatically omitted</li>
-<li>The underlined time format is <code>20230109_184238</code></li>
-<li>Local time is appended by default <code>L</code>，Can be turned off in settings</li>
-<li><code>{full-text}</code> automatic filtering <code>@username</code></li>
-<li>Real-time preview of file names in the setting interface</li>
+<li>新增标签：<code>{user-uid}</code>（带 <code>ID</code> 前缀的用户绝对 ID）、<code>{index}</code>、<code>{total}</code>、<code>{date_time}</code>、<code>{date_time_local}</code></li>
+<li><code>{file-type}</code> 的显示名称可自定义（如 <code>photo</code> → <code>img</code>）</li>
+<li>帖子只有一个媒体时，<code>{index}</code> 及其分隔符自动省略</li>
+<li>下划线时间格式为 <code>20230109_184238</code></li>
+<li>本地时间默认追加 <code>L</code>，可在设置中关闭</li>
+<li><code>{full-text}</code> 自动过滤 <code>@用户名</code></li>
+<li>设置界面实时预览文件名</li>
 </ul>
-<p><strong>interface</strong></p>
+<p><strong>界面</strong></p>
 <ul>
-<li>theme：Follow the system / Dark / light color（default）</li>
-<li>Set the interface to adapt to the screen，Unified pop-up window styles，Background does not scroll when opened</li>
-<li>Media page added「open post」button，Search media page also「Open user media page」Buttons and username labels</li>
-<li>Current page / New window shortcut switch button：Only shown on media pages，Support dragging welts</li>
+<li>主题：跟随系统 / 深色 / 浅色（默认）</li>
+<li>设置界面自适应屏幕，弹窗样式统一，打开时背景不滚动</li>
+<li>媒体页增加「打开帖子」按钮，搜索媒体页另有「打开用户媒体页」按钮和用户名标签</li>
+<li>当前页 / 新窗口快捷切换按钮：仅在媒体页显示，支持拖动贴边</li>
 </ul>
-<p><strong>internationalization</strong></p>
+<p><strong>国际化</strong></p>
 <ul>
-<li>The new interface text supports English、Japanese、简体中文、Traditional Chinese</li>
-<li>A set of translations can match multiple language codes</li>
+<li>新增的界面文字支持英语、日语、简体中文、繁体中文</li>
+<li>一组翻译可匹配多个语言代码</li>
 </ul>
-<h4>data storage</h4>
+<h4>数据存储</h4>
 <ul>
-<li><code>download_history_meta</code> New：Download time、media/photo/video/GIF quantity、Avatar link、User absolutely ID</li>
-<li><code>download_history_meta</code> New <code>quote_only</code>、<code>quoted_id</code>：Mark only downloaded the original post of the quoted post，and record citation posts ID</li>
-<li>New <code>user_screen_names</code>：Definitely based on user ID as key，Record used usernames</li>
-<li>Add new setting item <code>mark_quote_source</code>，Export and import with backup</li>
+<li><code>download_history_meta</code> 新增：下载时间、媒体/照片/视频/GIF 数量、头像链接、用户绝对 ID</li>
+<li><code>download_history_meta</code> 新增 <code>quote_only</code>、<code>quoted_id</code>：标记仅下载了引用帖的原帖，并记录引用帖 ID</li>
+<li>新增 <code>user_screen_names</code>：以用户绝对 ID 为键，记录用过的用户名</li>
+<li>新增设置项 <code>mark_quote_source</code>，随备份导出和导入</li>
 </ul>
-<h4>rely</h4>
+<h4>依赖</h4>
 <ul>
-<li>New <code>@require https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js</code></li>
+<li>新增 <code>@require https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js</code></li>
 </ul>
-<h4>repair</h4>
+<h4>修复</h4>
 <ul>
-<li>Download button may be inserted into video player control strip、Problem covering play button</li>
-<li>The video source link may be mistaken for the current post in the details page ID question</li>
-<li>The main post button in the details page may fetch quoted posts ID，As a result, the main post media cannot be downloaded.、Problem with selection box not popping up</li>
-<li>The pictures in the quoted card may be based on the main post ID Problem adding download button</li>
+<li>下载按钮可能插入到视频播放器控制条、覆盖播放按钮的问题</li>
+<li>详情页中可能把视频来源链接误认为当前帖子 ID 的问题</li>
+<li>详情页中主帖按钮可能取到引用帖 ID，导致无法下载主帖媒体、不弹出选择框的问题</li>
+<li>引用卡片内的图片可能按主帖 ID 添加下载按钮的问题</li>
 </ul>
-<h3>Note on upgrade</h3>
+<h3>升级注意</h3>
 <ul>
-<li>The file serial number starts from <code>0</code> start改为从 <code>1</code> 开始，The newly downloaded file name is inconsistent with the old version</li>
-<li>The original post that has only been downloaded from the quoted post will not be automatically marked.，Need to click again to download</li>
+<li>文件序号从 <code>0</code> 开始改为从 <code>1</code> 开始，新下载的文件名与旧版不一致</li>
+<li>此前只下载过引用帖的原帖不会自动补标记，需再点一次下载</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.21.2</strong></h3>
-<h3>Modify content</h3>
-<h3>1. Fixed the issue where the file name of a single file download failed and became random. UUID question（association #365）</h3>
+<h3>修改内容</h3>
+<h3>1. 修复单文件下载文件名失效变成随机 UUID 的问题（关联 #365）</h3>
 <ul>
-<li><strong>reason</strong>：Multiple file packaging ZIP in africa Firefox Use in browser <code>fetch</code> + Homology <code>Blob</code> + <code>&lt;a download&gt;</code> download，Filename is always normal；And single file（and close packaged multiple files）call directly <code>GM_download</code>，In partial Grease Monkey download mode / Easily lost in browser environment <code>name</code> parameters and fall back to internal <code>blob:</code> URL of random UUID（like <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
-<li><strong>repair</strong>：No Firefox Under browser，Single file and do not package multiple files instead use and ZIP consistent <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> Download method；like <code>fetch</code> Exceptions automatically fall back to <code>GM_download</code>（Firefox Keep the original <code>GM_download</code> logic），At the same time, <code>URL.revokeObjectURL</code> Release delay extended to 60s Avoid interruptions in large file downloads。</li>
+<li><strong>原因</strong>：多文件打包 ZIP 在非 Firefox 浏览器中使用 <code>fetch</code> + 同源 <code>Blob</code> + <code>&lt;a download&gt;</code> 下载，文件名始终正常；而单文件（及关闭打包的多文件）直接调用 <code>GM_download</code>，在部分油猴下载模式 / 浏览器环境下容易丢失 <code>name</code> 参数并回退为内部 <code>blob:</code> URL 的随机 UUID（如 <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
+<li><strong>修复</strong>：非 Firefox 浏览器下，单文件与不打包多文件改为使用与 ZIP 一致的 <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> 方式下载；若 <code>fetch</code> 异常自动回退到 <code>GM_download</code>（Firefox 保持原 <code>GM_download</code> 逻辑），同时将 <code>URL.revokeObjectURL</code> 释放延迟延长至 60s 避免大文件下载中断。</li>
 </ul>
-<h3>2. Fix multiple hidden Bug</h3>
+<h3>2. 修复多项隐藏 Bug</h3>
 <ul>
-<li><strong>Export Markdown history</strong>：Will <code>invalid_chars</code> Promoted to a shared variable within the module，repair <code>generateMarkdown</code> interim report <code>ReferenceError: invalid_chars is not defined</code> question；Tweet summaries are cached when the download is complete（<code>download_history_meta</code>，Clear simultaneously when clearing history），Prioritize reading the local cache when exporting，old record press 3 concurrent + 150ms Pull in batches at intervals，Single item deleted/Restricted tweets are automatically downgraded to link-only，avoid triggers <code>429</code> or abort the entire export。</li>
-<li><strong>Quote Tweets vs. Card Tweets</strong>：</li>
-<li>Increased quote tweets <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）Unpack。</li>
-<li>Only if the original tweet and quoted tweet<strong>at the same time</strong>Choose one of the pop-up windows only when media is included；If only the quoted tweet contains media, the quoted tweet will be downloaded directly.（and use the quote tweet <code>rest_id</code>）。</li>
-<li>Adjustment <code>card</code> Judgment order：First determine whether there is downloadable media，No longer accidentally kill media tweets that also have card fields；When there is indeed no media, it will prompt that the link card is not supported.。</li>
-<li><strong>Interface exception and progress bar count</strong>：</li>
-<li><code>fetchJson</code> complete <code>cookies.ct0</code> Null value check、HTTP Status code check and deleted/Restricted Tweet Handling；<code>click()</code> overall package <code>try/catch</code>，Correctly restore button state after failure and retry，No more stuck spinning in circles。</li>
-<li>repair <code>TODO.md</code> Progress bar failure count issue recorded in（ZIP Make up for failed pull <code>thread--</code>，The waiting number is changed to <code>Math.max(0, tasks.length - thread)</code>，No more negative numbers）。</li>
-<li><strong>The file name is the same as ZIP Naming optimization</strong>：</li>
-<li>compatible X new version <code>user_results.result.core</code> The username field is the same as <code>note_tweet</code> Long tweet text，Replenish <code>&lt;</code> <code>&gt;</code> and control character filtering。</li>
-<li>multiple files ZIP Remove the name of the first file <code>-0.jpg</code> redundant suffix（Same type as <code>..._photo.zip</code>，mixed media for <code>..._media.zip</code>）。</li>
-<li>For very long file names UTF-8 Byte-level safe truncation（limit 240 within bytes、Do not truncate Emoji agent pair、Prioritize compression <code>{full-text}</code> and retain the suffix with <code>status-id</code>），Also prevent file names from ending with <code>.</code> Begin as a hidden file。</li>
+<li><strong>导出 Markdown 历史</strong>：将 <code>invalid_chars</code> 提升为模块内共享变量，修复 <code>generateMarkdown</code> 中报 <code>ReferenceError: invalid_chars is not defined</code> 的问题；下载完成时顺手缓存推文摘要（<code>download_history_meta</code>，清空历史时同步清除），导出时优先读取本地缓存，旧记录按 3 并发 + 150ms 间隔分批拉取，单条已删/受限推文自动降级为纯链接，避免触发 <code>429</code> 或中断整次导出。</li>
+<li><strong>引用推文与卡片推文</strong>：</li>
+<li>引用推文增加 <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）解包。</li>
+<li>仅当原推文和引用推文<strong>同时</strong>含媒体时才弹窗二选一；若只有引用推文含媒体则直接下载引用推文（并使用引用推文的 <code>rest_id</code>）。</li>
+<li>调整 <code>card</code> 判断顺序：先判断是否有可下载媒体，不再误杀同时带卡片字段的媒体推文；确实无媒体时再提示链接卡片不支持。</li>
+<li><strong>接口异常与进度条计数</strong>：</li>
+<li><code>fetchJson</code> 补齐 <code>cookies.ct0</code> 空值检查、HTTP 状态码检查与已删/受限推文处理；<code>click()</code> 整体包裹 <code>try/catch</code>，失败后正确恢复按钮状态并可重试，不再卡死转圈。</li>
+<li>修复 <code>TODO.md</code> 中记录的进度条失败计数问题（ZIP 拉取失败补上 <code>thread--</code>，等待数改为 <code>Math.max(0, tasks.length - thread)</code>，不再出现负数）。</li>
+<li><strong>文件名与 ZIP 命名优化</strong>：</li>
+<li>兼容 X 新版 <code>user_results.result.core</code> 用户名字段与 <code>note_tweet</code> 长推文正文，补充 <code>&lt;</code> <code>&gt;</code> 及控制字符过滤。</li>
+<li>多文件 ZIP 命名去除首个文件的 <code>-0.jpg</code> 冗余后缀（同类型如 <code>..._photo.zip</code>，混合媒体为 <code>..._media.zip</code>）。</li>
+<li>对超长文件名做 UTF-8 字节级安全截断（限制 240 字节内、不截断 Emoji 代理对、优先压缩 <code>{full-text}</code> 并保留后缀与 <code>status-id</code>），同时防止文件名以 <code>.</code> 开头变成隐藏文件。</li>
 </ul>
-<h2>Verification status</h2>
+<h2>验证情况</h2>
 <ul>
-<li>Already in X Page actual test single video/Single picture/multiple files ZIP download，File names are back to normal。</li>
-<li>Passed the warehouse <code>npm run lint</code>（ESLint）and end newline check。</li>
-<li>Single file passed、quote tweet、card tweets、<code>429</code> Exception recovery、mix ZIP name、Long Chinese truncation and Markdown History export simulation test。</li>
+<li>已在 X 页面实测单视频/单图/多文件 ZIP 下载，文件名均恢复正常。</li>
+<li>已通过仓库 <code>npm run lint</code>（ESLint）及末尾换行符检查。</li>
+<li>已通过单文件、引用推文、卡片推文、<code>429</code> 异常恢复、混合 ZIP 命名、长中文截断与 Markdown 历史导出模拟测试。</li>
 </ul>
 <hr />
 <h2><strong>📅 2026.11.30.1</strong></h2>
-<p><strong>repair</strong>: 🔨 because X Update web page style，Synchronous update script <a href="https://github.com/Peter-JXL">Peter-JXL</a>fixed in<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
+<p><strong>修复</strong>: 🔨 因 X 更新网页样式，同步更新脚本 <a href="https://github.com/Peter-JXL">Peter-JXL</a>修复于<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
 <hr />
 <h3><strong>📅 2025.04.28.1719</strong></h3>
-<p><strong>New</strong>: Export download history as <code>MarkDown</code>,code from GreasyFork user<a href="https://greasyfork.org/users/1462808">SteveSun</a>Posted in<a href="https://greasyfork.org/scripts/495368/discussions/296680#comment-589869">#296680</a><br>
-<strong>screenshot</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
+<p><strong>新增</strong>: 导出下载历史为 <code>MarkDown</code>,代码来自 GreasyFork 用户<a href="https://greasyfork.org/users/1462808">SteveSun</a>发布于<a href="https://greasyfork.org/scripts/495368/discussions/296680#comment-589869">#296680</a><br>
+<strong>截图</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
 <hr />
 <h3><strong>📅 2025.04.28.1503</strong></h3>
-<p><strong>repair</strong>: 2025.04.28,fixed<code>Api</code>The problem of being unable to download media normally after invalidation<br>
-<strong>repair</strong>: The fix code comes from GreasyFork user<a href="https://greasyfork.org/users/1462596">goemon2017</a>published<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
+<p><strong>修复</strong>: 2025.04.28,修复了<code>Api</code>在失效后后无法正常下载媒体的问题<br>
+<strong>修复</strong>: 修复代码来自 GreasyFork 用户<a href="https://greasyfork.org/users/1462596">goemon2017</a>发布的<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
 <hr />
 <h3><strong>📅 2025.03.13.0544</strong></h3>
-<p><strong>New</strong>: • Enable custom packaging for<code>zip</code>Function,Allow manual settings <a href="https://greasyfork.org/scripts/529453/discussions/292483">#292483</a><br>
-<strong>screenshot</strong>: <img alt="zip.png" src="https://s2.loli.net/2025/03/13/ue7V5Hg31SBfv2I.png" /> <br>
-<strong>repair</strong>: • Enable the download progress of the original script to be displayed.</p>
+<p><strong>新增</strong>: • 启用自定义打包为<code>zip</code>功能,允许手动设置 <a href="https://greasyfork.org/scripts/529453/discussions/292483">#292483</a><br>
+<strong>截图</strong>: <img alt="zip.png" src="https://s2.loli.net/2025/03/13/ue7V5Hg31SBfv2I.png" /> <br>
+<strong>修复</strong>: • 使原脚本的下载进度能被显示.</p>
 <hr />
 <h3><strong>📅 2025.03.13.0246</strong></h3>
-<p><strong>New</strong>: • Supports downloading of forwarded tweet videos and pictures<br>
-<strong>Test address</strong>: <a href="https://x.com/elonmusk/status/1899865564773859555">Elon Musk</a> <br>
-<strong>Test screenshot</strong>: <img alt="el.png" src="https://s2.loli.net/2025/03/13/L5gcNm7XvAGxsnw.png" /> <br>
-<strong>New</strong>: Preview screenshots shown in posts containing links will not be downloaded,and add hints <br> <img alt="link.png" src="https://s2.loli.net/2025/03/13/e4EsrYtjHXRzMTh.png" /> <br>
-<strong>New</strong>: For media file extraction when empty,Report an error directly.<br></p>
+<p><strong>新增</strong>: • 支持对转发的推文视频和图片进行下载<br>
+<strong>测试地址</strong>: <a href="https://x.com/elonmusk/status/1899865564773859555">Elon Musk</a> <br>
+<strong>测试截图</strong>: <img alt="el.png" src="https://s2.loli.net/2025/03/13/L5gcNm7XvAGxsnw.png" /> <br>
+<strong>新增</strong>: 对于含有链接的帖子中显示的预览截图不予下载,并添加提示 <br> <img alt="link.png" src="https://s2.loli.net/2025/03/13/e4EsrYtjHXRzMTh.png" /> <br>
+<strong>新增</strong>: 对于媒体文件提取为空时,直接报错.<br></p>
 <hr />
 <h3><strong>📅 2025.03.11.0811</strong></h3>
-<p><strong>New</strong>: • When downloading in batches,packaged as one zip document</p>
+<p><strong>新增</strong>: • 批量下载时,打包为一个 zip 文件</p>
 <hr />
 <h3><strong>📅 2025.12.01.01</strong></h3>
-<p><strong>New</strong>: • When a tweet is detected that contains a quote tweet and the quote tweet contains media，A dialog box pops up allowing the user to choose to download the original tweet or the media that quoted the tweet. <a href="https://github.com/ChinaGodMan/UserScripts/pull/235">#235</a>  </p>
+<p><strong>新增</strong>: • 当检测到推文包含引用推文且引用推文含有媒体时，弹出对话框让用户选择下载原始推文还是引用推文的媒体 <a href="https://github.com/ChinaGodMan/UserScripts/pull/235">#235</a>  </p>
 <hr /></details>
     <img src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/stats/529453.png">
 </div></center>

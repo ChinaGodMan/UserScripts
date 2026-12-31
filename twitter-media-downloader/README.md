@@ -64,6 +64,30 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h2>2026.12.31.3</h2>
+<h3>新增</h3>
+<ul>
+<li>新下载记录保存 hashtags 和视频时长,同步与 API 补全时可补齐</li>
+<li>历史正文中的 @用户名、卡片上的 #标签可点击筛选</li>
+<li>收藏、备注及对应筛选</li>
+<li>搜索历史(默认 10 条)与已保存筛选下拉框</li>
+<li>“当前条件”文字摘要,支持保存</li>
+<li>清晰度、视频时长、多视频筛选</li>
+<li>统计页:标签趋势、常见标签组合、久未下载的作者、历史上的今天、视频时长</li>
+<li>历史卡片显示视频总时长</li>
+</ul>
+<h3>变更</h3>
+<ul>
+<li>标签和作者支持多选,标签可选“同时/任一包含”</li>
+<li>记住上次的筛选状态</li>
+<li>标签筛选与统计优先使用 hashtags,缺失时从正文提取</li>
+<li>统计页点击改为按规则筛选,可保存,新记录同样适用</li>
+</ul>
+<h3>修复</h3>
+<ul>
+<li>写入元数据和保存记录时,去掉正文末尾的所有 t.co 链接</li>
+</ul>
+<hr />
 <h2>2026.12.31.2</h2>
 <h3>新增</h3>
 <ul>
