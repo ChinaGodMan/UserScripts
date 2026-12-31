@@ -64,6 +64,29 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">Update record</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter media download Change log</strong></h1>
+<h2>2026.12.31.2</h2>
+<h3>New</h3>
+<ul>
+<li>annual report:12 moon 17–31 Pinned to the top of the statistics page,Including number of posts、volume、active days、Top 3 Authors and popular tags</li>
+<li>Statistics page:Time range switching(all/close一年/近 90 sky)、floating directory</li>
+<li>Statistics page:7/30 Day-to-day comparison、Week×Period thermal matrix、Posting time difference distribution</li>
+<li>Statistics page:Proportion of original posts and citations、sharpness distribution、size coverage</li>
+<li>Statistics page:Author who changed his name、Author media preferences、photo/GIF average volume、Missing avatar count</li>
+<li>Statistical summary:copy Markdown/plain text,Export Markdown</li>
+<li>History filter:Source type、Popular tags、Most downloaded author、Author takes up space</li>
+<li>set up:Number of displays for three filter lists(default 30,0 without limitation)</li>
+<li>Citation record:Save complete information and display in history,with green mark</li>
+<li>history cards:“Original tweet / quote tweet”Switch in place</li>
+</ul>
+<h3>change</h3>
+<ul>
+<li>Only download quoted tweets,Original tweets with their own media will also be tagged with citations</li>
+<li>Tweets from own media have been downloaded,will not be changed into reference tags</li>
+<li>Statistics do not double-count reference records</li>
+<li>History display、Search and export remove the <code>t.co</code> Link</li>
+<li>Heatmap and monthly statistics follow time frame</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.31.1</strong></h3>
 <h4>Added</h4>
 <ul>
@@ -98,7 +121,7 @@
 <ul>
 <li><strong>Text extraction and cleaning</strong>：<code>getFullTextFromResult</code> remove end <code>https://t.co/...</code> short chain <code>trimEnd()</code>。</li>
 <li><strong>Initialization process</strong>：<code>TMD.init</code> middle access <code>TMDBackup.remind</code> Backup reminder。</li>
-<li><strong>Toast renewability</strong>：<code>showToast</code> returned <code>update(value, isHtml)</code> support HTML renew。</li>
+<li><strong>Toast renew能力</strong>：<code>showToast</code> returned <code>update(value, isHtml)</code> support HTML 更新。</li>
 <li><strong>Failure record clearing linkage</strong>：<code>renderFailed</code> Synchronously reset the failure count and notifier status in the lower left corner when the failure list is empty.。</li>
 </ul>
 <h4>Fixed</h4>
@@ -164,7 +187,7 @@
 <p><strong>Setting items</strong></p>
 <ul>
 <li>Search page displays username（Enabled by default）。</li>
-<li>Time window and maximum request for historical auto-completionstripNumber can be customized（default 15 minute 50 strip）。</li>
+<li>历史自动补全的时间窗口和最大请求strip数可自定义（default 15 minute 50 条）。</li>
 <li>The filename uses the oldest recorded username（Originally a hidden configuration，Now open to the settings interface）。</li>
 <li>Can be switched separately：Jump post button、Jump to media page button、Open with shortcut switch button、Batch download floating button。</li>
 <li>Select pop-up window location on mobile terminal：bottom or center。</li>
@@ -243,11 +266,11 @@
 <ul>
 <li>Setting items“Quotation post download content”：Ask every time（default）、Download original post、Download quote、Download both。It only takes effect when both the original post and the referenced post have media.。</li>
 <li>Configuration items <code>use_first_screen_name</code>（Off by default，Not displayed in the settings interface）：After opening，in the download file name <code>{user-id}</code> Use the oldest recorded username for this user。</li>
-<li>Download history search：Nick name、<code>@username</code>（Contains previous names）、text、Post ID、user ID。</li>
-<li>By download date or release datefilter，press picture / video / GIF filter，New and old sorting。</li>
+<li>Download history search：Nick name、<code>@user名</code>（Contains previous names）、text、Post ID、用户 ID。</li>
+<li>按下载日期或发布日期filter，press picture / video / GIF 筛选，New and old sorting。</li>
 <li>Delete a single record、Delete selected records in batches，Confirm before deletion。When deleting reference post records，Also delete the original post record just because it was marked。</li>
 <li>Export filter results as CSV，Copy post link，Click on the user name to see only that user。</li>
-<li>Statistics page：Post、media、Total number of authors，nowsky / 7 sky / 30 Downloads per day，close 14 day chart，Most downloaded 10 authors。</li>
+<li>Statistics page：Post、media、Total number of authors，今sky / 7 天 / 30 Downloads per day，close 14 day chart，Most downloaded 10 authors。</li>
 <li>Download record save posting time <code>posted_at</code>。</li>
 </ul>
 <h4>change</h4>
@@ -326,7 +349,7 @@
 </ul>
 <h3>Note on upgrade</h3>
 <ul>
-<li>The file serial number starts from <code>0</code> startChange from <code>1</code> start，The newly downloaded file name is inconsistent with the old version</li>
+<li>The file serial number starts from <code>0</code> start改为从 <code>1</code> 开始，The newly downloaded file name is inconsistent with the old version</li>
 <li>The original post that has only been downloaded from the quoted post will not be automatically marked.，Need to click again to download</li>
 </ul>
 <hr />

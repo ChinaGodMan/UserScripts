@@ -64,6 +64,29 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">기록 업데이트</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 미디어 다운로드 변경 로그</strong></h1>
+<h2>2026.12.31.2</h2>
+<h3>새로운</h3>
+<ul>
+<li>연보:12 달 17–31 통계 페이지 상단에 고정됨,게시물 수 포함、용량、활동적인 날、Top 3 작성자 및 인기 태그</li>
+<li>통계 페이지:시간 범위 전환(모두/닫다一年/近 90 하늘)、부동 디렉토리</li>
+<li>통계 페이지:7/30 일일 비교、주×주기 열 매트릭스、게시 시간 차이 분포</li>
+<li>통계 페이지:원본 게시물 및 인용 비율、선명도 분포、사이즈 적용 범위</li>
+<li>통계 페이지:이름을 바꾼 작가、작성자 미디어 환경설정、사진/GIF 평균 볼륨、아바타 수 누락</li>
+<li>통계 요약:복사 Markdown/일반 텍스트,내보내다 Markdown</li>
+<li>기록 필터:소스 유형、인기 태그、가장 많이 다운로드된 작성자、작성자가 공간을 차지함</li>
+<li>설정:세 개의 필터 목록에 대한 디스플레이 수(기본 30,0 제한 없이)</li>
+<li>인용기록:완전한 정보를 저장하고 기록에 표시,녹색 표시가 있는</li>
+<li>역사 카드:“원본 트윗 / 트윗을 인용하다”제자리에 스위치</li>
+</ul>
+<h3>변화</h3>
+<ul>
+<li>인용된 트윗만 다운로드,자체 미디어가 포함된 원본 트윗에도 인용 태그가 지정됩니다.</li>
+<li>자신의 미디어에서 트윗이 다운로드되었습니다.,참조 태그로 변경되지 않습니다.</li>
+<li>통계는 참조 레코드를 이중으로 계산하지 않습니다.</li>
+<li>이력 표시、검색 및 내보내기 제거 <code>t.co</code> 링크</li>
+<li>히트맵 및 월별 통계는 시간 프레임을 따릅니다.</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.31.1</strong></h3>
 <h4>Added</h4>
 <ul>
@@ -98,7 +121,7 @@
 <ul>
 <li><strong>텍스트 추출 및 정리</strong>：<code>getFullTextFromResult</code> 끝을 제거하다 <code>https://t.co/...</code> 짧은 사슬 <code>trimEnd()</code>。</li>
 <li><strong>초기화 과정</strong>：<code>TMD.init</code> 중간 접근 <code>TMDBackup.remind</code> 백업 알림。</li>
-<li><strong>Toast 고쳐 쓰다능력</strong>：<code>showToast</code> 반환 <code>update(value, isHtml)</code> 지원하다 HTML 고쳐 쓰다。</li>
+<li><strong>Toast 고쳐 쓰다能力</strong>：<code>showToast</code> 반환 <code>update(value, isHtml)</code> 지원하다 HTML 更新。</li>
 <li><strong>장애기록 삭제 연동</strong>：<code>renderFailed</code> 실패 목록이 비어 있으면 왼쪽 하단에서 실패 횟수와 알림 상태를 동기적으로 재설정합니다.。</li>
 </ul>
 <h4>Fixed</h4>
@@ -164,7 +187,7 @@
 <p><strong>설정 항목</strong></p>
 <ul>
 <li>검색 페이지에 사용자 이름이 표시됩니다.（기본적으로 활성화됨）。</li>
-<li>기록 자동 완성에 대한 기간 및 최대 요청조각번호를 맞춤 설정할 수 있습니다.（기본 15 분 50 조각）。</li>
+<li>历史自动补全的时间窗口和最大请求조각数可自定义（기본 15 분 50 条）。</li>
 <li>파일 이름은 가장 오래 전에 기록된 사용자 이름을 사용합니다.（원래 숨겨진 구성，이제 설정 인터페이스를 엽니다.）。</li>
 <li>별도로 전환 가능：게시물 이동 버튼、미디어 페이지로 이동 버튼、바로가기 전환 버튼으로 열기、일괄 다운로드 플로팅 버튼。</li>
 <li>모바일 단말기에서 팝업창 위치 선택：하단 또는 중앙。</li>
@@ -243,16 +266,16 @@
 <ul>
 <li>설정 항목“견적서 다운로드 콘텐츠”：매번 물어보세요（기본）、원본 게시물 다운로드、견적 다운로드、둘 다 다운로드。원본 게시물과 참조 게시물에 모두 미디어가 있는 경우에만 적용됩니다.。</li>
 <li>구성 항목 <code>use_first_screen_name</code>（기본적으로 꺼짐，설정 인터페이스에 표시되지 않음）：개봉 후，다운로드 파일 이름에 <code>{user-id}</code> 이 사용자에 대해 가장 오래 전에 기록된 사용자 이름을 사용하십시오.。</li>
-<li>다운로드 기록 검색：닉네임、<code>@사용자이름</code>（이전 이름이 포함되어 있습니다.）、텍스트、우편 ID、사용자 ID。</li>
-<li>다운로드 날짜 또는 출시 날짜별필터，언론 사진 / 동영상 / GIF 필터，신규 및 기존 정렬。</li>
+<li>다운로드 기록 검색：닉네임、<code>@사용자名</code>（이전 이름이 포함되어 있습니다.）、텍스트、우편 ID、用户 ID。</li>
+<li>按下载日期或发布日期필터，언론 사진 / 동영상 / GIF 筛选，신규 및 기존 정렬。</li>
 <li>단일 레코드 삭제、선택한 레코드를 일괄 삭제，삭제 전 확인。참고글 기록 삭제 시，표시가 되었다고 해서 원본 게시물 기록도 삭제하세요.。</li>
 <li>필터 결과 내보내기 CSV，게시물 링크 복사，해당 사용자만 보려면 사용자 이름을 클릭하세요.。</li>
-<li>통계 페이지：우편、메디아、총 저자 수，지금하늘 / 7 하늘 / 30 일일 다운로드，닫다 14 일 차트，가장 많이 다운로드된 10 작가。</li>
+<li>통계 페이지：우편、메디아、총 저자 수，今하늘 / 7 天 / 30 일일 다운로드，닫다 14 일 차트，가장 많이 다운로드된 10 작가。</li>
 <li>기록을 다운로드하여 게시 시간을 절약하세요 <code>posted_at</code>。</li>
 </ul>
 <h4>변화</h4>
 <ul>
-<li>단일 이미지에 대해 저장 버튼을 클릭한 경우，이미지 링크의 게시물 ID 판단 소스，직접 다운로드，게시물 선택 상자가 더 이상 팝업되지 않습니다.。</li>
+<li>단일 이미지에 대해 저장 버튼을 클릭한 경우，이미지 링크의 게시물 ID 판단 소스，직접 다운로드，게시물 선택 상자가 더 이상 나타나지 않습니다.。</li>
 <li>다운로드 패널 스타일 다시 실행：긴 파일 목록 줄 잘림，글꼴 크기 및 진행률 표시줄 감소。</li>
 <li>새로운 인터페이스 텍스트 지원 en、ja、zh-CN、zh-TW，다른 언어는 영어로 표시。</li>
 <li><code>quote_target</code> 그리고 <code>use_first_screen_name</code> 백업 및 복구 통합。</li>
@@ -326,7 +349,7 @@
 </ul>
 <h3>업그레이드 참고사항</h3>
 <ul>
-<li>파일 일련 번호는 다음에서 시작됩니다. <code>0</code> 시작다음에서 변경 <code>1</code> 시작，새로 다운로드한 파일 이름이 이전 버전과 일치하지 않습니다.</li>
+<li>파일 일련 번호는 다음에서 시작됩니다. <code>0</code> 시작改为从 <code>1</code> 开始，새로 다운로드한 파일 이름이 이전 버전과 일치하지 않습니다.</li>
 <li>인용된 게시물에서만 다운로드한 원본 게시물은 자동으로 표시되지 않습니다.，다운로드하려면 다시 클릭해야 합니다.</li>
 </ul>
 <hr />

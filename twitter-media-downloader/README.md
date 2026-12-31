@@ -64,6 +64,29 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h2>2026.12.31.2</h2>
+<h3>新增</h3>
+<ul>
+<li>年度报告:12 月 17–31 日置顶于统计页,含帖子数、体积、活跃天数、Top 3 作者和热门标签</li>
+<li>统计页:时间范围切换(全部/近一年/近 90 天)、悬浮目录</li>
+<li>统计页:7/30 天环比、星期×时段热力矩阵、发帖时差分布</li>
+<li>统计页:原帖与引用占比、清晰度分布、大小覆盖率</li>
+<li>统计页:曾改名作者、作者媒体偏好、照片/GIF 平均体积、缺头像计数</li>
+<li>统计摘要:复制 Markdown/纯文本,导出 Markdown</li>
+<li>历史筛选:来源类型、热门标签、下载最多作者、作者占用空间</li>
+<li>设置:三个筛选列表的显示数量(默认 30,0 为不限制)</li>
+<li>引用记录:保存完整信息并在历史中显示,带绿色标记</li>
+<li>历史卡片:“原始推文 / 引用推文”原地切换</li>
+</ul>
+<h3>变更</h3>
+<ul>
+<li>只下载引用推文时,带自身媒体的原始推文也会打引用标记</li>
+<li>已下载过自身媒体的推文,不会被改成引用标记</li>
+<li>统计数据不重复计算引用记录</li>
+<li>历史显示、搜索和导出去掉正文末尾的 <code>t.co</code> 链接</li>
+<li>热力图和月度统计跟随时间范围</li>
+</ul>
+<hr />
 <h3><strong>📅 2026.12.31.1</strong></h3>
 <h4>Added</h4>
 <ul>
