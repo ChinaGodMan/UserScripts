@@ -59,381 +59,407 @@
     <p>「 클릭 한 번으로 동영상과 사진 다운로드. ZIP 압축, 화질 선택, 다운로드 기록, EXIF/XMP 메타데이터, 사용자 지정 파일명, 인용 게시물 지원. 」</p>
     <img src="https://views.whatilearened.today/views/github/529453/hmjz100.svg" alt="Views">
     <img src="https://img.shields.io/github/size/ChinaGodMan/UserScripts/twitter-media-downloader/twitter-media-downloader.user.js?color=%23990000">
-    <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=用户数量">
-    <img src="https://img.shields.io/badge/dynamic/json?&label=每日检查更新次数&query=$.529453&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
+    <img src="https://img.shields.io/greasyfork/dt/529453?logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&label=%EC%82%AC%EC%9A%A9%EC%9E%90%20%EC%88%98">
+    <img src="https://img.shields.io/badge/dynamic/json?&label=%EB%A7%A4%EC%9D%BC%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%20%ED%99%95%EC%9D%B8&query=$.529453&logo=greasyfork&logoColor=white&labelColor=%23670000&color=blue&url=https://github.com/ChinaGodMan/UserScriptsHistory/raw/main/daily_update_checks.json">
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
-            Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+            Fork</a></p><details><summary style="color:#FFD700">기록 업데이트</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 미디어 다운로드 변경 로그</strong></h1>
+<h2>2027.1.1.1</h2>
+<h3>새로운 기능</h3>
+<ul>
+<li><strong>作者후속 조치（Following）</strong>：새로운 기록 패널이 추가되었습니다.「追更」탭 페이지，기록 카드 지원、통계 저자 목록 및 침묵 저자 목록 팔로우/작성자 팔로우 해제、필터 7 10일 이상 확인되지 않은 저자，작성자의 미디어 페이지로 이동하여 자동으로 새 콘텐츠를 확인하세요.（<code>follow_authors</code>、<code>follow_pending</code>）。</li>
+<li><strong>그리드 및 기록 일괄 작업</strong>：그리드 보기에서는 다중 선택 확인 및 연속 다중 선택을 지원합니다.；기록 패널의 새로운 작업 표시줄「선택한 다운로드」、「컬렉션이 선택됨」、「동기화가 선택됨」그리고 카드 레벨「다시 다운로드」단추。</li>
+<li><strong>필터링 및 정렬 기능 향상</strong>：원천、상태、명쾌함、기간이 다중 선택 드롭다운 선택기로 변경되었습니다.；미디어 필터 추가（<code>most_*</code> / <code>only_*</code> 그리고 <code>all</code> / <code>any</code> 모델）비디오 길이별로 정렬（가장 긴/최단）；월별로 그룹화된 그리드 보기 표시，현재 필터 요약이 강조 표시된 칩 스타일로 변경됩니다.。</li>
+<li><strong>下载그리고正文体验</strong>：새로운「반복 다운로드 알림」（<code>confirm_redownload</code>，순수 레퍼런스 마크 오판 건너뛰기）与「텍스트의 연속된 줄바꿈 병합」（<code>clean_newlines</code>）；기록 카드의 텍스트를 클릭할 수 있습니다. <code>#상표</code> 도약、텍스트 끝에서 누락된 태그를 완성하고 줄 잘림을 취소합니다.。</li>
+<li><strong>데이터 정리 및 권한</strong>：새로운「데이터베이스 지우기」（부르다 <code>GM_listValues</code> / <code>GM_deleteValue</code> 저장공간을 비우고 새로고침），완벽한 <code>en</code>、<code>ja</code>、<code>zh,zh-cn</code>、<code>zh-hant,zh-tw</code> 언어 팩 카피라이팅 4세트。</li>
+</ul>
+<h3>변경 사항 및 수정 사항</h3>
+<ul>
+<li><strong>备份그리고恢复</strong>：내보내다/수입 제외 <code>batch_queue</code> 与 <code>follow_pending</code> 임시 키；새로운 <code>tmd_ui</code> 기본 및 기록 병합 논리；<code>follow_authors</code> 병합된 사전 포함；확장 키와 호환되도록 가져오기 검증을 완화하세요.。</li>
+<li><strong>일괄 연속 및 격리</strong>：연속 대기열 중 정지 <code>collect()</code> 그리고 <code>autoScroll()</code> 수집，완료 후 정지 상태 및 목록 정리，새 페이지 항목을 혼합하지 마세요.。</li>
+<li><strong>통계적 연계</strong>：라벨 점프의 기본값은 다음과 같습니다. <code>tagMode: 'all'</code>；다중 선택 상태와 호환되는 잘못된 마크 정리。</li>
+</ul>
+<hr />
+<h2>2026.12.31.4</h2>
+<h3>새로운</h3>
+<ul>
+<li>과거 그리드 보기 다운로드,목록으로 전환하고 선택 사항을 기억할 수 있습니다.</li>
+<li>그리드 커버에는 비디오 길이 또는 미디어 양이 표시됩니다.,및 수집、따옴표</li>
+<li>전체 카드를 펼치려면 표지를 클릭하세요.,철회 가능</li>
+<li>기본 구성 <code>grid_columns</code>:0 자동용(최대 6 목록),2–6 고정된 수의 열입니다.</li>
+<li>그리드、목록、4개 언어로 된 축소 카피라이팅</li>
+</ul>
+<hr />
 <h2>2026.12.31.3</h2>
-<h3>新增</h3>
+<h3>새로운</h3>
 <ul>
-<li>新下载记录保存 hashtags 和视频时长,同步与 API 补全时可补齐</li>
-<li>历史正文中的 @用户名、卡片上的 #标签可点击筛选</li>
-<li>收藏、备注及对应筛选</li>
-<li>搜索历史(默认 10 条)与已保存筛选下拉框</li>
-<li>“当前条件”文字摘要,支持保存</li>
-<li>清晰度、视频时长、多视频筛选</li>
-<li>统计页:标签趋势、常见标签组合、久未下载的作者、历史上的今天、视频时长</li>
-<li>历史卡片显示视频总时长</li>
+<li>새로운 다운로드 기록 저장 hashtags 및 비디오 재생 시간,다음과 동기화 API 완료 시 완료 가능</li>
+<li>역사적 텍스트에서 @사용자 이름、카드에 #태그를 클릭하여 필터링할 수 있습니다.</li>
+<li>모으다、비고 및 해당 필터링</li>
+<li>검색 기록(기본 10 조각)저장된 필터 드롭다운 상자 포함</li>
+<li>“현재 상황”텍스트 요약,저장 지원</li>
+<li>명쾌함、비디오 길이、다중 비디오 필터링</li>
+<li>통계 페이지:태그 트렌드、일반적인 태그 조합、오랫동안 다운로드를 하지 않은 작성자、오늘은 역사상、비디오 길이</li>
+<li>기록 카드에는 동영상의 총 재생 시간이 표시됩니다.</li>
 </ul>
-<h3>变更</h3>
+<h3>변화</h3>
 <ul>
-<li>标签和作者支持多选,标签可选“同时/任一包含”</li>
-<li>记住上次的筛选状态</li>
-<li>标签筛选与统计优先使用 hashtags,缺失时从正文提取</li>
-<li>统计页点击改为按规则筛选,可保存,新记录同样适用</li>
+<li>태그 및 작성자는 다중 선택을 지원합니다.,라벨 선택사항“동시에/둘 중 하나를 포함”</li>
+<li>마지막 필터링 상태 기억</li>
+<li>태그 필터링 및 통계가 선호됩니다. hashtags,누락된 경우 텍스트에서 추출</li>
+<li>규칙별 필터링으로 변경하려면 통계 페이지를 클릭하세요.,저장 가능,새 레코드에도 동일하게 적용됩니다.</li>
 </ul>
-<h3>修复</h3>
+<h3>수리하다</h3>
 <ul>
-<li>写入元数据和保存记录时,去掉正文末尾的所有 t.co 链接</li>
+<li>메타데이터를 작성하고 기록을 저장할 때,텍스트 끝의 모든 항목을 제거합니다. t.co 링크</li>
 </ul>
 <hr />
 <h2>2026.12.31.2</h2>
-<h3>新增</h3>
+<h3>새로운</h3>
 <ul>
-<li>年度报告:12 月 17–31 日置顶于统计页,含帖子数、体积、活跃天数、Top 3 作者和热门标签</li>
-<li>统计页:时间范围切换(全部/近一年/近 90 天)、悬浮目录</li>
-<li>统计页:7/30 天环比、星期×时段热力矩阵、发帖时差分布</li>
-<li>统计页:原帖与引用占比、清晰度分布、大小覆盖率</li>
-<li>统计页:曾改名作者、作者媒体偏好、照片/GIF 平均体积、缺头像计数</li>
-<li>统计摘要:复制 Markdown/纯文本,导出 Markdown</li>
-<li>历史筛选:来源类型、热门标签、下载最多作者、作者占用空间</li>
-<li>设置:三个筛选列表的显示数量(默认 30,0 为不限制)</li>
-<li>引用记录:保存完整信息并在历史中显示,带绿色标记</li>
-<li>历史卡片:“原始推文 / 引用推文”原地切换</li>
+<li>연보:12 달 17–31 통계 페이지 상단에 고정됨,게시물 수 포함、용량、활동적인 날、Top 3 작성자 및 인기 태그</li>
+<li>통계 페이지:시간 범위 전환(모두/닫다一年/近 90 하늘)、부동 디렉토리</li>
+<li>통계 페이지:7/30 일일 비교、주×주기 열 매트릭스、게시 시간 차이 분포</li>
+<li>통계 페이지:원본 게시물 및 인용 비율、선명도 분포、사이즈 적용 범위</li>
+<li>통계 페이지:이름을 바꾼 작가、작성자 미디어 환경설정、사진/GIF 평균 볼륨、아바타 수 누락</li>
+<li>통계 요약:복사 Markdown/일반 텍스트,내보내다 Markdown</li>
+<li>기록 필터:소스 유형、인기 태그、가장 많이 다운로드된 작성자、작성자가 공간을 차지함</li>
+<li>설정:세 개의 필터 목록에 대한 디스플레이 수(기본 30,0 제한 없이)</li>
+<li>인용기록:완전한 정보를 저장하고 기록에 표시,녹색 표시가 있는</li>
+<li>역사 카드:“원본 트윗 / 트윗을 인용하다”제자리에 스위치</li>
 </ul>
-<h3>变更</h3>
+<h3>변화</h3>
 <ul>
-<li>只下载引用推文时,带自身媒体的原始推文也会打引用标记</li>
-<li>已下载过自身媒体的推文,不会被改成引用标记</li>
-<li>统计数据不重复计算引用记录</li>
-<li>历史显示、搜索和导出去掉正文末尾的 <code>t.co</code> 链接</li>
-<li>热力图和月度统计跟随时间范围</li>
+<li>인용된 트윗만 다운로드,자체 미디어가 포함된 원본 트윗에도 인용 태그가 지정됩니다.</li>
+<li>자신의 미디어에서 트윗이 다운로드되었습니다.,참조 태그로 변경되지 않습니다.</li>
+<li>통계는 참조 레코드를 이중으로 계산하지 않습니다.</li>
+<li>이력 표시、검색 및 내보내기 제거 <code>t.co</code> 링크</li>
+<li>히트맵 및 월별 통계는 시간 프레임을 따릅니다.</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.31.1</strong></h3>
 <h4>Added</h4>
 <ul>
 <li>
-<p><strong>存储并发串行化 (<code>withStore</code>)</strong>：引入 Web Locks（Firefox 除外）与本地 Promise 队列，防止多标签页或并发读写覆盖历史、元数据与备份状态。</p>
+<p><strong>스토리지 동시성 직렬화 (<code>withStore</code>)</strong>：소개하다 Web Locks（Firefox 제외하고）현지와 함께 Promise 대기줄，여러 탭 또는 동시 읽기 및 쓰기 기록 덮어쓰기 방지、메타데이터 및 백업 상태。</p>
 </li>
 <li>
-<p><strong>备份与恢复增强 (<code>TMDBackup</code>)</strong>：</p>
+<p><strong>백업 및 복구 개선 사항 (<code>TMDBackup</code>)</strong>：</p>
 </li>
-<li>新增备份文件导出下载（<code>download</code>）与定期备份提醒（<code>remind</code>），支持 <code>backup_remind_days</code> 配置。</li>
+<li>백업 파일 내보내기 및 다운로드 추가（<code>download</code>）정기적인 백업을 통한 알림（<code>remind</code>），지원하다 <code>backup_remind_days</code> 구성。</li>
 <li>
-<p>备份导入支持 <code>withStore</code> 串行化写入，并新增 <code>zip_on_error</code> 校验。</p>
-</li>
-<li>
-<p><strong>批量下载队列持久化与恢复 (<code>TMDBatch</code>)</strong>：</p>
-</li>
-<li>支持队列持久化到 <code>batch_queue</code>、多标签页心跳检测（<code>tabId</code> / <code>otherTabBusy</code>）及刷新/切页后恢复或合并/丢弃未完成任务。</li>
-<li>进度 Toast 升级为支持 HTML 富文本展示，显示当前下载中的 <code>@screen</code> 与媒体数量徽章。</li>
-<li>
-<p>批量下载 <code>download</code> 支持 <code>tmdOnMeta</code> 回报 <code>media_count</code>，停止操作增加 <code>stopping</code> 提示。</p>
+<p>백업 가져오기 지원 <code>withStore</code> 직렬화된 쓰기，그리고 추가하세요 <code>zip_on_error</code> 확인하다。</p>
 </li>
 <li>
-<p><strong>历史记录与统计页增强 (<code>TMD.downloader</code>)</strong>：</p>
+<p><strong>일괄 다운로드 대기열 지속성 및 복구 (<code>TMDBatch</code>)</strong>：</p>
 </li>
-<li>新增单条手动同步（<code>syncItem</code>）、同步加载指示器（<code>setBackfillLoading</code>）及按最高画质 <code>HEAD</code> 估算媒体体积（<code>estimateSize</code>）。</li>
-<li>新增失效/已查标记清理与取消（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）及筛选状态 <code>unavailable</code>。</li>
-<li>统计面板新增分片让出主线程（<code>ticket</code> 取消机制）、空间占用覆盖率展示、作者/帖子空间排行、热门话题标签提取（<code>hotTags</code>）及数据完整度卡片。</li>
-<li>历史导出支持 <code>pickMissing</code> 增量补全且不覆盖已有字段。</li>
-<li><strong>配置项扩展</strong>：新增 <code>zip_on_error</code>（默认 <code>'skip'</code>）与 <code>backup_remind_days</code>（默认 <code>30</code>）。</li>
+<li>대기열 지속성을 지원합니다. <code>batch_queue</code>、다중 탭 하트비트 감지（<code>tabId</code> / <code>otherTabBusy</code>）그리고 새로고침/페이지 잘라낸 후 복원 또는 병합/완료되지 않은 작업 폐기。</li>
+<li>일정 Toast 지원으로 업그레이드 HTML 리치 텍스트 표시，현재 다운로드 중 표시 <code>@screen</code> 미디어 번호가 있는 배지。</li>
+<li>
+<p>일괄 다운로드 <code>download</code> 지원하다 <code>tmdOnMeta</code> 반품 <code>media_count</code>，가동 중지 증가 <code>stopping</code> 힌트。</p>
+</li>
+<li>
+<p><strong>기록 및 통계 페이지 개선 (<code>TMD.downloader</code>)</strong>：</p>
+</li>
+<li>단일 수동 동기화 추가（<code>syncItem</code>）、동기화 로딩 표시기（<code>setBackfillLoading</code>）그리고 최고화질을 눌러주세요 <code>HEAD</code> 미디어 볼륨 추정（<code>estimateSize</code>）。</li>
+<li>새로운 무효화/체크 표시 청소 및 취소（<code>clearUnavailable</code>、<code>unmarkUnavailable</code>）및 필터 상태 <code>unavailable</code>。</li>
+<li>메인 스레드를 위한 길을 마련하기 위해 통계 패널에 새로운 샤드를 추가하세요.（<code>ticket</code> 취소 메커니즘）、우주 점유 범위 표시、작가/게시물 공간 순위、인기 주제 태그 추출（<code>hotTags</code>）및 데이터 무결성 카드。</li>
+<li>기록 내보내기 지원 <code>pickMissing</code> 기존 필드를 덮어쓰지 않고 증분 완성。</li>
+<li><strong>구성 항목 확장</strong>：새로운 <code>zip_on_error</code>（기본 <code>'skip'</code>）그리고 <code>backup_remind_days</code>（기본 <code>30</code>）。</li>
 </ul>
 <h4>Changed</h4>
 <ul>
-<li><strong>正文提取与清理</strong>：<code>getFullTextFromResult</code> 移除末尾 <code>https://t.co/...</code> 短链并 <code>trimEnd()</code>。</li>
-<li><strong>初始化流程</strong>：<code>TMD.init</code> 中接入 <code>TMDBackup.remind</code> 备份提醒。</li>
-<li><strong>Toast 更新能力</strong>：<code>showToast</code> 返回的 <code>update(value, isHtml)</code> 支持 HTML 更新。</li>
-<li><strong>失败记录清空联动</strong>：<code>renderFailed</code> 在失败列表为空时同步重置左下角失败计数与通知器状态。</li>
+<li><strong>텍스트 추출 및 정리</strong>：<code>getFullTextFromResult</code> 끝을 제거하다 <code>https://t.co/...</code> 짧은 사슬 <code>trimEnd()</code>。</li>
+<li><strong>초기화 과정</strong>：<code>TMD.init</code> 중간 접근 <code>TMDBackup.remind</code> 백업 알림。</li>
+<li><strong>Toast 고쳐 쓰다能力</strong>：<code>showToast</code> 반환 <code>update(value, isHtml)</code> 지원하다 HTML 更新。</li>
+<li><strong>장애기록 삭제 연동</strong>：<code>renderFailed</code> 실패 목록이 비어 있으면 왼쪽 하단에서 실패 횟수와 알림 상태를 동기적으로 재설정합니다.。</li>
 </ul>
 <h4>Fixed</h4>
 <ul>
-<li><strong>ZIP 打包容错与状态标记</strong>：支持 <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），缺文件时标记为部分失败而不误标为已下载。</li>
-<li><strong>元数据写入与历史合并</strong>：<code>storageMeta</code> 清理过期的 <code>unavailable_at</code> / <code>backfilled_at</code> 与残留体积字段，避免并发写入覆盖。</li>
+<li><strong>ZIP 패키징 오류 및 상태 플래그</strong>：지원하다 <code>zip_on_error</code>（<code>skip</code> / <code>fail</code>），파일이 누락된 경우 실수로 다운로드된 것으로 표시되지 않고 부분적인 실패로 표시됩니다.。</li>
+<li><strong>메타데이터 작성 및 기록 병합</strong>：<code>storageMeta</code> 정리 만료됨 <code>unavailable_at</code> / <code>backfilled_at</code> 잔여량 필드 포함，동시 쓰기 덮어쓰기 방지。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.30.3</strong></h3>
-<h4>新增</h4>
+<h4>새로운</h4>
 <ul>
-<li>进度页顶部显示总进度、完成文件数、已下载大小和当前速度。</li>
-<li>批量下载时常驻显示当前进度和剩余数量，点击可重新打开批量面板。</li>
-<li>批量下载悬浮按钮支持拖动并记住位置，默认跟随打开方式切换按钮。</li>
-<li>新增脚本内部配置 float_button_style 和 batch_button_position。</li>
+<li>전체 진행 상황은 진행 페이지 상단에 표시됩니다.、완료된 파일、다운로드된 크기 및 현재 속도。</li>
+<li>일괄 다운로드 중에는 현재 진행 상황과 남은 수량이 영구적으로 표시됩니다.，대량 패널을 다시 열려면 클릭하세요.。</li>
+<li>일괄 다운로드 플로팅 버튼은 위치 드래그 및 기억을 지원합니다.，기본적으로 개방형 모드 전환 버튼을 따르십시오.。</li>
+<li>스크립트 내부 구성 추가 float_button_style 그리고 batch_button_position。</li>
 </ul>
-<h4>改进</h4>
+<h4>개선하다</h4>
 <ul>
-<li>“跳过已下载”勾选后，从批量列表隐藏已下载项，数量中扣除并显示跳过数。</li>
-<li>开始批量下载后自动收起面板，结束时提示成功和失败数量。</li>
-<li>两个悬浮按钮默认使用透明样式，可改回闲置后半透明的原样式。</li>
-<li>showToast 支持常驻、原地更新和点击操作。</li>
+<li>“다운로드 건너뛰기”확인 후，다운로드한 항목을 대량 목록에서 숨기기，수량에서 해당 숫자를 차감하고 건너뛰기 숫자를 표시합니다.。</li>
+<li>일괄 다운로드 시작 후 자동으로 패널 닫기，마지막에 성공 및 실패 횟수를 묻는 메시지 표시。</li>
+<li>두 개의 부동 버튼은 기본적으로 투명 스타일을 사용합니다.，유휴 상태일 때 원래의 반투명 스타일로 다시 변경할 수 있습니다.。</li>
+<li>showToast 지원 주민、내부 업데이트 및 클릭 작업。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.30.2</strong></h3>
-<h4>新增</h4>
+<h4>새로운</h4>
 <ul>
-<li>下载进度显示已下载大小/总大小和剩余时间。</li>
-<li>回退到 GM_download 直接下载时，同样显示下载进度。</li>
+<li>다운로드 진행률에 다운로드된 크기가 표시됩니다./전체 크기 및 남은 시간。</li>
+<li>대체 대상 GM_download 직접 다운로드하는 경우，다운로드 진행률도 표시됩니다.。</li>
 </ul>
-<h4>改进</h4>
+<h4>개선하다</h4>
 <ul>
-<li>下载完成后用本次数据强制覆盖元数据；未取到的空值保留原内容。</li>
+<li>다운로드가 완료된 후 이 데이터로 메타데이터를 강제로 덮어씁니다.；검색되지 않은 null 값은 원래 내용을 유지합니다.。</li>
 </ul>
-<h4>修复</h4>
+<h4>수리하다</h4>
 <ul>
-<li>修复进度刷新时，等待中的进度条动画不断从头开始。</li>
-<li>修复重新下载后仍残留旧的大小、估算大小、不可用和引用标记。</li>
-<li>清理引用标记:开启“标记引用来源”时，下载引用帖会给原帖 A 写入引用标记、给被引帖 B 写入完整记录；若某帖之后自身媒体被实际下载，则清除其引用标记，使它正常显示在下载历史中。</li>
-<li>此情况很少，除非帖子重新编辑</li>
+<li>수리 진행이 새로 고쳐지면，대기 진행률 표시줄 애니메이션이 처음부터 계속 시작됩니다.。</li>
+<li>재다운로드 후에도 이전 크기가 남아있는 문제를 수정했습니다.、추정 사이즈、사용할 수 없는 태그 및 참조 태그。</li>
+<li>참조 태그 정리:켜다“인용 출처 표시”시간，인용된 게시물을 다운로드하면 원본 게시물이 제공됩니다. A 레퍼런스 마크 쓰기、인용된 게시물을 제공하세요. B 전체 기록 작성；게시물 이후 실제로 자신의 미디어를 다운로드한 경우，그런 다음 참조 표시를 지웁니다.，다운로드 기록에 제대로 표시되도록 설정。</li>
+<li>이런 경우는 거의 없습니다，게시물을 다시 수정하지 않는 이상</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.30.1</strong></h3>
-<h4>新增</h4>
-<p><strong>导出</strong></p>
+<h4>새로운</h4>
+<p><strong>내보내다</strong></p>
 <ul>
-<li>下载历史的“导出 CSV”升级为“导出数据”，支持 TXT、JSON、Markdown、CSV。</li>
-<li>面板导出：有勾选时只导出勾选的记录，没勾选时导出当前筛选结果。</li>
-<li>油猴菜单导出：固定导出全部记录，格式从仅 Markdown 扩展为四种。</li>
-<li>新增设置“导出格式”：详细（默认）或简洁（原格式）。</li>
-<li>详细格式包含作者、曾用名、正文、时间、媒体数量与大小、清晰度、可用状态、缩略图和头像链接等；没有值的字段不写出。</li>
-<li>详细 Markdown 采用新版式：序号标题链接、引用正文、缩略图和头像链接、分行字段。</li>
-<li>新增设置“导出时通过接口补查缺失信息”（默认关闭），只补缺失字段。</li>
+<li>다운로드 기록“내보내다 CSV”로 업그레이드됨“데이터 내보내기”，지원하다 TXT、JSON、Markdown、CSV。</li>
+<li>패널 수출：체크하면 체크된 기록만 내보냅니다.，선택 취소 시 현재 필터 결과 내보내기。</li>
+<li>오일몽키 메뉴 수출：모든 기록의 고정 내보내기，형식만 Markdown 4개로 확대。</li>
+<li>새 설정 추가“내보내기 형식”：상세한（기본）또는 간결하다（원본 형식）。</li>
+<li>자세한 형식에는 작성자가 포함됩니다.、이전 이름、텍스트、시간、미디어 수량 및 크기、명쾌함、사용 가능 상태、썸네일 및 아바타 링크 등；값이 없는 필드는 기록되지 않습니다.。</li>
+<li>상세한 Markdown 새로운 레이아웃 채택：일련번호 제목 링크、인용 텍스트、썸네일 및 아바타 링크、가지 분야。</li>
+<li>새 설정 추가“내보낼 때 인터페이스를 통해 누락된 정보를 확인하세요.”（기본적으로 꺼짐），누락된 필드만 입력하세요.。</li>
 </ul>
-<p><strong>下载历史</strong></p>
+<p><strong>다운로드 기록</strong></p>
 <ul>
-<li>每条记录新增同步按钮（↻），可单独补全信息。</li>
-<li>补查中的记录显示加载动画。</li>
-<li>自动补全范围扩大：有缩略图但缺作者、时间、头像、媒体数或大小等信息的记录也会补全，每条成功请求一次后不再重复。</li>
-<li>有下载记录的条目也能补全缺失的作者、正文等字段。</li>
-<li>统计页“待补全”数量按新条件计算。</li>
+<li>레코드별 동기화 버튼 추가（↻），정보는 개별적으로 작성 가능。</li>
+<li>재확인 중인 기록에는 로딩 애니메이션이 표시됩니다.。</li>
+<li>자동 완성 범위 확장：썸네일은 있지만 작성자는 없습니다.、시간、화신、미디어의 수나 크기 등의 정보 기록도 완료됩니다.，성공적인 각 요청은 다시 반복되지 않습니다.。</li>
+<li>다운로드 기록이 있는 항목은 누락된 작성자를 완성할 수도 있습니다.、텍스트 및 기타 필드。</li>
+<li>통계 페이지“待补全”수량은 새로운 조건에 따라 계산됩니다.。</li>
 </ul>
-<p><strong>设置项</strong></p>
+<p><strong>설정 항목</strong></p>
 <ul>
-<li>搜索页面显示用户名（默认开启）。</li>
-<li>历史自动补全的时间窗口和最大请求条数可自定义（默认 15 分钟 50 条）。</li>
-<li>文件名使用最早记录的用户名（原为隐藏配置，现开放到设置界面）。</li>
-<li>可分别开关：跳转贴文按钮、跳转媒体页按钮、打开方式快捷切换按钮、批量下载悬浮按钮。</li>
-<li>移动端选择弹窗位置：底部或中央。</li>
+<li>검색 페이지에 사용자 이름이 표시됩니다.（기본적으로 활성화됨）。</li>
+<li>历史自动补全的时间窗口和最大请求조각数可自定义（기본 15 분 50 条）。</li>
+<li>파일 이름은 가장 오래 전에 기록된 사용자 이름을 사용합니다.（원래 숨겨진 구성，이제 설정 인터페이스를 엽니다.）。</li>
+<li>별도로 전환 가능：게시물 이동 버튼、미디어 페이지로 이동 버튼、바로가기 전환 버튼으로 열기、일괄 다운로드 플로팅 버튼。</li>
+<li>모바일 단말기에서 팝업창 위치 선택：하단 또는 중앙。</li>
 </ul>
-<h4>改进</h4>
-<p><strong>界面</strong></p>
+<h4>개선하다</h4>
+<p><strong>인터페이스</strong></p>
 <ul>
-<li>设置页重新设计，分为下载与行为、元数据写入、外观与显示、文件名与类型、数据与备份五组，带分类导航。</li>
-<li>批量下载面板分为“参数配置”和“任务控制”两张卡片。</li>
-<li>批量下载按钮改为侧边悬浮图标，位置跟随打开方式切换按钮。</li>
-<li>整体样式更新，包括弹窗、下载面板、历史记录卡片和悬浮控件。</li>
+<li>설정 페이지 디자인 변경，다운로드와 액션으로 구분、메타데이터 쓰기、외관 및 디스플레이、파일 이름 및 유형、데이터 및 백업 5개 그룹，카테고리 탐색。</li>
+<li>일괄 다운로드 패널은 다음과 같이 나뉩니다.“매개변수 구성”그리고“미션 컨트롤”카드 두 장。</li>
+<li>일괄 다운로드 버튼이 측면 플로팅 아이콘으로 변경되었습니다.，위치 팔로우 열기 모드 토글 버튼。</li>
+<li>전반적인 스타일 업데이트，팝업 포함、패널 다운로드、기록 카드 및 플로팅 컨트롤。</li>
 </ul>
-<p><strong>历史与统计</strong></p>
+<p><strong>역사와 통계</strong></p>
 <ul>
-<li>筛选栏重新排版，下拉筛选和日期范围分行显示。</li>
-<li>发布时间和下载时间单独成行；总大小与单一类型大小相同时不重复显示。</li>
-<li>统计页改为卡片式布局。</li>
-<li>没有实际大小的记录改用估算大小参与统计，作者和帖子排行中以“≈”标注。</li>
+<li>필터 막대 재배치，드롭다운 필터링 및 날짜 범위가 별도의 행에 표시됩니다.。</li>
+<li>게시 시간과 다운로드 시간은 별도의 줄에 있습니다.；전체 크기가 단일 유형의 크기와 동일한 경우 반복적으로 표시하지 마십시오.。</li>
+<li>통계 페이지가 카드 레이아웃으로 변경되었습니다.。</li>
+<li>실제 크기가 없는 레코드는 추정 크기를 사용하여 통계에 참여합니다.，다음으로 순위가 매겨진 작성자 및 게시물“≈”표시。</li>
 </ul>
-<p><strong>媒体页</strong></p>
+<p><strong>미디어 페이지</strong></p>
 <ul>
-<li>图片和视频上的下载按钮改为透明背景，用图标阴影保证清晰度。</li>
-<li>跳转按钮悬停时不再显示蓝色背景。</li>
-<li>搜索媒体页的用户名标签缩小。</li>
+<li>이미지 및 비디오의 다운로드 버튼이 투명 배경으로 변경되었습니다.，명확성을 위해 아이콘 그림자를 사용하십시오.。</li>
+<li>점프 버튼에 마우스를 올려도 더 이상 파란색 배경이 표시되지 않습니다.。</li>
+<li>검색 미디어 페이지 사용자 이름 태그 축소。</li>
 </ul>
-<p><strong>多语言</strong></p>
+<p><strong>다국어</strong></p>
 <ul>
-<li>设置页、批量下载面板、同步和导出相关文字支持英文、日文、简体中文、繁体中文。</li>
+<li>설정 페이지、일괄 다운로드 패널、관련 텍스트의 동기화 및 내보내기는 영어를 지원합니다、일본어、简体中文、중국어 번체。</li>
 </ul>
-<h4>修复</h4>
+<h4>수리하다</h4>
 <ul>
-<li>重新下载帖子时保留原有元数据，不再整条覆盖。</li>
-<li>历史记录补查不再覆盖已有的大小、估算大小等字段。</li>
-<li>菜单导出时的联网补查不再覆盖已有元数据。</li>
+<li>게시물을 다시 다운로드할 때 원본 메타데이터 유지，더 이상 전체 스트립을 덮지 않습니다.。</li>
+<li>기록 따라잡기가 더 이상 기존 크기를 덮어쓰지 않습니다.、추정 크기 등의 필드。</li>
+<li>메뉴를 내보낼 때 온라인 보충 확인이 더 이상 기존 메타데이터를 덮어쓰지 않습니다.。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.29.2</strong></h3>
-<h4>批量抓取下载</h4>
+<h4>일괄 크롤링 다운로드</h4>
 <ul>
-<li>页面支持批量抓取与批量下载</li>
-<li>下载历史中显示帖子预览图</li>
+<li>이 페이지는 일괄 크롤링 및 일괄 다운로드를 지원합니다.</li>
+<li>다운로드 기록에 게시물 미리보기 표시</li>
 </ul>
-<h4>行为分析、失败记录与界面更新</h4>
+<h4>행동 분석、장애 기록 및 인터페이스 업데이트</h4>
 <ul>
-<li>统计页新增热力图、月度趋势、类型与年份分布、占用排行和数据完整度</li>
-<li>新增行为分析：常看作者、下载时段、星期、类型和清晰度</li>
-<li>下载记录写入清晰度 <code>quality</code></li>
-<li>失败下载写入 <code>download_failed</code>，支持重试、删除和备份</li>
-<li>下载面板改为贴近 X 的样式，适配手机全屏</li>
+<li>통계 페이지에 히트맵을 추가했습니다.、월간 동향、유형 및 연도 분포、점유율 순위 및 데이터 완전성</li>
+<li>행동 분석 추가：작가의 글을 자주 읽어보세요、다운로드 기간、주、유형과 명확성</li>
+<li>기록 작성 명확성 다운로드 <code>quality</code></li>
+<li>다운로드 쓰기 실패 <code>download_failed</code>，지원 재시도、삭제 및 백업</li>
+<li>다운로드 패널이 더 가깝게 변경되었습니다. X 스타일，휴대폰 전체 화면에 적응</li>
 </ul>
-<h4>显示并补全仅有 ID 的历史记录</h4>
+<h4>표시 및 완료만 ID 역사</h4>
 <ul>
-<li>历史列表显示没有 meta 的旧记录及其发布日期</li>
-<li>条目进入可视区域后单线程限速补查并写入 meta</li>
-<li>按限流响应头暂停，每 15 分钟最多补查 50 条</li>
-<li>按最高画质估算文件大小，与实际下载大小分开统计</li>
-<li>不可用帖子打标记，7 天后重试</li>
+<li>기록 목록에 없음이 표시됩니다. meta 이전 기록 및 출판 날짜</li>
+<li>항목이 가시 영역에 들어간 후 단일 스레드 속도 제한을 사용하여 확인하고 작성합니다. meta</li>
+<li>현재 제한 응답 헤더로 일시중지，모든 15 분 단위로 최대 캐치업 확인 50 조각</li>
+<li>최고 품질을 기준으로 한 예상 파일 크기，실제 다운로드 크기와 통계 분리</li>
+<li>게시물을 표시할 수 없습니다.，7 퀸이 다시 시도한다</li>
 </ul>
-<h4>记录下载大小并增强统计页</h4>
+<h4>다운로드 크기 기록 및 통계 페이지 강화</h4>
 <ul>
-<li>下载记录写入总大小及图片、视频、GIF 分项大小</li>
-<li>统计页与下载历史按 GB/MB/KB 显示大小，旧记录不显示</li>
-<li>统计卡片、每日柱条和作者行可点击跳转筛选</li>
-<li>历史新增按体积排序</li>
-<li>作者展示改为头像、名称与 @用户名</li>
+<li>기록된 전체 크기와 사진 다운로드、동영상、GIF 품목 크기</li>
+<li>통계 페이지 및 다운로드 기록 버튼 GB/MB/KB 디스플레이 크기，오래된 기록은 표시되지 않습니다</li>
+<li>통계 카드、일일 막대 및 작성자 행을 클릭하여 필터로 이동할 수 있습니다.</li>
+<li>볼륨별로 정렬된 역사적 신규 추가 항목</li>
+<li>작성자 표시가 아바타로 변경되었습니다.、이름을 @사용자 이름</li>
 </ul>
-<h4>修复进度条显示并完善下载交互</h4>
+<h4>진행률 표시줄 표시 수정 및 다운로드 상호 작용 개선</h4>
 <ul>
-<li>用自绘进度条替换原生 <code>progress</code>，区分下载中、完成和失败状态</li>
-<li>下载历史滚动到底部时自动加载，移除"加载更多"按钮</li>
-<li>下载失败时通过 <code>showToast</code> 显示错误信息（转义后输出）</li>
+<li>네이티브를 자체 그린 진행률 표시줄로 교체 <code>progress</code>，차별화된 다운로드、완료 및 실패 상태</li>
+<li>하단으로 스크롤하면 다운로드 기록이 자동으로 로드됩니다.，제거하다"더 로드하세요"단추</li>
+<li>다운로드 실패 시 통과 <code>showToast</code> 오류 메시지 표시（탈출 후 출력）</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.29.1</strong></h3>
-<h4>新增</h4>
+<h4>새로운</h4>
 <ul>
-<li>设置项“引用帖下载内容”：每次询问（默认）、下载原帖、下载引用帖、两个都下载。仅当原帖和引用帖都有媒体时生效。</li>
-<li>配置项 <code>use_first_screen_name</code>（默认关闭，不在设置界面显示）：开启后，下载文件名中的 <code>{user-id}</code> 使用该用户最早记录的用户名。</li>
-<li>下载历史搜索：昵称、<code>@用户名</code>（含曾用名）、正文、帖子 ID、用户 ID。</li>
-<li>按下载日期或发布日期筛选，按图片 / 视频 / GIF 筛选，新旧排序。</li>
-<li>删除单条记录、批量删除所选记录，删除前确认。删除引用帖记录时，一并删除仅因它标记的原帖记录。</li>
-<li>将筛选结果导出为 CSV，复制帖子链接，点击用户名只看该用户。</li>
-<li>统计页：帖子、媒体、作者总数，今天 / 7 天 / 30 天下载量，近 14 天图表，下载最多的 10 位作者。</li>
-<li>下载记录保存发帖时间 <code>posted_at</code>。</li>
+<li>설정 항목“견적서 다운로드 콘텐츠”：매번 물어보세요（기본）、원본 게시물 다운로드、견적 다운로드、둘 다 다운로드。원본 게시물과 참조 게시물에 모두 미디어가 있는 경우에만 적용됩니다.。</li>
+<li>구성 항목 <code>use_first_screen_name</code>（기본적으로 꺼짐，설정 인터페이스에 표시되지 않음）：개봉 후，다운로드 파일 이름에 <code>{user-id}</code> 이 사용자에 대해 가장 오래 전에 기록된 사용자 이름을 사용하십시오.。</li>
+<li>다운로드 기록 검색：닉네임、<code>@사용자名</code>（이전 이름이 포함되어 있습니다.）、텍스트、우편 ID、用户 ID。</li>
+<li>按下载日期或发布日期필터，언론 사진 / 동영상 / GIF 筛选，신규 및 기존 정렬。</li>
+<li>단일 레코드 삭제、선택한 레코드를 일괄 삭제，삭제 전 확인。참고글 기록 삭제 시，표시가 되었다고 해서 원본 게시물 기록도 삭제하세요.。</li>
+<li>필터 결과 내보내기 CSV，게시물 링크 복사，해당 사용자만 보려면 사용자 이름을 클릭하세요.。</li>
+<li>통계 페이지：우편、메디아、총 저자 수，今하늘 / 7 天 / 30 일일 다운로드，닫다 14 일 차트，가장 많이 다운로드된 10 작가。</li>
+<li>기록을 다운로드하여 게시 시간을 절약하세요 <code>posted_at</code>。</li>
 </ul>
-<h4>变更</h4>
+<h4>변화</h4>
 <ul>
-<li>点击单张图片的保存按钮时，按图片链接中的帖子 ID 判断来源，直接下载，不再弹出贴文选择框。</li>
-<li>重做下载面板样式：长文件名单行截断，字号和进度条缩小。</li>
-<li>新增的界面文本支持 en、ja、zh-CN、zh-TW，其他语言显示英文。</li>
-<li><code>quote_target</code> 和 <code>use_first_screen_name</code> 纳入备份与恢复。</li>
+<li>단일 이미지에 대해 저장 버튼을 클릭한 경우，이미지 링크의 게시물 ID 판단 소스，직접 다운로드，게시물 선택 상자가 더 이상 팝업되지 않습니다.。</li>
+<li>다운로드 패널 스타일 다시 실행：긴 파일 목록 줄 잘림，글꼴 크기 및 진행률 표시줄 감소。</li>
+<li>새로운 인터페이스 텍스트 지원 en、ja、zh-CN、zh-TW，다른 언어는 영어로 표시。</li>
+<li><code>quote_target</code> 그리고 <code>use_first_screen_name</code> 백업 및 복구 통합。</li>
 </ul>
-<h4>兼容性</h4>
+<h4>호환성</h4>
 <ul>
-<li>旧记录没有 <code>posted_at</code> 时，从帖子 ID 推算发布时间，无需迁移数据。</li>
+<li>오래된 기록이 없습니다. <code>posted_at</code> 시간，게시물에서 ID 예상 출시 시간，데이터를 마이그레이션할 필요가 없습니다.。</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.28.1</strong></h3>
-<h4>新功能</h4>
-<p><strong>下载</strong></p>
+<h4>새로운 기능</h4>
+<p><strong>다운로드</strong></p>
 <ul>
-<li>下载时选择媒体画质：每次询问（默认）/ 最高 / 中 / 低（#381）</li>
-<li>原帖与引用帖都包含媒体时，支持「全部下载」</li>
-<li>下载并发数可设置（1–10，默认 5）</li>
-<li>下载进度列表：显示每个文件的大小、百分比和状态</li>
-<li>下载历史：显示头像、用户名、正文、媒体数量、下载时间和帖子链接</li>
-<li>点击左下角计数打开下载进度；油猴菜单直接打开下载历史</li>
-<li>任务全部完成后自动隐藏左下角计数（有失败任务时保留）</li>
-<li>原帖和转发贴中含有媒体，如果选择下载转发贴媒体时，原帖不会被标记下载 <a href="https://x.com/xinzoruo/status/1978055635028607325">测试地址</a></li>
-<li>原帖没有媒体、只下载引用帖时，原帖也可标记为下载完成（默认开启，需同时开启「保存下载记录」）<a href="https://x.com/PankajT04765688/status/2108783103108124756">测试地址</a></li>
-<li>完成图标右下角带引用箭头，与直接下载区分，刷新页面后保留</li>
-<li>原帖记录不在下载历史和 Markdown 导出中显示</li>
+<li>다운로드 시 미디어 품질을 선택하세요.：매번 물어보세요（기본）/ 제일 높은 / 가운데 / 낮은（#381）</li>
+<li>원본 게시물과 인용 게시물 모두에 미디어가 포함된 경우，지원하다「모두 다운로드」</li>
+<li>동시 다운로드 수를 설정할 수 있습니다.（1–10，기본 5）</li>
+<li>진행 목록 다운로드：각 파일의 크기 표시、백분율 및 상태</li>
+<li>다운로드 기록：아바타 표시、사용자 이름、텍스트、미디어 수、다운로드 시간 및 게시물 링크</li>
+<li>다운로드 진행 상황을 열려면 왼쪽 하단에 있는 개수를 클릭하세요.；Oil Monkey 메뉴에서 직접 다운로드 기록을 엽니다.</li>
+<li>모든 작업이 완료되면 왼쪽 하단에 있는 카운트가 자동으로 숨겨집니다.（실패한 작업이 있을 때 유지）</li>
+<li>원본 게시물과 재게시물에는 미디어가 포함되어 있습니다.，재게시된 미디어를 다운로드하기로 선택한 경우，원본 게시물은 다운로드 표시가 되지 않습니다. <a href="https://x.com/xinzoruo/status/1978055635028607325">테스트 주소</a></li>
+<li>원본 게시물에 미디어가 없습니다.、인용글을 다운로드하는 경우에만，원본 게시물도 다운로드 완료로 표시될 수 있습니다.（기본적으로 활성화됨，동시에 켜야합니다「다운로드 기록 저장」）<a href="https://x.com/PankajT04765688/status/2108783103108124756">테스트 주소</a></li>
+<li>오른쪽 하단에 참조 화살표가 있는 완료 아이콘，직접 다운로드와 구별，페이지를 새로 고친 후 유지</li>
+<li>원본 게시물 기록은 다운로드 내역에 없으며, Markdown 내보내기에 표시됨</li>
 </ul>
-<p><strong>元数据</strong></p>
+<p><strong>메타데이터</strong></p>
 <ul>
-<li>JPEG 写入 EXIF 和 XMP（正文、作者、来源链接、媒体标记、发帖时间和时区）</li>
-<li>MP4 写入 XMP；仅对本地时间 2026-12-01 起的帖子写入视频创建时间</li>
-<li>照片时间、视频时间、照片推文信息、视频推文信息可分别开关</li>
+<li>JPEG 쓰다 EXIF 그리고 XMP（텍스트、작가、소스 링크、미디어 마크업、게시 시간 및 시간대）</li>
+<li>MP4 쓰다 XMP；현지 시간만 2026-12-01 영상 제작 이후 작성된 글</li>
+<li>포토타임、비디오 시간、사진 트윗 정보、영상 트윗 정보를 별도로 켜고 끌 수 있습니다.</li>
 </ul>
-<p><strong>文件名</strong></p>
+<p><strong>파일 이름</strong></p>
 <ul>
-<li>新增标签：<code>{user-uid}</code>（带 <code>ID</code> 前缀的用户绝对 ID）、<code>{index}</code>、<code>{total}</code>、<code>{date_time}</code>、<code>{date_time_local}</code></li>
-<li><code>{file-type}</code> 的显示名称可自定义（如 <code>photo</code> → <code>img</code>）</li>
-<li>帖子只有一个媒体时，<code>{index}</code> 及其分隔符自动省略</li>
-<li>下划线时间格式为 <code>20230109_184238</code></li>
-<li>本地时间默认追加 <code>L</code>，可在设置中关闭</li>
-<li><code>{full-text}</code> 自动过滤 <code>@用户名</code></li>
-<li>设置界面实时预览文件名</li>
+<li>새 태그 추가：<code>{user-uid}</code>（가져오다 <code>ID</code> 접두사 사용자 절대 ID）、<code>{index}</code>、<code>{total}</code>、<code>{date_time}</code>、<code>{date_time_local}</code></li>
+<li><code>{file-type}</code> 표시 이름은 사용자 정의 가능（좋다 <code>photo</code> → <code>img</code>）</li>
+<li>게시물에 미디어가 하나만 있는 경우，<code>{index}</code> 구분 기호는 자동으로 생략됩니다.</li>
+<li>밑줄 친 시간 형식은 다음과 같습니다. <code>20230109_184238</code></li>
+<li>기본적으로 현지 시간이 추가됩니다. <code>L</code>，설정에서 끌 수 있습니다</li>
+<li><code>{full-text}</code> 자동 필터링 <code>@사용자 이름</code></li>
+<li>설정 인터페이스에서 파일 이름 실시간 미리보기</li>
 </ul>
-<p><strong>界面</strong></p>
+<p><strong>인터페이스</strong></p>
 <ul>
-<li>主题：跟随系统 / 深色 / 浅色（默认）</li>
-<li>设置界面自适应屏幕，弹窗样式统一，打开时背景不滚动</li>
-<li>媒体页增加「打开帖子」按钮，搜索媒体页另有「打开用户媒体页」按钮和用户名标签</li>
-<li>当前页 / 新窗口快捷切换按钮：仅在媒体页显示，支持拖动贴边</li>
+<li>주제：시스템을 따르세요 / 어두운 / 연한 색（기본）</li>
+<li>화면에 맞게 인터페이스를 설정하세요.，통합된 팝업 창 스타일，열 때 배경이 스크롤되지 않습니다.</li>
+<li>미디어 페이지가 추가되었습니다.「게시물 열기」단추，미디어 검색 페이지도「사용자 미디어 페이지 열기」버튼 및 사용자 이름 라벨</li>
+<li>현재 페이지 / 새 창 바로가기 전환 버튼：미디어 페이지에만 표시됨，드래그 웰트 지원</li>
 </ul>
-<p><strong>国际化</strong></p>
+<p><strong>국제화</strong></p>
 <ul>
-<li>新增的界面文字支持英语、日语、简体中文、繁体中文</li>
-<li>一组翻译可匹配多个语言代码</li>
+<li>새로운 인터페이스 텍스트는 영어를 지원합니다、일본어、简体中文、중국어 번체</li>
+<li>일련의 번역은 여러 언어 코드와 일치할 수 있습니다.</li>
 </ul>
-<h4>数据存储</h4>
+<h4>데이터 저장</h4>
 <ul>
-<li><code>download_history_meta</code> 新增：下载时间、媒体/照片/视频/GIF 数量、头像链接、用户绝对 ID</li>
-<li><code>download_history_meta</code> 新增 <code>quote_only</code>、<code>quoted_id</code>：标记仅下载了引用帖的原帖，并记录引用帖 ID</li>
-<li>新增 <code>user_screen_names</code>：以用户绝对 ID 为键，记录用过的用户名</li>
-<li>新增设置项 <code>mark_quote_source</code>，随备份导出和导入</li>
+<li><code>download_history_meta</code> 새로운：다운로드 시간、메디아/사진/동영상/GIF 수량、아바타 링크、사용자는 절대적으로 ID</li>
+<li><code>download_history_meta</code> 새로운 <code>quote_only</code>、<code>quoted_id</code>：마크는 인용된 게시물의 원본 게시물만 다운로드했습니다.，인용 게시물을 기록하고 ID</li>
+<li>새로운 <code>user_screen_names</code>：확실히 사용자에 따라 ID 열쇠로，사용된 사용자 이름 기록</li>
+<li>새로운 설정 항목 추가 <code>mark_quote_source</code>，백업으로 내보내기 및 가져오기</li>
 </ul>
-<h4>依赖</h4>
+<h4>의존하다</h4>
 <ul>
-<li>新增 <code>@require https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js</code></li>
+<li>새로운 <code>@require https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js</code></li>
 </ul>
-<h4>修复</h4>
+<h4>수리하다</h4>
 <ul>
-<li>下载按钮可能插入到视频播放器控制条、覆盖播放按钮的问题</li>
-<li>详情页中可能把视频来源链接误认为当前帖子 ID 的问题</li>
-<li>详情页中主帖按钮可能取到引用帖 ID，导致无法下载主帖媒体、不弹出选择框的问题</li>
-<li>引用卡片内的图片可能按主帖 ID 添加下载按钮的问题</li>
+<li>다운로드 버튼은 비디오 플레이어 컨트롤 스트립에 삽입될 수 있습니다.、재생 버튼을 가리는 문제</li>
+<li>상세페이지에 영상 출처 링크가 현재 게시글로 착각될 수 있습니다 ID 질문</li>
+<li>세부정보 페이지의 기본 게시물 버튼을 사용하면 인용된 게시물을 가져올 수 있습니다. ID，이로 인해 메인 포스트 미디어를 다운로드할 수 없습니다.、선택창이 뜨지 않는 문제</li>
+<li>인용된 카드의 사진은 메인 게시물을 기반으로 할 수 있습니다. ID 다운로드 버튼 추가 문제</li>
 </ul>
-<h3>升级注意</h3>
+<h3>업그레이드 참고사항</h3>
 <ul>
-<li>文件序号从 <code>0</code> 开始改为从 <code>1</code> 开始，新下载的文件名与旧版不一致</li>
-<li>此前只下载过引用帖的原帖不会自动补标记，需再点一次下载</li>
+<li>파일 일련 번호는 다음에서 시작됩니다. <code>0</code> 시작改为从 <code>1</code> 开始，새로 다운로드한 파일 이름이 이전 버전과 일치하지 않습니다.</li>
+<li>인용된 게시물에서만 다운로드한 원본 게시물은 자동으로 표시되지 않습니다.，다운로드하려면 다시 클릭해야 합니다.</li>
 </ul>
 <hr />
 <h3><strong>📅 2026.12.21.2</strong></h3>
-<h3>修改内容</h3>
-<h3>1. 修复单文件下载文件名失效变成随机 UUID 的问题（关联 #365）</h3>
+<h3>콘텐츠 수정</h3>
+<h3>1. 단일 파일 다운로드 시 파일명이 실패하여 랜덤해지는 문제를 수정하였습니다. UUID 질문（협회 #365）</h3>
 <ul>
-<li><strong>原因</strong>：多文件打包 ZIP 在非 Firefox 浏览器中使用 <code>fetch</code> + 同源 <code>Blob</code> + <code>&lt;a download&gt;</code> 下载，文件名始终正常；而单文件（及关闭打包的多文件）直接调用 <code>GM_download</code>，在部分油猴下载模式 / 浏览器环境下容易丢失 <code>name</code> 参数并回退为内部 <code>blob:</code> URL 的随机 UUID（如 <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
-<li><strong>修复</strong>：非 Firefox 浏览器下，单文件与不打包多文件改为使用与 ZIP 一致的 <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> 方式下载；若 <code>fetch</code> 异常自动回退到 <code>GM_download</code>（Firefox 保持原 <code>GM_download</code> 逻辑），同时将 <code>URL.revokeObjectURL</code> 释放延迟延长至 60s 避免大文件下载中断。</li>
+<li><strong>이유</strong>：다중 파일 패키징 ZIP 아프리카에서 Firefox 브라우저에서 사용 <code>fetch</code> + 상동성 <code>Blob</code> + <code>&lt;a download&gt;</code> 다운로드，파일 이름은 항상 정상입니다；그리고 단일 파일（패키지된 여러 파일을 닫습니다.）직접 전화하다 <code>GM_download</code>，부분 그리스 몽키 다운로드 모드에서 / 브라우저 환경에서 쉽게 잃음 <code>name</code> 매개변수를 사용하고 내부로 돌아갑니다. <code>blob:</code> URL 무작위의 UUID（좋다 <code>2a95767d-b603-471d-9fac-152eac3eaf00.mp4</code>）。</li>
+<li><strong>수리하다</strong>：아니요 Firefox 브라우저 아래，단일 파일을 사용하고 여러 파일을 패키지하지 말고 대신 ZIP 일관된 <code>fetch</code> → <code>Blob</code> → <code>&lt;a download&gt;</code> 다운로드 방법；좋다 <code>fetch</code> 예외는 자동으로 다음으로 대체됩니다. <code>GM_download</code>（Firefox 원본을 유지하세요 <code>GM_download</code> 논리），동시에, <code>URL.revokeObjectURL</code> 출시 지연이 다음으로 연장되었습니다. 60s 대용량 파일 다운로드 시 중단 방지。</li>
 </ul>
-<h3>2. 修复多项隐藏 Bug</h3>
+<h3>2. 숨겨진 여러 개 수정 Bug</h3>
 <ul>
-<li><strong>导出 Markdown 历史</strong>：将 <code>invalid_chars</code> 提升为模块内共享变量，修复 <code>generateMarkdown</code> 中报 <code>ReferenceError: invalid_chars is not defined</code> 的问题；下载完成时顺手缓存推文摘要（<code>download_history_meta</code>，清空历史时同步清除），导出时优先读取本地缓存，旧记录按 3 并发 + 150ms 间隔分批拉取，单条已删/受限推文自动降级为纯链接，避免触发 <code>429</code> 或中断整次导出。</li>
-<li><strong>引用推文与卡片推文</strong>：</li>
-<li>引用推文增加 <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）解包。</li>
-<li>仅当原推文和引用推文<strong>同时</strong>含媒体时才弹窗二选一；若只有引用推文含媒体则直接下载引用推文（并使用引用推文的 <code>rest_id</code>）。</li>
-<li>调整 <code>card</code> 判断顺序：先判断是否有可下载媒体，不再误杀同时带卡片字段的媒体推文；确实无媒体时再提示链接卡片不支持。</li>
-<li><strong>接口异常与进度条计数</strong>：</li>
-<li><code>fetchJson</code> 补齐 <code>cookies.ct0</code> 空值检查、HTTP 状态码检查与已删/受限推文处理；<code>click()</code> 整体包裹 <code>try/catch</code>，失败后正确恢复按钮状态并可重试，不再卡死转圈。</li>
-<li>修复 <code>TODO.md</code> 中记录的进度条失败计数问题（ZIP 拉取失败补上 <code>thread--</code>，等待数改为 <code>Math.max(0, tasks.length - thread)</code>，不再出现负数）。</li>
-<li><strong>文件名与 ZIP 命名优化</strong>：</li>
-<li>兼容 X 新版 <code>user_results.result.core</code> 用户名字段与 <code>note_tweet</code> 长推文正文，补充 <code>&lt;</code> <code>&gt;</code> 及控制字符过滤。</li>
-<li>多文件 ZIP 命名去除首个文件的 <code>-0.jpg</code> 冗余后缀（同类型如 <code>..._photo.zip</code>，混合媒体为 <code>..._media.zip</code>）。</li>
-<li>对超长文件名做 UTF-8 字节级安全截断（限制 240 字节内、不截断 Emoji 代理对、优先压缩 <code>{full-text}</code> 并保留后缀与 <code>status-id</code>），同时防止文件名以 <code>.</code> 开头变成隐藏文件。</li>
+<li><strong>내보내다 Markdown 역사</strong>：할 것이다 <code>invalid_chars</code> 모듈 내에서 공유 변수로 승격됨，수리하다 <code>generateMarkdown</code> 중간보고 <code>ReferenceError: invalid_chars is not defined</code> 질문；다운로드가 완료되면 트윗 요약이 캐시됩니다.（<code>download_history_meta</code>，기록 삭제시 동시에 삭제），내보낼 때 로컬 캐시 읽기 우선순위 지정，오래된 레코드 프레스 3 경쟁 상대 + 150ms 간격을 두고 일괄적으로 가져오기，단일 항목이 삭제되었습니다./제한된 트윗은 자동으로 링크 전용으로 다운그레이드됩니다.，방아쇠를 피하다 <code>429</code> 또는 전체 내보내기를 중단합니다.。</li>
+<li><strong>인용 트윗과 카드 트윗 비교</strong>：</li>
+<li>인용 트윗 증가 <code>TweetWithVisibilityResults</code>（<code>result.tweet</code>）짐 등에서 꺼내다。</li>
+<li>원본 트윗과 인용 트윗만 해당<strong>동시에</strong>미디어가 포함된 경우에만 팝업 창 중 하나를 선택하세요.；인용된 트윗에만 미디어가 포함된 경우 인용된 트윗이 직접 다운로드됩니다.（그리고 인용 트윗을 사용해 보세요 <code>rest_id</code>）。</li>
+<li>조정 <code>card</code> 판결명령：먼저 다운로드 가능한 미디어가 있는지 확인하세요.，더 이상 카드 필드가 있는 미디어 트윗을 실수로 삭제하지 않습니다.；실제로 미디어가 없으면 링크 카드가 지원되지 않는다는 메시지가 표시됩니다.。</li>
+<li><strong>인터페이스 예외 및 진행률 표시줄 수</strong>：</li>
+<li><code>fetchJson</code> 완벽한 <code>cookies.ct0</code> Null 값 확인、HTTP 상태코드 확인 및 삭제/제한된 트윗 처리；<code>click()</code> 전체 패키지 <code>try/catch</code>，실패 후 버튼 상태를 올바르게 복원하고 다시 시도하세요.，더 이상 원을 그리며 맴돌지 마세요.。</li>
+<li>수리하다 <code>TODO.md</code> 진행률 표시줄 실패 횟수 문제가 기록되었습니다.（ZIP 실패한 풀을 보충하세요 <code>thread--</code>，대기번호는 다음으로 변경됩니다. <code>Math.max(0, tasks.length - thread)</code>，더 이상 음수는 없습니다）。</li>
+<li><strong>파일명은 와 같습니다 ZIP 명명 최적화</strong>：</li>
+<li>호환 가능 X 새 버전 <code>user_results.result.core</code> 사용자 이름 필드는 다음과 같습니다. <code>note_tweet</code> 긴 트윗 텍스트，다시 채우다 <code>&lt;</code> <code>&gt;</code> 및 제어 문자 필터링。</li>
+<li>여러 파일 ZIP 첫 번째 파일의 이름을 제거하십시오. <code>-0.jpg</code> 중복 접미사（다음과 같은 유형 <code>..._photo.zip</code>，혼합 매체 <code>..._media.zip</code>）。</li>
+<li>매우 긴 파일 이름의 경우 UTF-8 바이트 수준의 안전한 자르기（한계 240 바이트 이내、자르지 않음 Emoji 에이전트 쌍、압축 우선순위 <code>{full-text}</code> 접미사를 유지합니다. <code>status-id</code>），또한 파일 이름이 다음으로 끝나지 않도록 하십시오. <code>.</code> 숨겨진 파일로 시작。</li>
 </ul>
-<h2>验证情况</h2>
+<h2>확인 상태</h2>
 <ul>
-<li>已在 X 页面实测单视频/单图/多文件 ZIP 下载，文件名均恢复正常。</li>
-<li>已通过仓库 <code>npm run lint</code>（ESLint）及末尾换行符检查。</li>
-<li>已通过单文件、引用推文、卡片推文、<code>429</code> 异常恢复、混合 ZIP 命名、长中文截断与 Markdown 历史导出模拟测试。</li>
+<li>이미 X 페이지 실제 테스트 싱글 영상/단일 사진/여러 파일 ZIP 다운로드，파일 이름이 정상으로 돌아왔습니다.。</li>
+<li>창고를 통과했습니다 <code>npm run lint</code>（ESLint）개행 검사를 종료합니다。</li>
+<li>단일 파일이 통과됨、트윗을 인용하다、카드 트윗、<code>429</code> 예외 복구、혼합 ZIP 이름、긴 중국어 잘림 및 Markdown 이력 내보내기 시뮬레이션 테스트。</li>
 </ul>
 <hr />
 <h2><strong>📅 2026.11.30.1</strong></h2>
-<p><strong>修复</strong>: 🔨 因 X 更新网页样式，同步更新脚本 <a href="https://github.com/Peter-JXL">Peter-JXL</a>修复于<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
+<p><strong>수리하다</strong>: 🔨 왜냐하면 X 웹페이지 스타일 업데이트，동기 업데이트 스크립트 <a href="https://github.com/Peter-JXL">Peter-JXL</a>고정<a href="https://github.com/ChinaGodMan/UserScripts/pull/376">#376</a><br></p>
 <hr />
 <h3><strong>📅 2025.04.28.1719</strong></h3>
-<p><strong>新增</strong>: 导出下载历史为 <code>MarkDown</code>,代码来自 GreasyFork 用户<a href="https://greasyfork.org/users/1462808">SteveSun</a>发布于<a href="https://greasyfork.org/scripts/495368/discussions/296680#comment-589869">#296680</a><br>
-<strong>截图</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
+<p><strong>새로운</strong>: 다운로드 기록을 다음으로 내보내기 <code>MarkDown</code>,코드 GreasyFork 사용자<a href="https://greasyfork.org/users/1462808">SteveSun</a>에 게시됨<a href="https://greasyfork.org/scripts/495368/discussions/296680#comment-589869">#296680</a><br>
+<strong>스크린샷</strong>: <img alt="2025.04.28" src="https://s2.loli.net/2025/04/28/qZDoaHuUF7gK1XI.png" /></p>
 <hr />
 <h3><strong>📅 2025.04.28.1503</strong></h3>
-<p><strong>修复</strong>: 2025.04.28,修复了<code>Api</code>在失效后后无法正常下载媒体的问题<br>
-<strong>修复</strong>: 修复代码来自 GreasyFork 用户<a href="https://greasyfork.org/users/1462596">goemon2017</a>发布的<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
+<p><strong>수리하다</strong>: 2025.04.28,결정된<code>Api</code>미디어 무효화 후 정상적으로 다운로드가 안되는 문제<br>
+<strong>수리하다</strong>: 수정 코드는 다음에서 제공됩니다. GreasyFork 사용자<a href="https://greasyfork.org/users/1462596">goemon2017</a>출판됨<a href="https://greasyfork.org/scripts/423001/discussions/296626#comment-589742">#296626-589742</a><br></p>
 <hr />
 <h3><strong>📅 2025.03.13.0544</strong></h3>
-<p><strong>新增</strong>: • 启用自定义打包为<code>zip</code>功能,允许手动设置 <a href="https://greasyfork.org/scripts/529453/discussions/292483">#292483</a><br>
-<strong>截图</strong>: <img alt="zip.png" src="https://s2.loli.net/2025/03/13/ue7V5Hg31SBfv2I.png" /> <br>
-<strong>修复</strong>: • 使原脚本的下载进度能被显示.</p>
+<p><strong>새로운</strong>: • 다음에 대한 사용자 정의 패키징 활성화<code>zip</code>기능,수동 설정 허용 <a href="https://greasyfork.org/scripts/529453/discussions/292483">#292483</a><br>
+<strong>스크린샷</strong>: <img alt="zip.png" src="https://s2.loli.net/2025/03/13/ue7V5Hg31SBfv2I.png" /> <br>
+<strong>수리하다</strong>: • 표시할 원본 스크립트의 다운로드 진행률을 활성화합니다..</p>
 <hr />
 <h3><strong>📅 2025.03.13.0246</strong></h3>
-<p><strong>新增</strong>: • 支持对转发的推文视频和图片进行下载<br>
-<strong>测试地址</strong>: <a href="https://x.com/elonmusk/status/1899865564773859555">Elon Musk</a> <br>
-<strong>测试截图</strong>: <img alt="el.png" src="https://s2.loli.net/2025/03/13/L5gcNm7XvAGxsnw.png" /> <br>
-<strong>新增</strong>: 对于含有链接的帖子中显示的预览截图不予下载,并添加提示 <br> <img alt="link.png" src="https://s2.loli.net/2025/03/13/e4EsrYtjHXRzMTh.png" /> <br>
-<strong>新增</strong>: 对于媒体文件提取为空时,直接报错.<br></p>
+<p><strong>새로운</strong>: • 전달된 트윗 비디오 및 사진 다운로드 지원<br>
+<strong>테스트 주소</strong>: <a href="https://x.com/elonmusk/status/1899865564773859555">Elon Musk</a> <br>
+<strong>테스트 스크린샷</strong>: <img alt="el.png" src="https://s2.loli.net/2025/03/13/L5gcNm7XvAGxsnw.png" /> <br>
+<strong>새로운</strong>: 링크가 포함된 게시물에 표시된 미리보기 스크린샷은 다운로드되지 않습니다.,그리고 힌트 추가 <br> <img alt="link.png" src="https://s2.loli.net/2025/03/13/e4EsrYtjHXRzMTh.png" /> <br>
+<strong>새로운</strong>: 비어 있는 경우 미디어 파일 추출용,오류를 직접 신고하세요..<br></p>
 <hr />
 <h3><strong>📅 2025.03.11.0811</strong></h3>
-<p><strong>新增</strong>: • 批量下载时,打包为一个 zip 文件</p>
+<p><strong>새로운</strong>: • 일괄 다운로드 시,하나로 포장 zip 문서</p>
 <hr />
 <h3><strong>📅 2025.12.01.01</strong></h3>
-<p><strong>新增</strong>: • 当检测到推文包含引用推文且引用推文含有媒体时，弹出对话框让用户选择下载原始推文还是引用推文的媒体 <a href="https://github.com/ChinaGodMan/UserScripts/pull/235">#235</a>  </p>
+<p><strong>새로운</strong>: • 인용 트윗이 포함된 트윗이 감지되고 해당 인용 트윗에 미디어가 포함된 경우，사용자가 원본 트윗이나 트윗을 인용한 미디어를 다운로드하도록 선택할 수 있는 대화 상자가 나타납니다. <a href="https://github.com/ChinaGodMan/UserScripts/pull/235">#235</a>  </p>
 <hr /></details>
     <img src="https://raw.githubusercontent.com/ChinaGodMan/UserScriptsHistory/main/stats/529453.png">
 </div></center>

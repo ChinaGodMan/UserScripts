@@ -64,6 +64,32 @@
     <p>Download:<a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader">Github</a> | ⭐<a
             href="https://greasyfork.org/scripts/529453">Greasy
             Fork</a></p><details><summary style="color:#FFD700">更新记录</summary><div align="right"><a href="https://github.com/ChinaGodMan/UserScripts/tree/main/twitter-media-downloader/CHANGELOG.md"><img src="https://img.shields.io/badge/-GitHub-3A3A3A?style=flat&logo=GitHub&logoColor=white"></a></div><h1><strong>🛠️Twitter 媒体下载 更新日志</strong></h1>
+<h2>2027.1.1.1</h2>
+<h3>新增功能</h3>
+<ul>
+<li><strong>作者追更（Following）</strong>：历史面板新增「追更」标签页，支持在历史卡片、统计作者榜与沉寂作者列表中关注/取消关注作者、筛选 7 天以上未检查的作者，并跳转至作者媒体页自动检查新内容（<code>follow_authors</code>、<code>follow_pending</code>）。</li>
+<li><strong>网格与历史批量操作</strong>：网格视图支持勾选多选与延续多选；历史面板操作栏新增「下载选中」、「收藏选中」、「同步选中」及卡片级「重新下载」按钮。</li>
+<li><strong>筛选与排序增强</strong>：来源、状态、清晰度、时长改为多选下拉选择器；新增媒体筛选（<code>most_*</code> / <code>only_*</code> 及 <code>all</code> / <code>any</code> 模式）与视频时长排序（最长/最短）；网格视图按月份分组展示，当前筛选摘要改为高亮芯片样式。</li>
+<li><strong>下载与正文体验</strong>：新增「重复下载时提醒我」（<code>confirm_redownload</code>，跳过纯引用标记误判）与「合并正文里的连续换行」（<code>clean_newlines</code>）；历史卡片正文支持可点击 <code>#标签</code> 跳转、补齐文末缺失标签并取消行数截断。</li>
+<li><strong>数据清理与权限</strong>：新增「清空数据库」（调用 <code>GM_listValues</code> / <code>GM_deleteValue</code> 清空存储并刷新），补全 <code>en</code>、<code>ja</code>、<code>zh,zh-cn</code>、<code>zh-hant,zh-tw</code> 四套语言包文案。</li>
+</ul>
+<h3>变更与修复</h3>
+<ul>
+<li><strong>备份与恢复</strong>：导出/导入排除 <code>batch_queue</code> 与 <code>follow_pending</code> 瞬态键；新增 <code>tmd_ui</code> 预设与历史合并逻辑；<code>follow_authors</code> 纳入合并字典；放宽导入校验以兼容扩展键。</li>
+<li><strong>批量续跑隔离</strong>：续跑队列期间冻结 <code>collect()</code> 与 <code>autoScroll()</code> 采集，结束后清理冻结状态与列表，避免混入新页面项目。</li>
+<li><strong>统计联动</strong>：标签对跳转默认带 <code>tagMode: 'all'</code>；失效标记清理兼容多选状态。</li>
+</ul>
+<hr />
+<h2>2026.12.31.4</h2>
+<h3>新增</h3>
+<ul>
+<li>下载历史网格视图,可与列表切换并记住选择</li>
+<li>网格封面显示视频时长或媒体数量,以及收藏、引用标记</li>
+<li>点击封面展开完整卡片,可再收起</li>
+<li>默认配置 <code>grid_columns</code>:0 为自动(最多 6 列),2–6 为固定列数</li>
+<li>网格、列表、收起的四种语言文案</li>
+</ul>
+<hr />
 <h2>2026.12.31.3</h2>
 <h3>新增</h3>
 <ul>
