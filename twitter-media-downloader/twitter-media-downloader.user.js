@@ -244,10 +244,12 @@
 // @grant              GM_registerMenuCommand
 // @grant              GM_setValue
 // @grant              GM_getValue
+// @grant              GM_listValues
+// @grant              GM_deleteValue
 // @grant              GM_download
 // @match              https://x.com/*
 // @match              https://twitter.com/*
-// @version            2026.12.31.4
+// @version            2027.1.1.1
 // @require            https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js
 // @require            https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js
 // @downloadURL        https://raw.githubusercontent.com/ChinaGodMan/UserScripts/main/twitter-media-downloader/twitter-media-downloader.user.js
@@ -305,6 +307,8 @@ const DEFAULT_CONFIG = Object.freeze({
     filter_tag_limit: 0, // 历史筛选里显示的热门标签数,0 = 不限制
     filter_author_limit: 0, // 历史筛选里“下载最多的作者”显示数,0 = 不限制
     filter_space_limit: 0, // 历史筛选里“作者占用空间”显示数,0 = 不限制
+    confirm_redownload: false, // 点击下载已下载过的帖子时先确认
+    clean_newlines: true, // 正文里连续的换行合并为一个
     grid_columns: 0, // 网格视图列数:0 = 按宽度自动(最多 6 列),2–6 = 固定列数
     search_history_limit: 10, // 点击搜索框时显示的历史条数,0 = 关闭
     mobile_picker_position: 'bottom', // 移动端选择弹窗位置: bottom / center
@@ -641,9 +645,11 @@ const TMDBackup = (function () {
         download_history: Array.isArray,
         download_history_meta: isObject,
         user_screen_names: v => isObject(v) && Object.values(v).every(Array.isArray),
-        download_failed: isObject
+        download_failed: isObject,
+        tmd_ui: isObject,
+        follow_authors: isObject
     }
-    for (const key of ['save_history', 'mark_quote_source', 'show_sensitive', 'enable_packaging', 'write_metadata', 'write_time_photo', 'write_time_video', 'write_info_photo', 'write_info_video', 'append_local_suffix', 'x_plus_open_mode', 'use_first_screen_name', 'export_backfill', 'show_user_tag']) {
+    for (const key of ['save_history', 'confirm_redownload', 'clean_newlines', 'mark_quote_source', 'show_sensitive', 'enable_packaging', 'write_metadata', 'write_time_photo', 'write_time_video', 'write_info_photo', 'write_info_video', 'append_local_suffix', 'x_plus_open_mode', 'use_first_screen_name', 'export_backfill', 'show_user_tag']) {
         KEYS[key] = v => typeof v === 'boolean'
     }
     for (const key of ['filter_tag_limit', 'filter_author_limit', 'filter_space_limit', 'search_history_limit'])
@@ -656,7 +662,8 @@ const TMDBackup = (function () {
     KEYS.export_style = v => v === 'detailed' || v === 'simple'
     const exportData = async () => {
         const data = {}
-        for (const key of Object.keys(KEYS)) {
+        // 备份脚本保存的全部数据;批量队列是运行中状态,恢复它会自动续跑
+        for (const key of (await GM_listValues()).filter(key => !['batch_queue', 'follow_pending'].includes(key))) {
             const value = await GM_getValue(key)
             if (value !== undefined) data[key] = value
         }
@@ -665,8 +672,17 @@ const TMDBackup = (function () {
     // 合并:已有的保留,只补充缺少的
     const mergeValue = (key, current, incoming) => {
         if (current === undefined) return incoming
+        if (key === 'tmd_ui') {
+            const names = new Set((current.presets || []).map(preset => preset.name))
+            return {
+                ...incoming,
+                ...current,
+                history: [...new Set([...(current.history || []), ...(incoming.history || [])])],
+                presets: [...(current.presets || []), ...(incoming.presets || []).filter(preset => !names.has(preset.name))]
+            }
+        }
         if (key === 'download_history') return [...new Set([...current, ...incoming])]
-        if (key === 'download_history_meta' || key === 'download_failed') return { ...incoming, ...current }
+        if (['download_history_meta', 'download_failed', 'follow_authors'].includes(key)) return { ...incoming, ...current }
         if (key === 'user_screen_names') {
             const result = { ...current }
             for (const [id, names] of Object.entries(incoming)) result[id] = [...new Set([...(result[id] || []), ...names])]
@@ -677,8 +693,8 @@ const TMDBackup = (function () {
     const parse = (text) => {
         const json = JSON.parse(text)
         if (json?.app !== APP || !isObject(json.data)) throw new Error('invalid backup')
-        const entries = Object.entries(json.data).filter(([key]) => Object.hasOwn(KEYS, key))
-        if (!entries.length || entries.some(([key, value]) => !KEYS[key](value))) throw new Error('invalid backup')
+        const entries = Object.entries(json.data).filter(([key]) => !['batch_queue', 'follow_pending'].includes(key))
+        if (!entries.length || entries.some(([key, value]) => Object.hasOwn(KEYS, key) && !KEYS[key](value))) throw new Error('invalid backup')
         return entries
     }
     const importData = (entries, overwrite) => withStore(async () => {
@@ -880,6 +896,7 @@ const TMDBatch = (function () {
             return fresh
         }
     })()
+    let frozen = false // 续跑上次队列时只下载队列里的内容
     let persist = false, savedAt = 0, starting = false, offering = false, offer = null
     const otherTabBusy = saved => saved.tab !== tabId && Date.now() - saved.heartbeat < 30000
     const clearQueue = () => GM_setValue('batch_queue', null)
@@ -1056,6 +1073,7 @@ const TMDBatch = (function () {
     }
     // 读取页面上已经渲染出来的预览图和帖子信息,不请求接口
     const collect = () => {
+        if (frozen && downloading) return showInfo()
         document.querySelectorAll('li[role="listitem"], div[role="listitem"], article').forEach(node => {
             const id = TMD.getStatusId(node)
             if (!id || items.has(id)) return
@@ -1078,7 +1096,7 @@ const TMDBatch = (function () {
     }
     const autoScroll = async () => {
         checkUrl()
-        if (collecting || !canScroll()) return
+        if (collecting || !canScroll() || (frozen && downloading)) return
         collecting = true
         stopped = false
         const run = generation
@@ -1130,6 +1148,7 @@ const TMDBatch = (function () {
             return
         }
         downloading = true
+        frozen = resumed === true
         stopped = false
         const run = generation
         const tried = new Set()
@@ -1189,6 +1208,11 @@ const TMDBatch = (function () {
         persist = false
         downloading = false
         note = ''
+        if (frozen) {
+            frozen = false
+            items.clear()
+            list.textContent = ''
+        }
         showInfo()
         showToast(`[TMD] ${lang.ui.batchDone.replace('{s}', succeeded).replace('{f}', failedCount)}`, failedCount ? 'error' : 'info')
     }
@@ -1292,6 +1316,38 @@ const TMDBatch = (function () {
         el(sheet, 'button', 'tmd-link', lang.ui.close).onclick = () => { overlay.style.display = 'none' }
         setInterval(() => { if (overlay.style.display !== 'none') showInfo(); else showProgress() }, 1000)
     }
+    const checkFollow = async () => {
+        const task = await GM_getValue('follow_pending', null)
+        if (!task || Date.now() - task.at > 120000 || location.pathname.toLowerCase() !== `/${task.screen}/media`.toLowerCase()) return
+        await GM_setValue('follow_pending', null)
+        showToast(`[TMD] ${lang.ui.checking}`, 'info')
+        open()
+        const run = generation
+        const old = id => BigInt(id) <= BigInt(task.since)
+        let size = -1, still = 0
+        for (let round = 0; round < 60 && still < 6 && run === generation; round++) {
+            collect()
+            if ([...items.keys()].some(old)) break
+            still = items.size === size ? still + 1 : 0
+            size = items.size
+            window.scrollTo(0, document.documentElement.scrollHeight)
+            await sleep(1500)
+        }
+        if (run !== generation) return
+        for (const [id, item] of items) {
+            if (!old(id) && !TMD.isDownloaded(id)) continue
+            item.row.remove()
+            items.delete(id)
+        }
+        showInfo()
+        const follows = await GM_getValue('follow_authors', {})
+        const entry = follows[task.screen.toLowerCase()]
+        if (entry) {
+            Object.assign(entry, { checkedAt: Date.now(), found: items.size })
+            await GM_setValue('follow_authors', follows)
+        }
+        showToast(`[TMD] ${items.size ? lang.ui.foundNew.replace('{n}', items.size) : lang.ui.noUpdate}`, 'info')
+    }
     const open = () => {
         if (!overlay) build()
         overlay.style.display = ''
@@ -1300,6 +1356,7 @@ const TMDBatch = (function () {
     }
     return {
         open,
+        checkFollow,
         checkUrl,
         init: (value) => {
             lang = value
@@ -1432,7 +1489,11 @@ const TMD = (function () {
         return [...new Set(list.map(tag => tag.text).filter(Boolean))].map(text => `#${text}`).join(',')
     }
     // 旧记录的正文末尾带 t.co 链接,显示和导出时去掉(不改存储)
-    const stripTailLinks = (text) => (text || '').replace(/(?:\s*https?:\/\/t\.co\/\w+)+\s*$/, '')
+    const stripTailLinks = (text) => {
+        const stripped = (text || '').replace(/(?:\s*https?:\/\/t\.co\/\w+)+\s*$/, '')
+        // 连续多个换行(含只有空格的空行)合并成一个
+        return getConfig('clean_newlines') ? stripped.replace(/\r?\n(?:[^\S\n]*\r?\n)+/g, '\n') : stripped
+    }
     const getMediasFromResult = (result) => {
         const media = result?.legacy?.extended_entities?.media
         return Array.isArray(media) && media.length > 0 ? media : null
@@ -1474,6 +1535,7 @@ const TMD = (function () {
             document.head.insertAdjacentHTML('beforeend', '<style>' + this.css + (show_sensitive ? this.css_ss : '') + '</style>')
             TMDNav.createToggle(lang.ui)
             TMDBatch.init(lang)
+            setTimeout(TMDBatch.checkFollow, 2500)
             TMDBackup.remind(lang, history.length > 0)
             GM_registerMenuCommand(lang.ui.batch, TMDBatch.open)
             this.detect(document.body)
@@ -1829,6 +1891,19 @@ const TMD = (function () {
                 Object.assign(btn.tmdJob, { user_name, screen_name })
                 const targets = await this.resolveTargetTweets(json, !index, photo_id, options?.quote_target)
                 if (!targets.length) return cancel()
+                // 只提醒页面上的按钮;批量、重试和重新下载用的是游离节点
+                if (btn.isConnected && getConfig('confirm_redownload')) {
+                    const meta = await GM_getValue('download_history_meta', {})
+                    // 按实际要下载媒体的帖子判断,仅引用标记不算下载过
+                    const duplicated = targets.some(target => {
+                        const id = target === json ? status_id : target.rest_id
+                        return meta[id] ? !meta[id].quote_only : history.includes(id)
+                    })
+                    if (duplicated && !await this.dialog(lang.ui.redownloadAsk, [[true, lang.ui.proceed]])) {
+                        this.status(btn, is_exist ? 'completed' : 'download', is_exist ? lang.completed : lang.download)
+                        return
+                    }
+                }
                 const totalMediaCount = targets.reduce((sum, t) => sum + (getMediasFromResult(t)?.length || 0), 0)
                 if (btn.tmdOnMeta) btn.tmdOnMeta({ media_count: totalMediaCount })
 
@@ -1960,7 +2035,7 @@ const TMD = (function () {
                 return node
             }
             const trash = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>'
-            const query = { q: '', from: '', to: '', type: '', status: '', kind: '', tag: '', author: '', quality: '', length: '', rules: [], flag: null, basis: 'download', order: 'new' }
+            const query = { q: '', from: '', to: '', type: '', status: '', kind: '', tag: '', author: '', quality: '', media: '', mediaMode: '', length: '', rules: [], flag: null, basis: 'download', order: 'new' }
             const selected = new Set()
             let data = [], shown = []
             const formatSize = (bytes) => {
@@ -1974,7 +2049,7 @@ const TMD = (function () {
             }
             // 从统计页跳到历史记录并套用筛选条件
             const jumpTo = (patch) => {
-                Object.assign(query, { q: '', from: '', to: '', rules: [], flagLabel: clickedLabel, type: '', status: '', kind: '', tag: '', tagMode: '', authorFrom: '', author: '', quality: '', length: '', rules: [], flag: null, basis: 'download', order: 'new' }, patch)
+                Object.assign(query, { q: '', from: '', to: '', rules: [], flagLabel: clickedLabel, type: '', status: '', kind: '', tag: '', tagMode: '', authorFrom: '', author: '', quality: '', media: '', mediaMode: '', length: '', rules: [], flag: null, basis: 'download', order: 'new' }, patch)
                 selected.clear()
                 limit = 50
                 tab = 'history'
@@ -2348,6 +2423,7 @@ const TMD = (function () {
             const readRecords = async () => {
                 if (!ui) {
                     ui = await GM_getValue('tmd_ui', {})
+                    follows = await GM_getValue('follow_authors', {})
                     Object.assign(query, ui.filters)
                 }
                 const cache = await GM_getValue('download_history_meta', {})
@@ -2409,6 +2485,68 @@ const TMD = (function () {
                 noavatar: item => !item.m.avatar
             }
             const saveUi = () => GM_setValue('tmd_ui', ui)
+            let follows = {}, staleOnly = false
+            const followButton = (parent, author, changed) => {
+                if (!author.screen) return
+                const key = author.screen.toLowerCase()
+                const button = el(parent, 'button', 'tmd-chip tmd-follow')
+                const label = () => { button.textContent = follows[key] ? `✓ ${lang.ui.followOn}` : `＋ ${lang.ui.followAdd}` }
+                label()
+                button.onclick = async (event) => {
+                    event.stopPropagation()
+                    follows = await GM_getValue('follow_authors', {})
+                    if (follows[key]) delete follows[key]
+                    else follows[key] = { screen: author.screen, name: author.name || '', avatar: author.avatar || '', addedAt: Date.now() }
+                    await GM_setValue('follow_authors', follows)
+                    label()
+                    changed?.()
+                }
+            }
+            const renderFollow = async (list) => {
+                follows = await GM_getValue('follow_authors', {})
+                if (tab !== 'follow') return
+                list.textContent = ''
+                const entries = Object.values(follows).sort((a, b) => (a.checkedAt || 0) - (b.checkedAt || 0))
+                if (!entries.length) return void el(list, 'div', 'tmd-empty', lang.ui.followEmpty)
+                const isStale = entry => Date.now() - (entry.checkedAt || 0) > 7 * 86400000
+                const stale = entries.filter(isStale)
+                if (stale.length) el(list, 'button', 'tmd-chip tmd-on', `${lang.ui.staleHint.replace('{n}', stale.length)}${staleOnly ? ' ✕' : ''}`).onclick = () => {
+                    staleOnly = !staleOnly
+                    renderFollow(list)
+                }
+                entries.filter(entry => !staleOnly || !stale.length || isStale(entry)).forEach(entry => {
+                    const own = data.filter(item => item.m.screen_name?.toLowerCase() === entry.screen.toLowerCase())
+                    const row = el(list, 'div', 'tmd-author')
+                    avatar(row, entry.avatar, entry.name || entry.screen)
+                    const who = el(row, 'div', 'tmd-who')
+                    el(who, 'b', 'tmd-name', entry.name || entry.screen)
+                    el(who, 'small', 'tmd-name', `@${entry.screen}`)
+                    const mediaCount = own.reduce((n, item) => n + (item.m.media_count || 0), 0)
+                    const totalSize = own.reduce((n, item) => n + sizeOf(item.m), 0)
+                    const hasEstimated = own.some(item => !item.m.size && item.m.estimated_size)
+                    el(who, 'small', 'tmd-note', [
+                        `${lang.ui.downloadedN.replace('{n}', own.length)}${mediaCount ? ` (${lang.ui.media} ${mediaCount})` : ''}`,
+                        totalSize ? `${hasEstimated ? '≈ ' : ''}${formatSize(totalSize)}` : '',
+                        lang.ui.lastCheck.replace('{d}', entry.checkedAt ? showTime(entry.checkedAt) : lang.ui.noneLabel),
+                        entry.checkedAt && (entry.found ? lang.ui.foundNew.replace('{n}', entry.found) : lang.ui.noUpdate)
+                    ].filter(Boolean).join(' · '))
+                    row.onclick = () => jumpTo({ q: `@${entry.screen}` })
+                    el(row, 'button', 'tmd-chip', lang.ui.checkUpdate).onclick = async (event) => {
+                        event.stopPropagation()
+                        // 已下载过的最新帖子 ID,比它新的才算更新
+                        const since = own.map(item => item.id).filter(id => /^\d+$/.test(id))
+                            .reduce((max, id) => BigInt(id) > BigInt(max) ? id : max, '0')
+                        await GM_setValue('follow_pending', { screen: entry.screen, since, at: Date.now() })
+                        location.assign(`https://${location.host}/${entry.screen}/media`)
+                    }
+                    el(row, 'button', 'tmd-chip', '✕').onclick = async (event) => {
+                        event.stopPropagation()
+                        delete follows[entry.screen.toLowerCase()]
+                        await GM_setValue('follow_authors', follows)
+                        renderFollow(list)
+                    }
+                })
+            }
             const patchMeta = async (item, patch) => {
                 await withStore(async () => {
                     const cache = await GM_getValue('download_history_meta', {})
@@ -2417,12 +2555,13 @@ const TMD = (function () {
                 })
                 Object.assign(item.m, patch)
             }
-            // 正文里的 @用户名 可点击搜索
-            const fillText = (node, text) => text.split(/((?<![\w.])@\w{1,15})/).forEach(part => {
-                if (!/^@\w+$/.test(part)) return node.append(part)
+            // 正文里的 @用户名 和 #标签 可点击筛选
+            const fillText = (node, text) => text.split(/((?<![\w.])@\w{1,15}|(?<![\p{L}\p{N}_/&])[#＃][\p{L}\p{M}\p{N}_]+)/u).forEach(part => {
+                const mention = /^@\w+$/.test(part)
+                if (!mention && !/^[#＃](?=.*\p{L})[\p{L}\p{M}\p{N}_]+$/u.test(part)) return node.append(part)
                 el(node, 'span', 'tmd-mention', part).onclick = (event) => {
                     event.stopPropagation()
-                    jumpTo({ q: part })
+                    jumpTo(mention ? { q: part } : { tag: part.slice(1).toLowerCase() })
                 }
             })
             const day = (time) => {
@@ -2435,7 +2574,12 @@ const TMD = (function () {
             // eslint-disable-next-line regexp/optimal-quantifier-concatenation
             const showDay = (time) => TMD.displayDate(time, (getConfig('date_format') || DEFAULT_CONFIG.date_format).replace(/[\sT]*(H{1,2}|h{1,2}).*$/, ''))
             const sortTime = item => (query.basis === 'post' ? item.posted : item.m.downloaded_at) || 0
-            const compare = (a, b) => query.order === 'size' ? (b.m.size || b.m.estimated_size || 0) - (a.m.size || a.m.estimated_size || 0) : (sortTime(b) - sortTime(a)) * (query.order === 'new' ? 1 : -1)
+            const byCount = (a, b) => (query.media || '').split(',').filter(value => value.startsWith('most_'))
+                .reduce((diff, value) => diff || (b.m[`${value.slice(5)}_count`] || 0) - (a.m[`${value.slice(5)}_count`] || 0), 0)
+            const compare = (a, b) => byCount(a, b) || (query.order === 'long' || query.order === 'short'
+                // 没有时长的记录排在最后
+                ? !a.m.duration - !b.m.duration || (query.order === 'long' ? 1 : -1) * ((b.m.duration || 0) - (a.m.duration || 0))
+                : query.order === 'size' ? (b.m.size || b.m.estimated_size || 0) - (a.m.size || a.m.estimated_size || 0) : (sortTime(b) - sortTime(a)) * (query.order === 'new' ? 1 : -1))
             const search = () => {
                 const { flag, ...filters } = query
                 if (ui && JSON.stringify(ui.filters) !== JSON.stringify(filters)) {
@@ -2454,28 +2598,35 @@ const TMD = (function () {
                         if (w.startsWith('@')) return matchUser(item, w.slice(1))
                         return haystack.includes(w)
                     })) return false
-                    if (query.status === 'no_size' && (m.size || m.estimated_size)) return false
-                    if (query.status === 'no_avatar' && m.avatar) return false
-                    if (query.status === 'renamed' && !item.names.some(n => n !== m.screen_name)) return false
-                    if (query.status === 'unavailable' && !m.unavailable_at) return false
+                    const any = (key, test) => !query[key] || query[key].split(',').some(test)
+                    if (!any('status', v => v === 'no_size' ? !(m.size || m.estimated_size) : v === 'no_avatar' ? !m.avatar
+                        : v === 'renamed' ? item.names.some(n => n !== m.screen_name) : !!m.unavailable_at)) return false
                     if (query.flag && !query.flag(item)) return false
                     if (!(query.rules || []).every(([name, arg]) => rules[name]?.(item, arg))) return false
-                    if (query.kind === 'original' && (m.quote_only || item.viaQuote)) return false
-                    if (query.kind === 'quoted' && (m.quote_only || !item.viaQuote)) return false
-                    if (query.kind === 'only' && !m.quote_only) return false
+                    if (!any('kind', v => v === 'original' ? !m.quote_only && !item.viaQuote : v === 'quoted' ? !m.quote_only && item.viaQuote
+                        : v === 'only' ? m.quote_only : v === 'star' ? m.star : m.note)) return false
                     // 标签和作者的计数不含引用标记,筛选结果保持一致
-                    if ((query.tag || query.author) && m.quote_only && query.kind !== 'only') return false
-                    if (query.kind === 'star' && !m.star) return false
-                    if (query.kind === 'note' && !m.note) return false
+                    if ((query.tag || query.author) && m.quote_only && !query.kind.split(',').includes('only')) return false
                     const wanted = query.tag.split(',').filter(Boolean)
                     const owned = tagsOf(m)
-                    if (wanted.length && !wanted[query.tagMode === 'any' ? 'some' : 'every'](tag => owned.has(tag))) return false
+                    if (wanted.length && !wanted[query.tagMode === 'all' ? 'every' : 'some'](tag => owned.has(tag))) return false
                     if (query.author && !query.author.split(',').includes(String(m.user_id || m.screen_name))) return false
-                    if (query.quality && m.quality !== query.quality) return false
-                    if (query.length) {
-                        const [min, max] = query.length.split('-').map(Number)
-                        if (!(m.duration > 0 && m.duration >= min && (!max || m.duration < max))) return false
-                    }
+                    if (!any('quality', v => m.quality === v)) return false
+                    const chosen = query.media ? query.media.split(',') : []
+                    // “仅 X”之间取并集;“X 最多”要求至少有一个 X
+                    const onlys = chosen.filter(value => value.startsWith('only_')).map(value => value.slice(5))
+                    const every = query.mediaMode === 'all'
+                    const mosts = chosen.filter(value => value.startsWith('most_')).map(value => value.slice(5))
+                    const has = type => m[`${type}_count`] > 0
+                    // 同时包含:“仅”表示只由所选类型组成且每种都有
+                    if (onlys.length && !(every
+                        ? onlys.every(has) && onlys.reduce((n, type) => n + m[`${type}_count`], 0) === m.media_count
+                        : onlys.some(type => has(type) && m[`${type}_count`] === m.media_count))) return false
+                    if (mosts.length && !mosts[every ? 'every' : 'some'](has)) return false
+                    if (!any('length', v => {
+                        const [min, max] = v.split('-').map(Number)
+                        return m.duration > 0 && m.duration >= min && (!max || m.duration < max)
+                    })) return false
                     if (query.type === 'multi_video' ? !(m.video_count > 1) : query.type && !(m[`${query.type}_count`] > 0)) return false
                     const date = day(sortTime(item))
                     return (!query.from || date >= query.from) && (!query.to || (date && date <= query.to))
@@ -2701,7 +2852,13 @@ const TMD = (function () {
                     const columns = getConfig('grid_columns')
                     if (columns) target.style.gridTemplateColumns = `repeat(${columns}, 1fr)`
                 }
-                shown.slice(start, limit).forEach(item => (target === list ? addRow : addTile)(target, item))
+                const byMonth = (query.order === 'new' || query.order === 'old') && !query.media.includes('most_')
+                shown.slice(start, limit).forEach(item => {
+                    if (target === list) return addRow(list, item)
+                    const month = byMonth ? day(sortTime(item)).slice(0, 7) : ''
+                    if (month && target.dataset.month !== month) el(target, 'h5', 'tmd-month', (target.dataset.month = month))
+                    addTile(target, item)
+                })
             }
             // 网格里的封面格子,点开换成完整卡片
             const addTile = (grid, item) => {
@@ -2718,7 +2875,20 @@ const TMD = (function () {
                 if (badge) el(tile, 'small', 'tmd-tile-badge', badge)
                 const marks = `${m.star ? '★' : ''}${m.quote_only ? '↗' : ''}`
                 if (marks) el(tile, 'small', 'tmd-tile-marks', marks)
-                tile.onclick = () => tile.replaceWith(addRow(grid, item))
+                const check = el(tile, 'span', 'tmd-tile-check', '✓')
+                const mark = () => tile.classList.toggle('picked', selected.has(item.id))
+                const pick = () => {
+                    if (!selected.delete(item.id)) selected.add(item.id)
+                    mark()
+                    showCount()
+                }
+                mark()
+                check.onclick = (event) => {
+                    event.stopPropagation()
+                    pick()
+                }
+                // 已有选中项时,点格子就是继续多选
+                tile.onclick = () => selected.size ? pick() : tile.replaceWith(addRow(grid, item))
                 return tile
             }
             const clearUnavailable = async (ids) => {
@@ -2757,7 +2927,7 @@ const TMD = (function () {
                 check.onchange = () => {
                     if (check.checked) selected.add(id)
                     else selected.delete(id)
-                    renderHistory(list)
+                    showCount()
                 }
                 avatar(row, m.avatar, m.user_name)
                 const body = el(row, 'div', 'tmd-body')
@@ -2770,17 +2940,12 @@ const TMD = (function () {
                     query.q = `@${m.screen_name}`
                     render(false)
                 }
+                followButton(name, { screen: m.screen_name, name: m.user_name, avatar: m.avatar })
                 const text = stripTailLinks(m.full_text)
-                if (text) {
-                    const node = el(body, 'div', 'tmd-text')
-                    node.title = text
-                    fillText(node, text)
-                }
-                const cardTags = [...tagsOf(m)].slice(0, 8)
-                if (cardTags.length) {
-                    const line = el(body, 'div', 'tmd-line')
-                    cardTags.forEach(([key, name]) => { el(line, 'button', 'tmd-chip', `#${name}`).onclick = () => jumpTo({ tag: key }) })
-                }
+                // 正文里没有的标签补在末尾
+                const inText = tagsOf({ full_text: text })
+                const extra = [...tagsOf(m)].filter(([key]) => !inText.has(key)).map(([, name]) => `#${name}`).join(' ')
+                if (text || extra) fillText(el(body, 'div', 'tmd-text'), [text, extra].filter(Boolean).join('\n'))
                 if (m.note) el(body, 'small', 'tmd-note', `✎ ${m.note}`)
                 if (m.thumb) {
                     const thumb = el(body, 'img', 'tmd-thumb')
@@ -2842,8 +3007,17 @@ const TMD = (function () {
                         await clearUnavailable([id])
                         const old = panel?.querySelector(`.tmd-item[data-id="${id}"]`)
                         if (old) old.replaceWith(addRow(old.parentNode, item))
-                        if (query.status === 'unavailable') renderHistory(list)
+                        if (query.status.includes('unavailable')) renderHistory(list)
                     }
+                }
+                const again = el(actions, 'button', '', '⤓')
+                again.title = lang.ui.redownload
+                again.onclick = () => {
+                    again.disabled = true
+                    const job = document.createElement('div')
+                    job.tmdDone = () => { again.disabled = false }
+                    showToast(`[TMD] ${lang.ui.redownload}`, 'info')
+                    TMD.click(job, id, true)
                 }
                 const sync = el(actions, 'button', 'tmd-sync', '↻')
                 sync.title = lang.ui.sync
@@ -2865,6 +3039,12 @@ const TMD = (function () {
                 return row
             }
             // 标签和作者选择器:原生下拉框放不了头像,用按钮 + 展开列表
+            const choices = (key) => ({
+                kind: [['original', lang.ui.originalPosts], ['quoted', lang.ui.quotedDownloads], ['only', lang.ui.quoteOnlyLabel], ['star', lang.ui.starred], ['note', lang.ui.withNote]],
+                status: [['no_size', lang.ui.noSize], ['no_avatar', lang.ui.noAvatar], ['renamed', lang.ui.renamed], ['unavailable', lang.ui.unavailableCount]],
+                quality: [...new Set(data.map(item => item.m.quality).filter(Boolean))].map(q => [q, q]),
+                length: [['0-30', '<30s'], ['30-120', '30s–2m'], ['120-600', '2–10m'], ['600-0', '≥10m']]
+            })[key].map(([value, name]) => ({ value, name }))
             const buildPickers = (bar, update) => {
                 const originals = data.filter(item => !item.m.quote_only)
                 const row = el(bar, 'div', 'tmd-line')
@@ -2899,17 +3079,17 @@ const TMD = (function () {
                 }
                 const limited = (items, key) => getConfig(key) > 0 ? items.slice(0, getConfig(key)) : items
                 let opened = ''
-                const picker = (id, key, title, build, limitKey, info) => {
+                const picker = (id, key, title, build, limitKey, info, plain) => {
                     const button = el(row, 'button', 'tmd-chip')
                     const label = () => {
-                        const active = !!query[key] && (key === 'tag' || (query.authorFrom || 'top') === id)
+                        const active = !!query[key] && (key !== 'author' || (query.authorFrom || 'top') === id)
                         const entries = active ? build() : []
                         const names = active ? query[key].split(',').map(value => {
                             const found = entries.find(entry => String(entry.value) === value)
                             if (key === 'tag') return `#${value}`
                             return found ? (found.screen ? `@${found.screen}` : found.name) : value
                         }) : []
-                        button.textContent = active ? `${title}: ${names.slice(0, 2).join(' ')}${names.length > 2 ? ` +${names.length - 2}` : ''} ▾` : `${title} ▾`
+                        button.textContent = active ? `${plain ? '' : title + ': '}${names.slice(0, 2).join(' ')}${names.length > 2 ? ` +${names.length - 2}` : ''} ▾` : `${title} ▾`
                         button.classList.toggle('active', active)
                     }
                     const choose = (value) => {
@@ -2926,16 +3106,17 @@ const TMD = (function () {
                         opened = menu.hidden ? '' : id
                         menu.textContent = ''
                         if (menu.hidden) return
-                        const entries = limited(build(), limitKey)
+                        const entries = limitKey ? limited(build(), limitKey) : build()
                         const picked = () => query[key].split(',').filter(Boolean)
                         const tools = el(menu, 'div', 'tmd-line')
                         el(tools, 'button', 'tmd-chip', lang.ui.clearSelection).onclick = () => choose('')
-                        if (key === 'tag') {
-                            const mode = el(tools, 'button', 'tmd-chip')
-                            const modeText = () => { mode.textContent = query.tagMode === 'any' ? lang.ui.matchAny : lang.ui.matchAll }
+                        if (key === 'tag' || key === 'media') {
+                            const mode = el(tools, 'button', 'tmd-chip tmd-on')
+                            const isAll = () => key === 'tag' ? query.tagMode === 'all' : query.mediaMode === 'all'
+                            const modeText = () => { mode.textContent = isAll() ? lang.ui.matchAll : lang.ui.matchAny }
                             modeText()
                             mode.onclick = () => {
-                                query.tagMode = query.tagMode === 'any' ? 'all' : 'any'
+                                query[key === 'tag' ? 'tagMode' : 'mediaMode'] = isAll() ? 'any' : 'all'
                                 modeText()
                                 update()
                             }
@@ -2962,6 +3143,12 @@ const TMD = (function () {
                     }
                     label()
                 }
+                const mediaList = () => ['most_media', 'most_photo', 'most_video', 'most_gif', 'only_photo', 'only_video', 'only_gif']
+                    .map(value => ({ value, name: lang.ui[value] }))
+                for (const [key, title] of [['kind', lang.ui.allKinds], ['status', lang.ui.allStatuses], ['quality', lang.ui.allQualities], ['length', lang.ui.anyDuration]]) {
+                    picker(key, key, title, () => choices(key), '', () => '', true)
+                }
+                picker('media', 'media', lang.ui.mediaFilter, mediaList, '', () => '')
                 picker('tag', 'tag', lang.ui.hotTags, tagList, 'filter_tag_limit', entry => String(entry.count))
                 picker('top', 'author', lang.ui.topAuthors, () => authorList().sort((a, b) => b.count - a.count), 'filter_author_limit', entry => String(entry.count))
                 picker('space', 'author', lang.ui.spaceAuthors, () => authorList().filter(a => a.size).sort((a, b) => b.size - a.size), 'filter_space_limit', entry => formatSize(entry.size))
@@ -2979,7 +3166,10 @@ const TMD = (function () {
                     (query.from || query.to) && `${query.from || '…'} ~ ${query.to || '…'}`,
                     ...[...bar.querySelectorAll('select')].filter(node => node.dataset.key && node.value && !['basis', 'order'].includes(node.dataset.key))
                         .map(node => node.selectedOptions[0]?.text),
-                    query.tag && query.tag.split(',').map(tag => `#${tag}`).join(query.tagMode === 'any' ? ' / ' : ' + '),
+                    ...['kind', 'status', 'quality', 'length'].map(key => query[key] && query[key].split(',')
+                        .map(value => choices(key).find(entry => entry.value === value)?.name || value).join(' / ')),
+                    query.media && query.media.split(',').map(value => lang.ui[value]).join(' · '),
+                    query.tag && query.tag.split(',').map(tag => `#${tag}`).join(query.tagMode === 'all' ? ' + ' : ' / '),
                     query.author && query.author.split(',').map(value => {
                         const found = data.find(item => String(item.m.user_id || item.m.screen_name) === value)
                         return found?.m.screen_name ? `@${found.m.screen_name}` : value
@@ -2990,7 +3180,7 @@ const TMD = (function () {
                     showPresets()
                     summary.textContent = ''
                     const text = describe()
-                    el(summary, 'small', 'tmd-note', `${lang.ui.currentFilters}: ${text || lang.ui.noneLabel}`)
+                    el(summary, 'small', 'tmd-chip tmd-on', `${lang.ui.currentFilters}: ${text || lang.ui.noneLabel}`)
                     if (!text) return
                     el(summary, 'button', 'tmd-chip', lang.ui.saveFilter).onclick = () => {
                         const name = prompt(lang.ui.filterName, text)?.trim()
@@ -3097,14 +3287,10 @@ const TMD = (function () {
                     items.forEach(([value, text]) => { el(input, 'option', '', text).value = value })
                     input.value = query[key]
                 }
-                select('kind', [['', lang.ui.allKinds], ['original', lang.ui.originalPosts], ['quoted', lang.ui.quotedDownloads], ['only', lang.ui.quoteOnlyLabel], ['star', lang.ui.starred], ['note', lang.ui.withNote]])
                 buildPickers(bar, update)
-                select('quality', [['', lang.ui.allQualities], ...[...new Set(data.map(item => item.m.quality).filter(Boolean))].map(q => [q, q])])
-                select('length', [['', lang.ui.anyDuration], ['0-30', '<30s'], ['30-120', '30s–2m'], ['120-600', '2–10m'], ['600-0', '≥10m']])
                 select('basis', [['download', lang.ui.downloadDate], ['post', lang.ui.postDate]])
                 select('type', [['', lang.ui.allTypes], ['photo', lang.ui.photo], ['video', lang.ui.video], ['multi_video', lang.ui.multiVideo], ['gif', lang.ui.gif]])
-                select('status', [['', lang.ui.allStatuses], ['no_size', lang.ui.noSize], ['no_avatar', lang.ui.noAvatar], ['renamed', lang.ui.renamed], ['unavailable', lang.ui.unavailableCount]])
-                select('order', [['new', lang.ui.newest], ['old', lang.ui.oldest], ['size', lang.ui.largest]])
+                select('order', [['new', lang.ui.newest], ['old', lang.ui.oldest], ['size', lang.ui.largest], ['long', lang.ui.sortLong], ['short', lang.ui.sortShort]])
                 const dates = el(bar, 'div', 'tmd-line tmd-bar-dates')
                 const from = field(dates, 'input', 'from', 'date')
                 from.value = query.from
@@ -3126,11 +3312,29 @@ const TMD = (function () {
                     showToast(`[TMD] ${lang.ui.clearedUnavailable.replace('{n}', count)}`, 'info')
                     render(false)
                 })
+                const picked = () => data.filter(item => selected.has(item.id))
+                button(lang.ui.downloadSelected, async () => {
+                    const list = picked().filter(item => !(item.m.quote_only && selected.has(item.m.quoted_id)))
+                    if (!list.length || !await TMD.dialog(`${lang.ui.downloadSelected} (${list.length})`, [[true, lang.ui.proceed]])) return
+                    for (const item of list) {
+                        await TMD.click(document.createElement('div'), item.id, false, undefined, undefined,
+                            { quote_target: item.m.quote_only ? 'quoted' : 'original' })
+                    }
+                })
+                button(lang.ui.starSelected, async () => {
+                    for (const item of picked()) await patchMeta(item, { star: true })
+                    render(false)
+                })
+                button(lang.ui.syncSelected, async () => {
+                    for (const item of picked()) await syncItem(item, document.createElement('button'))
+                    render(false)
+                })
                 button(lang.ui.reset, () => {
-                    Object.assign(query, { q: '', from: '', to: '', type: '', status: '', kind: '', tag: '', author: '', quality: '', length: '', rules: [], flag: null, basis: 'download', order: 'new' })
+                    Object.assign(query, { q: '', from: '', to: '', type: '', status: '', kind: '', tag: '', author: '', quality: '', media: '', mediaMode: '', length: '', rules: [], flag: null, basis: 'download', order: 'new' })
                     selected.clear()
                     render(false)
                 })
+                tools.lastElementChild.classList.add('tmd-danger')
                 showSummary()
             }
             let statRange = 'all' // all | 365d | 90d
@@ -3232,7 +3436,7 @@ const TMD = (function () {
                 })
                 const pairLine = card(lang.ui.tagPairs)
                 ;[...pairs].filter(p => p[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 10)
-                    .forEach(([key, n]) => chip(pairLine, `#${key.replace(',', ' + #')} · ${n}`, () => jumpTo({ tag: key })))
+                    .forEach(([key, n]) => chip(pairLine, `#${key.replace(',', ' + #')} · ${n}`, () => jumpTo({ tag: key, tagMode: 'all' })))
                 empty(pairLine)
 
                 const authors = new Map()
@@ -3250,7 +3454,11 @@ const TMD = (function () {
                 const idleLine = card(lang.ui.dormantAuthors)
                 ;[...authors.values()].filter(a => a.screen && a.last && a.count >= 3 && now - a.last > 60 * DAY)
                     .sort((a, b) => b.count - a.count).slice(0, 10)
-                    .forEach(a => chip(idleLine, `@${a.screen} · ${a.count}`, () => window.open(`https://x.com/${a.screen}`, '_blank', 'noopener')))
+                    .forEach(a => {
+                        const line = el(idleLine, 'div', 'tmd-line')
+                        chip(line, `@${a.screen} · ${a.count}`, () => window.open(`https://x.com/${a.screen}`, '_blank', 'noopener'))
+                        followButton(line, a)
+                    })
                 empty(idleLine)
 
                 const memoryLine = card(lang.ui.onThisDay)
@@ -3379,6 +3587,7 @@ const TMD = (function () {
                             const detail = breakdown(author.actual, author.estimatedPart)
                             if (detail) el(cell, 'small', '', detail)
                         } else el(row, 'span', '', valueOf ? valueOf(author) : String(author.items.length))
+                        followButton(row, author)
                         row.onclick = () => jumpTo({ q: `@${author.screen}` })
                     })
                 }
@@ -3784,6 +3993,7 @@ const TMD = (function () {
                 if (tab === 'list') renderList(list)
                 else if (tab === 'stats') renderStats(list)
                 else if (tab === 'failed') renderFailed(list)
+                else if (tab === 'follow') renderFollow(list)
                 else {
                     buildBar(bar, list)
                     renderHistory(list)
@@ -3818,9 +4028,10 @@ const TMD = (function () {
                 panel = document.createElement('div')
                 panel.className = 'tmd-overlay'
                 panel.dataset.tmd = 'panel'
-                panel.innerHTML = '<div class="tmd-sheet tmd-panel"><div class="tmd-tabs"><button class="tmd-pill" data-tab="list"></button><button class="tmd-pill" data-tab="history"></button><button class="tmd-pill" data-tab="stats"></button><button class="tmd-pill" data-tab="failed"></button></div><div class="tmd-bar"></div><div class="tmd-list"></div><div class="tmd-panel-footer"><button class="tmd-pill" data-act="clear"></button><button class="tmd-link" data-act="close"></button></div></div>'
+                panel.innerHTML = '<div class="tmd-sheet tmd-panel"><div class="tmd-tabs"><button class="tmd-pill" data-tab="list"></button><button class="tmd-pill" data-tab="follow"></button><button class="tmd-pill" data-tab="history"></button><button class="tmd-pill" data-tab="stats"></button><button class="tmd-pill" data-tab="failed"></button></div><div class="tmd-bar"></div><div class="tmd-list"></div><div class="tmd-panel-footer"><button class="tmd-pill" data-act="clear"></button><button class="tmd-link" data-act="close"></button></div></div>'
                 const setText = (selector, value) => { panel.querySelector(selector).textContent = value }
                 setText('[data-tab="list"]', lang.ui.list)
+                setText('[data-tab="follow"]', lang.ui.followTab)
                 setText('[data-tab="history"]', lang.ui.history)
                 setText('[data-tab="stats"]', lang.ui.stats)
                 setText('[data-tab="failed"]', lang.ui.failed)
@@ -4334,6 +4545,8 @@ const TMD = (function () {
             const sensitive = await checkbox(cardGeneral, 'show_sensitive', lang.dialog.show_sensitive)
             sensitive.addEventListener('change', () => { show_sensitive = sensitive.checked })
             await checkbox(cardGeneral, 'mark_quote_source', lang.ui.markQuote)
+            await checkbox(cardGeneral, 'confirm_redownload', lang.ui.confirmRedownload)
+            await checkbox(cardGeneral, 'clean_newlines', lang.ui.cleanNewlines)
             await checkbox(cardGeneral, 'enable_packaging', lang.enable_packaging)
             await select(cardGeneral, 'zip_on_error', lang.ui.zipOnError, [['skip', lang.ui.zipSkip], ['fail', lang.ui.zipFail]])
             await select(cardGeneral, 'max_concurrency', lang.ui.concurrency, Array.from({ length: 10 }, (_, i) => [String(i + 1), String(i + 1)]))
@@ -4460,7 +4673,7 @@ const TMD = (function () {
                 }
                 file.click()
             }
-            const clear = $element(dataRow, 'button', 'tmd-chip', lang.dialog.clear_history)
+            const clear = $element(dataRow, 'button', 'tmd-chip', lang.ui.clearDownloads)
             clear.style.color = 'var(--tmd-red)'
             clear.onclick = async () => {
                 if (!await TMD.dialog(lang.dialog.clear_confirm, [[true, lang.ui.proceed]])) return
@@ -4470,6 +4683,16 @@ const TMD = (function () {
                     await GM_setValue('download_history', [])
                     await GM_setValue('download_history_meta', {})
                 })
+            }
+
+            const wipe = $element(dataRow, 'button', 'tmd-chip', lang.ui.wipeData)
+            wipe.style.color = 'var(--tmd-red)'
+            wipe.onclick = async () => {
+                if (!await TMD.dialog(lang.ui.wipeConfirm, [[true, lang.ui.proceed]])) return
+                await withStore(async () => {
+                    for (const key of await GM_listValues()) await GM_deleteValue(key)
+                })
+                location.reload()
             }
 
             // 默认高亮第一个导航
@@ -4619,10 +4842,10 @@ const TMD = (function () {
             return found ? found[1] : this.language.en
         },
         language: {
-            'en': { tags: { 'user-name': 'Display name', 'user-id': 'Username after @', 'user-uid': 'Permanent user ID with ID prefix', 'status-id': 'Post ID', 'date-time': 'Post time (UTC)', 'date-time-local': 'Post time (local)', 'date_time': 'Post time (UTC), underscore format', 'date_time_local': 'Post time (local), underscore format', 'full-text': 'Post text', 'file-type': 'photo, video or gif', 'file-name': 'Original file name', 'index': 'Media number, starting at 1', 'total': 'Number of media in the post' }, ui: { statRangeAll: 'All time', statRange365: 'Last 1 year', statRange90: 'Last 90 days', copySummaryMd: 'Copy MD summary', copySummaryTxt: 'Copy TXT summary', exportSummaryMd: 'Export MD report', copiedSummary: 'Stats summary copied', compare7d: '7d vs prev 7d', compare30d: '30d vs prev 30d', matrix7x24: 'Weekday × Hour matrix', lagDist: 'Post-to-download lag', lagMedian: 'Median lag', lagFresh: 'Fresh (≤24h)', lagRecent: 'Recent (1–30d)', lagArchive: 'Archive (>30d)', renamedAuthors: 'Renamed authors', quoteRatio: 'Original vs quoted', viewQuoted: 'Quoted post', viewQuoting: 'Original post', allKinds: 'All kinds', tagLimit: 'Popular tags shown (0 = all)', authorLimit: 'Top authors shown (0 = all)', spaceLimit: 'Space authors shown (0 = all)', annualTitle: 'Your {y} in Review', activeDays: 'Active days', busiestMonth: 'Busiest month', firstDownload: 'First download', dormantAuthors: 'Dormant authors (60+ days)', matchAny: 'Match any', matchAll: 'Match all', saveFilter: 'Save', anyDuration: 'Any duration', allQualities: 'All qualities', removeFilter: 'Delete', onThisDay: 'On this day', noteLabel: 'Note', multiVideo: 'Multiple videos', savedFilters: 'Saved filters', starred: 'Starred', starLabel: 'Star', tagPairs: 'Tags used together', averageShort: 'Average', currentFilters: 'Filters', totalShort: 'Total', noneLabel: 'none', noData: 'No data', withNote: 'With note', tagTrend: 'Tag trend (30 days vs previous 30)', clearHistory: 'Clear', clearSelection: 'Clear', filterName: 'Filter name', statsSelection: 'Stats selection', videoDuration: 'Video duration', lastDays: 'last {n} days', perPost: '{n}/post', gridView: 'Grid', listView: 'List', collapseCard: 'Collapse', quoteOnlyLabel: 'Quote-only marks', quotedDownloads: 'Quoted downloads', originalPosts: 'Original posts', authorPref: 'Author media preference', prefPhoto: 'Photo-heavy', prefVideo: 'Video-heavy', prefBalanced: 'Balanced', qualityDist: 'Quality breakdown', coverageBar: 'Size coverage (Actual vs Estimated)', actualLabel: 'Actual', estimatedLabel: 'Estimated', noAvatarShort: 'No avatar', avgPhoto: 'Size per photo', avgGif: 'Size per GIF', renamesCount: '{n} names', cancelled: 'Cancelled', cancelDownload: 'Cancel', zipOnError: 'When a file in a ZIP fails', zipSkip: 'Skip it and pack the rest', zipFail: 'Fail the whole group', zipPartial: '{n} files missing from the ZIP', backupDays: 'Backup reminder interval (days, 0 = off)', backupRemind: 'Your download history has not been backed up recently', backupNow: 'Back up now', later: 'Later', queueLeft: '{n} posts left from the last batch', discard: 'Discard', actualShort: 'Actual', estimatedShort: 'Estimated', streak: 'Download streak', streakNow: 'Current streak', streakBest: 'Longest streak', daysUnit: '{n} days', averages: 'Averages', avgMedia: 'Media per post', avgPost: 'Size per post', avgVideo: 'Size per video', newAuthors: 'Newest authors', idleAuthors: 'No downloads for {n}+ days', hotTags: 'Top hashtags', pendingCount: '{n} to download, {d} skipped', batchProgress: 'Batch {i}/{n}, {r} left', batchDone: 'Batch finished: {s} succeeded, {f} failed', noPending: 'Nothing left to download', overall: 'Total {p}%, {d}/{n} files', remaining: '{t} left', showUserTag: 'Show username on search page', backfillWindow: 'History auto-fill: time window (minutes)', backfillLimit: 'History auto-fill: max requests per window', firstName: 'Use the earliest recorded username in filenames', exportStyle: 'Export format', styleDetailed: 'Detailed', styleSimple: 'Simple (original)', exportBackfill: 'Fetch missing info from the API when exporting', fetching: 'Fetching info for {n} posts before export…', fetchStopped: 'Fetching stopped early, {n} posts not checked. Exporting existing data.', configTitle: 'Options', controlTitle: 'Task control', secDownload: 'Downloads & behavior', secMeta: 'Metadata writing', secTheme: 'Appearance', secPattern: 'Filename & types', secData: 'Data & backup', showJumpPost: 'Show jump-to-post button on media pages', showJumpMedia: 'Show jump-to-media button on search media pages', showOpenToggle: 'Show link-opening toggle on media pages', showBatchButton: 'Show floating batch download button', pickerPos: 'Picker position on mobile', bottom: 'Bottom', center: 'Center', sync: 'Sync', exportCount: 'Export {n} records', historyTitle: 'Twitter/X Media Downloader history', fUrl: 'Link', fName: 'Display name', fScreen: 'Username', fUserId: 'User ID', fText: 'Text', fMediaCount: 'Media count', fPhotoCount: 'Photo count', fPhotoSize: 'Photo size', fVideoCount: 'Video count', fVideoSize: 'Video size', fGifCount: 'GIF count', fGifSize: 'GIF size', fThumb: 'Thumbnail', fAvatar: 'Avatar', yes: 'Yes', no: 'No', batchSize: 'At once', batchDelay: 'Delay (s)', batch: 'Batch download', collectPage: 'Collect this page', autoScroll: 'Auto-scroll collect', startDownload: 'Start', pause: 'Pause', resume: 'Resume', stop: 'Stop', stopping: 'Waiting for current task to finish…', skipDone: 'Skip downloaded', remember: 'Save to settings', quota: 'API quota', collected: '{n} collected, {d} downloaded', dateFormat: 'Date format', calculating: 'Loading…', retry: 'Retry', retryAll: 'Retry all', clearAll: 'Clear all', noFailed: 'No failed downloads', heatmap: 'Activity', monthly: 'By month', typeShare: 'Media types', postYears: 'Post years', spaceAuthors: 'Space by author', spacePosts: 'Largest posts', behavior: 'Your habits', favAuthor: 'Favorite author', peakHour: 'Peak hour', favWeekday: 'Favorite weekday', favQuality: 'Favorite quality', favType: 'Favorite type', busiestDay: 'Busiest day', hourDist: 'Downloads by hour', completeness: 'Data completeness', toBackfill: 'To backfill', unavailableCount: 'Unavailable', noSize: 'Without size', estimatedSize: 'Estimated size', resumeAt: 'Backfill resumes at {t}', totalSize: 'Size', largest: 'Largest', stats: 'Stats', filterUser: 'Filter by this user', posted: 'Posted', copyLink: 'Copy link', searchHint: 'Search name, @user, -word, -@user, ID', allStatuses: 'All statuses', noAvatar: 'No avatar', renamed: 'Renamed', clearUnavailable: 'Clear unavailable', clearedUnavailable: 'Cleared {n} unavailable/checked marks', unmarkUnavailable: 'Unmark', downloadDate: 'Download date', postDate: 'Post date', allTypes: 'All types', newest: 'Newest', oldest: 'Oldest', selectAll: 'Select all', deleteSelected: 'Delete selected', exportResults: 'Export data', reset: 'Reset', posts: 'Posts', authors: 'Authors', today: 'Today', days7: '7 days', days30: '30 days', last14: 'Last 14 days', topAuthors: 'Top authors', deleteConfirm: 'Delete {n} records?', resultCount: '{n} results · {s} selected', quoteTarget: 'Quote posts', onlyOriginal: 'Original post', onlyQuoted: 'Quoted post', both: 'Both', markQuote: 'Mark the source post when only the quoted post is downloaded', queued: 'Queued', concurrency: 'Simultaneous downloads', medium: 'Medium', low: 'Low', exportData: 'Export backup', importData: 'Import backup', importMode: 'How should the backup be imported?', merge: 'Merge (keep existing data)', overwrite: 'Overwrite existing data', importDone: 'Import finished. The page will reload.', importFailed: 'Import failed: not a valid backup file.', typeNames: 'Custom {file-type} names', downloadAll: 'Download all', noStream: 'No downloadable MP4 stream found', linkUnsupported: 'This post contains a link card, which is not supported.', noMedia: 'No media found', downloadFailed: 'Download failed', zipFailed: 'ZIP download failed', proceed: 'Continue', appendL: 'Append "L" to local time', suffixWarning: 'Older versions did not distinguish time zones. To stay compatible with media you already downloaded, unchecking is not recommended.', theme: 'Theme', themeSystem: 'Follow system', themeDark: 'Dark', themeLight: 'Light', preview: 'Filename preview', exportError: 'Failed to export history. See the console for details.', unavailable: 'Post not found or unavailable', exportHistory: 'Export history', newTab: 'New tab', currentTab: 'Current tab', toggleTitle: 'Click to change how links open', openPost: 'Open post', openMedia: 'Open user media', chooseQuality: 'Choose quality', best: 'Best', ask: 'Ask every time', loading: 'Downloading', processing: 'Processing', packing: 'Waiting for ZIP', done: 'Done', failed: 'Failed', noTasks: 'No download tasks', noHistory: 'No download history', media: 'Media', photo: 'Photos', video: 'Videos', gif: 'GIF', downloadedAt: 'Downloaded', otherNames: 'Other usernames', loadMore: 'Load more', list: 'Downloads', history: 'History', clearFinished: 'Clear finished', close: 'Close', showList: 'Show downloads', timePhoto: 'Write photo time', timeVideo: 'Write video time (posts from 2026-12-01)', infoPhoto: 'Write post info to photos', infoVideo: 'Write post info to videos', quality: 'Quality', openInNewTab: 'Open links in a new tab', listHistory: 'Downloads and history' }, download: 'Download', completed: 'Download Completed', settings: 'Settings', dialog: { title: 'Download Settings', save: 'Save', save_history: 'Remember download history', clear_history: '(Clear)', clear_confirm: 'Clear download history?', show_sensitive: 'Always show sensitive content', pattern: 'File Name Pattern' }, enable_packaging: 'Package multiple files into a ZIP', original: 'Original Tweet', quote: 'Quoted Tweet', cancel: 'Cancel', choose: 'Select media to download' },
-            'ja': { tags: { 'user-name': '表示名', 'user-id': '@ の後のユーザー名', 'user-uid': 'ID 接頭辞付きの固定ユーザー ID', 'status-id': 'ポスト ID', 'date-time': '投稿日時 (UTC)', 'date-time-local': '投稿日時 (ローカル)', 'date_time': '投稿日時 (UTC)、アンダースコア形式', 'date_time_local': '投稿日時 (ローカル)、アンダースコア形式', 'full-text': 'ポスト本文', 'file-type': 'photo / video / gif', 'file-name': '元のファイル名', 'index': 'メディア番号 (1 から)', 'total': 'ポスト内のメディア数' }, ui: { statRangeAll: '全期間', statRange365: '過去1年', statRange90: '過去90日', copySummaryMd: 'MD要約をコピー', copySummaryTxt: 'TXT要約をコピー', exportSummaryMd: 'MDレポート出力', copiedSummary: '統計サマリーをコピーしました', compare7d: '直近7日 前期比', compare30d: '直近30日 前期比', matrix7x24: '曜日 × 時間帯マトリクス', lagDist: '投稿〜保存の時差分布', lagMedian: '時差の中央値', lagFresh: '最新（24時間以内）', lagRecent: '最近（1〜30日）', lagArchive: '発掘（30日超）', renamedAuthors: '改名履歴のある作者', quoteRatio: '元ポスト vs 引用比率', viewQuoted: '引用ポスト', viewQuoting: 'オリジナル', allKinds: 'すべての区分', tagLimit: '表示する人気タグ数(0 = 無制限)', authorLimit: '表示する多DL作者数(0 = 無制限)', spaceLimit: '表示する容量作者数(0 = 無制限)', annualTitle: '{y} 年のまとめ', activeDays: '利用日数', busiestMonth: '最多の月', firstDownload: '初ダウンロード', dormantAuthors: 'しばらく保存していない作者(60 日超)', matchAny: 'いずれかを含む', matchAll: 'すべて含む', saveFilter: '保存', anyDuration: 'すべての長さ', allQualities: 'すべての画質', removeFilter: '削除', onThisDay: '過去の今日', noteLabel: 'メモ', multiVideo: '複数動画', savedFilters: '保存した絞り込み', starred: 'お気に入り', starLabel: 'お気に入り', tagPairs: '一緒に使われるタグ', averageShort: '平均', currentFilters: '現在の条件', totalShort: '合計', noneLabel: 'なし', noData: 'データなし', withNote: 'メモあり', tagTrend: 'タグの推移(直近 30 日と前の 30 日)', clearHistory: '全消去', clearSelection: '選択を解除', filterName: '条件の名前', statsSelection: '統計で選んだ項目', videoDuration: '動画の長さ', lastDays: '直近 {n} 日', perPost: '{n}/件', gridView: 'グリッド', listView: 'リスト', collapseCard: '閉じる', quoteOnlyLabel: '引用元マーク', quotedDownloads: '引用保存', originalPosts: '通常ポスト', authorPref: '作者のメディア傾向', prefPhoto: '画像中心', prefVideo: '動画中心', prefBalanced: 'バランス型', qualityDist: '画質別の内訳', coverageBar: '容量カバー率（実測 / 推定）', actualLabel: '実測', estimatedLabel: '推定', noAvatarShort: 'アイコンなし', avgPhoto: '写真あたりのサイズ', avgGif: 'GIF あたりのサイズ', renamesCount: '{n} 件の名前', cancelled: 'キャンセル済み', cancelDownload: 'キャンセル', zipOnError: 'ZIP 内のファイルが失敗した場合', zipSkip: '除外して残りをまとめる', zipFail: 'グループ全体を失敗にする', zipPartial: 'ZIP に {n} 件が含まれていません', backupDays: 'バックアップ通知の間隔（日、0 = オフ）', backupRemind: 'ダウンロード履歴がしばらくバックアップされていません', backupNow: '今すぐバックアップ', later: '後で', queueLeft: '前回の一括保存が {n} 件残っています', discard: '破棄', actualShort: '実測', estimatedShort: '推定', streak: '連続ダウンロード', streakNow: '現在の連続', streakBest: '最長の連続', daysUnit: '{n} 日', averages: '平均値', avgMedia: '投稿あたりのメディア数', avgPost: '投稿あたりのサイズ', avgVideo: '動画あたりのサイズ', newAuthors: '最近追加した作者', idleAuthors: '{n} 日以上ダウンロードなし', hotTags: '人気ハッシュタグ', pendingCount: '未保存 {n} 件・スキップ {d} 件', batchProgress: '一括保存 {i}/{n}・残り {r}', batchDone: '一括保存終了：成功 {s}、失敗 {f}', noPending: 'ダウンロードする項目がありません', overall: '全体 {p}%・{d}/{n} ファイル', remaining: '残り {t}', showUserTag: '検索ページにユーザー名を表示', backfillWindow: '履歴の自動補完：時間枠（分）', backfillLimit: '履歴の自動補完：時間枠内の最大リクエスト数', firstName: 'ファイル名に最初に記録したユーザー名を使う', exportStyle: 'エクスポート形式', styleDetailed: '詳細', styleSimple: '簡易（従来）', exportBackfill: 'エクスポート時に不足情報を API で取得', fetching: 'エクスポート前に {n} 件の情報を取得中…', fetchStopped: '取得を中断しました（未確認 {n} 件）。現在のデータを書き出します。', configTitle: '設定項目', controlTitle: 'タスク操作', secDownload: 'ダウンロードと動作', secMeta: 'メタデータ書き込み', secTheme: '外観と表示', secPattern: 'ファイル名と種類', secData: 'データとバックアップ', showJumpPost: 'メディアページに投稿へのボタンを表示', showJumpMedia: '検索のメディアページにユーザーメディアへのボタンを表示', showOpenToggle: 'メディアページに開き方の切り替えボタンを表示', showBatchButton: '一括ダウンロードのフローティングボタンを表示', pickerPos: 'モバイルの選択画面の位置', bottom: '下部', center: '中央', sync: '同期', exportCount: '{n} 件をエクスポート', historyTitle: 'Twitter/X Media Downloader 履歴', fUrl: 'リンク', fName: '表示名', fScreen: 'ユーザー名', fUserId: 'ユーザー ID', fText: '本文', fMediaCount: 'メディア数', fPhotoCount: '画像数', fPhotoSize: '画像サイズ', fVideoCount: '動画数', fVideoSize: '動画サイズ', fGifCount: 'GIF 数', fGifSize: 'GIF サイズ', fThumb: 'サムネイル', fAvatar: 'アイコン', yes: 'はい', no: 'いいえ', batchSize: '同時数', batchDelay: '間隔（秒）', batch: '一括保存', collectPage: 'このページを収集', autoScroll: '自動スクロール収集', startDownload: '開始', pause: '一時停止', resume: '再開', stop: '停止', stopping: '現在のタスク完了後に停止します…', skipDone: '保存済みを除く', remember: '設定に保存', quota: 'API 残り', collected: '収集 {n} · 保存済み {d}', dateFormat: '日時の形式', calculating: '読み込み中…', retry: '再試行', retryAll: 'すべて再試行', clearAll: 'すべて削除', noFailed: '失敗はありません', heatmap: 'アクティビティ', monthly: '月別', typeShare: 'メディア種類', postYears: '投稿年', spaceAuthors: '作者別の容量', spacePosts: '容量の大きいポスト', behavior: '利用傾向', favAuthor: 'よく保存する作者', peakHour: 'よく使う時間帯', favWeekday: 'よく使う曜日', favQuality: 'よく使う画質', favType: 'よく保存する種類', busiestDay: '最多の日', hourDist: '時間帯別', completeness: 'データの充足度', toBackfill: '未補完', unavailableCount: '利用不可', noSize: 'サイズなし', estimatedSize: '推定サイズ', resumeAt: '{t} に補完を再開', totalSize: 'サイズ', largest: 'サイズ順', stats: '統計', filterUser: 'このユーザーで絞り込む', posted: '投稿', copyLink: 'リンクをコピー', searchHint: '名前・@ユーザー・-除外語・-@除外・ID を検索', allStatuses: 'すべての状態', noAvatar: 'アイコンなし', renamed: '改名履歴あり', clearUnavailable: '利用不可をクリア', clearedUnavailable: '{n} 件の利用不可/確認済みマークを解除しました', unmarkUnavailable: '解除', downloadDate: '保存日', postDate: '投稿日', allTypes: 'すべての種類', newest: '新しい順', oldest: '古い順', selectAll: 'すべて選択', deleteSelected: '選択を削除', exportResults: 'データを書き出す', reset: 'リセット', posts: 'ポスト', authors: '作者', today: '今日', days7: '過去7日', days30: '過去30日', last14: '過去14日間', topAuthors: '保存数の多い作者', deleteConfirm: '{n} 件の記録を削除しますか？', resultCount: '{n} 件 · 選択 {s}', quoteTarget: '引用ポストの保存対象', onlyOriginal: '元のポスト', onlyQuoted: '引用されたポスト', both: '両方', markQuote: '引用元のみ保存した場合、元ポストにも印を付ける', queued: '待機中', concurrency: '同時ダウンロード数', medium: '中', low: '低', exportData: 'バックアップを書き出す', importData: 'バックアップを読み込む', importMode: '読み込み方法を選択', merge: '統合（既存データを残す）', overwrite: '上書きする', importDone: '読み込みが完了しました。ページを再読み込みします。', importFailed: '読み込みに失敗しました。有効なバックアップファイルではありません。', typeNames: '{file-type} の表示名', downloadAll: 'すべてダウンロード', noStream: 'ダウンロードできる MP4 がありません', linkUnsupported: 'リンクカードを含むポストには対応していません。', noMedia: 'メディアが見つかりません', downloadFailed: 'ダウンロードに失敗しました', zipFailed: 'ZIP の保存に失敗しました', proceed: '続行', appendL: 'ローカル時刻に「L」を付ける', suffixWarning: '旧バージョンは時刻の区別がありませんでした。保存済みファイルとの互換性のため、オフにすることはおすすめしません。', theme: 'テーマ', themeSystem: 'システムに合わせる', themeDark: 'ダーク', themeLight: 'ライト', preview: 'ファイル名プレビュー', exportError: '履歴の書き出しに失敗しました。コンソールを確認してください。', unavailable: 'ポストが見つからないか利用できません', exportHistory: '履歴を書き出す', newTab: '新しいタブ', currentTab: '現在のタブ', toggleTitle: 'クリックで開き方を切り替え', openPost: 'ポストを開く', openMedia: 'メディア欄を開く', chooseQuality: '画質を選択', best: '最高', ask: '毎回確認', loading: 'ダウンロード中', processing: '処理中', packing: 'ZIP 待ち', done: '完了', failed: '失敗', noTasks: 'ダウンロードはありません', noHistory: '履歴はありません', media: 'メディア', photo: '写真', video: '動画', gif: 'GIF', downloadedAt: 'ダウンロード日時', otherNames: '他のユーザー名', loadMore: 'さらに読み込む', list: 'ダウンロード一覧', history: '履歴', clearFinished: '終了分を消去', close: '閉じる', showList: 'ダウンロード一覧を表示', timePhoto: '写真に日時を書き込む', timeVideo: '動画に日時を書き込む（2026-12-01 以降）', infoPhoto: '写真にポスト情報を書き込む', infoVideo: '動画にポスト情報を書き込む', quality: '画質', openInNewTab: '新しいタブで開く', listHistory: 'ダウンロード一覧と履歴' }, download: 'ダウンロード', completed: 'ダウンロード完了', settings: '設定', dialog: { title: 'ダウンロード設定', save: '保存', save_history: 'ダウンロード履歴を保存する', clear_history: '(クリア)', clear_confirm: 'ダウンロード履歴を削除する？', show_sensitive: 'センシティブな内容を常に表示する', pattern: 'ファイル名パターン' }, enable_packaging: '複数ファイルを ZIP にパッケージ化する', original: '元のツイート', quote: '引用ツイート', cancel: 'キャンセル', choose: 'メディアを選択' },
-            'zh,zh-cn': { tags: { 'user-name': '显示昵称', 'user-id': '@ 后面的用户名', 'user-uid': '带 ID 前缀的用户绝对 ID', 'status-id': '帖子 ID', 'date-time': '发帖时间 (UTC)', 'date-time-local': '发帖时间 (本地)', 'date_time': '发帖时间 (UTC)，下划线格式', 'date_time_local': '发帖时间 (本地)，下划线格式', 'full-text': '帖子正文', 'file-type': 'photo / video / gif', 'file-name': '原始文件名', 'index': '媒体序号，从 1 开始', 'total': '帖子中的媒体总数' }, ui: { statRangeAll: '全部时间', statRange365: '近 1 年', statRange90: '近 90 天', copySummaryMd: '复制 MD 摘要', copySummaryTxt: '复制纯文本摘要', exportSummaryMd: '导出统计报告', copiedSummary: '已复制统计摘要', compare7d: '近 7 天环比', compare30d: '近 30 天环比', matrix7x24: '星期 × 时段热力矩阵', lagDist: '发帖时差分布', lagMedian: '时差中位数', lagFresh: '追新 (≤24h)', lagRecent: '近期 (1–30天)', lagArchive: '考古 (>30天)', renamedAuthors: '曾改名作者榜', quoteRatio: '原帖 vs 引用占比', viewQuoted: '引用推文', viewQuoting: '原始推文', allKinds: '全部来源', tagLimit: '筛选中显示的标签数(0 = 不限制)', authorLimit: '下载最多作者显示数(0 = 不限制)', spaceLimit: '作者占用空间显示数(0 = 不限制)', annualTitle: '{y} 年度报告', activeDays: '下载天数', busiestMonth: '最忙的月份', firstDownload: '今年首次下载', dormantAuthors: '久未下载的作者(超过 60 天)', matchAny: '任一包含', matchAll: '同时包含', saveFilter: '保存', anyDuration: '全部时长', allQualities: '全部清晰度', removeFilter: '删除', onThisDay: '历史上的今天', noteLabel: '备注', multiVideo: '多视频', savedFilters: '已保存筛选', starred: '已收藏', starLabel: '收藏', tagPairs: '常一起出现的标签', averageShort: '平均', currentFilters: '当前条件', totalShort: '总计', noneLabel: '无', noData: '暂无数据', withNote: '有备注', tagTrend: '标签趋势(近 30 天对比此前 30 天)', clearHistory: '清空', clearSelection: '清除选择', filterName: '筛选名称', statsSelection: '统计页选中项', videoDuration: '视频时长', lastDays: '近 {n} 天', perPost: '{n}/帖', gridView: '网格', listView: '列表', collapseCard: '收起', quoteOnlyLabel: '仅引用标记', quotedDownloads: '含引用下载', originalPosts: '普通原帖', authorPref: '作者媒体偏好', prefPhoto: '纯图/偏图向', prefVideo: '视频向', prefBalanced: '均衡向', qualityDist: '清晰度分布', coverageBar: '体积覆盖率（实际 vs 估算）', actualLabel: '实际', estimatedLabel: '估算', noAvatarShort: '缺头像', avgPhoto: '每张照片大小', avgGif: '每个 GIF 大小', renamesCount: '{n} 个曾用名', cancelled: '已取消', cancelDownload: '取消', zipOnError: '打包中有文件失败时', zipSkip: '去掉失败项继续打包', zipFail: '整组算作失败', zipPartial: 'ZIP 中缺少 {n} 个文件', backupDays: '备份提醒间隔（天，0 = 关闭）', backupRemind: '下载历史很久没有备份了', backupNow: '立即备份', later: '稍后', queueLeft: '上次批量下载还剩 {n} 条', discard: '丢弃', actualShort: '实际', estimatedShort: '估算', streak: '连续下载天数', streakNow: '当前连续', streakBest: '最长连续', daysUnit: '{n} 天', averages: '平均值', avgMedia: '每帖媒体数', avgPost: '每帖大小', avgVideo: '每个视频大小', newAuthors: '最近新增的作者', idleAuthors: '超过 {n} 天没有新下载', hotTags: '热门话题标签', pendingCount: '待下载 {n} 条，已跳过 {d} 条', batchProgress: '批量下载 {i}/{n}，剩余 {r}', batchDone: '批量下载结束：成功 {s}，失败 {f}', noPending: '没有待下载的帖子', overall: '总进度 {p}%，完成 {d}/{n} 个文件', remaining: '剩余 {t}', showUserTag: '搜索页面显示用户名', backfillWindow: '历史补全：时间窗口（分钟）', backfillLimit: '历史补全：窗口内最多请求条数', firstName: '文件名使用最早记录的用户名', exportStyle: '导出格式', styleDetailed: '详细', styleSimple: '简洁（原格式）', exportBackfill: '导出时通过接口补查缺失信息', fetching: '正在补查 {n} 条帖子信息，完成后导出…', fetchStopped: '补查提前停止，还有 {n} 条未查，按现有数据导出。', configTitle: '参数配置', controlTitle: '任务控制', secDownload: '下载与行为', secMeta: '元数据写入', secTheme: '外观与显示', secPattern: '文件名与类型', secData: '数据与备份', showJumpPost: '媒体页显示跳转贴文按钮', showJumpMedia: '搜索媒体页显示跳转媒体页按钮', showOpenToggle: '媒体页显示快捷切换打开方式按钮', showBatchButton: '显示批量抓取悬浮按钮', pickerPos: '移动端选择弹窗位置', bottom: '底部', center: '中央', sync: '同步', exportCount: '导出 {n} 条记录', historyTitle: 'Twitter/X Media Downloader 下载历史', fUrl: '链接', fName: '昵称', fScreen: '用户名', fUserId: '用户 ID', fText: '正文', fMediaCount: '媒体数', fPhotoCount: '照片数', fPhotoSize: '照片大小', fVideoCount: '视频数', fVideoSize: '视频大小', fGifCount: 'GIF 数', fGifSize: 'GIF 大小', fThumb: '缩略图', fAvatar: '头像', yes: '是', no: '否', batchSize: '同时下载', batchDelay: '间隔秒数', batch: '批量下载', collectPage: '收集当前页面', autoScroll: '自动滚动收集', startDownload: '开始下载', pause: '暂停', resume: '继续', stop: '停止', stopping: '正在等待当前任务结束退出下载…', skipDone: '跳过已下载', remember: '记录到设置', quota: '接口剩余', collected: '已收集 {n}，已下载 {d}', dateFormat: '时间格式', calculating: '加载中…', retry: '重试', retryAll: '全部重试', clearAll: '全部清除', noFailed: '没有失败记录', heatmap: '下载热力图', monthly: '按月趋势', typeShare: '类型占比', postYears: '发帖年份', spaceAuthors: '作者占用空间', spacePosts: '最大的帖子', behavior: '行为分析', favAuthor: '最喜欢的作者', peakHour: '最常下载时段', favWeekday: '最常下载星期', favQuality: '最常用清晰度', favType: '最喜欢的类型', busiestDay: '下载最多的一天', hourDist: '时段分布', completeness: '数据完整度', toBackfill: '待补全', unavailableCount: '不可用', noSize: '缺少大小', estimatedSize: '估算大小', resumeAt: '{t} 后继续补全', totalSize: '总大小', largest: '体积最大', stats: '统计', filterUser: '只看该用户', posted: '发布', copyLink: '复制链接', searchHint: '搜索昵称、@用户、-排除词、-@排除用户、ID', allStatuses: '全部状态', noAvatar: '缺头像', renamed: '曾改名', clearUnavailable: '清空失效标记', clearedUnavailable: '已清除 {n} 条失效/已查标记', unmarkUnavailable: '取消失效', downloadDate: '下载日期', postDate: '发布日期', allTypes: '全部类型', newest: '最新优先', oldest: '最早优先', selectAll: '全选结果', deleteSelected: '删除所选', exportResults: '导出数据', reset: '重置', posts: '帖子', authors: '作者', today: '今天', days7: '近 7 天', days30: '近 30 天', last14: '近 14 天下载', topAuthors: '下载最多的作者', deleteConfirm: '删除 {n} 条记录？', resultCount: '共 {n} 条 · 已选 {s}', quoteTarget: '引用帖下载内容', onlyOriginal: '下载原帖', onlyQuoted: '下载引用帖', both: '两个都下载', markQuote: '仅下载引用帖时，原帖也标记完成', queued: '排队中', concurrency: '下载并发数', medium: '中', low: '低', exportData: '导出备份', importData: '导入备份', importMode: '选择导入方式', merge: '合并（跳过已有数据）', overwrite: '覆盖原有数据', importDone: '导入完成，页面即将刷新。', importFailed: '导入失败：不是有效的备份文件。', typeNames: '自定义 {file-type} 名称', downloadAll: '全部下载', noStream: '没有可下载的 MP4 视频流', linkUnsupported: '暂不支持带链接卡片的帖子。', noMedia: '未找到媒体', downloadFailed: '下载失败', zipFailed: 'ZIP 下载失败', proceed: '继续', appendL: '在本地时间后添加“L”', suffixWarning: '旧版本的脚本没有区分时间，为了更好的兼容之前下载的媒体文件不建议取消', theme: '主题', themeSystem: '跟随系统', themeDark: '深色模式', themeLight: '浅色模式', preview: '文件名预览', exportError: '导出历史失败，请查看控制台。', unavailable: '帖子不存在或无法访问', exportHistory: '导出下载历史', newTab: '新窗口', currentTab: '当前页', toggleTitle: '点击切换打开方式', openPost: '打开帖子', openMedia: '打开该用户的媒体页', chooseQuality: '选择画质', best: '最高', ask: '每次询问', loading: '下载中', processing: '处理中', packing: '待打包', done: '完成', failed: '失败', noTasks: '暂无下载任务', noHistory: '暂无下载历史', media: '媒体', photo: '照片', video: '视频', gif: 'GIF', downloadedAt: '下载于', otherNames: '其他用户名', loadMore: '加载更多', list: '下载列表', history: '下载历史', clearFinished: '清除已结束', close: '关闭', showList: '点击查看下载列表', timePhoto: '写入照片时间', timeVideo: '写入视频时间(仅 2026-12-01 起的帖子)', infoPhoto: '写入推文信息到照片', infoVideo: '写入推文信息到视频', quality: '画质', openInNewTab: '跳转时打开新窗口', listHistory: '下载列表与历史' }, download: '下载', completed: '下载完成', settings: '设置', dialog: { title: '下载设置', save: '保存', save_history: '保存下载记录', clear_history: '(清除)', clear_confirm: '确认要清除下载记录？', show_sensitive: '自动显示敏感的内容', pattern: '文件名格式' }, enable_packaging: '多文件打包成 ZIP', original: '原始推文', quote: '引用推文', cancel: '取消', choose: '选择要下载的媒体' },
-            'zh-hant,zh-tw': { tags: { 'user-name': '顯示暱稱', 'user-id': '@ 後面的使用者名稱', 'user-uid': '帶 ID 前綴的使用者絕對 ID', 'status-id': '貼文 ID', 'date-time': '發文時間 (UTC)', 'date-time-local': '發文時間 (本地)', 'date_time': '發文時間 (UTC)，底線格式', 'date_time_local': '發文時間 (本地)，底線格式', 'full-text': '貼文內容', 'file-type': 'photo / video / gif', 'file-name': '原始檔名', 'index': '媒體序號，從 1 開始', 'total': '貼文中的媒體總數' }, ui: { statRangeAll: '全部時間', statRange365: '近 1 年', statRange90: '近 90 天', copySummaryMd: '複製 MD 摘要', copySummaryTxt: '複製純文字摘要', exportSummaryMd: '匯出統計報告', copiedSummary: '已複製統計摘要', compare7d: '近 7 天環比', compare30d: '近 30 天環比', matrix7x24: '星期 × 時段熱力矩陣', lagDist: '發文時差分布', lagMedian: '時差中位數', lagFresh: '追新 (≤24h)', lagRecent: '近期 (1–30天)', lagArchive: '考古 (>30天)', renamedAuthors: '曾改名作者榜', quoteRatio: '原貼文 vs 引用占比', viewQuoted: '引用推文', viewQuoting: '原始推文', allKinds: '全部來源', tagLimit: '篩選中顯示的標籤數(0 = 不限制)', authorLimit: '下載最多作者顯示數(0 = 不限制)', spaceLimit: '作者佔用空間顯示數(0 = 不限制)', annualTitle: '{y} 年度報告', activeDays: '下載天數', busiestMonth: '最忙的月份', firstDownload: '今年首次下載', dormantAuthors: '久未下載的作者(超過 60 天)', matchAny: '任一包含', matchAll: '同時包含', saveFilter: '儲存', anyDuration: '全部時長', allQualities: '全部畫質', removeFilter: '刪除', onThisDay: '歷史上的今天', noteLabel: '備註', multiVideo: '多影片', savedFilters: '已儲存篩選', starred: '已收藏', starLabel: '收藏', tagPairs: '常一起出現的標籤', averageShort: '平均', currentFilters: '目前條件', totalShort: '總計', noneLabel: '無', noData: '暫無資料', withNote: '有備註', tagTrend: '標籤趨勢(近 30 天對比此前 30 天)', clearHistory: '清空', clearSelection: '清除選擇', filterName: '篩選名稱', statsSelection: '統計頁選取項目', videoDuration: '影片時長', lastDays: '近 {n} 天', perPost: '{n}/則', gridView: '網格', listView: '清單', collapseCard: '收合', quoteOnlyLabel: '僅引用標記', quotedDownloads: '含引用下載', originalPosts: '一般原貼文', authorPref: '作者媒體偏好', prefPhoto: '偏圖向', prefVideo: '影片向', prefBalanced: '均衡向', qualityDist: '畫質分布', coverageBar: '體積覆蓋率（實際 vs 估算）', actualLabel: '實際', estimatedLabel: '估算', noAvatarShort: '缺頭像', avgPhoto: '每張照片大小', avgGif: '每個 GIF 大小', renamesCount: '{n} 個曾用名', cancelled: '已取消', cancelDownload: '取消', zipOnError: '打包中有檔案失敗時', zipSkip: '去掉失敗項目繼續打包', zipFail: '整組視為失敗', zipPartial: 'ZIP 中缺少 {n} 個檔案', backupDays: '備份提醒間隔（天，0 = 關閉）', backupRemind: '下載紀錄很久沒有備份了', backupNow: '立即備份', later: '稍後', queueLeft: '上次批次下載還剩 {n} 則', discard: '捨棄', actualShort: '實際', estimatedShort: '估算', streak: '連續下載天數', streakNow: '目前連續', streakBest: '最長連續', daysUnit: '{n} 天', averages: '平均值', avgMedia: '每則媒體數', avgPost: '每則大小', avgVideo: '每部影片大小', newAuthors: '最近新增的作者', idleAuthors: '超過 {n} 天沒有新下載', hotTags: '熱門話題標籤', pendingCount: '待下載 {n} 則，已略過 {d} 則', batchProgress: '批次下載 {i}/{n}，剩餘 {r}', batchDone: '批次下載結束：成功 {s}，失敗 {f}', noPending: '沒有待下載的貼文', overall: '總進度 {p}%，完成 {d}/{n} 個檔案', remaining: '剩餘 {t}', showUserTag: '搜尋頁面顯示使用者名稱', backfillWindow: '歷史補全：時間區間（分鐘）', backfillLimit: '歷史補全：區間內最多請求筆數', firstName: '檔名使用最早記錄的使用者名稱', exportStyle: '匯出格式', styleDetailed: '詳細', styleSimple: '簡潔（原格式）', exportBackfill: '匯出時透過介面補查缺少的資訊', fetching: '正在補查 {n} 則貼文資訊，完成後匯出…', fetchStopped: '補查提前停止，尚有 {n} 則未查，依現有資料匯出。', configTitle: '參數設定', controlTitle: '任務控制', secDownload: '下載與行為', secMeta: '中繼資料寫入', secTheme: '外觀與顯示', secPattern: '檔名與類型', secData: '資料與備份', showJumpPost: '媒體頁顯示跳轉貼文按鈕', showJumpMedia: '搜尋媒體頁顯示跳轉媒體頁按鈕', showOpenToggle: '媒體頁顯示快速切換開啟方式按鈕', showBatchButton: '顯示批次擷取懸浮按鈕', pickerPos: '行動版選擇彈窗位置', bottom: '底部', center: '中央', sync: '同步', exportCount: '匯出 {n} 筆記錄', historyTitle: 'Twitter/X Media Downloader 下載紀錄', fUrl: '連結', fName: '暱稱', fScreen: '使用者名稱', fUserId: '使用者 ID', fText: '內文', fMediaCount: '媒體數', fPhotoCount: '照片數', fPhotoSize: '照片大小', fVideoCount: '影片數', fVideoSize: '影片大小', fGifCount: 'GIF 數', fGifSize: 'GIF 大小', fThumb: '縮圖', fAvatar: '頭像', yes: '是', no: '否', batchSize: '同時下載', batchDelay: '間隔秒數', batch: '批量下載', collectPage: '收集目前頁面', autoScroll: '自動捲動收集', startDownload: '開始下載', pause: '暫停', resume: '繼續', stop: '停止', stopping: '正在等待目前任務結束退出下載…', skipDone: '略過已下載', remember: '記錄到設定', quota: '介面剩餘', collected: '已收集 {n}，已下載 {d}', dateFormat: '時間格式', calculating: '載入中…', retry: '重試', retryAll: '全部重試', clearAll: '全部清除', noFailed: '沒有失敗記錄', heatmap: '下載熱力圖', monthly: '按月趨勢', typeShare: '類型占比', postYears: '發文年份', spaceAuthors: '作者占用空間', spacePosts: '最大的貼文', behavior: '行為分析', favAuthor: '最喜歡的作者', peakHour: '最常下載時段', favWeekday: '最常下載星期', favQuality: '最常用畫質', favType: '最喜歡的類型', busiestDay: '下載最多的一天', hourDist: '時段分布', completeness: '資料完整度', toBackfill: '待補齊', unavailableCount: '不可用', noSize: '缺少大小', estimatedSize: '估算大小', resumeAt: '{t} 後繼續補齊', totalSize: '總大小', largest: '體積最大', stats: '統計', filterUser: '只看該使用者', posted: '發布', copyLink: '複製連結', searchHint: '搜尋暱稱、@使用者、-排除詞、-@排除使用者、ID', allStatuses: '全部狀態', noAvatar: '缺頭像', renamed: '曾改名', clearUnavailable: '清空失效標記', clearedUnavailable: '已清除 {n} 筆失效/已查標記', unmarkUnavailable: '取消失效', downloadDate: '下載日期', postDate: '發布日期', allTypes: '全部類型', newest: '最新優先', oldest: '最早優先', selectAll: '全選結果', deleteSelected: '刪除所選', exportResults: '匯出資料', reset: '重設', posts: '貼文', authors: '作者', today: '今天', days7: '近 7 天', days30: '近 30 天', last14: '近 14 天下載', topAuthors: '下載最多的作者', deleteConfirm: '刪除 {n} 筆記錄？', resultCount: '共 {n} 筆 · 已選 {s}', quoteTarget: '引用貼文下載內容', onlyOriginal: '下載原貼文', onlyQuoted: '下載引用貼文', both: '兩個都下載', markQuote: '僅下載引用貼文時，原貼文也標記完成', queued: '排隊中', concurrency: '下載並行數', medium: '中', low: '低', exportData: '匯出備份', importData: '匯入備份', importMode: '選擇匯入方式', merge: '合併（略過已有資料）', overwrite: '覆蓋原有資料', importDone: '匯入完成，頁面即將重新整理。', importFailed: '匯入失敗：不是有效的備份檔案。', typeNames: '自訂 {file-type} 名稱', downloadAll: '全部下載', noStream: '沒有可下載的 MP4 影片串流', linkUnsupported: '暫不支援附連結卡片的貼文。', noMedia: '找不到媒體', downloadFailed: '下載失敗', zipFailed: 'ZIP 下載失敗', proceed: '繼續', appendL: '在本地時間後加上「L」', suffixWarning: '舊版本的腳本沒有區分時間，為了更好地相容之前下載的媒體檔案，不建議取消', theme: '主題', themeSystem: '跟隨系統', themeDark: '深色模式', themeLight: '淺色模式', preview: '檔名預覽', exportError: '匯出歷史失敗，請查看主控台。', unavailable: '貼文不存在或無法存取', exportHistory: '匯出下載歷史', newTab: '新視窗', currentTab: '目前頁面', toggleTitle: '點擊切換開啟方式', openPost: '開啟貼文', openMedia: '開啟該使用者的媒體頁', chooseQuality: '選擇畫質', best: '最高', ask: '每次詢問', loading: '下載中', processing: '處理中', packing: '待打包', done: '完成', failed: '失敗', noTasks: '暫無下載任務', noHistory: '暫無下載記錄', media: '媒體', photo: '照片', video: '影片', gif: 'GIF', downloadedAt: '下載於', otherNames: '其他使用者名稱', loadMore: '載入更多', list: '下載列表', history: '下載歷史', clearFinished: '清除已結束', close: '關閉', showList: '點擊查看下載列表', timePhoto: '寫入照片時間', timeVideo: '寫入影片時間(僅 2026-12-01 起的貼文)', infoPhoto: '寫入推文資訊到照片', infoVideo: '寫入推文資訊到影片', quality: '畫質', openInNewTab: '跳轉時開啟新視窗', listHistory: '下載列表與歷史' }, download: '下載', completed: '下載完成', settings: '設置', dialog: { title: '下載設置', save: '保存', save_history: '保存下載記錄', clear_history: '(清除)', clear_confirm: '確認要清除下載記錄？', show_sensitive: '自動顯示敏感的内容', pattern: '文件名規則' }, enable_packaging: '多文件打包成 ZIP', original: '原始推文', quote: '引用推文', cancel: '取消', choose: '選擇要下載的媒體' }
+            'en': { tags: { 'user-name': 'Display name', 'user-id': 'Username after @', 'user-uid': 'Permanent user ID with ID prefix', 'status-id': 'Post ID', 'date-time': 'Post time (UTC)', 'date-time-local': 'Post time (local)', 'date_time': 'Post time (UTC), underscore format', 'date_time_local': 'Post time (local), underscore format', 'full-text': 'Post text', 'file-type': 'photo, video or gif', 'file-name': 'Original file name', 'index': 'Media number, starting at 1', 'total': 'Number of media in the post' }, ui: { statRangeAll: 'All time', statRange365: 'Last 1 year', statRange90: 'Last 90 days', copySummaryMd: 'Copy MD summary', copySummaryTxt: 'Copy TXT summary', exportSummaryMd: 'Export MD report', copiedSummary: 'Stats summary copied', compare7d: '7d vs prev 7d', compare30d: '30d vs prev 30d', matrix7x24: 'Weekday × Hour matrix', lagDist: 'Post-to-download lag', lagMedian: 'Median lag', lagFresh: 'Fresh (≤24h)', lagRecent: 'Recent (1–30d)', lagArchive: 'Archive (>30d)', renamedAuthors: 'Renamed authors', quoteRatio: 'Original vs quoted', viewQuoted: 'Quoted post', viewQuoting: 'Original post', allKinds: 'All kinds', tagLimit: 'Popular tags shown (0 = all)', authorLimit: 'Top authors shown (0 = all)', spaceLimit: 'Space authors shown (0 = all)', annualTitle: 'Your {y} in Review', activeDays: 'Active days', busiestMonth: 'Busiest month', firstDownload: 'First download', dormantAuthors: 'Dormant authors (60+ days)', matchAny: 'Match any', matchAll: 'Match all', saveFilter: 'Save', anyDuration: 'Any duration', allQualities: 'All qualities', removeFilter: 'Delete', onThisDay: 'On this day', noteLabel: 'Note', multiVideo: 'Multiple videos', savedFilters: 'Saved filters', starred: 'Starred', starLabel: 'Star', tagPairs: 'Tags used together', averageShort: 'Average', currentFilters: 'Filters', totalShort: 'Total', noneLabel: 'none', noData: 'No data', withNote: 'With note', tagTrend: 'Tag trend (30 days vs previous 30)', clearHistory: 'Clear', clearSelection: 'Clear', filterName: 'Filter name', statsSelection: 'Stats selection', videoDuration: 'Video duration', lastDays: 'last {n} days', perPost: '{n}/post', gridView: 'Grid', listView: 'List', collapseCard: 'Collapse', sortLong: 'Longest', sortShort: 'Shortest', redownload: 'Download again', redownloadAsk: 'Already downloaded. Download again?', confirmRedownload: 'Ask before downloading again', starSelected: 'Star selected', syncSelected: 'Sync selected', mediaFilter: 'Media', most_media: 'Most media', most_photo: 'Most photos', most_video: 'Most videos', most_gif: 'Most GIFs', only_photo: 'Photos only', only_video: 'Videos only', only_gif: 'GIFs only', cleanNewlines: 'Collapse repeated line breaks', clearDownloads: 'Clear download history', wipeData: 'Erase all data', wipeConfirm: 'Delete everything this script has stored (history and settings)? This cannot be undone.', downloadSelected: 'Download selected', followTab: 'Following', followAdd: 'Follow', followOn: 'Following', checkUpdate: 'Check', checking: 'Checking for new media…', downloadedN: '{n} downloaded', lastCheck: 'Checked: {d}', foundNew: '{n} new', noUpdate: 'No updates', staleHint: '{n} not checked for 7+ days', followEmpty: 'No followed authors yet. Use “Follow” on a history card or author list.', quoteOnlyLabel: 'Quote-only marks', quotedDownloads: 'Quoted downloads', originalPosts: 'Original posts', authorPref: 'Author media preference', prefPhoto: 'Photo-heavy', prefVideo: 'Video-heavy', prefBalanced: 'Balanced', qualityDist: 'Quality breakdown', coverageBar: 'Size coverage (Actual vs Estimated)', actualLabel: 'Actual', estimatedLabel: 'Estimated', noAvatarShort: 'No avatar', avgPhoto: 'Size per photo', avgGif: 'Size per GIF', renamesCount: '{n} names', cancelled: 'Cancelled', cancelDownload: 'Cancel', zipOnError: 'When a file in a ZIP fails', zipSkip: 'Skip it and pack the rest', zipFail: 'Fail the whole group', zipPartial: '{n} files missing from the ZIP', backupDays: 'Backup reminder interval (days, 0 = off)', backupRemind: 'Your download history has not been backed up recently', backupNow: 'Back up now', later: 'Later', queueLeft: '{n} posts left from the last batch', discard: 'Discard', actualShort: 'Actual', estimatedShort: 'Estimated', streak: 'Download streak', streakNow: 'Current streak', streakBest: 'Longest streak', daysUnit: '{n} days', averages: 'Averages', avgMedia: 'Media per post', avgPost: 'Size per post', avgVideo: 'Size per video', newAuthors: 'Newest authors', idleAuthors: 'No downloads for {n}+ days', hotTags: 'Top hashtags', pendingCount: '{n} to download, {d} skipped', batchProgress: 'Batch {i}/{n}, {r} left', batchDone: 'Batch finished: {s} succeeded, {f} failed', noPending: 'Nothing left to download', overall: 'Total {p}%, {d}/{n} files', remaining: '{t} left', showUserTag: 'Show username on search page', backfillWindow: 'History auto-fill: time window (minutes)', backfillLimit: 'History auto-fill: max requests per window', firstName: 'Use the earliest recorded username in filenames', exportStyle: 'Export format', styleDetailed: 'Detailed', styleSimple: 'Simple (original)', exportBackfill: 'Fetch missing info from the API when exporting', fetching: 'Fetching info for {n} posts before export…', fetchStopped: 'Fetching stopped early, {n} posts not checked. Exporting existing data.', configTitle: 'Options', controlTitle: 'Task control', secDownload: 'Downloads & behavior', secMeta: 'Metadata writing', secTheme: 'Appearance', secPattern: 'Filename & types', secData: 'Data & backup', showJumpPost: 'Show jump-to-post button on media pages', showJumpMedia: 'Show jump-to-media button on search media pages', showOpenToggle: 'Show link-opening toggle on media pages', showBatchButton: 'Show floating batch download button', pickerPos: 'Picker position on mobile', bottom: 'Bottom', center: 'Center', sync: 'Sync', exportCount: 'Export {n} records', historyTitle: 'Twitter/X Media Downloader history', fUrl: 'Link', fName: 'Display name', fScreen: 'Username', fUserId: 'User ID', fText: 'Text', fMediaCount: 'Media count', fPhotoCount: 'Photo count', fPhotoSize: 'Photo size', fVideoCount: 'Video count', fVideoSize: 'Video size', fGifCount: 'GIF count', fGifSize: 'GIF size', fThumb: 'Thumbnail', fAvatar: 'Avatar', yes: 'Yes', no: 'No', batchSize: 'At once', batchDelay: 'Delay (s)', batch: 'Batch download', collectPage: 'Collect this page', autoScroll: 'Auto-scroll collect', startDownload: 'Start', pause: 'Pause', resume: 'Resume', stop: 'Stop', stopping: 'Waiting for current task to finish…', skipDone: 'Skip downloaded', remember: 'Save to settings', quota: 'API quota', collected: '{n} collected, {d} downloaded', dateFormat: 'Date format', calculating: 'Loading…', retry: 'Retry', retryAll: 'Retry all', clearAll: 'Clear all', noFailed: 'No failed downloads', heatmap: 'Activity', monthly: 'By month', typeShare: 'Media types', postYears: 'Post years', spaceAuthors: 'Space by author', spacePosts: 'Largest posts', behavior: 'Your habits', favAuthor: 'Favorite author', peakHour: 'Peak hour', favWeekday: 'Favorite weekday', favQuality: 'Favorite quality', favType: 'Favorite type', busiestDay: 'Busiest day', hourDist: 'Downloads by hour', completeness: 'Data completeness', toBackfill: 'To backfill', unavailableCount: 'Unavailable', noSize: 'Without size', estimatedSize: 'Estimated size', resumeAt: 'Backfill resumes at {t}', totalSize: 'Size', largest: 'Largest', stats: 'Stats', filterUser: 'Filter by this user', posted: 'Posted', copyLink: 'Copy link', searchHint: 'Search name, @user, -word, -@user, ID', allStatuses: 'All statuses', noAvatar: 'No avatar', renamed: 'Renamed', clearUnavailable: 'Clear unavailable', clearedUnavailable: 'Cleared {n} unavailable/checked marks', unmarkUnavailable: 'Unmark', downloadDate: 'Download date', postDate: 'Post date', allTypes: 'All types', newest: 'Newest', oldest: 'Oldest', selectAll: 'Select all', deleteSelected: 'Delete selected', exportResults: 'Export data', reset: 'Reset', posts: 'Posts', authors: 'Authors', today: 'Today', days7: '7 days', days30: '30 days', last14: 'Last 14 days', topAuthors: 'Top authors', deleteConfirm: 'Delete {n} records?', resultCount: '{n} results · {s} selected', quoteTarget: 'Quote posts', onlyOriginal: 'Original post', onlyQuoted: 'Quoted post', both: 'Both', markQuote: 'Mark the source post when only the quoted post is downloaded', queued: 'Queued', concurrency: 'Simultaneous downloads', medium: 'Medium', low: 'Low', exportData: 'Export backup', importData: 'Import backup', importMode: 'How should the backup be imported?', merge: 'Merge (keep existing data)', overwrite: 'Overwrite existing data', importDone: 'Import finished. The page will reload.', importFailed: 'Import failed: not a valid backup file.', typeNames: 'Custom {file-type} names', downloadAll: 'Download all', noStream: 'No downloadable MP4 stream found', linkUnsupported: 'This post contains a link card, which is not supported.', noMedia: 'No media found', downloadFailed: 'Download failed', zipFailed: 'ZIP download failed', proceed: 'Continue', appendL: 'Append "L" to local time', suffixWarning: 'Older versions did not distinguish time zones. To stay compatible with media you already downloaded, unchecking is not recommended.', theme: 'Theme', themeSystem: 'Follow system', themeDark: 'Dark', themeLight: 'Light', preview: 'Filename preview', exportError: 'Failed to export history. See the console for details.', unavailable: 'Post not found or unavailable', exportHistory: 'Export history', newTab: 'New tab', currentTab: 'Current tab', toggleTitle: 'Click to change how links open', openPost: 'Open post', openMedia: 'Open user media', chooseQuality: 'Choose quality', best: 'Best', ask: 'Ask every time', loading: 'Downloading', processing: 'Processing', packing: 'Waiting for ZIP', done: 'Done', failed: 'Failed', noTasks: 'No download tasks', noHistory: 'No download history', media: 'Media', photo: 'Photos', video: 'Videos', gif: 'GIF', downloadedAt: 'Downloaded', otherNames: 'Other usernames', loadMore: 'Load more', list: 'Downloads', history: 'History', clearFinished: 'Clear finished', close: 'Close', showList: 'Show downloads', timePhoto: 'Write photo time', timeVideo: 'Write video time (posts from 2026-12-01)', infoPhoto: 'Write post info to photos', infoVideo: 'Write post info to videos', quality: 'Quality', openInNewTab: 'Open links in a new tab', listHistory: 'Downloads and history' }, download: 'Download', completed: 'Download Completed', settings: 'Settings', dialog: { title: 'Download Settings', save: 'Save', save_history: 'Remember download history', clear_history: '(Clear)', clear_confirm: 'Clear download history?', show_sensitive: 'Always show sensitive content', pattern: 'File Name Pattern' }, enable_packaging: 'Package multiple files into a ZIP', original: 'Original Tweet', quote: 'Quoted Tweet', cancel: 'Cancel', choose: 'Select media to download' },
+            'ja': { tags: { 'user-name': '表示名', 'user-id': '@ の後のユーザー名', 'user-uid': 'ID 接頭辞付きの固定ユーザー ID', 'status-id': 'ポスト ID', 'date-time': '投稿日時 (UTC)', 'date-time-local': '投稿日時 (ローカル)', 'date_time': '投稿日時 (UTC)、アンダースコア形式', 'date_time_local': '投稿日時 (ローカル)、アンダースコア形式', 'full-text': 'ポスト本文', 'file-type': 'photo / video / gif', 'file-name': '元のファイル名', 'index': 'メディア番号 (1 から)', 'total': 'ポスト内のメディア数' }, ui: { statRangeAll: '全期間', statRange365: '過去1年', statRange90: '過去90日', copySummaryMd: 'MD要約をコピー', copySummaryTxt: 'TXT要約をコピー', exportSummaryMd: 'MDレポート出力', copiedSummary: '統計サマリーをコピーしました', compare7d: '直近7日 前期比', compare30d: '直近30日 前期比', matrix7x24: '曜日 × 時間帯マトリクス', lagDist: '投稿〜保存の時差分布', lagMedian: '時差の中央値', lagFresh: '最新（24時間以内）', lagRecent: '最近（1〜30日）', lagArchive: '発掘（30日超）', renamedAuthors: '改名履歴のある作者', quoteRatio: '元ポスト vs 引用比率', viewQuoted: '引用ポスト', viewQuoting: 'オリジナル', allKinds: 'すべての区分', tagLimit: '表示する人気タグ数(0 = 無制限)', authorLimit: '表示する多DL作者数(0 = 無制限)', spaceLimit: '表示する容量作者数(0 = 無制限)', annualTitle: '{y} 年のまとめ', activeDays: '利用日数', busiestMonth: '最多の月', firstDownload: '初ダウンロード', dormantAuthors: 'しばらく保存していない作者(60 日超)', matchAny: 'いずれかを含む', matchAll: 'すべて含む', saveFilter: '保存', anyDuration: 'すべての長さ', allQualities: 'すべての画質', removeFilter: '削除', onThisDay: '過去の今日', noteLabel: 'メモ', multiVideo: '複数動画', savedFilters: '保存した絞り込み', starred: 'お気に入り', starLabel: 'お気に入り', tagPairs: '一緒に使われるタグ', averageShort: '平均', currentFilters: '現在の条件', totalShort: '合計', noneLabel: 'なし', noData: 'データなし', withNote: 'メモあり', tagTrend: 'タグの推移(直近 30 日と前の 30 日)', clearHistory: '全消去', clearSelection: '選択を解除', filterName: '条件の名前', statsSelection: '統計で選んだ項目', videoDuration: '動画の長さ', lastDays: '直近 {n} 日', perPost: '{n}/件', gridView: 'グリッド', listView: 'リスト', collapseCard: '閉じる', sortLong: '長い順', sortShort: '短い順', redownload: '再ダウンロード', redownloadAsk: '保存済みです。もう一度ダウンロードしますか?', confirmRedownload: '再ダウンロード前に確認する', starSelected: '選択をお気に入り', syncSelected: '選択を同期', mediaFilter: 'メディア', most_media: 'メディアが多い順', most_photo: '写真が多い順', most_video: '動画が多い順', most_gif: 'GIF が多い順', only_photo: '写真のみ', only_video: '動画のみ', only_gif: 'GIF のみ', cleanNewlines: '連続する改行をまとめる', clearDownloads: 'ダウンロード履歴を消去', wipeData: '全データを削除', wipeConfirm: 'このスクリプトの保存データ(履歴と設定)をすべて削除しますか?元に戻せません。', downloadSelected: '選択をダウンロード', followTab: '追跡', followAdd: '追跡', followOn: '追跡中', checkUpdate: '更新確認', checking: '新しいメディアを確認中…', downloadedN: '保存済み {n} 件', lastCheck: '前回確認:{d}', foundNew: '新着 {n} 件', noUpdate: '更新なし', staleHint: '{n} 人が 7 日以上未確認', followEmpty: '追跡中の作者はいません。履歴カードや作者一覧の「追跡」から追加できます。', quoteOnlyLabel: '引用元マーク', quotedDownloads: '引用保存', originalPosts: '通常ポスト', authorPref: '作者のメディア傾向', prefPhoto: '画像中心', prefVideo: '動画中心', prefBalanced: 'バランス型', qualityDist: '画質別の内訳', coverageBar: '容量カバー率（実測 / 推定）', actualLabel: '実測', estimatedLabel: '推定', noAvatarShort: 'アイコンなし', avgPhoto: '写真あたりのサイズ', avgGif: 'GIF あたりのサイズ', renamesCount: '{n} 件の名前', cancelled: 'キャンセル済み', cancelDownload: 'キャンセル', zipOnError: 'ZIP 内のファイルが失敗した場合', zipSkip: '除外して残りをまとめる', zipFail: 'グループ全体を失敗にする', zipPartial: 'ZIP に {n} 件が含まれていません', backupDays: 'バックアップ通知の間隔（日、0 = オフ）', backupRemind: 'ダウンロード履歴がしばらくバックアップされていません', backupNow: '今すぐバックアップ', later: '後で', queueLeft: '前回の一括保存が {n} 件残っています', discard: '破棄', actualShort: '実測', estimatedShort: '推定', streak: '連続ダウンロード', streakNow: '現在の連続', streakBest: '最長の連続', daysUnit: '{n} 日', averages: '平均値', avgMedia: '投稿あたりのメディア数', avgPost: '投稿あたりのサイズ', avgVideo: '動画あたりのサイズ', newAuthors: '最近追加した作者', idleAuthors: '{n} 日以上ダウンロードなし', hotTags: '人気ハッシュタグ', pendingCount: '未保存 {n} 件・スキップ {d} 件', batchProgress: '一括保存 {i}/{n}・残り {r}', batchDone: '一括保存終了：成功 {s}、失敗 {f}', noPending: 'ダウンロードする項目がありません', overall: '全体 {p}%・{d}/{n} ファイル', remaining: '残り {t}', showUserTag: '検索ページにユーザー名を表示', backfillWindow: '履歴の自動補完：時間枠（分）', backfillLimit: '履歴の自動補完：時間枠内の最大リクエスト数', firstName: 'ファイル名に最初に記録したユーザー名を使う', exportStyle: 'エクスポート形式', styleDetailed: '詳細', styleSimple: '簡易（従来）', exportBackfill: 'エクスポート時に不足情報を API で取得', fetching: 'エクスポート前に {n} 件の情報を取得中…', fetchStopped: '取得を中断しました（未確認 {n} 件）。現在のデータを書き出します。', configTitle: '設定項目', controlTitle: 'タスク操作', secDownload: 'ダウンロードと動作', secMeta: 'メタデータ書き込み', secTheme: '外観と表示', secPattern: 'ファイル名と種類', secData: 'データとバックアップ', showJumpPost: 'メディアページに投稿へのボタンを表示', showJumpMedia: '検索のメディアページにユーザーメディアへのボタンを表示', showOpenToggle: 'メディアページに開き方の切り替えボタンを表示', showBatchButton: '一括ダウンロードのフローティングボタンを表示', pickerPos: 'モバイルの選択画面の位置', bottom: '下部', center: '中央', sync: '同期', exportCount: '{n} 件をエクスポート', historyTitle: 'Twitter/X Media Downloader 履歴', fUrl: 'リンク', fName: '表示名', fScreen: 'ユーザー名', fUserId: 'ユーザー ID', fText: '本文', fMediaCount: 'メディア数', fPhotoCount: '画像数', fPhotoSize: '画像サイズ', fVideoCount: '動画数', fVideoSize: '動画サイズ', fGifCount: 'GIF 数', fGifSize: 'GIF サイズ', fThumb: 'サムネイル', fAvatar: 'アイコン', yes: 'はい', no: 'いいえ', batchSize: '同時数', batchDelay: '間隔（秒）', batch: '一括保存', collectPage: 'このページを収集', autoScroll: '自動スクロール収集', startDownload: '開始', pause: '一時停止', resume: '再開', stop: '停止', stopping: '現在のタスク完了後に停止します…', skipDone: '保存済みを除く', remember: '設定に保存', quota: 'API 残り', collected: '収集 {n} · 保存済み {d}', dateFormat: '日時の形式', calculating: '読み込み中…', retry: '再試行', retryAll: 'すべて再試行', clearAll: 'すべて削除', noFailed: '失敗はありません', heatmap: 'アクティビティ', monthly: '月別', typeShare: 'メディア種類', postYears: '投稿年', spaceAuthors: '作者別の容量', spacePosts: '容量の大きいポスト', behavior: '利用傾向', favAuthor: 'よく保存する作者', peakHour: 'よく使う時間帯', favWeekday: 'よく使う曜日', favQuality: 'よく使う画質', favType: 'よく保存する種類', busiestDay: '最多の日', hourDist: '時間帯別', completeness: 'データの充足度', toBackfill: '未補完', unavailableCount: '利用不可', noSize: 'サイズなし', estimatedSize: '推定サイズ', resumeAt: '{t} に補完を再開', totalSize: 'サイズ', largest: 'サイズ順', stats: '統計', filterUser: 'このユーザーで絞り込む', posted: '投稿', copyLink: 'リンクをコピー', searchHint: '名前・@ユーザー・-除外語・-@除外・ID を検索', allStatuses: 'すべての状態', noAvatar: 'アイコンなし', renamed: '改名履歴あり', clearUnavailable: '利用不可をクリア', clearedUnavailable: '{n} 件の利用不可/確認済みマークを解除しました', unmarkUnavailable: '解除', downloadDate: '保存日', postDate: '投稿日', allTypes: 'すべての種類', newest: '新しい順', oldest: '古い順', selectAll: 'すべて選択', deleteSelected: '選択を削除', exportResults: 'データを書き出す', reset: 'リセット', posts: 'ポスト', authors: '作者', today: '今日', days7: '過去7日', days30: '過去30日', last14: '過去14日間', topAuthors: '保存数の多い作者', deleteConfirm: '{n} 件の記録を削除しますか？', resultCount: '{n} 件 · 選択 {s}', quoteTarget: '引用ポストの保存対象', onlyOriginal: '元のポスト', onlyQuoted: '引用されたポスト', both: '両方', markQuote: '引用元のみ保存した場合、元ポストにも印を付ける', queued: '待機中', concurrency: '同時ダウンロード数', medium: '中', low: '低', exportData: 'バックアップを書き出す', importData: 'バックアップを読み込む', importMode: '読み込み方法を選択', merge: '統合（既存データを残す）', overwrite: '上書きする', importDone: '読み込みが完了しました。ページを再読み込みします。', importFailed: '読み込みに失敗しました。有効なバックアップファイルではありません。', typeNames: '{file-type} の表示名', downloadAll: 'すべてダウンロード', noStream: 'ダウンロードできる MP4 がありません', linkUnsupported: 'リンクカードを含むポストには対応していません。', noMedia: 'メディアが見つかりません', downloadFailed: 'ダウンロードに失敗しました', zipFailed: 'ZIP の保存に失敗しました', proceed: '続行', appendL: 'ローカル時刻に「L」を付ける', suffixWarning: '旧バージョンは時刻の区別がありませんでした。保存済みファイルとの互換性のため、オフにすることはおすすめしません。', theme: 'テーマ', themeSystem: 'システムに合わせる', themeDark: 'ダーク', themeLight: 'ライト', preview: 'ファイル名プレビュー', exportError: '履歴の書き出しに失敗しました。コンソールを確認してください。', unavailable: 'ポストが見つからないか利用できません', exportHistory: '履歴を書き出す', newTab: '新しいタブ', currentTab: '現在のタブ', toggleTitle: 'クリックで開き方を切り替え', openPost: 'ポストを開く', openMedia: 'メディア欄を開く', chooseQuality: '画質を選択', best: '最高', ask: '毎回確認', loading: 'ダウンロード中', processing: '処理中', packing: 'ZIP 待ち', done: '完了', failed: '失敗', noTasks: 'ダウンロードはありません', noHistory: '履歴はありません', media: 'メディア', photo: '写真', video: '動画', gif: 'GIF', downloadedAt: 'ダウンロード日時', otherNames: '他のユーザー名', loadMore: 'さらに読み込む', list: 'ダウンロード一覧', history: '履歴', clearFinished: '終了分を消去', close: '閉じる', showList: 'ダウンロード一覧を表示', timePhoto: '写真に日時を書き込む', timeVideo: '動画に日時を書き込む（2026-12-01 以降）', infoPhoto: '写真にポスト情報を書き込む', infoVideo: '動画にポスト情報を書き込む', quality: '画質', openInNewTab: '新しいタブで開く', listHistory: 'ダウンロード一覧と履歴' }, download: 'ダウンロード', completed: 'ダウンロード完了', settings: '設定', dialog: { title: 'ダウンロード設定', save: '保存', save_history: 'ダウンロード履歴を保存する', clear_history: '(クリア)', clear_confirm: 'ダウンロード履歴を削除する？', show_sensitive: 'センシティブな内容を常に表示する', pattern: 'ファイル名パターン' }, enable_packaging: '複数ファイルを ZIP にパッケージ化する', original: '元のツイート', quote: '引用ツイート', cancel: 'キャンセル', choose: 'メディアを選択' },
+            'zh,zh-cn': { tags: { 'user-name': '显示昵称', 'user-id': '@ 后面的用户名', 'user-uid': '带 ID 前缀的用户绝对 ID', 'status-id': '帖子 ID', 'date-time': '发帖时间 (UTC)', 'date-time-local': '发帖时间 (本地)', 'date_time': '发帖时间 (UTC)，下划线格式', 'date_time_local': '发帖时间 (本地)，下划线格式', 'full-text': '帖子正文', 'file-type': 'photo / video / gif', 'file-name': '原始文件名', 'index': '媒体序号，从 1 开始', 'total': '帖子中的媒体总数' }, ui: { statRangeAll: '全部时间', statRange365: '近 1 年', statRange90: '近 90 天', copySummaryMd: '复制 MD 摘要', copySummaryTxt: '复制纯文本摘要', exportSummaryMd: '导出统计报告', copiedSummary: '已复制统计摘要', compare7d: '近 7 天环比', compare30d: '近 30 天环比', matrix7x24: '星期 × 时段热力矩阵', lagDist: '发帖时差分布', lagMedian: '时差中位数', lagFresh: '追新 (≤24h)', lagRecent: '近期 (1–30天)', lagArchive: '考古 (>30天)', renamedAuthors: '曾改名作者榜', quoteRatio: '原帖 vs 引用占比', viewQuoted: '引用推文', viewQuoting: '原始推文', allKinds: '全部来源', tagLimit: '筛选中显示的标签数(0 = 不限制)', authorLimit: '下载最多作者显示数(0 = 不限制)', spaceLimit: '作者占用空间显示数(0 = 不限制)', annualTitle: '{y} 年度报告', activeDays: '下载天数', busiestMonth: '最忙的月份', firstDownload: '今年首次下载', dormantAuthors: '久未下载的作者(超过 60 天)', matchAny: '任一包含', matchAll: '同时包含', saveFilter: '保存', anyDuration: '全部时长', allQualities: '全部清晰度', removeFilter: '删除', onThisDay: '历史上的今天', noteLabel: '备注', multiVideo: '多视频', savedFilters: '已保存筛选', starred: '已收藏', starLabel: '收藏', tagPairs: '常一起出现的标签', averageShort: '平均', currentFilters: '当前条件', totalShort: '总计', noneLabel: '无', noData: '暂无数据', withNote: '有备注', tagTrend: '标签趋势(近 30 天对比此前 30 天)', clearHistory: '清空', clearSelection: '清除选择', filterName: '筛选名称', statsSelection: '统计页选中项', videoDuration: '视频时长', lastDays: '近 {n} 天', perPost: '{n}/帖', gridView: '网格', listView: '列表', collapseCard: '收起', sortLong: '时长最长', sortShort: '时长最短', redownload: '重新下载', redownloadAsk: '这条帖子已经下载过,要再次下载吗?', confirmRedownload: '重复下载时提醒我', starSelected: '收藏选中', syncSelected: '同步选中', mediaFilter: '媒体筛选', most_media: '媒体最多', most_photo: '图片最多', most_video: '视频最多', most_gif: 'GIF 最多', only_photo: '仅图片', only_video: '仅视频', only_gif: '仅 GIF', cleanNewlines: '合并正文里的连续换行', clearDownloads: '清除下载历史', wipeData: '清空数据库', wipeConfirm: '确定删除脚本保存的全部数据(历史和设置)吗?删除后无法恢复。', downloadSelected: '下载选中', followTab: '追更', followAdd: '追更', followOn: '追更中', checkUpdate: '检查更新', checking: '正在检查新内容…', downloadedN: '已下载 {n} 条', lastCheck: '上次检查:{d}', foundNew: '发现 {n} 条新内容', noUpdate: '没有更新', staleHint: '{n} 个作者超过 7 天没检查', followEmpty: '还没有追更的作者,可在历史卡片或作者榜上点“追更”添加。', quoteOnlyLabel: '仅引用标记', quotedDownloads: '含引用下载', originalPosts: '普通原帖', authorPref: '作者媒体偏好', prefPhoto: '纯图/偏图向', prefVideo: '视频向', prefBalanced: '均衡向', qualityDist: '清晰度分布', coverageBar: '体积覆盖率（实际 vs 估算）', actualLabel: '实际', estimatedLabel: '估算', noAvatarShort: '缺头像', avgPhoto: '每张照片大小', avgGif: '每个 GIF 大小', renamesCount: '{n} 个曾用名', cancelled: '已取消', cancelDownload: '取消', zipOnError: '打包中有文件失败时', zipSkip: '去掉失败项继续打包', zipFail: '整组算作失败', zipPartial: 'ZIP 中缺少 {n} 个文件', backupDays: '备份提醒间隔（天，0 = 关闭）', backupRemind: '下载历史很久没有备份了', backupNow: '立即备份', later: '稍后', queueLeft: '上次批量下载还剩 {n} 条', discard: '丢弃', actualShort: '实际', estimatedShort: '估算', streak: '连续下载天数', streakNow: '当前连续', streakBest: '最长连续', daysUnit: '{n} 天', averages: '平均值', avgMedia: '每帖媒体数', avgPost: '每帖大小', avgVideo: '每个视频大小', newAuthors: '最近新增的作者', idleAuthors: '超过 {n} 天没有新下载', hotTags: '热门话题标签', pendingCount: '待下载 {n} 条，已跳过 {d} 条', batchProgress: '批量下载 {i}/{n}，剩余 {r}', batchDone: '批量下载结束：成功 {s}，失败 {f}', noPending: '没有待下载的帖子', overall: '总进度 {p}%，完成 {d}/{n} 个文件', remaining: '剩余 {t}', showUserTag: '搜索页面显示用户名', backfillWindow: '历史补全：时间窗口（分钟）', backfillLimit: '历史补全：窗口内最多请求条数', firstName: '文件名使用最早记录的用户名', exportStyle: '导出格式', styleDetailed: '详细', styleSimple: '简洁（原格式）', exportBackfill: '导出时通过接口补查缺失信息', fetching: '正在补查 {n} 条帖子信息，完成后导出…', fetchStopped: '补查提前停止，还有 {n} 条未查，按现有数据导出。', configTitle: '参数配置', controlTitle: '任务控制', secDownload: '下载与行为', secMeta: '元数据写入', secTheme: '外观与显示', secPattern: '文件名与类型', secData: '数据与备份', showJumpPost: '媒体页显示跳转贴文按钮', showJumpMedia: '搜索媒体页显示跳转媒体页按钮', showOpenToggle: '媒体页显示快捷切换打开方式按钮', showBatchButton: '显示批量抓取悬浮按钮', pickerPos: '移动端选择弹窗位置', bottom: '底部', center: '中央', sync: '同步', exportCount: '导出 {n} 条记录', historyTitle: 'Twitter/X Media Downloader 下载历史', fUrl: '链接', fName: '昵称', fScreen: '用户名', fUserId: '用户 ID', fText: '正文', fMediaCount: '媒体数', fPhotoCount: '照片数', fPhotoSize: '照片大小', fVideoCount: '视频数', fVideoSize: '视频大小', fGifCount: 'GIF 数', fGifSize: 'GIF 大小', fThumb: '缩略图', fAvatar: '头像', yes: '是', no: '否', batchSize: '同时下载', batchDelay: '间隔秒数', batch: '批量下载', collectPage: '收集当前页面', autoScroll: '自动滚动收集', startDownload: '开始下载', pause: '暂停', resume: '继续', stop: '停止', stopping: '正在等待当前任务结束退出下载…', skipDone: '跳过已下载', remember: '记录到设置', quota: '接口剩余', collected: '已收集 {n}，已下载 {d}', dateFormat: '时间格式', calculating: '加载中…', retry: '重试', retryAll: '全部重试', clearAll: '全部清除', noFailed: '没有失败记录', heatmap: '下载热力图', monthly: '按月趋势', typeShare: '类型占比', postYears: '发帖年份', spaceAuthors: '作者占用空间', spacePosts: '最大的帖子', behavior: '行为分析', favAuthor: '最喜欢的作者', peakHour: '最常下载时段', favWeekday: '最常下载星期', favQuality: '最常用清晰度', favType: '最喜欢的类型', busiestDay: '下载最多的一天', hourDist: '时段分布', completeness: '数据完整度', toBackfill: '待补全', unavailableCount: '不可用', noSize: '缺少大小', estimatedSize: '估算大小', resumeAt: '{t} 后继续补全', totalSize: '总大小', largest: '体积最大', stats: '统计', filterUser: '只看该用户', posted: '发布', copyLink: '复制链接', searchHint: '搜索昵称、@用户、-排除词、-@排除用户、ID', allStatuses: '全部状态', noAvatar: '缺头像', renamed: '曾改名', clearUnavailable: '清空失效标记', clearedUnavailable: '已清除 {n} 条失效/已查标记', unmarkUnavailable: '取消失效', downloadDate: '下载日期', postDate: '发布日期', allTypes: '全部类型', newest: '最新优先', oldest: '最早优先', selectAll: '全选结果', deleteSelected: '删除所选', exportResults: '导出数据', reset: '重置', posts: '帖子', authors: '作者', today: '今天', days7: '近 7 天', days30: '近 30 天', last14: '近 14 天下载', topAuthors: '下载最多的作者', deleteConfirm: '删除 {n} 条记录？', resultCount: '共 {n} 条 · 已选 {s}', quoteTarget: '引用帖下载内容', onlyOriginal: '下载原帖', onlyQuoted: '下载引用帖', both: '两个都下载', markQuote: '仅下载引用帖时，原帖也标记完成', queued: '排队中', concurrency: '下载并发数', medium: '中', low: '低', exportData: '导出备份', importData: '导入备份', importMode: '选择导入方式', merge: '合并（跳过已有数据）', overwrite: '覆盖原有数据', importDone: '导入完成，页面即将刷新。', importFailed: '导入失败：不是有效的备份文件。', typeNames: '自定义 {file-type} 名称', downloadAll: '全部下载', noStream: '没有可下载的 MP4 视频流', linkUnsupported: '暂不支持带链接卡片的帖子。', noMedia: '未找到媒体', downloadFailed: '下载失败', zipFailed: 'ZIP 下载失败', proceed: '继续', appendL: '在本地时间后添加“L”', suffixWarning: '旧版本的脚本没有区分时间，为了更好的兼容之前下载的媒体文件不建议取消', theme: '主题', themeSystem: '跟随系统', themeDark: '深色模式', themeLight: '浅色模式', preview: '文件名预览', exportError: '导出历史失败，请查看控制台。', unavailable: '帖子不存在或无法访问', exportHistory: '导出下载历史', newTab: '新窗口', currentTab: '当前页', toggleTitle: '点击切换打开方式', openPost: '打开帖子', openMedia: '打开该用户的媒体页', chooseQuality: '选择画质', best: '最高', ask: '每次询问', loading: '下载中', processing: '处理中', packing: '待打包', done: '完成', failed: '失败', noTasks: '暂无下载任务', noHistory: '暂无下载历史', media: '媒体', photo: '照片', video: '视频', gif: 'GIF', downloadedAt: '下载于', otherNames: '其他用户名', loadMore: '加载更多', list: '下载列表', history: '下载历史', clearFinished: '清除已结束', close: '关闭', showList: '点击查看下载列表', timePhoto: '写入照片时间', timeVideo: '写入视频时间(仅 2026-12-01 起的帖子)', infoPhoto: '写入推文信息到照片', infoVideo: '写入推文信息到视频', quality: '画质', openInNewTab: '跳转时打开新窗口', listHistory: '下载列表与历史' }, download: '下载', completed: '下载完成', settings: '设置', dialog: { title: '下载设置', save: '保存', save_history: '保存下载记录', clear_history: '(清除)', clear_confirm: '确认要清除下载记录？', show_sensitive: '自动显示敏感的内容', pattern: '文件名格式' }, enable_packaging: '多文件打包成 ZIP', original: '原始推文', quote: '引用推文', cancel: '取消', choose: '选择要下载的媒体' },
+            'zh-hant,zh-tw': { tags: { 'user-name': '顯示暱稱', 'user-id': '@ 後面的使用者名稱', 'user-uid': '帶 ID 前綴的使用者絕對 ID', 'status-id': '貼文 ID', 'date-time': '發文時間 (UTC)', 'date-time-local': '發文時間 (本地)', 'date_time': '發文時間 (UTC)，底線格式', 'date_time_local': '發文時間 (本地)，底線格式', 'full-text': '貼文內容', 'file-type': 'photo / video / gif', 'file-name': '原始檔名', 'index': '媒體序號，從 1 開始', 'total': '貼文中的媒體總數' }, ui: { statRangeAll: '全部時間', statRange365: '近 1 年', statRange90: '近 90 天', copySummaryMd: '複製 MD 摘要', copySummaryTxt: '複製純文字摘要', exportSummaryMd: '匯出統計報告', copiedSummary: '已複製統計摘要', compare7d: '近 7 天環比', compare30d: '近 30 天環比', matrix7x24: '星期 × 時段熱力矩陣', lagDist: '發文時差分布', lagMedian: '時差中位數', lagFresh: '追新 (≤24h)', lagRecent: '近期 (1–30天)', lagArchive: '考古 (>30天)', renamedAuthors: '曾改名作者榜', quoteRatio: '原貼文 vs 引用占比', viewQuoted: '引用推文', viewQuoting: '原始推文', allKinds: '全部來源', tagLimit: '篩選中顯示的標籤數(0 = 不限制)', authorLimit: '下載最多作者顯示數(0 = 不限制)', spaceLimit: '作者佔用空間顯示數(0 = 不限制)', annualTitle: '{y} 年度報告', activeDays: '下載天數', busiestMonth: '最忙的月份', firstDownload: '今年首次下載', dormantAuthors: '久未下載的作者(超過 60 天)', matchAny: '任一包含', matchAll: '同時包含', saveFilter: '儲存', anyDuration: '全部時長', allQualities: '全部畫質', removeFilter: '刪除', onThisDay: '歷史上的今天', noteLabel: '備註', multiVideo: '多影片', savedFilters: '已儲存篩選', starred: '已收藏', starLabel: '收藏', tagPairs: '常一起出現的標籤', averageShort: '平均', currentFilters: '目前條件', totalShort: '總計', noneLabel: '無', noData: '暫無資料', withNote: '有備註', tagTrend: '標籤趨勢(近 30 天對比此前 30 天)', clearHistory: '清空', clearSelection: '清除選擇', filterName: '篩選名稱', statsSelection: '統計頁選取項目', videoDuration: '影片時長', lastDays: '近 {n} 天', perPost: '{n}/則', gridView: '網格', listView: '清單', collapseCard: '收合', sortLong: '時長最長', sortShort: '時長最短', redownload: '重新下載', redownloadAsk: '這則貼文已經下載過,要再次下載嗎?', confirmRedownload: '重複下載時提醒我', starSelected: '收藏選取', syncSelected: '同步選取', mediaFilter: '媒體篩選', most_media: '媒體最多', most_photo: '圖片最多', most_video: '影片最多', most_gif: 'GIF 最多', only_photo: '僅圖片', only_video: '僅影片', only_gif: '僅 GIF', cleanNewlines: '合併內文中的連續換行', clearDownloads: '清除下載歷史', wipeData: '清空資料庫', wipeConfirm: '確定刪除腳本儲存的全部資料(歷史和設定)嗎?刪除後無法復原。', downloadSelected: '下載選取', followTab: '追更', followAdd: '追更', followOn: '追更中', checkUpdate: '檢查更新', checking: '正在檢查新內容…', downloadedN: '已下載 {n} 則', lastCheck: '上次檢查:{d}', foundNew: '發現 {n} 則新內容', noUpdate: '沒有更新', staleHint: '{n} 位作者超過 7 天沒檢查', followEmpty: '還沒有追更的作者,可在歷史卡片或作者榜上點「追更」新增。', quoteOnlyLabel: '僅引用標記', quotedDownloads: '含引用下載', originalPosts: '一般原貼文', authorPref: '作者媒體偏好', prefPhoto: '偏圖向', prefVideo: '影片向', prefBalanced: '均衡向', qualityDist: '畫質分布', coverageBar: '體積覆蓋率（實際 vs 估算）', actualLabel: '實際', estimatedLabel: '估算', noAvatarShort: '缺頭像', avgPhoto: '每張照片大小', avgGif: '每個 GIF 大小', renamesCount: '{n} 個曾用名', cancelled: '已取消', cancelDownload: '取消', zipOnError: '打包中有檔案失敗時', zipSkip: '去掉失敗項目繼續打包', zipFail: '整組視為失敗', zipPartial: 'ZIP 中缺少 {n} 個檔案', backupDays: '備份提醒間隔（天，0 = 關閉）', backupRemind: '下載紀錄很久沒有備份了', backupNow: '立即備份', later: '稍後', queueLeft: '上次批次下載還剩 {n} 則', discard: '捨棄', actualShort: '實際', estimatedShort: '估算', streak: '連續下載天數', streakNow: '目前連續', streakBest: '最長連續', daysUnit: '{n} 天', averages: '平均值', avgMedia: '每則媒體數', avgPost: '每則大小', avgVideo: '每部影片大小', newAuthors: '最近新增的作者', idleAuthors: '超過 {n} 天沒有新下載', hotTags: '熱門話題標籤', pendingCount: '待下載 {n} 則，已略過 {d} 則', batchProgress: '批次下載 {i}/{n}，剩餘 {r}', batchDone: '批次下載結束：成功 {s}，失敗 {f}', noPending: '沒有待下載的貼文', overall: '總進度 {p}%，完成 {d}/{n} 個檔案', remaining: '剩餘 {t}', showUserTag: '搜尋頁面顯示使用者名稱', backfillWindow: '歷史補全：時間區間（分鐘）', backfillLimit: '歷史補全：區間內最多請求筆數', firstName: '檔名使用最早記錄的使用者名稱', exportStyle: '匯出格式', styleDetailed: '詳細', styleSimple: '簡潔（原格式）', exportBackfill: '匯出時透過介面補查缺少的資訊', fetching: '正在補查 {n} 則貼文資訊，完成後匯出…', fetchStopped: '補查提前停止，尚有 {n} 則未查，依現有資料匯出。', configTitle: '參數設定', controlTitle: '任務控制', secDownload: '下載與行為', secMeta: '中繼資料寫入', secTheme: '外觀與顯示', secPattern: '檔名與類型', secData: '資料與備份', showJumpPost: '媒體頁顯示跳轉貼文按鈕', showJumpMedia: '搜尋媒體頁顯示跳轉媒體頁按鈕', showOpenToggle: '媒體頁顯示快速切換開啟方式按鈕', showBatchButton: '顯示批次擷取懸浮按鈕', pickerPos: '行動版選擇彈窗位置', bottom: '底部', center: '中央', sync: '同步', exportCount: '匯出 {n} 筆記錄', historyTitle: 'Twitter/X Media Downloader 下載紀錄', fUrl: '連結', fName: '暱稱', fScreen: '使用者名稱', fUserId: '使用者 ID', fText: '內文', fMediaCount: '媒體數', fPhotoCount: '照片數', fPhotoSize: '照片大小', fVideoCount: '影片數', fVideoSize: '影片大小', fGifCount: 'GIF 數', fGifSize: 'GIF 大小', fThumb: '縮圖', fAvatar: '頭像', yes: '是', no: '否', batchSize: '同時下載', batchDelay: '間隔秒數', batch: '批量下載', collectPage: '收集目前頁面', autoScroll: '自動捲動收集', startDownload: '開始下載', pause: '暫停', resume: '繼續', stop: '停止', stopping: '正在等待目前任務結束退出下載…', skipDone: '略過已下載', remember: '記錄到設定', quota: '介面剩餘', collected: '已收集 {n}，已下載 {d}', dateFormat: '時間格式', calculating: '載入中…', retry: '重試', retryAll: '全部重試', clearAll: '全部清除', noFailed: '沒有失敗記錄', heatmap: '下載熱力圖', monthly: '按月趨勢', typeShare: '類型占比', postYears: '發文年份', spaceAuthors: '作者占用空間', spacePosts: '最大的貼文', behavior: '行為分析', favAuthor: '最喜歡的作者', peakHour: '最常下載時段', favWeekday: '最常下載星期', favQuality: '最常用畫質', favType: '最喜歡的類型', busiestDay: '下載最多的一天', hourDist: '時段分布', completeness: '資料完整度', toBackfill: '待補齊', unavailableCount: '不可用', noSize: '缺少大小', estimatedSize: '估算大小', resumeAt: '{t} 後繼續補齊', totalSize: '總大小', largest: '體積最大', stats: '統計', filterUser: '只看該使用者', posted: '發布', copyLink: '複製連結', searchHint: '搜尋暱稱、@使用者、-排除詞、-@排除使用者、ID', allStatuses: '全部狀態', noAvatar: '缺頭像', renamed: '曾改名', clearUnavailable: '清空失效標記', clearedUnavailable: '已清除 {n} 筆失效/已查標記', unmarkUnavailable: '取消失效', downloadDate: '下載日期', postDate: '發布日期', allTypes: '全部類型', newest: '最新優先', oldest: '最早優先', selectAll: '全選結果', deleteSelected: '刪除所選', exportResults: '匯出資料', reset: '重設', posts: '貼文', authors: '作者', today: '今天', days7: '近 7 天', days30: '近 30 天', last14: '近 14 天下載', topAuthors: '下載最多的作者', deleteConfirm: '刪除 {n} 筆記錄？', resultCount: '共 {n} 筆 · 已選 {s}', quoteTarget: '引用貼文下載內容', onlyOriginal: '下載原貼文', onlyQuoted: '下載引用貼文', both: '兩個都下載', markQuote: '僅下載引用貼文時，原貼文也標記完成', queued: '排隊中', concurrency: '下載並行數', medium: '中', low: '低', exportData: '匯出備份', importData: '匯入備份', importMode: '選擇匯入方式', merge: '合併（略過已有資料）', overwrite: '覆蓋原有資料', importDone: '匯入完成，頁面即將重新整理。', importFailed: '匯入失敗：不是有效的備份檔案。', typeNames: '自訂 {file-type} 名稱', downloadAll: '全部下載', noStream: '沒有可下載的 MP4 影片串流', linkUnsupported: '暫不支援附連結卡片的貼文。', noMedia: '找不到媒體', downloadFailed: '下載失敗', zipFailed: 'ZIP 下載失敗', proceed: '繼續', appendL: '在本地時間後加上「L」', suffixWarning: '舊版本的腳本沒有區分時間，為了更好地相容之前下載的媒體檔案，不建議取消', theme: '主題', themeSystem: '跟隨系統', themeDark: '深色模式', themeLight: '淺色模式', preview: '檔名預覽', exportError: '匯出歷史失敗，請查看主控台。', unavailable: '貼文不存在或無法存取', exportHistory: '匯出下載歷史', newTab: '新視窗', currentTab: '目前頁面', toggleTitle: '點擊切換開啟方式', openPost: '開啟貼文', openMedia: '開啟該使用者的媒體頁', chooseQuality: '選擇畫質', best: '最高', ask: '每次詢問', loading: '下載中', processing: '處理中', packing: '待打包', done: '完成', failed: '失敗', noTasks: '暫無下載任務', noHistory: '暫無下載記錄', media: '媒體', photo: '照片', video: '影片', gif: 'GIF', downloadedAt: '下載於', otherNames: '其他使用者名稱', loadMore: '載入更多', list: '下載列表', history: '下載歷史', clearFinished: '清除已結束', close: '關閉', showList: '點擊查看下載列表', timePhoto: '寫入照片時間', timeVideo: '寫入影片時間(僅 2026-12-01 起的貼文)', infoPhoto: '寫入推文資訊到照片', infoVideo: '寫入推文資訊到影片', quality: '畫質', openInNewTab: '跳轉時開啟新視窗', listHistory: '下載列表與歷史' }, download: '下載', completed: '下載完成', settings: '設置', dialog: { title: '下載設置', save: '保存', save_history: '保存下載記錄', clear_history: '(清除)', clear_confirm: '確認要清除下載記錄？', show_sensitive: '自動顯示敏感的内容', pattern: '文件名規則' }, enable_packaging: '多文件打包成 ZIP', original: '原始推文', quote: '引用推文', cancel: '取消', choose: '選擇要下載的媒體' }
         },
         css: `
 .tmd-down {margin-left: 12px; order: 99;}
@@ -4840,7 +5063,7 @@ span.tmd-avatar {display: flex; align-items: center; justify-content: center; ba
 .tmd-who {display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; min-width: 0; cursor: pointer;}
 .tmd-who b {font-size: 14px; font-weight: 700; max-width: 65%;}
 .tmd-who small {color: var(--tmd-sub); font-size: 13px;}
-.tmd-text {display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; color: var(--tmd-fg); font-size: 13px; line-height: 1.5;}
+.tmd-text {overflow-wrap: anywhere; white-space: pre-wrap; color: var(--tmd-fg); font-size: 13px; line-height: 1.5;}
 .tmd-thumb {width: 100%; max-width: 360px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 1px solid var(--tmd-line); margin-top: 2px;}
 .tmd-actions {display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--tmd-line);}
 .tmd-actions a, .tmd-actions button:not(.tmd-chip) {display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: none; border-radius: 10px; background: var(--tmd-surface-2); color: var(--tmd-sub); cursor: pointer; text-decoration: none; font-size: 15px; transition: all 0.15s;}
@@ -5079,7 +5302,7 @@ span.tmd-avatar {display: flex; align-items: center; justify-content: center; ba
     .tmd-item {padding: 7px 9px !important; gap: 7px !important; border-radius: 10px !important; max-width: 100%; box-sizing: border-box;}
     .tmd-item .tmd-avatar {width: 30px !important; height: 30px !important; font-size: 12px !important;}
     .tmd-item .tmd-body {gap: 2px !important; min-width: 0 !important;}
-    .tmd-item .tmd-text {-webkit-line-clamp: 2 !important; font-size: 12px !important; line-height: 1.3 !important;}
+    .tmd-item .tmd-text {font-size: 12px !important; line-height: 1.3 !important;}
     .tmd-item .tmd-thumb {max-width: 110px !important; max-height: 68px !important; aspect-ratio: auto !important; border-radius: 7px !important;}
     .tmd-item .tmd-actions {margin-top: 2px !important; padding-top: 3px !important; gap: 5px !important;}
     .tmd-item .tmd-actions a,
@@ -5170,6 +5393,13 @@ span.tmd-avatar {display: flex; align-items: center; justify-content: center; ba
 .tmd-tile small {position: absolute; padding: 1px 5px; border-radius: 6px; background: rgba(0,0,0,0.65); color: #fff; font-size: 11px;}
 .tmd-tile-badge {right: 4px; bottom: 4px;}
 .tmd-tile-marks {left: 4px; top: 4px;}
+.tmd-month {grid-column: 1 / -1; margin: 6px 0 0; color: var(--tmd-sub); font-size: 13px;}
+.tmd-tile .tmd-tile-check {position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; background: rgba(0,0,0,0.55); color: rgba(255,255,255,0.5); font-size: 13px;}
+.tmd-tile.picked {outline: 3px solid var(--tmd-blue); outline-offset: -3px;}
+.tmd-tile.picked .tmd-tile-check {background: var(--tmd-blue); color: #fff;}
+.tmd-chip.tmd-on {border-color: var(--tmd-blue); color: var(--tmd-blue); background: var(--tmd-blue-soft);}
+.tmd-chip.tmd-danger, .tmd-chip.tmd-danger:hover:not(:disabled) {border-color: var(--tmd-red); color: #fff; background: var(--tmd-red);}
+.tmd-chip.tmd-follow {min-height: 26px; padding: 2px 8px; font-size: 12px; flex: none;}
 .tmd-mention {color: var(--tmd-blue); cursor: pointer;}
 .tmd-note {color: var(--tmd-sub);}
 .tmd-pick-item.picked {outline: 2px solid var(--tmd-blue);}
